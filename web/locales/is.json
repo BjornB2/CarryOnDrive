@@ -1303,5 +1303,9 @@
   "Required AI components": "Nauðsynlegir gervigreindarhlutar",
   "Download the required runtime and embedding model before indexing.": "Sæktu nauðsynlegt keyrsluumhverfi og líkan fyrir merkingarleit áður en atriðaskrá er gerð.",
   "Available after release publication": "Tiltækt eftir útgáfu",
-  "Source code": "Frumkóði"
+  "Source code": "Frumkóði",
+  "Total not yet known": "Heildartími ekki enn þekktur",
+  "Known part": "Þekktur hluti",
+  "Without an estimate": "Án áætlunar",
+  "Rough estimate": "Gróf áætlun"
 }

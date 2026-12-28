@@ -1038,7 +1038,7 @@ html { scroll-padding-top: var(--bar-height, 0px); }
 #app .index-explanation button{font-size:14px;white-space:nowrap}
 .index-summary {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-variant-numeric:tabular-nums}
 .index-summary>div {display:grid;align-content:start;gap:4px;padding-inline:12px;border-left:2px solid #c5dbe3}
-.index-summary span,.index-run small {font-size:13px;color:#496675}
+.index-summary span,.index-summary small,.index-run small {font-size:13px;color:#496675}
 .index-summary strong {font-size:18px;line-height:1.35}
 .index-summary progress {height:6px;max-width:100%;width:100%}
 #app .index-run .ai-index-progress {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}

@@ -46,3 +46,41 @@ func TestAIIndexForecastUnknownRemainsUnknown(t *testing.T) {
 		}
 	}
 }
+
+func TestAIIndexProvisionalForecastCadenceAndConfidenceTransition(t *testing.T) {
+	c := calibrationTestControl("host")
+	c.sourceID = "active"
+	c.learnIndexRateForSource("ZIM", "first", 3120, 2400, 120, 120)
+	t0 := time.Unix(1000, 0)
+	read := func(sec int, work float64) AIIndexSourceStatus {
+		now := t0.Add(time.Duration(sec) * time.Second)
+		c.forecast.tick(now, true)
+		row := AIIndexSourceStatus{}
+		c.displayEstimate(&row, aiIndexSource{ID: "active", Format: "ZIM", Fingerprint: "edition"}, aiIndexRecord{}, aiIndexEstimate{EstimatedChunks: work * 26}, now, true)
+		return row
+	}
+	if row := read(0, 900); row.Calibrated || row.EstimateSeconds != 900 {
+		t.Fatal("expected provisional forecast", row)
+	}
+	if row := read(2, 300); row.Calibrated || row.EstimateSeconds != 898 {
+		t.Fatal("provisional forecast changed with polling work instead of cadence", row)
+	}
+	if row := read(10, 800); row.Calibrated || row.EstimateSeconds != 800 {
+		t.Fatal("provisional forecast did not refresh on cadence", row)
+	}
+	for _, id := range []string{"second", "third"} {
+		c.learnIndexRateForSource("ZIM", id, 3120, 2400, 120, 120)
+	}
+	if row := read(11, 700); !row.Calibrated || row.EstimateSeconds != 700 {
+		t.Fatal("new confident evidence did not replace provisional forecast", row)
+	}
+	// Host changes must not reuse a positive forecast even if the new host
+	// happens to have the same confidence flag and source fingerprint.
+	c.calibrationHost = "other"
+	for _, id := range []string{"first", "second", "third"} {
+		c.learnIndexRateForSource("ZIM", id, 1560, 1200, 120, 120)
+	}
+	if row := read(12, 700); !row.Calibrated || row.EstimateSeconds != 1400 {
+		t.Fatal("another host reused the cached forecast", row)
+	}
+}

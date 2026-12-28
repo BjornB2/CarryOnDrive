@@ -1303,5 +1303,9 @@
   "Required AI components": "Būtini DI komponentai",
   "Download the required runtime and embedding model before indexing.": "Prieš indeksuodami atsisiųskite reikiamą vykdymo aplinką ir semantinės paieškos modelį.",
   "Available after release publication": "Pasiekiama paskelbus versiją",
-  "Source code": "Pirminis kodas"
+  "Source code": "Pirminis kodas",
+  "Total not yet known": "Bendra trukmė dar nežinoma",
+  "Known part": "Žinoma dalis",
+  "Without an estimate": "Be įverčio",
+  "Rough estimate": "Apytikslis įvertis"
 }

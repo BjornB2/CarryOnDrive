@@ -4,7 +4,7 @@
 
 CarryOnDrive helps you prepare a portable library of reference material, maps, practical guides, useful software and optional local AI. Download what you need while connected, then use the saved material offline.
 
-> Publication draft: the empty-install AI download route and matching runtime source dossier have been implemented and verified locally. Release assets have not been uploaded or published; public download activation remains separate.
+> Application release candidate `v1.0.0-rc.3` includes clearer indexing-time estimates and a browser reopening link in the launcher. Runtime components remain at the already published and verified `v1.0.0-rc.1` release. See the release notes for exact artifact status and checksums.
 
 ## Choose what you carry
 
@@ -21,7 +21,7 @@ The library, preferences and compatible indexes stay together in `CarryOnData`. 
 
 ## Getting started
 
-**[Download all four launchers — recommended](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.2/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.0-rc.2)
+**[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.3/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.0-rc.3)
 
 1. For a USB drive shared between Mac, Windows and Linux, use **exFAT**. Formatting erases existing files: back up anything you want to keep first. A folder on your internal storage needs no reformatting.
 2. Extract the ZIP and copy **all four launchers and the accompanying files** to the root of a fast USB drive*, or into one folder on your internal storage. Keep every launcher beside the same `CarryOnData` folder, which the app creates on first start.
@@ -35,12 +35,18 @@ If you only need one platform, individual packages are also available:
 
 | Target | Download |
 |---|---|
-| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.2/CarryOnDrive-macos-universal.zip) |
-| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.2/CarryOnDrive-windows-x64.zip) |
-| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.2/CarryOnDrive-linux-x64.zip) |
-| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.2/CarryOnDrive-linux-arm64.zip) |
+| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.3/CarryOnDrive-macos-universal.zip) |
+| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.3/CarryOnDrive-windows-x64.zip) |
+| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.3/CarryOnDrive-linux-x64.zip) |
+| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.3/CarryOnDrive-linux-arm64.zip) |
+
+If you accidentally close the browser tab, the running launcher shows the local address to open again. Use the same browser profile. The address works only while that launcher is still running; a new launcher start supplies a new address. See [browser reopening](docs/INSTALL.md#reopen-the-browser) for details.
 
 All base packages start without models or technical AI runtimes. Separate choices cover five indexing/Ollama runtime targets, the Intel Mac GGUF engine and one shared Nomic model. Downloads resume and verify before activation; existing compatible files are reused.
+
+## Indexing-time estimates
+
+Times use work measured on the current computer. Once enough progress has been observed, another source of the same format can receive a provisional estimate with a broad range. A rough forecast is not a benchmark or a promise. Estimates improve as more sources are processed. If some sources still cannot be estimated, their count and the known subtotal are shown separately instead of presenting that subtotal as the total time.
 
 ## What to know before relying on it
 
@@ -50,6 +56,8 @@ All base packages start without models or technical AI runtimes. Separate choice
 - Country and language coverage has limits. For example, an official website link is not an offline guide.
 - MCP integration is **Experimental**. Trusted local servers may perform changes after consent; complex tasks are not guaranteed to finish correctly.
 - Functional native acceptance passed on Apple Silicon, Windows x64 and Linux x64, including real local-model answers and indexing with synthetic sources. Physical Intel Mac and Linux ARM64 acceptance remain unperformed; see the [platform test record](docs/PLATFORM-STATUS.md).
+
+The rc3 Mac Universal2 candidate additionally passed actual empty full-process startup on Apple Silicon and through Rosetta, plus browser reopening with the same profile on Apple Silicon. The test-source correction after the first build left all four final launcher files byte-identical to the tested candidate. These checks do not create new physical Windows, Linux or Intel-Mac acceptance.
 
 The new empty-install flow was additionally exercised with real runtime/model bytes on Apple Silicon and with x86_64 processes through Rosetta. These local HTTP tests do not establish native Windows/Linux fresh-install execution or physical Intel Mac acceptance. Read [known limitations](docs/KNOWN-LIMITATIONS.md) and [security information](SECURITY.md) for the current boundaries.
 

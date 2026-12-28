@@ -1303,5 +1303,9 @@
   "Required AI components": "Tarvittavat tekoälykomponentit",
   "Download the required runtime and embedding model before indexing.": "Lataa tarvittava suoritusympäristö ja semanttisen haun malli ennen indeksointia.",
   "Available after release publication": "Saatavilla version julkaisun jälkeen",
-  "Source code": "Lähdekoodi"
+  "Source code": "Lähdekoodi",
+  "Total not yet known": "Kokonaisaika ei ole vielä tiedossa",
+  "Known part": "Tunnettu osuus",
+  "Without an estimate": "Ilman arviota",
+  "Rough estimate": "Karkea arvio"
 }

@@ -209,8 +209,8 @@ func TestAIIndexETAConfidenceNeedsWorkDurationAndSpread(t *testing.T) {
 	if !row.Calibrated || row.EstimateSeconds <= 0 {
 		t.Fatal("sufficient source measurement rejected", row)
 	}
-	if row = estimate("unseen"); row.Calibrated || row.EstimateSeconds != 0 {
-		t.Fatal("one source extrapolated to library", row)
+	if row = estimate("unseen"); row.Calibrated || row.EstimateSeconds <= 0 || row.EstimateLowSeconds >= row.EstimateSeconds || row.EstimateHighSeconds <= row.EstimateSeconds*2 {
+		t.Fatal("one measured source must give only a broad provisional ETA", row)
 	}
 	for _, id := range []string{"second", "third"} {
 		c.learnIndexRateForSource("ZIM", id, 128, 64, 120, 120)
@@ -271,5 +271,54 @@ func TestAIIndexETABackendIsolationPreservesPrimaryAndRoundTrip(t *testing.T) {
 	restored.setIndexCalibrationBackend("ollama", now)
 	if restored.learnedIndexRate("ZIM").Rate != primary.Rate {
 		t.Fatal("primary/Mac history overwritten")
+	}
+}
+
+func TestAIIndexETAProvisionalRequiresMeasuredFormatAndBackend(t *testing.T) {
+	c := calibrationTestControl(strings.Repeat("a", 64))
+	now := time.Unix(1000, 0)
+	estimate := func(format string) AIIndexSourceStatus {
+		row := AIIndexSourceStatus{State: "pending", Scope: "full"}
+		c.applyIndexEstimate(&row, aiIndexSource{ID: "unseen", Format: format, Total: 1000}, aiIndexRecord{}, aiIndexEstimate{EstimatedChunks: 26000}, now)
+		return row
+	}
+	c.learnIndexRateForSource("ZIM", "measured", 3120, 2400, 120, 120)
+	row := estimate("ZIM")
+	if row.Calibrated || row.EstimateSeconds != 1000 || row.EstimateLowSeconds != 250 || row.EstimateHighSeconds != 4000 {
+		t.Fatal("measured same-format work did not yield a broad provisional ETA", row)
+	}
+	if row := estimate("PDF"); row.EstimateSeconds != 0 || row.Calibrated {
+		t.Fatal("ZIM article speed was transferred to a different format", row)
+	}
+	c.setIndexCalibrationBackend("llama-cpu", now)
+	if row := estimate("ZIM"); row.EstimateSeconds != 0 || row.Calibrated {
+		t.Fatal("another embedding backend inherited a provisional ETA", row)
+	}
+	c.learnIndexRateForSource("ZIM", "measured", 1200, 600, 120, 120)
+	if row := estimate("ZIM"); row.Calibrated || row.EstimateSeconds != 2600 {
+		t.Fatal("new backend's own measurement was not used", row)
+	}
+	c.calibrationHost = strings.Repeat("b", 64)
+	if row := estimate("ZIM"); row.EstimateSeconds != 0 || row.Calibrated {
+		t.Fatal("another host inherited a provisional ETA", row)
+	}
+}
+
+func TestAIIndexETANonfiniteEvidenceDoesNotBecomeForecast(t *testing.T) {
+	for _, evidence := range []aiIndexRateEvidence{
+		{Seconds: 120, Chunks: math.Inf(1), Articles: 2400},
+		{Seconds: math.Inf(1), Chunks: 3120, Articles: 2400},
+		{Seconds: 120, Chunks: 3120, Articles: math.Inf(1)},
+		{Seconds: 120, Chunks: math.NaN(), Articles: 2400},
+	} {
+		c := calibrationTestControl("host")
+		c.calibration["host"] = aiIndexHostCalibration{Formats: map[string]aiIndexLearnedRate{"ZIM": {Evidence: map[string]aiIndexRateEvidence{"source": evidence}}}}
+		for _, id := range []string{"source", "unseen"} {
+			row := AIIndexSourceStatus{State: "pending"}
+			c.applyIndexEstimate(&row, aiIndexSource{ID: id, Format: "ZIM", Total: 1000}, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
+			if row.Calibrated || row.EstimateSeconds != 0 || math.IsNaN(row.WorkChunks) || math.IsInf(row.WorkChunks, 0) {
+				t.Fatal("nonfinite evidence escaped forecast validation", evidence, id, row)
+			}
+		}
 	}
 }

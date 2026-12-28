@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the release candidate packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.0-rc.3` release candidate packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 ## Keep all launchers together
 
@@ -12,7 +12,7 @@ Prefer an internal SSD or an external USB 3.x SSD for AI/indexing. Good USB 3.x 
 
 ## Individual targets
 
-| Your computer | Planned ZIP | Launcher inside the extracted folder |
+| Your computer | ZIP | Launcher inside the extracted folder |
 |---|---|---|
 | Mac with Apple Silicon or Intel | `CarryOnDrive-macos-universal.zip` | `Start macOS` |
 | Windows x64 | `CarryOnDrive-windows-x64.zip` | `Start Windows.exe` |
@@ -29,6 +29,14 @@ These are the platform-specific asset names; the combined package includes every
 4. Open the appropriate launcher. It starts a local service and opens your default browser. Keep its process or terminal window running while using CarryOnDrive.
 
 Operating-system security and execution permissions still apply. The current Mac launcher is not Apple-notarized. Verify the source and follow the operating system's normal approval process for a trusted download; do not disable system security to force a blocked file to run. On Linux, the drive must allow executable files. If the launcher cannot run, use a suitable writable/executable location and consult the release notes.
+
+## Reopen the browser
+
+The normal launcher prints the local browser address in its terminal window. If you close the tab, open that address again using the same browser profile, with browser storage enabled. No session key needs to be copied from the terminal.
+
+Keep the launcher window running. Its existing idle shutdown still applies: after roughly two minutes without browser activity, the service can stop. Once stopped, start the launcher again and use its new address. The link is local to this computer, not a way to connect from another device.
+
+Reopening uses a five-minute resume cache in that browser profile, isolated by the exact local address including its port. Successful status requests refresh the cache while the app is active; it can survive closing and reopening the same profile. A different browser/profile or a stopped/restarted launcher does not inherit that access. Explicit app shutdown and failed startup clear the cached access.
 
 ## Choose your collection
 
@@ -56,7 +64,13 @@ Review compressed download sizes and the additional working space needed for ext
 
 Nothing in this setup downloads a model during a question, model warmup or index start. Missing components leave setup reachable and index start unavailable. Wait for verification to finish, then choose the sources to index. On a read-only drive, downloading or changing the index is disabled.
 
-The runtime and embedding choices are not bundled into the empty base installer. Until the release's runtime assets have actually been published and verified, runtime buttons display that publication is pending. This is a publication-state safeguard, not an instruction to copy a populated developer drive.
+The runtime and embedding choices are not bundled into the empty base installer. Their component assets and corresponding-source archive are published in `v1.0.0-rc.1`; all seven public downloads were verified before activating this application's runtime definitions.
+
+## Reading indexing-time estimates
+
+The active source shows measured throughput when available. Once enough work has been measured on this computer, other sources of the same format can receive a rough estimate. The queue and library summaries distinguish broad provisional ranges from a better calibrated estimate. These ranges are guidance, not statistical guarantees.
+
+If some sources still have no estimate, the summary shows that the total is unknown, the already estimated subtotal and how many sources remain unestimated. It does not turn a single source's remaining 15 minutes into a total forecast for the whole library. No fixed maximum duration is used to hide a genuinely long forecast.
 
 ## Before going offline
 

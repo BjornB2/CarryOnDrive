@@ -1,3 +1,4 @@
+import {rememberedBrowserSession,rememberBrowserSession,forgetBrowserSession} from "./browser-session";
 import {displayNames, intlLocales} from "./intl.ts";
 import {translatePair as uiPair} from "./i18n.ts";
 import { MCPSettings, MCPChat } from "./mcp";
@@ -37,6 +38,7 @@ async function call(route: string, session: string, prefs?: unknown) {
     headers: { "X-Session": session },
   });
   if (!response.ok) throw Error();
+  if (route === "status") rememberBrowserSession(session);
   return response.status === 204 ? null : response.json();
 }
 function browserPreferences(): Preferences {
@@ -310,7 +312,8 @@ function App({
     finish(t("Bezig met afsluiten…"));
     try {
       await call("stop", session);
-      sessionStorage.clear();
+      forgetBrowserSession();
+      try { sessionStorage.clear(); } catch {}
       finish(t("Afsluiten aangevraagd. Je kunt dit tabblad sluiten."));
     } catch {
       finish(t("Controleer of de launcher is gestopt."));
@@ -760,9 +763,8 @@ async function boot() {
   try {
     const session = key
       ? await call("session", key)
-      : sessionStorage.getItem("session");
+      : rememberedBrowserSession();
     if (!session) throw Error();
-    sessionStorage.setItem("session", session);
     render(
       <App
         preferences={await call("preferences", session)}
@@ -772,6 +774,7 @@ async function boot() {
       root,
     );
   } catch {
+    forgetBrowserSession();
     root.textContent = "Open CarryOnDrive met het startbestand voor je besturingssysteem.";
   }
 }

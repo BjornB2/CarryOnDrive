@@ -1303,5 +1303,9 @@
   "Required AI components": "Comhpháirteanna riachtanacha IS",
   "Download the required runtime and embedding model before indexing.": "Íoslódáil an timpeallacht reatha agus an tsamhail chuardaigh shéimeantaigh atá ag teastáil sula ndéantar innéacsú.",
   "Available after release publication": "Ar fáil tar éis fhoilsiú an leagain",
-  "Source code": "Cód foinse"
+  "Source code": "Cód foinse",
+  "Total not yet known": "Níl an t-am iomlán ar eolas fós",
+  "Known part": "An chuid atá ar eolas",
+  "Without an estimate": "Gan meastachán",
+  "Rough estimate": "Meastachán garbh"
 }

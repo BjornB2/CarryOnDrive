@@ -1303,5 +1303,9 @@
   "Required AI components": "Komponenti tal-IA meħtieġa",
   "Download the required runtime and embedding model before indexing.": "Niżżel l-ambjent ta’ eżekuzzjoni meħtieġ u l-mudell tat-tfittxija semantika qabel l-indiċjar.",
   "Available after release publication": "Disponibbli wara l-pubblikazzjoni tal-verżjoni",
-  "Source code": "Kodiċi tas-sors"
+  "Source code": "Kodiċi tas-sors",
+  "Total not yet known": "Il-ħin totali għadu mhux magħruf",
+  "Known part": "Il-parti magħrufa",
+  "Without an estimate": "Mingħajr stima",
+  "Rough estimate": "Stima approssimattiva"
 }

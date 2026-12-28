@@ -46,6 +46,29 @@ func (r aiIndexLearnedRate) estimateBasis(id string) (aiIndexRateEvidence, bool)
 	return all, sources >= 3 && all.Seconds >= 300 && all.Chunks >= 256 && all.Articles >= 128
 }
 
+// A single adequately measured source can support a provisional forecast for
+// another source of this format. It does not establish a calibrated library
+// rate: article density and extraction cost can differ greatly between sources.
+// Keep sparse/warm-up evidence out of this transfer until it meets the same
+// minimum work and duration as an individual source measurement.
+func (r aiIndexLearnedRate) forecastBasis(id string) (basis aiIndexRateEvidence, calibrated, measured bool) {
+	basis, calibrated = r.estimateBasis(id)
+	if calibrated {
+		measured = validIndexRate(basis.Chunks/basis.Seconds) && validIndexRate(basis.Articles/basis.Seconds)
+		return basis, measured, measured
+	}
+	basis = aiIndexRateEvidence{}
+	for _, e := range r.Evidence {
+		if e.ready() {
+			basis.Seconds += e.Seconds
+			basis.Chunks += e.Chunks
+			basis.Articles += e.Articles
+		}
+	}
+	measured = basis.ready() && validIndexRate(basis.Chunks/basis.Seconds) && validIndexRate(basis.Articles/basis.Seconds)
+	return basis, false, measured
+}
+
 type aiIndexActiveTiming struct {
 	ID, Format             string
 	LastAt, LastLearn      time.Time
@@ -325,7 +348,7 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 	}
 	learned := c.learnedIndexRate(source.Format)
 	row.Rate = learned.Rate
-	basis, reliable := learned.estimateBasis(source.ID)
+	basis, reliable, measured := learned.forecastBasis(source.ID)
 	row.Calibrated = reliable
 	chunkRate, articleRate := fallbackIndexRates(source.Format)
 	if learned.Rate > 0 {
@@ -336,7 +359,7 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 	} else if learned.ArticleRate > 0 {
 		articleRate = learned.ArticleRate
 	}
-	if reliable {
+	if measured {
 		chunkRate = basis.Chunks / basis.Seconds
 		articleRate = basis.Articles / basis.Seconds
 	}
@@ -372,7 +395,7 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 		row.EstimateHighSeconds = 0
 		return
 	}
-	if !reliable {
+	if !measured {
 		row.EstimateSeconds = 0
 		row.EstimateLowSeconds = 0
 		row.EstimateHighSeconds = 0
@@ -390,7 +413,7 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 		row.EstimateLowSeconds = math.Max(1, remaining*.6)
 		row.EstimateHighSeconds = math.Max(1, remaining*1.7)
 	} else {
-		row.EstimateLowSeconds = math.Max(1, remaining*.5)
-		row.EstimateHighSeconds = math.Max(1, remaining*2)
+		row.EstimateLowSeconds = math.Max(1, remaining*.25)
+		row.EstimateHighSeconds = math.Max(1, remaining*4)
 	}
 }

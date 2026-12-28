@@ -1,26 +1,14 @@
 # Known limitations
 
-This publication draft reflects the native acceptance records received on 28 December 2026. The final public packages must be checked separately; local deployment acceptance is not evidence that a downloadable release has been published.
+This record covers the existing native baseline and application release candidate `v1.0.0-rc.3`, built from source snapshot `5cd0e625d64184ab780cee77ee6fe7d7abe97528`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
-The missing AI-install route has been implemented. An empty library offers five
-indexing/Ollama runtime targets, the separate Intel Mac GGUF engine and one
-shared Nomic embedding model as explicit download choices. Language models
-remain separate. No runtime, model, document or map is preinstalled.
+An empty library offers five indexing/Ollama runtime targets, the separate Intel Mac GGUF engine and one shared Nomic embedding model as explicit download choices. Language models remain separate. No runtime, model, document or map is preinstalled.
 
-The matching runtime source/build/notice archive is complete and locally
-verified. Public release hosting has not happened: `Published:false` keeps
-future runtime URLs disabled until the publication tool verifies all six
-runtime assets and the matching source archive. See [the draft release
-notes](RELEASE-NOTES-DRAFT.md). Do not mistake pending publication for missing
-installer code or describe locally verified assets as already online.
+The matching runtime source/build/notice archive and six runtime assets are published in component release `v1.0.0-rc.1`. All seven assets were checked through their public HTTPS URLs before the reviewed `Published:true` definitions were used in application builds. See [the candidate release notes](RELEASE-NOTES-DRAFT.md) for the application artifact status.
 
-The new installer was exercised from empty temporary libraries using real
-runtime/model bytes served over local HTTP: Apple Silicon with MLX and Nomic,
-and x86_64 processes through Rosetta with GGUF and Nomic. Pause/resume, query
-and reopening checks passed. These controlled local runs are not downloads
-from the future GitHub release URLs or physical Intel/Windows/Linux tests.
+The empty installer was exercised using real runtime/model bytes served over local HTTP: Apple Silicon with MLX/Nomic and x86_64 processes through Rosetta with GGUF/Nomic. Pause/resume, query and reopening checks passed. Those earlier inference/indexing rounds remain distinct from the rc3 binary's actual empty startup and browser reopening checks. Neither route is a physical Intel/Windows/Linux installer test.
 
 ## Platforms
 
@@ -32,6 +20,18 @@ from the future GitHub release URLs or physical Intel/Windows/Linux tests.
 - One synthetic Linux conversation file contained null bytes during an initial restricted-cache probe; its cause was not established. Repeated save/open and process-restart checks subsequently passed with a writable private home/cache. No user-data repair was attempted. This remains a recorded observation, not a proven general corruption defect or a proven resolved cause.
 - The standard launcher uses the default browser. Native Mac packaging is deferred; the current launcher is not Apple-notarized. Execution from some folders, removable drives or system security contexts may be blocked.
 - Small-screen browser fixtures passed. This is not a full accessibility audit, phone hardware test or released phone/LAN sharing mode.
+
+## Browser reopening
+
+The normal launcher displays its local origin without a login key. Reopening requires the same browser profile and a resume cache saved after successful authentication. The cache uses localStorage isolated by the exact origin, including the port; it expires five minutes after the last successful status response. The active tab also retains its existing sessionStorage access. Explicit app shutdown and failed startup clear the cached access. The original host/origin/session checks and one-time initial login remain in place.
+
+The existing approximately two-minute idle shutdown remains. A stopped service, another browser/profile, disabled or cleared browser storage or a new launcher process can require starting the launcher again. The address is not a LAN-sharing feature. The final Mac binary passed this same-profile browser reopening path on Apple Silicon; other-platform startup is cross-build/software-test coverage rather than a new physical session.
+
+## Indexing forecasts
+
+One source with at least 120 seconds, 128 passages and 32 entries of usable measured work can provide a provisional forecast for another source of the same format on the same host/backend. It does not establish a fully calibrated library rate. Provisional bounds span 0.25 to 4 times the central estimate; they are heuristic guidance rather than a statistical confidence interval. Stronger calibration keeps its separate duration/work/source-spread requirements.
+
+Sparse startup evidence, another host/backend or an unmeasured format does not inherit a confident ETA. Work size still depends on available source metadata and can vary with article length, extraction and images. A summary with unestimated sources shows the known subtotal and missing count instead of representing that subtotal as the whole queue/library. Legitimately long durations are not capped. Runtime/model identities and existing index/checkpoint formats are unchanged by this display/calibration change.
 
 ## Content and languages
 

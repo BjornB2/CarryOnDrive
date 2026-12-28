@@ -1303,5 +1303,9 @@
   "Required AI components": "Необходими компоненти за ИИ",
   "Download the required runtime and embedding model before indexing.": "Изтеглете необходимата среда за изпълнение и модела за семантично търсене, преди да индексирате.",
   "Available after release publication": "Налично след публикуването на версията",
-  "Source code": "Изходен код"
+  "Source code": "Изходен код",
+  "Total not yet known": "Общото време все още не е известно",
+  "Known part": "Известна част",
+  "Without an estimate": "Без оценка",
+  "Rough estimate": "Груба оценка"
 }

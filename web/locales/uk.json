@@ -1303,5 +1303,9 @@
   "Required AI components": "Необхідні компоненти ШІ",
   "Download the required runtime and embedding model before indexing.": "Перед індексуванням завантажте потрібне середовище виконання та модель семантичного пошуку.",
   "Available after release publication": "Доступно після публікації версії",
-  "Source code": "Вихідний код"
+  "Source code": "Вихідний код",
+  "Total not yet known": "Загальний час ще невідомий",
+  "Known part": "Відома частина",
+  "Without an estimate": "Без оцінки",
+  "Rough estimate": "Приблизна оцінка"
 }

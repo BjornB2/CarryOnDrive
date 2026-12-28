@@ -1303,5 +1303,9 @@
   "Required AI components": "Απαραίτητα στοιχεία τεχνητής νοημοσύνης",
   "Download the required runtime and embedding model before indexing.": "Κατεβάστε το απαραίτητο περιβάλλον εκτέλεσης και το μοντέλο σημασιολογικής αναζήτησης πριν από τη δημιουργία ευρετηρίου.",
   "Available after release publication": "Διαθέσιμο μετά τη δημοσίευση της έκδοσης",
-  "Source code": "Πηγαίος κώδικας"
+  "Source code": "Πηγαίος κώδικας",
+  "Total not yet known": "Ο συνολικός χρόνος δεν είναι ακόμη γνωστός",
+  "Known part": "Γνωστό μέρος",
+  "Without an estimate": "Χωρίς εκτίμηση",
+  "Rough estimate": "Πρόχειρη εκτίμηση"
 }

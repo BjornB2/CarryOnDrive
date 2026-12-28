@@ -1303,5 +1303,9 @@
   "Required AI components": "Potřebné součásti AI",
   "Download the required runtime and embedding model before indexing.": "Před indexováním stáhněte potřebné běhové prostředí a model pro sémantické vyhledávání.",
   "Available after release publication": "Dostupné po zveřejnění vydání",
-  "Source code": "Zdrojový kód"
+  "Source code": "Zdrojový kód",
+  "Total not yet known": "Celkový čas zatím není znám",
+  "Known part": "Známá část",
+  "Without an estimate": "Bez odhadu",
+  "Rough estimate": "Hrubý odhad"
 }

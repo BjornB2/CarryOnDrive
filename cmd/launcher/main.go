@@ -126,6 +126,9 @@ func start() (startErr error) {
 	if !early {
 		go func() { result <- server.Serve(listener) }()
 	}
+	if !native {
+		browserAddressNotice(os.Stderr, host, l.Preferences().Language)
+	}
 	closeBrowser := func() {}
 	if native {
 		err = nativeSession(os.Stdin, os.Stdout, url, l.Preferences().Connection == "offline", stop)

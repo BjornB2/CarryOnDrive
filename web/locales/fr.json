@@ -1303,5 +1303,9 @@
   "Required AI components": "Composants IA nécessaires",
   "Download the required runtime and embedding model before indexing.": "Téléchargez l’environnement d’exécution requis et le modèle de recherche sémantique avant l’indexation.",
   "Available after release publication": "Disponible après la publication de la version",
-  "Source code": "Code source"
+  "Source code": "Code source",
+  "Total not yet known": "Durée totale encore inconnue",
+  "Known part": "Partie connue",
+  "Without an estimate": "Sans estimation",
+  "Rough estimate": "Estimation approximative"
 }

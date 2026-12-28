@@ -76,7 +76,7 @@ jobs:
       - name: Run local TypeScript helper tests
         run: |
           set -euo pipefail
-          for test in calculator hardware-advice map-intent package-intent supply-intent system-intent ai-evidence index-time index-retrieval retrieval-plan; do
+          for test in calculator hardware-advice map-intent package-intent supply-intent system-intent ai-evidence index-time index-retrieval retrieval-plan browser-session; do
             node "tests/$test.mjs"
           done
       - name: Check embedding diagnostics and performance protocol

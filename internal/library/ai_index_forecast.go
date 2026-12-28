@@ -10,7 +10,7 @@ type indexForecast struct {
 	rows        map[string]indexForecastRow
 }
 type indexForecastRow struct {
-	fingerprint                  string
+	fingerprint, profile         string
 	at                           time.Time
 	remaining, low, high, weight float64
 	calibrated                   bool
@@ -34,11 +34,12 @@ func (f *indexForecast) tick(now time.Time, running bool) {
 func (c *aiIndexControl) displayEstimate(row *AIIndexSourceStatus, s aiIndexSource, r aiIndexRecord, e aiIndexEstimate, now time.Time, running bool) {
 	f := &c.forecast
 	cached, ok := f.rows[s.ID]
-	_, reliable := c.learnedIndexRate(s.Format).estimateBasis(s.ID)
-	if !running || row.State == "complete" || !ok || cached.fingerprint != s.Fingerprint || !cached.calibrated || cached.calibrated != reliable {
+	_, reliable, measured := c.learnedIndexRate(s.Format).forecastBasis(s.ID)
+	profile := c.calibrationHost + "\x00" + c.indexCalibrationFormat(s.Format)
+	if !running || row.State == "complete" || !ok || cached.fingerprint != s.Fingerprint || cached.profile != profile || !measured || cached.remaining <= 0 || cached.calibrated != reliable {
 		c.applyIndexEstimate(row, s, r, e, now)
 		if running && row.State != "complete" {
-			f.rows[s.ID] = indexForecastRow{s.Fingerprint, now, row.EstimateSeconds, row.EstimateLowSeconds, row.EstimateHighSeconds, row.WorkChunks, row.Calibrated}
+			f.rows[s.ID] = indexForecastRow{fingerprint: s.Fingerprint, profile: profile, at: now, remaining: row.EstimateSeconds, low: row.EstimateLowSeconds, high: row.EstimateHighSeconds, weight: row.WorkChunks, calibrated: row.Calibrated}
 		}
 		return
 	}

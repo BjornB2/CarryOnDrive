@@ -1303,5 +1303,9 @@
   "Required AI components": "Nødvendige AI-komponenter",
   "Download the required runtime and embedding model before indexing.": "Hent det nødvendige kørselsmiljø og modellen til semantisk søgning før indeksering.",
   "Available after release publication": "Tilgængelig efter udgivelsen",
-  "Source code": "Kildekode"
+  "Source code": "Kildekode",
+  "Total not yet known": "Samlet tid endnu ukendt",
+  "Known part": "Kendt del",
+  "Without an estimate": "Uden estimat",
+  "Rough estimate": "Groft estimat"
 }

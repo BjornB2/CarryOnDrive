@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "published": false,
   "deployedToCarryOn": false,
-  "sourceCommit": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
-  "applicationReleaseTag": "v1.0.0-rc.2",
+  "sourceCommit": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
+  "applicationReleaseTag": "v1.0.0-rc.3",
   "runtimeReleaseTag": "v1.0.0-rc.1",
   "runtimeMetadataPublished": true,
   "physicalWindowsLinuxAcceptanceOfNewBuild": false,
   "checks": [
     {
-      "name": "source commit inspection",
+      "name": "initial commit",
       "result": "PASS",
       "seconds": 0.01
     },
     {
-      "name": "clean tracked source check",
+      "name": "initial clean source",
       "result": "PASS",
       "seconds": 0.02
     },
@@ -34,62 +34,87 @@
       "seconds": 0.08
     },
     {
-      "name": "frontend typecheck/build from frozen source",
+      "name": "frontend typecheck build",
       "result": "PASS",
-      "seconds": 0.56
+      "seconds": 0.57
     },
     {
-      "name": "compile darwin/arm64",
+      "name": "compile darwin arm64",
       "result": "PASS",
-      "seconds": 1.82
+      "seconds": 1.07
     },
     {
-      "name": "compile darwin/amd64",
+      "name": "build info darwin arm64",
       "result": "PASS",
-      "seconds": 1.71
+      "seconds": 0.01
     },
     {
-      "name": "create Mac Universal2",
+      "name": "compile darwin amd64",
+      "result": "PASS",
+      "seconds": 0.93
+    },
+    {
+      "name": "build info darwin amd64",
+      "result": "PASS",
+      "seconds": 0.01
+    },
+    {
+      "name": "Mac Universal2",
       "result": "PASS",
       "seconds": 0.06
     },
     {
-      "name": "ad-hoc sign Mac",
+      "name": "Mac ad-hoc signature",
       "result": "PASS",
-      "seconds": 0.19
+      "seconds": 0.18
     },
     {
       "name": "strict all-architecture Mac signature",
       "result": "PASS",
-      "seconds": 0.08
+      "seconds": 0.09
     },
     {
-      "name": "Mac architecture verification",
+      "name": "Mac architecture check",
       "result": "PASS",
       "seconds": 0.01
     },
     {
-      "name": "crosscompile windows/amd64",
+      "name": "compile windows amd64",
       "result": "PASS",
-      "seconds": 1.56
+      "seconds": 0.78
     },
     {
-      "name": "crosscompile linux/amd64",
+      "name": "build info windows amd64",
       "result": "PASS",
-      "seconds": 1.62
+      "seconds": 0.02
     },
     {
-      "name": "crosscompile linux/arm64",
+      "name": "compile linux amd64",
       "result": "PASS",
-      "seconds": 1.48
+      "seconds": 0.99
     },
     {
-      "name": "final source commit inspection",
+      "name": "build info linux amd64",
       "result": "PASS",
       "seconds": 0.01
     },
     {
-      "name": "source remained clean",
+      "name": "compile linux arm64",
+      "result": "PASS",
+      "seconds": 0.85
+    },
+    {
+      "name": "build info linux arm64",
+      "result": "PASS",
+      "seconds": 0.01
+    },
+    {
+      "name": "final commit",
+      "result": "PASS",
+      "seconds": 0.01
+    },
+    {
+      "name": "final clean source",
       "result": "PASS",
       "seconds": 0.02
     }
@@ -98,16 +123,16 @@
     {
       "target": "macos-universal",
       "launcher": "Start macOS",
-      "sha256": "2a4de6a072a26376c8b0b25abc4320554c8eb4b9862ad49cf164a7e54d726df6",
-      "bytes": 179602768,
+      "sha256": "e9fe94b68067f75da9a1ca8350f167bd5666c12a59939c7e5c32ac664381971c",
+      "bytes": 179619296,
       "architectures": [
         "x86_64",
         "arm64"
       ],
-      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "sourceProvenance": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-macos-universal.zip",
-      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
       "goBuildInfo": [
         "\tpath\tcarryondrive/cmd/launcher",
         "\tmod\tcarryondrive\t(devel)\t",
@@ -139,15 +164,15 @@
     {
       "target": "windows-x64",
       "launcher": "Start Windows.exe",
-      "sha256": "dfb3a84370ff38d755809cd5fd9f83b773b4db33f4b1defb0fe0dd7a787e8306",
-      "bytes": 89998336,
+      "sha256": "57532177bee335cc84e2b619529d453ee908dd908b7b6f0f5a918bec62069c84",
+      "bytes": 90009088,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "sourceProvenance": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-windows-x64.zip",
-      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
       "goBuildInfo": [
         "\tpath\tcarryondrive/cmd/launcher",
         "\tmod\tcarryondrive\t(devel)\t",
@@ -179,15 +204,15 @@
     {
       "target": "linux-x64",
       "launcher": "Start Linux x64",
-      "sha256": "2f41ab2ba9188d5fa67b5ae51945fe8bda35b1a8191fbf898aa45188945f13a5",
-      "bytes": 89487016,
+      "sha256": "033cd2d1f0fb203860d4eef72a050fed7e01610d75960de8ee0b44200c32b9b6",
+      "bytes": 89498746,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "sourceProvenance": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-x64.zip",
-      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
       "goBuildInfo": [
         "\tpath\tcarryondrive/cmd/launcher",
         "\tmod\tcarryondrive\t(devel)\t",
@@ -219,15 +244,15 @@
     {
       "target": "linux-arm64",
       "launcher": "Start Linux ARM64",
-      "sha256": "3161fa24ec2200027ff267bfd82896e9141c4548284996d32531dc6034b300fb",
-      "bytes": 87706440,
+      "sha256": "f3f2b07f3ffa0eb5b8e9bfad0bbecbd743ff242c65bd1da04b8ad23f636b3f63",
+      "bytes": 87707210,
       "architectures": [
         "aarch64"
       ],
-      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "sourceProvenance": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-arm64.zip",
-      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
       "goBuildInfo": [
         "\tpath\tcarryondrive/cmd/launcher",
         "\tmod\tcarryondrive\t(devel)\t",
@@ -275,10 +300,10 @@
   },
   "stagedLaunchersReplacedAfterAllFourVerified": true,
   "result": "PASS",
-  "hardwareAcceptanceFollowup": "Root performs exact new Mac empty-library binary smoke; previously recorded native runtime acceptance is separate.",
   "macSignature": {
     "kind": "ad-hoc",
     "strictAllArchitecturesVerified": true,
     "appleNotarized": false
-  }
+  },
+  "builtAtUTC": "2026-12-28T15:34:10.506762+00:00"
 }

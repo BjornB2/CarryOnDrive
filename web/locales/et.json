@@ -1303,5 +1303,9 @@
   "Required AI components": "Vajalikud tehisintellekti komponendid",
   "Download the required runtime and embedding model before indexing.": "Enne indekseerimist laadige alla vajalik käituskeskkond ja semantilise otsingu mudel.",
   "Available after release publication": "Saadaval pärast versiooni avaldamist",
-  "Source code": "Lähtekood"
+  "Source code": "Lähtekood",
+  "Total not yet known": "Koguaeg pole veel teada",
+  "Known part": "Teadaolev osa",
+  "Without an estimate": "Hinnang puudub",
+  "Rough estimate": "Ligikaudne hinnang"
 }

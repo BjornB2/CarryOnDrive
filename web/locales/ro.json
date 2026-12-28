@@ -1303,5 +1303,9 @@
   "Required AI components": "Componente IA necesare",
   "Download the required runtime and embedding model before indexing.": "Descărcați mediul de execuție necesar și modelul de căutare semantică înainte de indexare.",
   "Available after release publication": "Disponibil după publicarea versiunii",
-  "Source code": "Cod sursă"
+  "Source code": "Cod sursă",
+  "Total not yet known": "Durata totală nu este încă cunoscută",
+  "Known part": "Partea cunoscută",
+  "Without an estimate": "Fără estimare",
+  "Rough estimate": "Estimare aproximativă"
 }

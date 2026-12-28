@@ -1303,5 +1303,9 @@
   "Required AI components": "Potrebne komponente UI",
   "Download the required runtime and embedding model before indexing.": "Pred indeksiranjem prenesite potrebno izvajalno okolje in model za semantično iskanje.",
   "Available after release publication": "Na voljo po objavi različice",
-  "Source code": "Izvorna koda"
+  "Source code": "Izvorna koda",
+  "Total not yet known": "Skupni čas še ni znan",
+  "Known part": "Znani del",
+  "Without an estimate": "Brez ocene",
+  "Rough estimate": "Groba ocena"
 }

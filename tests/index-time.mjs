@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import {summarizeIndex,timeLeft,finishTime} from '../web/index-time.ts';
+import {summarizeIndex,indexTimeSummary,timeLeft,finishTime} from '../web/index-time.ts';
 const small={State:'complete',WorkChunks:100,Indexed:10,Total:10,Chunks:100};
 const large={State:'running',WorkChunks:900,Indexed:50,Total:100,Chunks:450,EstimateSeconds:90};
 const topic={...large,Scope:'topic',State:'partial',WorkChunks:1000,EstimateSeconds:100};
-assert.deepEqual(summarizeIndex([small,large]),{complete:1,percentage:55,seconds:90,missing:0});
+assert.deepEqual(summarizeIndex([small,large]),{complete:1,percentage:55,seconds:90,missing:0,provisional:0,lowSeconds:90,highSeconds:90});
 assert.equal(summarizeIndex([topic]).percentage,0);
-assert.deepEqual(summarizeIndex([small,large,topic]),{complete:1,percentage:27,seconds:190,missing:0});
+assert.deepEqual(summarizeIndex([small,large,topic]),{complete:1,percentage:27,seconds:190,missing:0,provisional:0,lowSeconds:190,highSeconds:190});
 assert.equal(summarizeIndex([]).percentage,0);
 assert.equal(summarizeIndex([small]).percentage,100);
 assert.equal(summarizeIndex([{...large,Indexed:100}]).percentage,99);
@@ -13,3 +13,13 @@ assert.equal(timeLeft(3660,true),'1 u 1 min');
 assert.match(finishTime(3600,true,new Date(2026,0,1,23,30)),/2 jan.*00:30/);
 assert.match(finishTime(900,true,new Date(2026,0,1,12,30)),/12:45/);
 console.log('PASS index totals, partial, rollover, weighting');
+
+const provisional={...large,Calibrated:false,EstimateLowSeconds:30,EstimateHighSeconds:180};
+const mixed=summarizeIndex([small,provisional,{...topic,EstimateSeconds:0}]);
+assert.equal(mixed.provisional,1);assert.equal(mixed.missing,1);
+assert.equal(indexTimeSummary(mixed,true).label,'Totaal nog onbekend');
+assert.deepEqual(indexTimeSummary(mixed,true).detail,['Bekend deel: ± 2 min','Zonder schatting: 1','Grove schatting: < 1 min … 3 min']);
+assert.equal(indexTimeSummary(summarizeIndex([provisional]),false).label,'± 2 min');
+assert.equal(indexTimeSummary(summarizeIndex([{...large,EstimateSeconds:Infinity}]),false).label,'Total not yet known');
+assert.equal(timeLeft(3*86400,true),'3 d');
+console.log('PASS provisional totals, explicit unknown subset and multi-day durations');

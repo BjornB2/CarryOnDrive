@@ -1,6 +1,6 @@
 import {intlLocales} from "./intl.ts";
 import {translatePair as uiPair, formatLocale} from "./i18n.ts";
-import {summarizeIndex, timeLeft, finishTime} from "./index-time";
+import {summarizeIndex, indexTimeSummary, timeLeft, finishTime} from "./index-time";
 import {prepareIndexPDF} from "./document-search";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { groupsFor, type Book, type Catalog } from "./composition";
@@ -137,10 +137,10 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   const selection=sources.filter(s=>s.Selected);
   const queue=summarizeIndex(selection);
   const library=summarizeIndex(sources);
-  const totalTime=(summary:typeof queue)=>summary.missing&&!summary.seconds?t("Berekenen…","Calculating…"):
-    (summary.missing?"≥ ":summary.seconds>=60?"± ":"")+timeLeft(summary.seconds,nl);
-  const end=status?.Running && queue.seconds>0 && !queue.missing ? finishTime(queue.seconds,nl) : "";
-  const remaining=totalTime(queue);
+  const queueTime=indexTimeSummary(queue,nl);
+  const libraryTime=indexTimeSummary(library,nl);
+  const end=status?.Running && queue.seconds>0 && !queue.missing ? (queue.provisional?"± ":"")+finishTime(queue.seconds,nl) : "";
+  const remaining=queue.missing?"…":queueTime.label;
   const measured=!!current?.Rate;
   const rate=measured?current!.Rate!.toLocaleString(intlLocales(formatLocale(nl)),{maximumFractionDigits:2}):"";
   function stateLabel(value: string) {
@@ -158,7 +158,7 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   }
   function estimate(source:SourceStatus){
     if(source.State==="complete")return source.ElapsedSeconds?timeLeft(source.ElapsedSeconds,nl):t("Gereed","Complete");
-    if(status?.Running && current===source && !source.Calibrated)return t("Snelheid meten…","Measuring speed…");
+    if(status?.Running && current===source && !source.Calibrated && !source.EstimateSeconds)return t("Snelheid meten…","Measuring speed…");
     return source.EstimateSeconds?(source.EstimateSeconds>=60?"± ":"")+timeLeft(source.EstimateSeconds,nl):t("Berekenen…","Calculating…");
   }
   async function downloadSetup(ids: string[]) {
@@ -198,9 +198,9 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
       <div class="index-summary">
         <div><span>{t("Wachtrij","Queue")} · {queue.complete} / {selected.length} {t("gereed","complete")}</span><strong>{selected.length?queue.percentage+"%":"—"}</strong>
           {selected.length>0 && <progress aria-label={t("Voortgang selectie","Selection progress")} value={queue.percentage} max={100}/>}</div>
-        <div><span>{t("Resterend in wachtrij","Queue remaining")} · {selected.length-queue.complete} {t("te doen","left")}</span><strong>{selected.length?remaining:"—"}</strong></div>
+        <div><span>{t("Resterend in wachtrij","Queue remaining")} · {selected.length-queue.complete} {t("te doen","left")}</span><strong>{selected.length?queueTime.label:"—"}</strong>{selected.length>0 && queueTime.detail.map(line=><small>{line}</small>)}</div>
         <div><span>{t("Wachtrij klaar rond","Queue finishes around")}</span><strong>{end||"—"}</strong></div>
-        <div><span>{t("Hele bibliotheek","Entire library")} · {sources.length-library.complete} {t("te doen","left")}</span><strong>{totalTime(library)}</strong></div>
+        <div><span>{t("Hele bibliotheek","Entire library")} · {sources.length-library.complete} {t("te doen","left")}</span><strong>{libraryTime.label}</strong>{libraryTime.detail.map(line=><small>{line}</small>)}</div>
       </div>
       <div class="index-run"><div class="ai-index-progress" aria-live="polite">
         {status?.Running ? <><b>{current?.Title || stateLabel(status.Stage)}</b>
@@ -222,7 +222,7 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
       <div class="ai-index-sources">{visible.map(source => <section key={source.ID}>
         <label><input type="checkbox" role="switch" checked={source.Selected} disabled={!mutable || !!(status?.Running && source.Selected)} onChange={e => action("settings", { Mode: "manual", Selected: e.currentTarget.checked ? [...selected, source.ID] : selected.filter(id => id !== source.ID) })} /><b>{source.Title}</b></label>
         <small>{source.Scope === "topic" ? t("Gedeeltelijke onderwerpindex", "Partial topic index") : t("Bibliotheekbron", "Library source")} · {stateLabel(status?.Running && source.Selected && source.ID!==status.SourceID && !["complete","failed","no-text"].includes(source.State) ? "queued" : source.State)} · {source.Indexed}{source.Total > 0 ? " / " + source.Total : ""}{source.Language ? " · " + source.Language : ""}{source.IndexLanguage ? " → " + source.IndexLanguage : ""}</small>
-        <small class="index-time"><span>{source.State==="complete"?(source.ElapsedSeconds?t("Geïndexeerd in","Indexed in"):t("Status","Status")):source.Calibrated?t("Resterend","Remaining"):t("Geschatte tijd","Estimated time")}</span>{estimate(source)}</small>
+        <small class="index-time"><span>{source.State==="complete"?(source.ElapsedSeconds?t("Geïndexeerd in","Indexed in"):t("Status","Status")):source.Calibrated?t("Resterend","Remaining"):source.EstimateSeconds?t("Grove schatting","Rough estimate"):t("Geschatte tijd","Estimated time")}</span>{estimate(source)}</small>
         {source.State==="no-text" && source.Format==="PDF" ? <small>{t("Bij de volgende start probeert CarryOn de pdf-tekst automatisch uit te lezen.","CarryOn will try to extract the PDF text on the next start.")}</small> : source.Error && <small role="alert">{source.Error}</small>}
       </section>)}{status && !visible.length && <p>{t("Geen bronnen gevonden","No sources found")}</p>}</div>
       <details><summary>{t("Hoe werkt indexeren?", "How does indexing work?")}</summary>

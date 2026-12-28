@@ -1303,5 +1303,9 @@
   "Required AI components": "Nödvändiga AI-komponenter",
   "Download the required runtime and embedding model before indexing.": "Hämta den körmiljö och modell för semantisk sökning som behövs före indexering.",
   "Available after release publication": "Tillgänglig efter att versionen publicerats",
-  "Source code": "Källkod"
+  "Source code": "Källkod",
+  "Total not yet known": "Total tid ännu okänd",
+  "Known part": "Känd del",
+  "Without an estimate": "Utan uppskattning",
+  "Rough estimate": "Grov uppskattning"
 }

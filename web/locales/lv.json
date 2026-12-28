@@ -1303,5 +1303,9 @@
   "Required AI components": "Nepieciešamie MI komponenti",
   "Download the required runtime and embedding model before indexing.": "Pirms indeksēšanas lejupielādējiet nepieciešamo izpildvidi un semantiskās meklēšanas modeli.",
   "Available after release publication": "Pieejams pēc versijas publicēšanas",
-  "Source code": "Pirmkods"
+  "Source code": "Pirmkods",
+  "Total not yet known": "Kopējais laiks vēl nav zināms",
+  "Known part": "Zināmā daļa",
+  "Without an estimate": "Bez aplēses",
+  "Rough estimate": "Aptuvena aplēse"
 }
