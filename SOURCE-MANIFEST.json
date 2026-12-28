@@ -19,8 +19,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 4875,
-      "sha256": "454dc9c261cff2f72659c73e48884a660ef4b44be83cc8b97384d1dc303be5aa",
+      "bytes": 4879,
+      "sha256": "10bf2654b5b0345b40f8caff9e84a7072b87e03ac9d351a42e9c364d21cbfbba",
       "origin": "publication-overlay"
     },
     {
