@@ -661,9 +661,9 @@
     },
     {
       "path": "internal/library/ai_runtime_download_test.go",
-      "bytes": 19826,
-      "sha256": "3c9969410d0359f94c967bf413ffcb2e01afde9fe878c5fedde8f17f236d5d32",
-      "origin": "source"
+      "bytes": 20252,
+      "sha256": "01bd6f32867a1860da763cef6ac1e39aa77e0b4c2fcf1ef507ba7adf133083f5",
+      "origin": "publication-overlay"
     },
     {
       "path": "internal/library/ai_runtime_rosetta_acceptance_test.go",
@@ -3127,8 +3127,8 @@
     },
     {
       "path": "site/release-config.js",
-      "bytes": 469,
-      "sha256": "f29f9011abea9752a5ece11c029b89096cb48c335ac879d9f8fa00394eb774ab",
+      "bytes": 467,
+      "sha256": "38704f8fb1369b2909db5e856e2aeba98f14b4942ffaffaaaf6b4f57ee599895",
       "origin": "publication-overlay"
     },
     {
@@ -5916,5 +5916,5 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate."
+  "releaseStatus": "Application v1.0.0-rc.2 and runtime components v1.0.0-rc.1 published; deployment configuration and platform test correction maintained on main."
 }

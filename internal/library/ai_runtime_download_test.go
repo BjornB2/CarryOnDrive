@@ -124,8 +124,17 @@ func TestAIRuntimeExplicitResumeActivationAndLegacyRecognition(t *testing.T) {
 	node, _ := runtimeFileNames(d.Target)
 	for _, name := range []string{node, "ollama/llama-server"} {
 		st, e := l.root.Lstat(p.runtimeDirectory() + "/" + name)
-		if e != nil || st.Mode().Perm()&0100 == 0 {
-			t.Fatal("subprocess executable mode missing", name, e)
+		if e != nil {
+			t.Fatal("installed subprocess missing", name, e)
+		}
+		if !st.Mode().IsRegular() || st.Size() == 0 {
+			t.Fatal("installed subprocess is not a nonempty regular file", name)
+		}
+		// Windows reports ordinary files as 0666; executable permissions are
+		// not represented by POSIX mode bits there. aiSetupStatus above also
+		// verifies the installed manifest and every subprocess payload hash.
+		if runtime.GOOS != "windows" && st.Mode().Perm()&0100 == 0 {
+			t.Fatal("subprocess executable mode missing", name)
 		}
 	}
 	if _, e := l.root.Lstat(p.stage()); !errors.Is(e, fs.ErrNotExist) {

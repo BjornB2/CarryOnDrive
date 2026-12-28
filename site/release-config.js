@@ -1,8 +1,8 @@
-// Activate only after this explicit release tag and all five assets are verified.
+// Activated after all five application assets were verified through public HTTPS.
 window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
-  repositoryPublished: false,
-  published: false,
+  repositoryPublished: true,
+  published: true,
   tag: "v1.0.0-rc.2",
   assets: {
     all: "CarryOnDrive-all-platforms.zip",
