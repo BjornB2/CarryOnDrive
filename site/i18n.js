@@ -60,7 +60,11 @@
     for(const {node,original}of textBindings)if(node.isConnected)node.textContent=original.match(/^\s*/)[0]+t(normalizeText(original))+original.match(/\s*$/)[0];
     for(const {element,attr,original}of attributeBindings)element.setAttribute(attr,t(original));
     document.title=t(title);
-    if(select)select.value=locale;
+    if(select) {
+      const collator=new Intl.Collator(locale,{usage:'sort',sensitivity:'base'});
+      select.append(...[...select.options].sort((a,b)=>collator.compare(a.text,b.text)||a.value.localeCompare(b.value)));
+      select.value=locale;
+    }
     if(explicit) {
       try {localStorage.setItem(storageKey,locale);}catch{}
       try {const url=new URL(location.href);url.searchParams.set('lang',locale);history.replaceState(null,'',url);}catch{}
