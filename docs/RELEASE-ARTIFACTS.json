@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "Built from frozen source; not yet published or installed on CarryOn",
+  "status": "Published rc3 assets remotely verified; identical launchers safely placed on managed CarryOn",
   "emptyPayload": true,
   "userDataCopied": false,
   "runtimePayloadCopied": false,
-  "published": false,
+  "published": true,
   "artifacts": [
     {
       "target": "macos-universal",
@@ -60,17 +60,17 @@
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     }
   ],
-  "remainingGates": [
-    "Root exact Mac binary smoke and authorized safe CarryOn placement",
-    "Root reviewed application source/artifact publication"
-  ],
+  "remainingGates": [],
   "releaseBlockers": [],
   "licenseDecision": "GPL-3.0-only approved by owner; runtime pins/notices unchanged",
   "completedChecks": [
-    "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified"
+    "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified",
+    "All seven published release assets streamed through public HTTPS and hash-verified",
+    "All four installed launcher hashes verified; exact Mac inspect and protected-file preservation verified; one complete fallback retained"
   ],
   "sourceCommit": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
   "applicationReleaseTag": "v1.0.0-rc.3",
   "runtimeReleaseTag": "v1.0.0-rc.1",
-  "runtimeMetadataPublished": true
+  "runtimeMetadataPublished": true,
+  "deployedToCarryOn": true
 }

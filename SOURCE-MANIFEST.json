@@ -385,8 +385,8 @@
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
-      "bytes": 3274,
-      "sha256": "3cb8103b406227c848717e26559b8f4c51162fc71235c5568d47458c2fc53c7e",
+      "bytes": 3424,
+      "sha256": "19621c25b2e671e1baff1e23813ef6550df7dffbd0907654cca77b42afe1c17c",
       "origin": "publication-overlay"
     },
     {
