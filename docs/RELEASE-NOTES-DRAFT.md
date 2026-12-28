@@ -1,6 +1,6 @@
 # Release candidate v1.0.0-rc.3
 
-Candidate application tag: `v1.0.0-rc.3`. The four launcher files are built from clean canonical source snapshot `5cd0e625d64184ab780cee77ee6fe7d7abe97528`. This document describes the prepared candidate; publication and CarryOn placement are separate recorded steps. Runtime component release `v1.0.0-rc.1` is already published and remotely verified.
+Application release candidate: `v1.0.0-rc.3`. The four launcher files are built from clean canonical source snapshot `5cd0e625d64184ab780cee77ee6fe7d7abe97528`. The release is published and the identical four launchers have been safely placed on CarryOn, retaining one complete verified launcher fallback. Runtime component release `v1.0.0-rc.1` is already published and remotely verified.
 
 ## Changes since rc2
 

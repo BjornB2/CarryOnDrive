@@ -3,7 +3,7 @@
   "sourceCommit": "5cd0e625d64184ab780cee77ee6fe7d7abe97528",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
-  "published": false,
+  "published": true,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -391,8 +391,8 @@
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 5054,
-      "sha256": "cbe1ccc2c460004886c5a90813d31ef555ff8e23e12648df2e0db580e509393c",
+      "bytes": 5092,
+      "sha256": "a0aebc062cd9c4b75547e9a87c47124497a63f8c4be6b812b878430c6dad91f9",
       "origin": "publication-overlay"
     },
     {
@@ -2965,8 +2965,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 38753,
-      "sha256": "5071407a0c673b042cd0c16de61f2421c662e25fa9c90aaea1f556d5abaee61d",
+      "bytes": 38768,
+      "sha256": "eca52b94b8da968b1d721115293035dc483c0477127bef68052ad36b14b57c0e",
       "origin": "publication-overlay"
     },
     {
@@ -3140,7 +3140,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 467,
-      "sha256": "38704f8fb1369b2909db5e856e2aeba98f14b4942ffaffaaaf6b4f57ee599895",
+      "sha256": "44a40257239eefb143035d4dabf0f9b15f2af8b5d024f83d11d1c2bb3838d9e7",
       "origin": "publication-overlay"
     },
     {
@@ -5946,5 +5946,5 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate."
+  "releaseStatus": "Application v1.0.0-rc.3 published after final asset verification; runtime components remain v1.0.0-rc.1."
 }
