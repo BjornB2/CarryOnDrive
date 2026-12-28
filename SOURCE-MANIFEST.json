@@ -2953,8 +2953,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 36862,
-      "sha256": "3f3ddb02e29908ff8ae69ccd0eb4030ecc59392f1d8e2bd5bb447460ef640d92",
+      "bytes": 38753,
+      "sha256": "e042dd7fcd7d6a914d732ebfdaa67e733ab8707e0a3d41d81ab29fd3b310b113",
       "origin": "publication-overlay"
     },
     {
@@ -3139,8 +3139,8 @@
     },
     {
       "path": "site/style.css",
-      "bytes": 32350,
-      "sha256": "a9d129b71524e37e415bae76f9cd20ed396a531484717360b0ddb09eb152b059",
+      "bytes": 32971,
+      "sha256": "dfd3a2842424e26075c2c53661b76584864cd2516f3cebb1d03ecd9f2cdc014f",
       "origin": "publication-overlay"
     },
     {
