@@ -199,5 +199,7 @@
   "m198": "Keep all four launchers together, even if you prepare the drive on one computer. Open the matching launcher after switching computers; the same CarryOnData folder holds your library.",
   "m199": "Local AI also needs a compatible runtime and model for each computer you plan to use.",
   "m200": "Website analytics",
-  "m201": "This promotional website uses Umami for visitor statistics. The offline CarryOnDrive app does not send library documents or AI conversations to website analytics."
+  "m201": "This promotional website uses Umami for visitor statistics. The offline CarryOnDrive app does not send library documents or AI conversations to website analytics.",
+  "m202": "All computers",
+  "m203": "Recommended"
 }

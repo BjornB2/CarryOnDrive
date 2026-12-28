@@ -199,5 +199,7 @@
   "m198": "Behalten Sie alle vier Starter zusammen, auch wenn Sie das Laufwerk nur an einem Computer vorbereiten. Öffnen Sie nach einem Computerwechsel den passenden Starter; derselbe CarryOnData-Ordner enthält Ihre Bibliothek.",
   "m199": "Lokale KI benötigt außerdem für jeden Computer, den Sie verwenden möchten, eine kompatible Laufzeitumgebung und ein kompatibles Modell.",
   "m200": "Website-Analyse",
-  "m201": "Diese Projektwebsite verwendet Umami für Besucherstatistiken. Die offline nutzbare CarryOnDrive-App sendet keine Bibliotheksdokumente oder KI-Gespräche an den Analysedienst der Website."
+  "m201": "Diese Projektwebsite verwendet Umami für Besucherstatistiken. Die offline nutzbare CarryOnDrive-App sendet keine Bibliotheksdokumente oder KI-Gespräche an den Analysedienst der Website.",
+  "m202": "Alle Computer",
+  "m203": "Empfohlen"
 }

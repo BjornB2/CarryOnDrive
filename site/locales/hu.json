@@ -199,5 +199,7 @@
   "m198": "Tartsa együtt mind a négy indítóprogramot akkor is, ha a meghajtót csak egy számítógépen készíti elő. Másik számítógépre váltáskor nyissa meg a megfelelő indítóprogramot; a könyvtárat ugyanaz a CarryOnData mappa tartalmazza.",
   "m199": "A helyi AI-hoz kompatibilis futtatókörnyezet és modell is szükséges minden használni kívánt számítógépen.",
   "m200": "Webhely-analitika",
-  "m201": "Ez a projektet bemutató webhely az Umamit használja látogatói statisztikákhoz. Az offline CarryOnDrive alkalmazás nem küld könyvtári dokumentumokat vagy AI-beszélgetéseket a webhely analitikai rendszerének."
+  "m201": "Ez a projektet bemutató webhely az Umamit használja látogatói statisztikákhoz. Az offline CarryOnDrive alkalmazás nem küld könyvtári dokumentumokat vagy AI-beszélgetéseket a webhely analitikai rendszerének.",
+  "m202": "Minden számítógép",
+  "m203": "Ajánlott"
 }

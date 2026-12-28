@@ -199,5 +199,7 @@
   "m198": "Ponechte všechny čtyři spouštěče pohromadě, i když disk připravujete jen na jednom počítači. Po přechodu na jiný počítač otevřete odpovídající spouštěč; vaše knihovna zůstává ve stejné složce CarryOnData.",
   "m199": "Lokální AI také potřebuje kompatibilní běhové prostředí a model pro každý počítač, který hodláte používat.",
   "m200": "Analytika webu",
-  "m201": "Tento propagační web používá Umami pro statistiky návštěvnosti. Offline aplikace CarryOnDrive neposílá dokumenty z knihovny ani konverzace s AI do analytiky webu."
+  "m201": "Tento propagační web používá Umami pro statistiky návštěvnosti. Offline aplikace CarryOnDrive neposílá dokumenty z knihovny ani konverzace s AI do analytiky webu.",
+  "m202": "Všechny počítače",
+  "m203": "Doporučeno"
 }

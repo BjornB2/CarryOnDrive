@@ -199,5 +199,7 @@
   "m198": "Gardez les quatre lanceurs ensemble, même si vous préparez le support sur un seul ordinateur. Lorsque vous changez d’ordinateur, ouvrez le lanceur correspondant ; le même dossier CarryOnData contient votre bibliothèque.",
   "m199": "L’IA locale nécessite aussi un environnement d’exécution et un modèle compatibles pour chaque ordinateur que vous comptez utiliser.",
   "m200": "Analyse du site web",
-  "m201": "Ce site de présentation utilise Umami pour les statistiques de fréquentation. L’application CarryOnDrive utilisable hors ligne n’envoie ni documents de la bibliothèque ni conversations avec l’IA au service d’analyse du site."
+  "m201": "Ce site de présentation utilise Umami pour les statistiques de fréquentation. L’application CarryOnDrive utilisable hors ligne n’envoie ni documents de la bibliothèque ni conversations avec l’IA au service d’analyse du site.",
+  "m202": "Tous les ordinateurs",
+  "m203": "Recommandé"
 }

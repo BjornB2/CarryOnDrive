@@ -199,5 +199,7 @@
   "m198": "Vse štiri zagonske datoteke hranite skupaj, tudi če pogon pripravite na enem računalniku. Ko zamenjate računalnik, odprite ustrezno zagonsko datoteko; vaša knjižnica ostane v isti mapi CarryOnData.",
   "m199": "Lokalna umetna inteligenca potrebuje tudi združljivo izvajalno okolje in model za vsak računalnik, ki ga nameravate uporabljati.",
   "m200": "Spletna analitika",
-  "m201": "To predstavitveno spletno mesto uporablja Umami za statistiko obiskovalcev. Aplikacija CarryOnDrive za delo brez povezave ne pošilja dokumentov iz knjižnice ali pogovorov z umetno inteligenco v analitični sistem spletnega mesta."
+  "m201": "To predstavitveno spletno mesto uporablja Umami za statistiko obiskovalcev. Aplikacija CarryOnDrive za delo brez povezave ne pošilja dokumentov iz knjižnice ali pogovorov z umetno inteligenco v analitični sistem spletnega mesta.",
+  "m202": "Vsi računalniki",
+  "m203": "Priporočeno"
 }

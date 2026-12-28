@@ -809,23 +809,29 @@ a:hover {
 .download-main > * { min-width: 0; }
 .download-main .download-row { gap: 18px; padding-inline: 0; }
 .download-main .download-state { gap: 12px; min-width: 0; }
-.download-bundle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: var(--deep);
-  color: #fff;
-  padding: 21px 22px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  overflow-wrap: anywhere;
+.download-bundle .bundle-name { min-width: 0; }
+.bundle-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-bottom: 7px;
+  border: 1px solid #6fa48f;
+  border-radius: 4px;
+  color: #295e4d;
+  background: #d3ebe0;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
 }
-.download-bundle > span { min-width: 0; }
-.download-bundle strong { display: block; font-size: 15px; line-height: 1.45; }
-.download-bundle small { display: block; color: #d0e7e0; font-size: 11px; margin-top: 5px; }
-.download-bundle:hover { background: #204e62; }
+.bundle-title { display: block; line-height: 1.15; }
+.download-bundle .download-state {
+  padding: 12px 15px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--deep);
+  gap: 8px;
+  white-space: nowrap;
+}
+.download-bundle:hover .download-state { background: #204e62; }
 .download-bundle:focus-visible { outline-color: #197862; }
 .install-guide {
   border-left: 1px solid #9dbbb0;
@@ -1617,6 +1623,5 @@ html:not([lang="en"]) .hero h1 { font-size: clamp(44px, 5.2vw, 78px); }
 @media (max-width: 720px) { .hero-copy > p { font-size: 16px; } }
 @media (max-width: 720px) {
   .footer-publication { grid-column: 1 / -1; grid-row: 3; max-width: none; }
-  .download-bundle { padding: 18px 16px; gap: 14px; }
-  .download-bundle strong { font-size: 14px; }
+  .download-bundle .download-state { padding: 11px 14px; }
 }

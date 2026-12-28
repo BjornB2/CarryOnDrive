@@ -199,5 +199,7 @@
   "m198": "Držite sva četiri pokretača zajedno, čak i ako pogon pripremate samo na jednom računalu. Kada prijeđete na drugo računalo, otvorite odgovarajući pokretač; ista mapa CarryOnData sadrži vašu knjižnicu.",
   "m199": "Lokalnom AI-ju također trebaju kompatibilno izvršno okruženje i model za svako računalo koje namjeravate koristiti.",
   "m200": "Analitika web-stranice",
-  "m201": "Ova promotivna web-stranica koristi Umami za statistiku posjetitelja. Aplikacija CarryOnDrive za rad bez interneta ne šalje dokumente iz knjižnice ni razgovore s AI-jem sustavu za analitiku web-stranice."
+  "m201": "Ova promotivna web-stranica koristi Umami za statistiku posjetitelja. Aplikacija CarryOnDrive za rad bez interneta ne šalje dokumente iz knjižnice ni razgovore s AI-jem sustavu za analitiku web-stranice.",
+  "m202": "Sva računala",
+  "m203": "Preporučeno"
 }

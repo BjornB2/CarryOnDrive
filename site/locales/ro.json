@@ -199,5 +199,7 @@
   "m198": "Păstrează toate cele patru programe de pornire împreună, chiar dacă pregătești unitatea pe un singur computer. După ce schimbi computerul, deschide programul de pornire potrivit; același dosar CarryOnData păstrează biblioteca ta.",
   "m199": "AI locală are nevoie și de un mediu de execuție și un model compatibile cu fiecare computer pe care intenționezi să îl folosești.",
   "m200": "Analiza traficului pe site",
-  "m201": "Acest site de prezentare folosește Umami pentru statistici despre vizitatori. Aplicația offline CarryOnDrive nu trimite documente din bibliotecă și nici conversații cu AI către sistemul de analiză al site-ului."
+  "m201": "Acest site de prezentare folosește Umami pentru statistici despre vizitatori. Aplicația offline CarryOnDrive nu trimite documente din bibliotecă și nici conversații cu AI către sistemul de analiză al site-ului.",
+  "m202": "Toate computerele",
+  "m203": "Recomandat"
 }

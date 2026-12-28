@@ -199,5 +199,7 @@
   "m198": "Hold alle fire startfiler samlet, selv om du klargjør stasjonen på én datamaskin. Åpne riktig startfil når du bytter datamaskin; den samme CarryOnData-mappen inneholder biblioteket ditt.",
   "m199": "Lokal AI trenger også et kompatibelt kjøremiljø og en modell for hver datamaskin du planlegger å bruke.",
   "m200": "Nettstedsstatistikk",
-  "m201": "Dette presentasjonsnettstedet bruker Umami til besøksstatistikk. CarryOnDrive-appen, som fungerer uten nett, sender ikke dokumenter fra biblioteket eller AI-samtaler til nettstedets analyseverktøy."
+  "m201": "Dette presentasjonsnettstedet bruker Umami til besøksstatistikk. CarryOnDrive-appen, som fungerer uten nett, sender ikke dokumenter fra biblioteket eller AI-samtaler til nettstedets analyseverktøy.",
+  "m202": "Alle datamaskiner",
+  "m203": "Anbefalt"
 }

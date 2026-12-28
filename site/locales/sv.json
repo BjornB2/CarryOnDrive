@@ -199,5 +199,7 @@
   "m198": "Håll alla fyra startfiler tillsammans, även om du förbereder enheten på en enda dator. Öppna rätt startfil när du byter dator; samma CarryOnData-mapp innehåller ditt bibliotek.",
   "m199": "Lokal AI behöver också en kompatibel körmiljö och modell för varje dator du planerar att använda.",
   "m200": "Webbanalys",
-  "m201": "Den här presentationswebbplatsen använder Umami för besöksstatistik. Offlineappen CarryOnDrive skickar inte dokument från biblioteket eller AI-konversationer till webbplatsens analysverktyg."
+  "m201": "Den här presentationswebbplatsen använder Umami för besöksstatistik. Offlineappen CarryOnDrive skickar inte dokument från biblioteket eller AI-konversationer till webbplatsens analysverktyg.",
+  "m202": "Alla datorer",
+  "m203": "Rekommenderat"
 }

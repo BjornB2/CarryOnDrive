@@ -199,5 +199,7 @@
   "m198": "Houd alle vier de launchers bij elkaar, ook als je de schijf op één computer voorbereidt. Open na het wisselen van computer de bijpassende launcher; je bibliotheek blijft in dezelfde CarryOnData-map.",
   "m199": "Voor lokale AI heb je ook een geschikte runtime en een model nodig voor elke computer die je wilt gebruiken.",
   "m200": "Websitestatistieken",
-  "m201": "Deze promotiewebsite gebruikt Umami voor bezoekersstatistieken. De offline CarryOnDrive-app verstuurt geen bibliotheekdocumenten of AI-gesprekken naar websitestatistieken."
+  "m201": "Deze promotiewebsite gebruikt Umami voor bezoekersstatistieken. De offline CarryOnDrive-app verstuurt geen bibliotheekdocumenten of AI-gesprekken naar websitestatistieken.",
+  "m202": "Alle computers",
+  "m203": "Aanbevolen"
 }

@@ -199,5 +199,7 @@
   "m198": "Laikyk visus keturis paleidimo failus kartu, net jei laikmeną paruoši viename kompiuteryje. Pakeitęs kompiuterį, atidaryk jam skirtą paleidimo failą; tavo biblioteka saugoma tame pačiame CarryOnData aplanke.",
   "m199": "Vietiniam DI taip pat reikia suderinamos vykdymo aplinkos ir modelio kiekvienam kompiuteriui, kurį ketini naudoti.",
   "m200": "Svetainės lankomumo analizė",
-  "m201": "Šioje pristatymo svetainėje lankytojų statistikai naudojama Umami. Be interneto veikianti CarryOnDrive programa nesiunčia bibliotekos dokumentų ar pokalbių su DI į svetainės lankomumo analizės sistemą."
+  "m201": "Šioje pristatymo svetainėje lankytojų statistikai naudojama Umami. Be interneto veikianti CarryOnDrive programa nesiunčia bibliotekos dokumentų ar pokalbių su DI į svetainės lankomumo analizės sistemą.",
+  "m202": "Visi kompiuteriai",
+  "m203": "Rekomenduojama"
 }

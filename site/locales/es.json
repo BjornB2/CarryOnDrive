@@ -199,5 +199,7 @@
   "m198": "Mantén juntos los cuatro lanzadores, aunque prepares la unidad en un solo ordenador. Al cambiar de ordenador, abre el lanzador correspondiente; la misma carpeta CarryOnData contiene tu biblioteca.",
   "m199": "La IA local también necesita un entorno de ejecución y un modelo compatibles con cada ordenador que vayas a utilizar.",
   "m200": "Analítica web",
-  "m201": "Esta web de presentación utiliza Umami para obtener estadísticas de visitantes. La aplicación sin conexión CarryOnDrive no envía documentos de la biblioteca ni conversaciones con la IA al sistema de analítica de la web."
+  "m201": "Esta web de presentación utiliza Umami para obtener estadísticas de visitantes. La aplicación sin conexión CarryOnDrive no envía documentos de la biblioteca ni conversaciones con la IA al sistema de analítica de la web.",
+  "m202": "Todos los ordenadores",
+  "m203": "Recomendado"
 }

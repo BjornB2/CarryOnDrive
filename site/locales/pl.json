@@ -199,5 +199,7 @@
   "m198": "Przechowuj razem wszystkie cztery pliki uruchamiające, nawet jeśli przygotowujesz dysk na jednym komputerze. Po zmianie komputera otwórz odpowiedni plik uruchamiający; biblioteka pozostaje w tym samym folderze CarryOnData.",
   "m199": "Lokalna AI wymaga też zgodnego środowiska uruchomieniowego i modelu dla każdego komputera, którego zamierzasz używać.",
   "m200": "Analiza ruchu na stronie",
-  "m201": "Ta strona promocyjna korzysta z Umami do zbierania statystyk odwiedzin. Aplikacja offline CarryOnDrive nie wysyła dokumentów z biblioteki ani rozmów z AI do systemu analitycznego strony."
+  "m201": "Ta strona promocyjna korzysta z Umami do zbierania statystyk odwiedzin. Aplikacja offline CarryOnDrive nie wysyła dokumentów z biblioteki ani rozmów z AI do systemu analitycznego strony.",
+  "m202": "Wszystkie komputery",
+  "m203": "Polecane"
 }

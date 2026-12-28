@@ -199,5 +199,7 @@
   "m198": "Pidä kaikki neljä käynnistysohjelmaa yhdessä, vaikka valmistelisit aseman vain yhdellä tietokoneella. Kun vaihdat tietokonetta, avaa sille sopiva käynnistysohjelma; kirjastosi pysyy samassa CarryOnData-kansiossa.",
   "m199": "Paikallinen tekoäly tarvitsee myös yhteensopivan ajoympäristön ja mallin jokaiselle tietokoneelle, jota aiot käyttää.",
   "m200": "Verkkosivuston analytiikka",
-  "m201": "Tämä esittelysivusto käyttää Umamia kävijätilastoihin. Ilman verkkoyhteyttä käytettävä CarryOnDrive-sovellus ei lähetä kirjaston asiakirjoja tai tekoälykeskusteluja verkkosivuston analytiikkaan."
+  "m201": "Tämä esittelysivusto käyttää Umamia kävijätilastoihin. Ilman verkkoyhteyttä käytettävä CarryOnDrive-sovellus ei lähetä kirjaston asiakirjoja tai tekoälykeskusteluja verkkosivuston analytiikkaan.",
+  "m202": "Kaikki tietokoneet",
+  "m203": "Suositeltu"
 }

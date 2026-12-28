@@ -199,5 +199,7 @@
   "m198": "Ponechajte všetky štyri spúšťacie súbory spolu, aj keď disk pripravujete na jednom počítači. Po zmene počítača otvorte príslušný spúšťací súbor; vaša knižnica zostáva v rovnakom priečinku CarryOnData.",
   "m199": "Lokálna AI potrebuje aj kompatibilné prostredie na spúšťanie a model pre každý počítač, ktorý plánujete používať.",
   "m200": "Analytika webovej stránky",
-  "m201": "Táto prezentačná webová stránka používa Umami na štatistiky návštevníkov. Offline aplikácia CarryOnDrive neposiela dokumenty z knižnice ani rozhovory s AI do analytického systému webovej stránky."
+  "m201": "Táto prezentačná webová stránka používa Umami na štatistiky návštevníkov. Offline aplikácia CarryOnDrive neposiela dokumenty z knižnice ani rozhovory s AI do analytického systému webovej stránky.",
+  "m202": "Všetky počítače",
+  "m203": "Odporúčané"
 }
