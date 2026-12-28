@@ -1,6 +1,6 @@
 # Release v1.0.0
 
-Application release: `v1.0.0`, prepared from canonical source snapshot `286d23bdd9e329075cbd8182ed5b87ae4c8fe524`. All four launchers are built and hash/architecture-verified; see APP-BUILD.json. Runtime component release `v1.0.0-rc.1` is already published and remotely verified.
+Application release: `v1.0.0`, prepared from canonical source snapshot `286d23bdd9e329075cbd8182ed5b87ae4c8fe524`. All four launchers are built and hash/architecture-verified; all seven public release assets have been streamed and verified. The same four launchers are installed on the managed CarryOn with existing content preserved and exactly one complete verified fallback. See APP-BUILD.json. Runtime component release `v1.0.0-rc.1` is already published and remotely verified.
 
 ## Release changes
 

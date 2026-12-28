@@ -188,7 +188,7 @@
       link.href = repository;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-    } else link.textContent = t("GitHub repository · publication pending");
+    } else link.textContent = t("GitHub repository");
   }
   for (const link of document.querySelectorAll("[data-platform]")) {
     const asset = release.assets?.[link.dataset.platform];
@@ -199,7 +199,7 @@
         : null;
     if (target) {
       link.dataset.futureHref = target;
-      link.title = t("Future download: {asset}",{asset});
+      link.title = t("Download file: {asset}",{asset});
     }
     if (
       target &&
@@ -210,6 +210,7 @@
       link.href = target;
       link.querySelector(".download-state").textContent = t("Download ZIP ↗");
     } else {
+      link.href = "#release-status";
       link.addEventListener("click", () => {
         const note = $("release-status");
         note.classList.remove("flash");
@@ -235,16 +236,16 @@
   }
   function refreshRelease(){
     const published=!!(repository&&release.published&&release.repositoryPublished&&releaseTag);
-    for(const link of document.querySelectorAll('[data-repository]'))link.textContent=t(repository&&release.repositoryPublished?'View the project on GitHub ↗':'GitHub repository · publication pending');
+    for(const link of document.querySelectorAll('[data-repository]'))link.textContent=t(repository&&release.repositoryPublished?'View the project on GitHub ↗':'GitHub repository');
     for(const link of document.querySelectorAll('[data-platform]')){
       const asset=release.assets?.[link.dataset.platform];
       const available=published&&!!link.dataset.futureHref;
-      if(link.dataset.futureHref)link.title=available?t('Download ZIP ↗')+' · '+asset:t('Future download: {asset}',{asset});
-      link.querySelector('.download-state').textContent=available?t('Download ZIP ↗'):t('Release pending')+' ↗';
+      if(link.dataset.futureHref)link.title=available?t('Download ZIP ↗')+' · '+asset:t('Download file: {asset}',{asset});
+      link.querySelector('.download-state').textContent=available?t('Download ZIP ↗'):t('Unavailable')+' ↗';
     }
-    $('release-status').querySelector('strong').textContent=published?t('Public release {tag}',{tag:release.tag}):t('Public release coming after final testing.');
-    $('release-status').querySelector('p').textContent=published?t('Download your launcher below. Content, maps and models are selected separately in the app.'):t('This is a local publication preview. Download destinations are prepared; no public binaries have been uploaded yet.');
-    $('publication-status').textContent=published?t('Independent project · Bjornb2/CarryOnDrive'):t('Local preview · GitHub publication pending');
+    $('release-status').querySelector('strong').textContent=published?t('Public release {tag}',{tag:release.tag}):t('Downloads are temporarily unavailable.');
+    $('release-status').querySelector('p').textContent=published?t('Download your launcher below. Content, maps and models are selected separately in the app.'):t('Open the project on GitHub to find the current release and source code.');
+    $('publication-status').textContent=published?t('Independent project · Bjornb2/CarryOnDrive'):t('Independent project · BjornB2/CarryOnDrive');
   }
   refreshRelease();
   window.addEventListener('cod:languagechange',()=>{

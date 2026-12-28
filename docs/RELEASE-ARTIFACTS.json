@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "Four reviewed 1.0.0 launchers built and exact Mac smoke tests passed; remote delivery verification pending",
+  "status": "Official 1.0.0 release: all seven public assets streamed and hash-verified; same four launchers installed on CarryOn",
   "emptyPayload": true,
   "userDataCopied": false,
   "runtimePayloadCopied": false,
-  "published": false,
+  "published": true,
   "artifacts": [
     {
       "target": "macos-universal",
@@ -60,19 +60,21 @@
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     }
   ],
-  "remainingGates": [
-    "Root exact Mac binary smoke and authorized safe CarryOn placement",
-    "Root reviewed application source/artifact publication"
-  ],
+  "remainingGates": [],
   "releaseBlockers": [],
   "licenseDecision": "GPL-3.0-only approved by owner; runtime pins/notices unchanged",
   "completedChecks": [
     "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified",
     "Full offline Go tests and vet; frontend and ETA helper/browser fixtures passed",
-    "Exact final Mac Universal2 empty startup on Apple Silicon and Rosetta; real browser reopen/session boundaries passed"
+    "Exact final Mac Universal2 empty startup on Apple Silicon and Rosetta; real browser reopen/session boundaries passed",
+    "Installed hashes, unchanged protected content, exact Mac inspect and exactly one complete verified fallback passed",
+    "Full local fourteen-suite browser CI equivalent and embedding-runner/worker protocol passed",
+    "Hosted Go/TypeScript checks passed on Windows, Linux and macOS; hosted browser job pending runner",
+    "All seven public HTTPS release assets streamed and SHA-256 verified"
   ],
   "sourceCommit": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
   "applicationReleaseTag": "v1.0.0",
   "runtimeReleaseTag": "v1.0.0-rc.1",
-  "runtimeMetadataPublished": true
+  "runtimeMetadataPublished": true,
+  "deployedToCarryOn": true
 }

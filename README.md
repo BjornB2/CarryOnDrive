@@ -57,7 +57,7 @@ Times use work measured on the current computer and are shown as one rounded, ap
 - MCP integration is **Experimental**. Trusted local servers may perform changes after consent; complex tasks are not guaranteed to finish correctly.
 - Functional native acceptance passed on Apple Silicon, Windows x64 and Linux x64, including real local-model answers and indexing with synthetic sources. Physical Intel Mac and Linux ARM64 acceptance remain unperformed; see the [platform test record](docs/PLATFORM-STATUS.md).
 
-The preceding Mac Universal2 build additionally passed actual empty full-process startup on Apple Silicon and through Rosetta, plus browser reopening with the same profile on Apple Silicon. These checks do not create new physical Windows, Linux or Intel-Mac acceptance.
+The 1.0.0 Mac Universal2 launcher additionally passed actual empty full-process startup on Apple Silicon and through Rosetta, plus browser reopening with the same profile on Apple Silicon. These checks do not create new physical Windows, Linux or Intel-Mac acceptance.
 
 The new empty-install flow was additionally exercised with real runtime/model bytes on Apple Silicon and with x86_64 processes through Rosetta. These local HTTP tests do not establish native Windows/Linux fresh-install execution or physical Intel Mac acceptance. Read [known limitations](docs/KNOWN-LIMITATIONS.md) and [security information](SECURITY.md) for the current boundaries.
 
