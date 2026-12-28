@@ -62,7 +62,7 @@ rebuild promise or additional physical-platform acceptance. General unmodified
 compiler/system SDK tools are build prerequisites, not a preinstalled toolchain.
 
 Runtime `SourceCodeURL` links expose the matching dossier through technical
-source details after publication. Current future URLs remain gated: the
-publication verifier must confirm all six runtime assets and this common source
-archive before generating reviewable `Published:true` download definitions.
-No runtime or source asset is claimed to be published by this preparation.
+source details. All six runtime assets and the common source archive are
+published in component release `v1.0.0-rc.1`. The publication verifier checked
+all seven public HTTPS downloads before `Published:true` definitions were
+used to build application release candidate `v1.0.0-rc.2`.
