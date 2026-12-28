@@ -150,11 +150,11 @@
   "m149": "Atbalstītie vietējie modeļi pēc lejupielādes darbojas tavā datorā. Jautājumiem par bibliotēkas saturu vajadzīgs sagatavots indekss. MI ir izvēles iespēja, tas var kļūdīties, un atbildes jāpārbauda sākotnējos avotos. Modeļu formāti un veiktspēja atkarīgi no platformas un atmiņas.",
   "m150": "Vai varu to izmantot vairākos datoros?",
   "m151": "Turi atbalstītos palaidējus līdzās vienai CarryOnData mapei un pārvieto visu kolekciju. Joprojām vajadzīgs saderīgs Mac, Windows vai Linux dators. Modeļi un izvēles programmatūra var būt paredzēti konkrētai platformai.",
-  "m152": "Vai tas ir gatavs publiskam laidienam?",
-  "m153": "Notiek publicēšanas sagatavošana un noslēguma pārbaudes. Publiskajās laidiena piezīmēs pārbaudītie platformu testi būs nošķirti no atlikušajiem ierobežojumiem. Šis priekšskatījums nepublicē programmu failus vai pirmkoda repozitoriju.",
+  "m152": "Kur var atrast lejupielādes un pirmkodu?",
+  "m153": "CarryOnDrive jau ir pieejams. Lejupielādējiet jaunāko versiju un pirmkodu no GitHub. Laidiena piezīmēs ir norādītas atbalstītās platformas un zināmie ierobežojumi.",
   "m154": "Veidots uz jau esošas bezsaistes zināšanu pasaules pamata.",
   "m155": "Neatkarīgs projekts. Nosaukumi apzīmē avotu ekosistēmas, nevis partnerību vai apstiprinājumu. Avotu saturs saglabā savus noteikumus.",
-  "m156": "Noderīgas zināšanas. Arī tad, kad savienojums nedarbojas.",
+  "m156": "Lasiet Vikipēdiju, kartes un ceļvežus bez interneta savienojuma.",
   "m157": "Vietējs priekšskatījums · publicēšana GitHub vēl gaidāma",
   "m158": "Atpakaļ augšā ↑",
   "m159": "Datora ekrānattēls",
@@ -216,5 +216,12 @@
   "m215": "Saglabā Python dokumentāciju, DevDocs un izvēlētas Stack Exchange kolekcijas programmēšanai un ikdienas tehnisko problēmu risināšanai.",
   "m216": "Avoti tavai valstij",
   "m217": "Pievieno oficiālas ārkārtas situāciju rokasgrāmatas, Eiropas kartes un pieejamos ūdeņu slāņus sev svarīgām vietām.",
-  "m218": "Katra lejupielāde ir saglabāts izdevums, nevis aktuāla vietne. Satura valodas, multivide un pieejamība atšķiras atkarībā no avota; pārskati izdevumu un lejupielādes apjomu lietotnē."
+  "m218": "Katra lejupielāde ir saglabāts izdevums, nevis aktuāla vietne. Satura valodas, multivide un pieejamība atšķiras atkarībā no avota; pārskati izdevumu un lejupielādes apjomu lietotnē.",
+  "m219": "Cik daudz vietas krātuvē man vajag?",
+  "m220": "64-128 GB: mērķtiecīga ceļvežu, grāmatu, vienas Vikipēdijas versijas un dažu valstu karšu izlase.",
+  "m221": "256 GB: lielāka kolekcija, piemēram, Vikipēdija angļu valodā, ceļveži un atlasītas kartes.",
+  "m222": "500 GB: plaša kolekcija. Mana pašreizējā izlase ietilpst 500 GB, neiekļaujot pilno Project Gutenberg arhīvu angļu valodā.",
+  "m223": "1 TB vai vairāk: vairākas lielas Vikipēdijas versijas dažādās valodās, plašas grāmatu kolekcijas, vairāk modeļu un indeksu.",
+  "m224": "Mērogam: Vikipēdija ar attēliem aizņem aptuveni 24 GB nīderlandiešu valodā un 130 GB angļu valodā. Pilnais Project Gutenberg angļu valodā aizņem aptuveni 221 GB. Valstu kartes aizņem no dažiem desmitiem MB līdz vairākiem GB atkarībā no valsts un detalizācijas.",
+  "m225": "Tie ir piemēri, nevis fiksēti pakešu izmēri. Izvēlieties lejupielādes lietotnē un atstājiet vietu indeksiem, atjauninājumiem un atarhivēšanai. Sākumam ir lietderīgi atstāt aptuveni 15-20% brīvas vietas."
 }

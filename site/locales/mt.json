@@ -150,11 +150,11 @@
   "m149": "Il-mudelli lokali appoġġjati jaħdmu fuq il-kompjuter tiegħek wara t-tniżżil. Mistoqsijiet dwar il-kontenut tal-librerija jeħtieġu indiċi mħejji. L-intelliġenza artifiċjali hija fakultattiva, tista’ tiżbalja u għandha tiġi ċċekkjata mas-sorsi oriġinali. Il-formati tal-mudelli u l-prestazzjoni jiddependu mill-pjattaforma u l-memorja tiegħek.",
   "m150": "Nista’ nużah fuq diversi kompjuters?",
   "m151": "Żomm il-programmi tat-tnedija appoġġjati mal-istess fowlder CarryOnData u mexxi l-kollezzjoni kollha. Xorta jeħtieġ kompjuter Mac, Windows jew Linux kompatibbli. Il-mudelli u s-softwer fakultattiv jistgħu jkunu speċifiċi għall-pjattaforma.",
-  "m152": "Huwa lest għal verżjoni pubblika?",
-  "m153": "Il-pubblikazzjoni qed titħejja waqt li jkomplu t-testijiet finali. In-noti tal-verżjoni pubblika se jiddistingwu t-testijiet ivverifikati tal-pjattaformi mil-limitazzjonijiet li fadal. Din il-previżjoni ma tippubblikax eżegwibbli jew ir-repożitorju tal-kodiċi tas-sors.",
+  "m152": "Fejn nista’ nsib it-tniżżil u l-kodiċi tas-sors?",
+  "m153": "CarryOnDrive issa hija disponibbli. Niżżel il-verżjoni attwali u l-kodiċi tas-sors minn GitHub. In-noti tal-verżjoni jelenkaw il-pjattaformi appoġġjati u l-limitazzjonijiet magħrufa.",
   "m154": "Mibni fuq dinja eżistenti ta’ għarfien offline.",
   "m155": "Proġett indipendenti. L-ismijiet jidentifikaw ekosistemi ta’ sorsi, mhux sħubijiet jew approvazzjonijiet. Il-kontenut tas-sorsi jżomm it-termini tiegħu.",
-  "m156": "Għarfien utli. Anki mingħajr konnessjoni.",
+  "m156": "Aqra l-Wikipedija, il-mapep u l-gwidi mingħajr konnessjoni tal-internet.",
   "m157": "Previżjoni lokali · Pubblikazzjoni fuq GitHub pendenti",
   "m158": "Lura fuq ↑",
   "m159": "Qabda tal-iskrin tad-desktop",
@@ -216,5 +216,12 @@
   "m215": "Issejvja d-dokumentazzjoni ta’ Python, DevDocs u ġabriet magħżula ta’ Stack Exchange biex tipprogramma u ssolvi problemi tekniċi ta’ kuljum.",
   "m216": "Sorsi għal pajjiżek",
   "m217": "Żid gwidi uffiċjali għall-emerġenzi, mapep tal-Ewropa u saffi disponibbli tad-dejta dwar l-ilmijiet għall-postijiet importanti għalik.",
-  "m218": "Kull tniżżil huwa edizzjoni ssejvjata, mhux sit li jiġi aġġornat direttament. Il-lingwi tal-kontenut, il-midja u d-disponibbiltà jvarjaw skont is-sors; iċċekkja l-edizzjoni u d-daqs tat-tniżżil fl-app."
+  "m218": "Kull tniżżil huwa edizzjoni ssejvjata, mhux sit li jiġi aġġornat direttament. Il-lingwi tal-kontenut, il-midja u d-disponibbiltà jvarjaw skont is-sors; iċċekkja l-edizzjoni u d-daqs tat-tniżżil fl-app.",
+  "m219": "Kemm għandi bżonn spazju għall-ħażna?",
+  "m220": "64-128 GB: għażla mmirata ta’ gwidi, kotba, edizzjoni tal-Wikipedija u ftit mapep tal-pajjiżi.",
+  "m221": "256 GB: kollezzjoni akbar, pereżempju l-Wikipedija bl-Ingliż flimkien ma’ gwidi u mapep magħżula.",
+  "m222": "500 GB: kollezzjoni wiesgħa. L-għażla tiegħi bħalissa tidħol f’500 GB, mingħajr l-arkivju sħiħ ta’ Project Gutenberg bl-Ingliż.",
+  "m223": "1 TB jew aktar: diversi edizzjonijiet kbar tal-Wikipedija b’lingwi differenti, kollezzjonijiet estensivi ta’ kotba, aktar mudelli u indiċijiet.",
+  "m224": "Biex tieħu idea: il-Wikipedija bl-istampi tieħu madwar 24 GB bl-Olandiż u 130 GB bl-Ingliż. Project Gutenberg sħiħ bl-Ingliż jieħu madwar 221 GB. Il-mapep tal-pajjiżi jvarjaw minn għexieren ta’ MB sa diversi GB, skont il-pajjiż u l-livell ta’ dettall.",
+  "m225": "Dawn huma eżempji, mhux daqsijiet fissi tal-pakketti. Agħżel it-tniżżil fl-app u ħalli spazju għall-indiċijiet, l-aġġornamenti u l-estrazzjoni. Huwa utli li tibda billi tħalli madwar 15-20% liberu."
 }

@@ -150,11 +150,11 @@
   "m149": "Les modèles locaux compatibles fonctionnent sur votre ordinateur après téléchargement. Interroger le contenu de la bibliothèque nécessite un index préparé. L’IA est facultative, peut se tromper et doit être vérifiée à l’aide des sources originales. Les formats de modèles et les performances dépendent de votre plateforme et de la mémoire.",
   "m150": "Puis-je l’utiliser sur plusieurs ordinateurs ?",
   "m151": "Gardez les lanceurs compatibles à côté du même dossier CarryOnData et déplacez l’ensemble. Un ordinateur Mac, Windows ou Linux compatible reste nécessaire. Les modèles et logiciels facultatifs peuvent être propres à une plateforme.",
-  "m152": "Est-il prêt pour une publication publique ?",
-  "m153": "La publication se prépare pendant les derniers tests. Les notes de version publiques distingueront les tests de plateformes vérifiés des limites restantes. Cet aperçu ne publie ni les exécutables ni le dépôt de code source.",
+  "m152": "Où trouver les téléchargements et le code source ?",
+  "m153": "CarryOnDrive est maintenant disponible. Téléchargez la version actuelle et le code source sur GitHub. Les notes de version indiquent les plateformes prises en charge et les limitations connues.",
   "m154": "Fondé sur un monde existant de connaissances hors ligne.",
   "m155": "Projet indépendant. Les noms identifient les écosystèmes sources, sans partenariat ni approbation. Les contenus sources conservent leurs propres conditions.",
-  "m156": "Le savoir utile. Même sans connexion.",
+  "m156": "Consultez Wikipédia, des cartes et des guides sans connexion Internet.",
   "m157": "Aperçu local · Publication GitHub en attente",
   "m158": "Retour en haut ↑",
   "m159": "Capture de bureau",
@@ -216,5 +216,12 @@
   "m215": "Enregistrez la documentation Python, DevDocs et des collections Stack Exchange sélectionnées pour programmer et résoudre les problèmes techniques du quotidien.",
   "m216": "Des sources pour votre pays",
   "m217": "Ajoutez des guides officiels de préparation aux urgences, des cartes européennes et les couches nautiques disponibles pour les lieux qui comptent pour vous.",
-  "m218": "Chaque téléchargement est une édition enregistrée, pas un site web en direct. Les langues, les médias et la disponibilité varient selon la source ; consultez l’édition et la taille du téléchargement dans l’application."
+  "m218": "Chaque téléchargement est une édition enregistrée, pas un site web en direct. Les langues, les médias et la disponibilité varient selon la source ; consultez l’édition et la taille du téléchargement dans l’application.",
+  "m219": "De combien d’espace de stockage ai-je besoin ?",
+  "m220": "64-128 GB : une sélection ciblée de guides, de livres, une édition de Wikipédia et quelques cartes de pays.",
+  "m221": "256 GB : une collection plus importante, par exemple Wikipédia en anglais, des guides et une sélection de cartes.",
+  "m222": "500 GB : une collection variée. Ma propre sélection tient actuellement dans 500 GB, sans les archives complètes de Project Gutenberg en anglais.",
+  "m223": "1 TB ou plus : plusieurs grandes éditions linguistiques de Wikipédia, de vastes collections de livres, davantage de modèles et d’index.",
+  "m224": "À titre indicatif : Wikipédia avec images occupe environ 24 GB en néerlandais et 130 GB en anglais. Project Gutenberg complet en anglais représente environ 221 GB. Les cartes de pays vont de quelques dizaines de MB à plusieurs GB, selon le pays et le niveau de détail.",
+  "m225": "Ce sont des exemples, pas des tailles de paquets fixes. Choisissez vos téléchargements dans l’application et gardez de la place pour les index, les mises à jour et l’extraction des fichiers. Garder environ 15-20% d’espace libre est un bon point de départ."
 }

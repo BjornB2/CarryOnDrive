@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the `v1.0.0-rc.3` release candidate packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.0` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 ## Keep all launchers together
 
@@ -68,9 +68,7 @@ The runtime and embedding choices are not bundled into the empty base installer.
 
 ## Reading indexing-time estimates
 
-The active source shows measured throughput when available. Once enough work has been measured on this computer, other sources of the same format can receive a rough estimate. The queue and library summaries distinguish broad provisional ranges from a better calibrated estimate. These ranges are guidance, not statistical guarantees.
-
-If some sources still have no estimate, the summary shows that the total is unknown, the already estimated subtotal and how many sources remain unestimated. It does not turn a single source's remaining 15 minutes into a total forecast for the whole library. No fixed maximum duration is used to hide a genuinely long forecast.
+The active source shows measured throughput when available. Queue and library summaries show one rounded, approximate duration, with days as the largest unit. Once enough work has been measured on this computer/backend, other sources can receive provisional estimates. For another format, measured passage throughput is combined with that format’s own work-size estimate. Early in a session the app may show “Measuring speed…” until it has enough evidence. Estimates improve as indexing progresses and are not performance promises. Genuinely long forecasts are not capped.
 
 ## Before going offline
 

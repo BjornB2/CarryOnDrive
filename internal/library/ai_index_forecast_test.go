@@ -84,3 +84,31 @@ func TestAIIndexProvisionalForecastCadenceAndConfidenceTransition(t *testing.T) 
 		t.Fatal("another host reused the cached forecast", row)
 	}
 }
+
+func TestAIIndexCrossFormatForecastRefreshesWhenFormatMeasured(t *testing.T) {
+	c := calibrationTestControl("host")
+	c.sourceID = "active"
+	c.learnIndexRateForSource("ZIM", "first", 3120, 120000, 120, 120)
+	t0 := time.Unix(1000, 0)
+	read := func(sec int) AIIndexSourceStatus {
+		now := t0.Add(time.Duration(sec) * time.Second)
+		c.forecast.tick(now, true)
+		row := AIIndexSourceStatus{}
+		c.displayEstimate(&row, aiIndexSource{ID: "active", Format: "PDF", Total: 5200, Fingerprint: "edition"}, aiIndexRecord{}, aiIndexEstimate{}, now, true)
+		return row
+	}
+	if row := read(0); row.Calibrated || row.EstimateSeconds != 1800 {
+		t.Fatal("expected shared-host provisional estimate", row)
+	}
+	if row := read(1); row.Calibrated || row.EstimateSeconds != 1799 {
+		t.Fatal("shared-host forecast ignored normal cadence", row)
+	}
+	c.learnIndexRateForSource("PDF", "other", 1200, 1200, 120, 120)
+	if row := read(2); row.Calibrated || row.EstimateSeconds != 1040 {
+		t.Fatal("same-format measurement did not replace host prior immediately", row)
+	}
+	c.learnIndexRateForSource("PDF", "active", 1200, 1200, 120, 120)
+	if row := read(3); !row.Calibrated || row.EstimateSeconds != 1040 {
+		t.Fatal("own-source measurement did not establish calibrated forecast", row)
+	}
+}

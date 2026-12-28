@@ -287,8 +287,8 @@ func TestAIIndexETAProvisionalRequiresMeasuredFormatAndBackend(t *testing.T) {
 	if row.Calibrated || row.EstimateSeconds != 1000 || row.EstimateLowSeconds != 250 || row.EstimateHighSeconds != 4000 {
 		t.Fatal("measured same-format work did not yield a broad provisional ETA", row)
 	}
-	if row := estimate("PDF"); row.EstimateSeconds != 0 || row.Calibrated {
-		t.Fatal("ZIM article speed was transferred to a different format", row)
+	if row := estimate("PDF"); row.EstimateSeconds != 1000 || row.Calibrated {
+		t.Fatal("other format did not receive a rough chunk-throughput forecast", row)
 	}
 	c.setIndexCalibrationBackend("llama-cpu", now)
 	if row := estimate("ZIM"); row.EstimateSeconds != 0 || row.Calibrated {
@@ -320,5 +320,60 @@ func TestAIIndexETANonfiniteEvidenceDoesNotBecomeForecast(t *testing.T) {
 				t.Fatal("nonfinite evidence escaped forecast validation", evidence, id, row)
 			}
 		}
+	}
+}
+
+func TestAIIndexETACrossFormatUsesChunkThroughputAndTargetPrior(t *testing.T) {
+	c := calibrationTestControl("host")
+	c.learnIndexRateForSource("ZIM", "measured", 3120, 120000, 120, 120)
+	estimate := func(format string, total int64) AIIndexSourceStatus {
+		row := AIIndexSourceStatus{State: "pending", Scope: "full"}
+		c.applyIndexEstimate(&row, aiIndexSource{ID: "unseen", Format: format, Total: total}, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
+		return row
+	}
+	// The measured ZIM has1000 articles/s, but PDF page throughput must use
+	// the PDF prior(2pages/18chunks), scaled by measured26chunks/s.
+	if row := estimate("PDF", 5200); row.Calibrated || row.EstimateSeconds != 1800 {
+		t.Fatal("ZIM article throughput leaked into a PDF forecast", row)
+	}
+	for _, format := range []string{"EPUB", "TXT"} {
+		if row := estimate(format, 2600); row.Calibrated || row.EstimateSeconds != 200 {
+			t.Fatal("measured machine throughput did not supply a rough format forecast", format, row)
+		}
+	}
+	// This format's own measurement replaces the shared machine prior.
+	c.learnIndexRateForSource("PDF", "pdf-measured", 1200, 1200, 120, 120)
+	if row := estimate("PDF", 5200); row.Calibrated || row.EstimateSeconds != 1040 {
+		t.Fatal("same-format evidence did not take priority over host prior", row)
+	}
+	c.setIndexCalibrationBackend("llama-cpu", time.Unix(1000, 0))
+	if row := estimate("PDF", 5200); row.Calibrated || row.EstimateSeconds != 0 {
+		t.Fatal("new backend reused the previous backend's cross-format speed", row)
+	}
+	c.learnIndexRateForSource("ZIM", "cpu-measured", 1200, 600, 120, 120)
+	if row := estimate("PDF", 5200); row.Calibrated || row.EstimateSeconds != 4680 {
+		t.Fatal("CPU backend did not use only its own measured chunk speed", row)
+	}
+	c.calibrationHost = "other"
+	if row := estimate("PDF", 5200); row.Calibrated || row.EstimateSeconds != 0 {
+		t.Fatal("new host reused a cross-format speed", row)
+	}
+}
+
+func TestAIIndexETACrossFormatRejectsSparseWarmupAndKeepsLongEstimate(t *testing.T) {
+	c := calibrationTestControl("host")
+	for i := 0; i < 5; i++ {
+		c.learnIndexRateForSource("ZIM", "sparse", 4, 1, 17, 17)
+	}
+	row := AIIndexSourceStatus{State: "pending"}
+	s := aiIndexSource{ID: "unseen", Format: "PDF", Total: 1000000}
+	c.applyIndexEstimate(&row, s, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
+	if row.Calibrated || row.EstimateSeconds != 0 {
+		t.Fatal("early sparse progress created a cross-format ETA", row)
+	}
+	c.learnIndexRateForSource("ZIM", "slow", 128, 32, 800, 800)
+	c.applyIndexEstimate(&row, s, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
+	if row.Calibrated || row.EstimateSeconds <= 365*86400 || row.EstimateLowSeconds <= 0 || !validIndexRate(row.EstimateSeconds/86400) {
+		t.Fatal("adequately measured slow forecast was capped or invalid", row)
 	}
 }

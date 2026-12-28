@@ -150,11 +150,11 @@
   "m149": "Ritheann samhlacha áitiúla tacaithe ar do ríomhaire tar éis iad a íoslódáil. Tá innéacs ullmhaithe ag teastáil chun ceisteanna a chur faoi ábhar na leabharlainne. Tá intleacht shaorga roghnach, is féidir léi botúin a dhéanamh agus ba cheart í a sheiceáil i gcoinne na mbunfhoinsí. Braitheann formáidí samhlacha agus feidhmíocht ar d’ardán agus do chuimhne.",
   "m150": "An féidir liom é a úsáid ar roinnt ríomhairí?",
   "m151": "Coinnigh na lainseálaithe tacaithe taobh leis an bhfillteán CarryOnData céanna agus bog an bailiúchán iomlán. Tá ríomhaire comhoiriúnach Mac, Windows nó Linux ag teastáil fós. D’fhéadfadh samhlacha agus bogearraí roghnacha a bheith sainiúil don ardán.",
-  "m152": "An bhfuil sé réidh le heisiúint phoiblí?",
-  "m153": "Tá an foilsiú á ullmhú agus na tástálacha deiridh ar siúl. Déanfaidh na nótaí eisiúna poiblí idirdhealú idir tástálacha ardáin fíoraithe agus teorainneacha atá fágtha. Ní fhoilsíonn an réamhamharc seo comhaid inrite ná stór an chóid foinse.",
+  "m152": "Cá bhfaighidh mé na híoslódálacha agus an cód foinse?",
+  "m153": "Tá CarryOnDrive ar fáil anois. Íoslódáil an leagan reatha agus an cód foinse ó GitHub. Tá na hardáin a dtacaítear leo agus na teorainneacha atá ar eolas liostaithe sna nótaí eisiúna.",
   "m154": "Bunaithe ar shaol eolais as líne atá ann cheana.",
   "m155": "Tionscadal neamhspleách. Aithníonn na hainmneacha éiceachórais fhoinseacha, ní comhpháirtíochtaí ná formhuinithe. Coinníonn ábhar na bhfoinsí a théarmaí féin.",
-  "m156": "Eolas úsáideach. Fiú gan nasc.",
+  "m156": "Léigh an Vicipéid, léarscáileanna agus treoracha gan nasc idirlín.",
   "m157": "Réamhamharc áitiúil · Foilsiú GitHub ar feitheamh",
   "m158": "Ar ais go barr ↑",
   "m159": "Gabháil scáileáin deisce",
@@ -216,5 +216,12 @@
   "m215": "Sábháil doiciméadacht Python, DevDocs agus bailiúcháin roghnaithe Stack Exchange le haghaidh ríomhchlárúcháin agus réiteach fadhbanna teicniúla laethúla.",
   "m216": "Foinsí do do thír",
   "m217": "Cuir treoracha oifigiúla éigeandála, léarscáileanna Eorpacha agus sraitheanna uisce atá ar fáil leis do na háiteanna atá tábhachtach duit.",
-  "m218": "Is eagrán sábháilte é gach íoslódáil, ní suíomh gréasáin beo. Bíonn teangacha, meáin agus infhaighteacht éagsúil de réir na foinse; seiceáil an t-eagrán agus méid na híoslódála san aip."
+  "m218": "Is eagrán sábháilte é gach íoslódáil, ní suíomh gréasáin beo. Bíonn teangacha, meáin agus infhaighteacht éagsúil de réir na foinse; seiceáil an t-eagrán agus méid na híoslódála san aip.",
+  "m219": "Cé mhéad spáis stórála atá de dhíth orm?",
+  "m220": "64-128 GB: rogha dhírithe treoracha agus leabhar, eagrán amháin den Vicipéid agus cúpla léarscáil tíre.",
+  "m221": "256 GB: bailiúchán níos mó, mar shampla an Vicipéid Bhéarla mar aon le treoracha agus léarscáileanna roghnaithe.",
+  "m222": "500 GB: bailiúchán leathan. Tá mo rogha féin laistigh de 500 GB faoi láthair, gan cartlann iomlán Bhéarla Project Gutenberg.",
+  "m223": "1 TB nó níos mó: roinnt eagrán mór teanga den Vicipéid, bailiúcháin fhairsinge leabhar, tuilleadh samhlacha agus innéacsanna.",
+  "m224": "Mar threoir: tá an Vicipéid le híomhánna thart ar 24 GB san Ollainnis agus 130 GB sa Bhéarla. Tá Project Gutenberg iomlán sa Bhéarla thart ar 221 GB. Bíonn léarscáileanna tíre idir na deicheanna MB agus roinnt GB, ag brath ar an tír agus ar an leibhéal mionsonraí.",
+  "m225": "Is samplaí iad seo, ní méideanna seasta pacáistí. Roghnaigh na híoslódálacha san aip agus fág spás d’innéacsanna, nuashonruithe agus eastóscadh comhad. Is pointe tosaigh úsáideach é thart ar 15-20% a choinneáil saor."
 }

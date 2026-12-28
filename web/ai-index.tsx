@@ -1,6 +1,6 @@
 import {intlLocales} from "./intl.ts";
 import {translatePair as uiPair, formatLocale} from "./i18n.ts";
-import {summarizeIndex, indexTimeSummary, timeLeft, finishTime} from "./index-time";
+import {summarizeIndex, indexTimeSummary, indexFinishTime, timeLeft} from "./index-time";
 import {prepareIndexPDF} from "./document-search";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { groupsFor, type Book, type Catalog } from "./composition";
@@ -139,7 +139,7 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   const library=summarizeIndex(sources);
   const queueTime=indexTimeSummary(queue,nl);
   const libraryTime=indexTimeSummary(library,nl);
-  const end=status?.Running && queue.seconds>0 && !queue.missing ? (queue.provisional?"± ":"")+finishTime(queue.seconds,nl) : "";
+  const end=status?.Running && queue.seconds>0 && !queue.missing ? "± "+indexFinishTime(queue.seconds,nl) : "";
   const remaining=queue.missing?"…":queueTime.label;
   const measured=!!current?.Rate;
   const rate=measured?current!.Rate!.toLocaleString(intlLocales(formatLocale(nl)),{maximumFractionDigits:2}):"";
@@ -198,9 +198,9 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
       <div class="index-summary">
         <div><span>{t("Wachtrij","Queue")} · {queue.complete} / {selected.length} {t("gereed","complete")}</span><strong>{selected.length?queue.percentage+"%":"—"}</strong>
           {selected.length>0 && <progress aria-label={t("Voortgang selectie","Selection progress")} value={queue.percentage} max={100}/>}</div>
-        <div><span>{t("Resterend in wachtrij","Queue remaining")} · {selected.length-queue.complete} {t("te doen","left")}</span><strong>{selected.length?queueTime.label:"—"}</strong>{selected.length>0 && queueTime.detail.map(line=><small>{line}</small>)}</div>
+        <div><span>{t("Resterend in wachtrij","Queue remaining")} · {selected.length-queue.complete} {t("te doen","left")}</span><strong>{selected.length?queueTime.label:"—"}</strong></div>
         <div><span>{t("Wachtrij klaar rond","Queue finishes around")}</span><strong>{end||"—"}</strong></div>
-        <div><span>{t("Hele bibliotheek","Entire library")} · {sources.length-library.complete} {t("te doen","left")}</span><strong>{libraryTime.label}</strong>{libraryTime.detail.map(line=><small>{line}</small>)}</div>
+        <div><span>{t("Hele bibliotheek","Entire library")} · {sources.length-library.complete} {t("te doen","left")}</span><strong>{libraryTime.label}</strong></div>
       </div>
       <div class="index-run"><div class="ai-index-progress" aria-live="polite">
         {status?.Running ? <><b>{current?.Title || stateLabel(status.Stage)}</b>

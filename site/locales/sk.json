@@ -150,11 +150,11 @@
   "m149": "Podporované lokálne modely po stiahnutí bežia na vašom počítači. Otázky k obsahu knižnice vyžadujú pripravený index. AI je voliteľná, môže robiť chyby a jej odpovede treba overovať v pôvodných zdrojoch. Formáty modelov a výkon závisia od platformy a pamäte.",
   "m150": "Môžem ju používať na viacerých počítačoch?",
   "m151": "Ponechajte podporované spúšťače pri rovnakom priečinku CarryOnData a presúvajte celú zbierku. Stále potrebujete kompatibilný počítač Mac, Windows alebo Linux. Modely a voliteľný softvér môžu byť určené pre konkrétnu platformu.",
-  "m152": "Je pripravená na verejné vydanie?",
-  "m153": "Publikácia sa pripravuje a záverečné testy pokračujú. Verejné poznámky k vydaniu odlíšia overené testy platforiem od zostávajúcich obmedzení. Tento náhľad nezverejňuje spustiteľné súbory ani zdrojový repozitár.",
+  "m152": "Kde nájdem súbory na stiahnutie a zdrojový kód?",
+  "m153": "CarryOnDrive je už k dispozícii. Stiahnite si aktuálnu verziu a zdrojový kód z GitHubu. Poznámky k vydaniu uvádzajú podporované platformy a známe obmedzenia.",
   "m154": "Postavené na existujúcom svete offline vedomostí.",
   "m155": "Nezávislý projekt. Názvy označujú ekosystémy zdrojov, nie partnerstvá ani odporúčania. Zdrojový obsah si ponecháva vlastné podmienky.",
-  "m156": "Užitočné vedomosti. Aj keď pripojenie nefunguje.",
+  "m156": "Čítajte Wikipédiu, mapy a príručky bez pripojenia na internet.",
   "m157": "Lokálny náhľad · zverejnenie na GitHub sa pripravuje",
   "m158": "Späť hore ↑",
   "m159": "Snímka počítačovej aplikácie",
@@ -216,5 +216,12 @@
   "m215": "Ulož si dokumentáciu Pythonu, DevDocs a vybrané zbierky Stack Exchange na programovanie a riešenie každodenných technických problémov.",
   "m216": "Zdroje pre tvoju krajinu",
   "m217": "Pridaj oficiálne príručky pre núdzové situácie, mapy Európy a dostupné vodné vrstvy pre miesta, na ktorých ti záleží.",
-  "m218": "Každý stiahnutý obsah je uložené vydanie, nie priebežne aktualizovaná webová stránka. Jazyky obsahu, médiá a dostupnosť sa líšia podľa zdroja; vydanie a veľkosť sťahovania si pozri v aplikácii."
+  "m218": "Každý stiahnutý obsah je uložené vydanie, nie priebežne aktualizovaná webová stránka. Jazyky obsahu, médiá a dostupnosť sa líšia podľa zdroja; vydanie a veľkosť sťahovania si pozri v aplikácii.",
+  "m219": "Koľko úložného priestoru potrebujem?",
+  "m220": "64-128 GB: cielený výber príručiek, kníh, jedna jazyková verzia Wikipédie a mapy niekoľkých krajín.",
+  "m221": "256 GB: väčšia zbierka, napríklad anglická Wikipédia, príručky a vybrané mapy.",
+  "m222": "500 GB: rozsiahla zbierka. Môj súčasný výber sa zmestí do 500 GB bez úplného anglického archívu Project Gutenberg.",
+  "m223": "1 TB alebo viac: niekoľko veľkých jazykových verzií Wikipédie, rozsiahle zbierky kníh, viac modelov a indexov.",
+  "m224": "Pre predstavu: Wikipédia s obrázkami má približne 24 GB v holandčine a 130 GB v angličtine. Úplný anglický Project Gutenberg má približne 221 GB. Mapy krajín majú od desiatok MB po niekoľko GB podľa krajiny a úrovne podrobnosti.",
+  "m225": "Sú to príklady, nie pevné veľkosti balíkov. Vyberte si súbory na stiahnutie v aplikácii a nechajte miesto na indexy, aktualizácie a rozbaľovanie. Na začiatok je užitočné ponechať približne 15-20% voľného miesta."
 }

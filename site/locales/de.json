@@ -150,11 +150,11 @@
   "m149": "Unterstützte lokale Modelle laufen nach dem Download auf Ihrem Computer. Fragen zu Bibliotheksinhalten erfordern einen vorbereiteten Index. KI ist optional, kann Fehler machen und sollte anhand der Originalquellen überprüft werden. Modellformate und Leistung hängen von Plattform und Arbeitsspeicher ab.",
   "m150": "Kann ich mehrere Computer verwenden?",
   "m151": "Bewahren Sie die unterstützten Starter neben demselben CarryOnData-Ordner auf und verschieben Sie die gesamte Sammlung. Ein kompatibler Mac-, Windows- oder Linux-Computer bleibt erforderlich. Modelle und optionale Software können plattformspezifisch sein.",
-  "m152": "Ist es bereit für die öffentliche Veröffentlichung?",
-  "m153": "Die Veröffentlichung wird vorbereitet, während die letzten Tests laufen. Die öffentlichen Versionshinweise werden geprüfte Plattformtests von verbleibenden Einschränkungen trennen. Diese Vorschau veröffentlicht weder Programmdateien noch das Quellcode-Repository.",
+  "m152": "Wo finde ich die Downloads und den Quellcode?",
+  "m153": "CarryOnDrive ist jetzt verfügbar. Lade die aktuelle Version und den Quellcode von GitHub herunter. Die Versionshinweise nennen unterstützte Plattformen und bekannte Einschränkungen.",
   "m154": "Aufgebaut auf einer bestehenden Welt des Offlinewissens.",
   "m155": "Unabhängiges Projekt. Die Namen kennzeichnen Quellenökosysteme, keine Partnerschaften oder Empfehlungen. Für Quelleninhalte gelten weiterhin deren eigene Bedingungen.",
-  "m156": "Nützliches Wissen. Auch ohne Verbindung.",
+  "m156": "Lies Wikipedia, Karten und Anleitungen ohne Internetverbindung.",
   "m157": "Lokale Vorschau · GitHub-Veröffentlichung ausstehend",
   "m158": "Nach oben ↑",
   "m159": "Desktop-Screenshot",
@@ -216,5 +216,12 @@
   "m215": "Speichere die Python-Dokumentation, DevDocs und ausgewählte Stack-Exchange-Sammlungen zum Programmieren und Lösen alltäglicher technischer Probleme.",
   "m216": "Quellen für dein Land",
   "m217": "Ergänze offizielle Notfallratgeber, europäische Karten und verfügbare Gewässerebenen für die Orte, die dir wichtig sind.",
-  "m218": "Jeder Download ist eine gespeicherte Ausgabe, keine laufend aktualisierte Website. Inhaltssprachen, Medien und Verfügbarkeit hängen von der Quelle ab; prüfe Ausgabe und Downloadgröße in der App."
+  "m218": "Jeder Download ist eine gespeicherte Ausgabe, keine laufend aktualisierte Website. Inhaltssprachen, Medien und Verfügbarkeit hängen von der Quelle ab; prüfe Ausgabe und Downloadgröße in der App.",
+  "m219": "Wie viel Speicherplatz brauche ich?",
+  "m220": "64-128 GB: eine gezielte Auswahl an Anleitungen, Büchern, einer Wikipedia-Ausgabe und einigen Länderkarten.",
+  "m221": "256 GB: eine größere Sammlung, zum Beispiel die englische Wikipedia sowie Anleitungen und ausgewählte Karten.",
+  "m222": "500 GB: eine umfangreiche Sammlung. Meine eigene Auswahl passt derzeit auf 500 GB, ohne das vollständige englische Project-Gutenberg-Archiv.",
+  "m223": "1 TB oder mehr: mehrere große Wikipedia-Sprachversionen, umfangreiche Büchersammlungen, mehr Modelle und Indizes.",
+  "m224": "Zur Orientierung: Wikipedia mit Bildern benötigt auf Niederländisch etwa 24 GB und auf Englisch 130 GB. Das vollständige englische Project Gutenberg benötigt etwa 221 GB. Länderkarten reichen je nach Land und Detailstufe von einigen Dutzend MB bis zu mehreren GB.",
+  "m225": "Dies sind Beispiele, keine festen Paketgrößen. Wähle deine Downloads in der App und lasse Platz für Indizes, Updates und das Entpacken. Etwa 15-20% freier Speicher sind ein sinnvoller Ausgangspunkt."
 }

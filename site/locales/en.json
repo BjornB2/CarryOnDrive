@@ -150,11 +150,11 @@
   "m149": "Supported local models run on your computer after download. Asking about library content requires a prepared index. AI is optional, can make mistakes and should be checked against the original sources. Model formats and performance depend on your platform and memory.",
   "m150": "Can I use it on several computers?",
   "m151": "Keep the supported launchers beside the same CarryOnData folder and move the whole collection. A compatible Mac, Windows or Linux computer is still required. Models and optional software may be platform-specific.",
-  "m152": "Is it ready for a public release?",
-  "m153": "Publication is being prepared while final tests continue. The public release notes will separate verified platform tests from remaining limitations. This preview does not publish binaries or the source repository.",
+  "m152": "Where can I find downloads and source code?",
+  "m153": "CarryOnDrive is available now. Download the current version and source code from GitHub. The release notes list supported platforms and known limitations.",
   "m154": "Built on an existing world of offline knowledge.",
   "m155": "Independent project. Names identify source ecosystems, not partnerships or endorsements. Source content retains its own terms.",
-  "m156": "Useful knowledge. Even when the connection isn’t.",
+  "m156": "Read Wikipedia, maps and guides without an internet connection.",
   "m157": "Local preview · GitHub publication pending",
   "m158": "Back to top ↑",
   "m159": "Desktop screenshot",
@@ -216,5 +216,12 @@
   "m215": "Save Python documentation, DevDocs and selected Stack Exchange collections for coding and solving everyday technical problems.",
   "m216": "Sources for your country",
   "m217": "Add official emergency guides, European maps and available water layers for the places that matter to you.",
-  "m218": "Each download is a saved edition, not a live website. Content languages, media and availability vary by source; review the edition and download size in the app."
+  "m218": "Each download is a saved edition, not a live website. Content languages, media and availability vary by source; review the edition and download size in the app.",
+  "m219": "How much storage space do I need?",
+  "m220": "64-128 GB: a focused selection of guides, books, a Wikipedia edition and a few country maps.",
+  "m221": "256 GB: a larger collection, for example English Wikipedia plus guides and selected maps.",
+  "m222": "500 GB: a broad collection. My own selection currently fits within 500 GB, without the complete English Project Gutenberg archive.",
+  "m223": "1 TB or more: several large Wikipedia language editions, extensive book collections, more models and indexes.",
+  "m224": "For scale: Wikipedia with images is about 24 GB in Dutch and 130 GB in English. Complete English Project Gutenberg is about 221 GB. Country maps range from tens of MB to several GB, depending on country and detail level.",
+  "m225": "These are examples, not fixed package sizes. Choose your downloads in the app and leave space for indexes, updates and extraction. Keeping around 15-20% free is a useful starting point."
 }

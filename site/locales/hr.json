@@ -150,11 +150,11 @@
   "m149": "Podržani lokalni modeli nakon preuzimanja rade na vašem računalu. Pitanja o sadržaju knjižnice zahtijevaju pripremljen indeks. Umjetna inteligencija nije obavezna, može pogriješiti i treba je provjeriti prema izvornim izvorima. Formati modela i performanse ovise o platformi i memoriji.",
   "m150": "Mogu li je koristiti na više računala?",
   "m151": "Držite podržane pokretače uz istu mapu CarryOnData i premještajte cijelu zbirku. I dalje je potrebno kompatibilno računalo s macOS-om, Windowsom ili Linuxom. Modeli i neobavezni softver mogu biti vezani uz određenu platformu.",
-  "m152": "Je li spremna za javno izdanje?",
-  "m153": "Objava se priprema dok završni testovi traju. Javne napomene uz izdanje odvojit će provjerene testove platformi od preostalih ograničenja. Ovaj pretpregled ne objavljuje izvršne datoteke ni repozitorij izvornog koda.",
+  "m152": "Gdje mogu pronaći preuzimanja i izvorni kod?",
+  "m153": "CarryOnDrive je sada dostupan. Preuzmite trenutačnu verziju i izvorni kod s GitHuba. Bilješke uz izdanje navode podržane platforme i poznata ograničenja.",
   "m154": "Izgrađeno na postojećem svijetu izvanmrežnog znanja.",
   "m155": "Neovisan projekt. Nazivi označavaju ekosustave izvora, a ne partnerstva ili preporuke. Izvorni sadržaj zadržava vlastite uvjete.",
-  "m156": "Korisno znanje. Čak i kad veza ne radi.",
+  "m156": "Čitajte Wikipediju, karte i vodiče bez internetske veze.",
   "m157": "Lokalni pretpregled · objava na GitHubu u pripremi",
   "m158": "Natrag na vrh ↑",
   "m159": "Snimka zaslona računalne aplikacije",
@@ -216,5 +216,12 @@
   "m215": "Spremite dokumentaciju za Python, DevDocs i odabrane zbirke Stack Exchangea za programiranje i rješavanje svakodnevnih tehničkih problema.",
   "m216": "Izvori za vašu zemlju",
   "m217": "Dodajte službene vodiče za izvanredne situacije, europske karte i dostupne vodne slojeve za mjesta koja su vam važna.",
-  "m218": "Svako preuzimanje spremljeno je izdanje, a ne mrežna stranica uživo. Jezici, mediji i dostupnost ovise o izvoru; provjerite izdanje i veličinu preuzimanja u aplikaciji."
+  "m218": "Svako preuzimanje spremljeno je izdanje, a ne mrežna stranica uživo. Jezici, mediji i dostupnost ovise o izvoru; provjerite izdanje i veličinu preuzimanja u aplikaciji.",
+  "m219": "Koliko prostora za pohranu trebam?",
+  "m220": "64-128 GB: ciljani izbor vodiča, knjiga, jedno izdanje Wikipedije i nekoliko karata država.",
+  "m221": "256 GB: veća zbirka, primjerice engleska Wikipedija uz vodiče i odabrane karte.",
+  "m222": "500 GB: raznolika zbirka. Moj vlastiti izbor trenutačno stane u 500 GB, bez cjelovite engleske arhive projekta Project Gutenberg.",
+  "m223": "1 TB ili više: nekoliko velikih jezičnih izdanja Wikipedije, opsežne zbirke knjiga, više modela i indeksa.",
+  "m224": "Za usporedbu: Wikipedija sa slikama zauzima približno 24 GB na nizozemskom i 130 GB na engleskom. Cjeloviti engleski Project Gutenberg zauzima približno 221 GB. Karte država kreću se od nekoliko desetaka MB do više GB, ovisno o državi i razini detalja.",
+  "m225": "Ovo su primjeri, a ne fiksne veličine paketa. Odaberite preuzimanja u aplikaciji i ostavite prostor za indekse, ažuriranja i raspakiravanje. Oko 15-20% slobodnog prostora korisna je polazna točka."
 }

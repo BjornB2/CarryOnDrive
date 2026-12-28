@@ -69,6 +69,45 @@ func (r aiIndexLearnedRate) forecastBasis(id string) (basis aiIndexRateEvidence,
 	return basis, false, measured
 }
 
+// Format measurements are preferred. Before this format has its own baseline,
+// use only the shared chunk-processing speed from adequate measurements on the
+// current host/backend. Article/page/chapter throughput is not interchangeable:
+// derive that component from the target format's existing relative work prior.
+// This supplies a rough forecast, never a calibrated one.
+type aiIndexForecastRates struct {
+	Chunks, Articles float64
+	Calibrated       bool
+	Basis            string
+}
+
+func (c *aiIndexControl) forecastIndexRates(format, id string) aiIndexForecastRates {
+	basis, calibrated, measured := c.learnedIndexRate(format).forecastBasis(id)
+	if measured {
+		return aiIndexForecastRates{basis.Chunks / basis.Seconds, basis.Articles / basis.Seconds, calibrated, "format"}
+	}
+	var shared aiIndexRateEvidence
+	for key, rate := range c.calibration[c.calibrationHost].Formats {
+		base := strings.SplitN(key, "@", 2)[0]
+		if key != c.indexCalibrationFormat(base) {
+			continue
+		}
+		for _, evidence := range rate.Evidence {
+			if !evidence.ready() || !validIndexRate(evidence.Chunks/evidence.Seconds) || !validIndexRate(evidence.Articles/evidence.Seconds) {
+				continue
+			}
+			shared.Seconds += evidence.Seconds
+			shared.Chunks += evidence.Chunks
+		}
+	}
+	chunkRate := shared.Chunks / shared.Seconds
+	priorChunks, priorArticles := fallbackIndexRates(format)
+	articleRate := chunkRate * priorArticles / priorChunks
+	if !validIndexRate(chunkRate) || !validIndexRate(articleRate) {
+		return aiIndexForecastRates{}
+	}
+	return aiIndexForecastRates{chunkRate, articleRate, false, "host-prior"}
+}
+
 type aiIndexActiveTiming struct {
 	ID, Format             string
 	LastAt, LastLearn      time.Time
@@ -348,8 +387,9 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 	}
 	learned := c.learnedIndexRate(source.Format)
 	row.Rate = learned.Rate
-	basis, reliable, measured := learned.forecastBasis(source.ID)
-	row.Calibrated = reliable
+	rates := c.forecastIndexRates(source.Format, source.ID)
+	measured := rates.Basis != ""
+	row.Calibrated = rates.Calibrated
 	chunkRate, articleRate := fallbackIndexRates(source.Format)
 	if learned.Rate > 0 {
 		chunkRate = learned.Rate
@@ -360,8 +400,8 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 		articleRate = learned.ArticleRate
 	}
 	if measured {
-		chunkRate = basis.Chunks / basis.Seconds
-		articleRate = basis.Articles / basis.Seconds
+		chunkRate = rates.Chunks
+		articleRate = rates.Articles
 	}
 	totalArticles := float64(source.Total)
 	if r.Total > 0 {

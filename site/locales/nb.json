@@ -150,11 +150,11 @@
   "m149": "Støttede lokale modeller kjører på datamaskinen etter nedlasting. Spørsmål om bibliotekinnhold krever en forberedt indeks. KI er valgfri, kan gjøre feil og bør kontrolleres mot originalkildene. Modellformater og ytelse avhenger av plattform og minne.",
   "m150": "Kan jeg bruke det på flere datamaskiner?",
   "m151": "Behold de støttede startprogrammene ved siden av samme CarryOnData-mappe og flytt hele samlingen. En kompatibel Mac-, Windows- eller Linux-maskin kreves fortsatt. Modeller og valgfri programvare kan være plattformspesifikke.",
-  "m152": "Er det klart for offentlig utgivelse?",
-  "m153": "Publisering forberedes mens siste testing pågår. Offentlige utgivelsesnotater vil skille verifiserte plattformtester fra gjenværende begrensninger. Denne forhåndsvisningen publiserer verken programfiler eller kildekodelageret.",
+  "m152": "Hvor finner jeg nedlastinger og kildekode?",
+  "m153": "CarryOnDrive er nå tilgjengelig. Last ned gjeldende versjon og kildekoden fra GitHub. Utgivelsesnotatene viser støttede plattformer og kjente begrensninger.",
   "m154": "Bygget på en eksisterende verden av kunnskap uten nett.",
   "m155": "Uavhengig prosjekt. Navn identifiserer kildeøkosystemer, ikke partnerskap eller anbefalinger. Kildeinnhold beholder egne vilkår.",
-  "m156": "Nyttig kunnskap. Også når forbindelsen svikter.",
+  "m156": "Les Wikipedia, kart og veiledninger uten internettforbindelse.",
   "m157": "Lokal forhåndsvisning · GitHub-publisering avventes",
   "m158": "Til toppen ↑",
   "m159": "Skjermbilde fra datamaskinen",
@@ -216,5 +216,12 @@
   "m215": "Lagre Python-dokumentasjon, DevDocs og utvalgte Stack Exchange-samlinger for programmering og løsning av hverdagens tekniske problemer.",
   "m216": "Kilder for landet ditt",
   "m217": "Legg til offisielle beredskapsveiledere, Europakart og tilgjengelige vannlag for steder som er viktige for deg.",
-  "m218": "Hver nedlasting er en lagret utgave, ikke en nettside som oppdateres fortløpende. Innholdsspråk, medier og tilgjengelighet varierer mellom kilder; sjekk utgaven og nedlastingsstørrelsen i appen."
+  "m218": "Hver nedlasting er en lagret utgave, ikke en nettside som oppdateres fortløpende. Innholdsspråk, medier og tilgjengelighet varierer mellom kilder; sjekk utgaven og nedlastingsstørrelsen i appen.",
+  "m219": "Hvor mye lagringsplass trenger jeg?",
+  "m220": "64-128 GB: et målrettet utvalg av veiledninger, bøker, én språkversjon av Wikipedia og noen landskart.",
+  "m221": "256 GB: en større samling, for eksempel engelsk Wikipedia, veiledninger og utvalgte kart.",
+  "m222": "500 GB: en bred samling. Mitt eget utvalg får for tiden plass på 500 GB, uten hele det engelske Project Gutenberg-arkivet.",
+  "m223": "1 TB eller mer: flere store språkversjoner av Wikipedia, omfattende boksamlinger, flere modeller og indekser.",
+  "m224": "Til sammenligning: Wikipedia med bilder tar omtrent 24 GB på nederlandsk og 130 GB på engelsk. Hele engelske Project Gutenberg tar omtrent 221 GB. Landskart varierer fra titalls MB til flere GB, avhengig av land og detaljnivå.",
+  "m225": "Dette er eksempler, ikke faste pakkestørrelser. Velg nedlastinger i appen og la det være plass til indekser, oppdateringer og utpakking. Å holde rundt 15-20% ledig er et nyttig utgangspunkt."
 }

@@ -150,11 +150,11 @@
   "m149": "Palaikomi vietiniai modeliai po atsisiuntimo veikia tavo kompiuteryje. Klausimams apie bibliotekos turinį reikia paruošto indekso. DI pasirenkamas, gali klysti ir turėtų būti tikrinamas pagal originalius šaltinius. Modelių formatai ir našumas priklauso nuo platformos ir atminties.",
   "m150": "Ar galiu naudoti keliuose kompiuteriuose?",
   "m151": "Laikyk palaikomas paleidykles šalia to paties CarryOnData aplanko ir perkelk visą rinkinį. Vis tiek reikia suderinamo Mac, Windows arba Linux kompiuterio. Modeliai ir pasirenkama programinė įranga gali būti skirti konkrečiai platformai.",
-  "m152": "Ar paruošta viešam leidimui?",
-  "m153": "Rengiamasi viešinimui, kol tęsiami galutiniai bandymai. Viešose leidimo pastabose patikrinti platformų bandymai bus atskirti nuo likusių apribojimų. Ši peržiūra neviešina programų failų ar pirminio kodo saugyklos.",
+  "m152": "Kur rasti atsisiuntimus ir pirminį kodą?",
+  "m153": "CarryOnDrive jau prieinama. Atsisiųskite dabartinę versiją ir pirminį kodą iš GitHub. Laidos pastabose nurodytos palaikomos platformos ir žinomi apribojimai.",
   "m154": "Sukurta remiantis esamu žinių be interneto pasauliu.",
   "m155": "Nepriklausomas projektas. Pavadinimai nurodo šaltinių ekosistemas, o ne partnerystę ar pritarimą. Šaltinių turiniui galioja jo sąlygos.",
-  "m156": "Naudingos žinios. Net kai ryšys neveikia.",
+  "m156": "Skaitykite Vikipediją, žemėlapius ir vadovus be interneto ryšio.",
   "m157": "Vietinė peržiūra · laukiama paskelbimo GitHub",
   "m158": "Į viršų ↑",
   "m159": "Kompiuterio ekrano kopija",
@@ -216,5 +216,12 @@
   "m215": "Išsisaugok Python dokumentaciją, DevDocs ir pasirinktus Stack Exchange rinkinius programavimui bei kasdienėms techninėms problemoms spręsti.",
   "m216": "Šaltiniai tavo šaliai",
   "m217": "Pridėk oficialius pasirengimo nelaimėms vadovus, Europos žemėlapius ir prieinamus vandens duomenų sluoksnius tau svarbioms vietoms.",
-  "m218": "Kiekvienas atsisiuntimas yra išsaugotas leidimas, o ne tiesiogiai atnaujinama svetainė. Turinio kalbos, medija ir prieinamumas priklauso nuo šaltinio; leidimą ir atsisiuntimo dydį peržiūrėk programėlėje."
+  "m218": "Kiekvienas atsisiuntimas yra išsaugotas leidimas, o ne tiesiogiai atnaujinama svetainė. Turinio kalbos, medija ir prieinamumas priklauso nuo šaltinio; leidimą ir atsisiuntimo dydį peržiūrėk programėlėje.",
+  "m219": "Kiek vietos saugykloje reikia?",
+  "m220": "64-128 GB: tikslingai atrinkti vadovai, knygos, viena Vikipedijos versija ir kelių šalių žemėlapiai.",
+  "m221": "256 GB: didesnė kolekcija, pavyzdžiui, angliška Vikipedija, vadovai ir pasirinkti žemėlapiai.",
+  "m222": "500 GB: plati kolekcija. Mano dabartinis rinkinys telpa į 500 GB, neįskaitant viso angliško Project Gutenberg archyvo.",
+  "m223": "1 TB ar daugiau: kelios didelės Vikipedijos versijos skirtingomis kalbomis, gausios knygų kolekcijos, daugiau modelių ir indeksų.",
+  "m224": "Palyginimui: Vikipedija su paveikslėliais olandų kalba užima apie 24 GB, o anglų kalba - 130 GB. Visas angliškas Project Gutenberg archyvas užima apie 221 GB. Šalių žemėlapiai užima nuo kelių dešimčių MB iki kelių GB, priklausomai nuo šalies ir detalumo.",
+  "m225": "Tai pavyzdžiai, o ne fiksuoti paketų dydžiai. Pasirinkite atsisiuntimus programoje ir palikite vietos indeksams, naujinimams ir išskleidimui. Pradžiai verta palikti apie 15-20% laisvos vietos."
 }

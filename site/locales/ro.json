@@ -150,11 +150,11 @@
   "m149": "Modelele locale compatibile rulează pe calculator după descărcare. Întrebările despre conținutul bibliotecii necesită un index pregătit. IA este opțională, poate greși și trebuie verificată în raport cu sursele originale. Formatele modelelor și performanța depind de platformă și memorie.",
   "m150": "O pot folosi pe mai multe calculatoare?",
   "m151": "Păstrează lansatoarele compatibile lângă același dosar CarryOnData și mută întreaga colecție. Este necesar în continuare un calculator Mac, Windows sau Linux compatibil. Modelele și programele opționale pot fi specifice platformei.",
-  "m152": "Este pregătită pentru o lansare publică?",
-  "m153": "Publicarea se pregătește în timp ce continuă testele finale. Notele versiunii publice vor separa testele de platformă verificate de limitările rămase. Această previzualizare nu publică executabile sau depozitul codului sursă.",
+  "m152": "Unde găsesc fișierele de descărcat și codul-sursă?",
+  "m153": "CarryOnDrive este disponibil acum. Descarcă versiunea actuală și codul-sursă de pe GitHub. Notele versiunii prezintă platformele acceptate și limitările cunoscute.",
   "m154": "Construită pe o lume existentă de cunoștințe offline.",
   "m155": "Proiect independent. Numele identifică ecosistemele surselor, nu parteneriate sau recomandări. Conținutul surselor își păstrează propriile condiții.",
-  "m156": "Cunoștințe utile. Chiar și fără conexiune.",
+  "m156": "Consultă Wikipedia, hărți și ghiduri fără conexiune la internet.",
   "m157": "Previzualizare locală · Publicare pe GitHub în așteptare",
   "m158": "Înapoi sus ↑",
   "m159": "Captură de pe desktop",
@@ -216,5 +216,12 @@
   "m215": "Salvează documentația Python, DevDocs și colecții selectate Stack Exchange pentru programare și rezolvarea problemelor tehnice cotidiene.",
   "m216": "Surse pentru țara ta",
   "m217": "Adaugă ghiduri oficiale pentru situații de urgență, hărți ale Europei și straturi de date disponibile despre ape pentru locurile importante pentru tine.",
-  "m218": "Fiecare descărcare este o ediție salvată, nu un site actualizat în timp real. Limbile conținutului, materialele multimedia și disponibilitatea diferă în funcție de sursă; verifică ediția și dimensiunea descărcării în aplicație."
+  "m218": "Fiecare descărcare este o ediție salvată, nu un site actualizat în timp real. Limbile conținutului, materialele multimedia și disponibilitatea diferă în funcție de sursă; verifică ediția și dimensiunea descărcării în aplicație.",
+  "m219": "De cât spațiu de stocare am nevoie?",
+  "m220": "64-128 GB: o selecție de ghiduri, cărți, o ediție Wikipedia și hărți pentru câteva țări.",
+  "m221": "256 GB: o colecție mai mare, de exemplu Wikipedia în engleză, ghiduri și hărți selectate.",
+  "m222": "500 GB: o colecție amplă. Selecția mea actuală încape în 500 GB, fără arhiva completă Project Gutenberg în engleză.",
+  "m223": "1 TB sau mai mult: mai multe ediții mari Wikipedia în limbi diferite, colecții extinse de cărți, mai multe modele și indexuri.",
+  "m224": "Ca reper: Wikipedia cu imagini ocupă aproximativ 24 GB în neerlandeză și 130 GB în engleză. Project Gutenberg complet în engleză ocupă aproximativ 221 GB. Hărțile țărilor variază de la zeci de MB la câțiva GB, în funcție de țară și de nivelul de detaliu.",
+  "m225": "Acestea sunt exemple, nu dimensiuni fixe ale pachetelor. Alege descărcările în aplicație și lasă spațiu pentru indexuri, actualizări și dezarhivare. Este util să lași aproximativ 15-20% liber pentru început."
 }

@@ -150,11 +150,11 @@
   "m149": "Os modelos locais compatíveis funcionam no seu computador após a transferência. Perguntar sobre o conteúdo da biblioteca requer um índice preparado. A IA é opcional, pode errar e deve ser verificada com as fontes originais. Os formatos dos modelos e o desempenho dependem da plataforma e da memória.",
   "m150": "Posso utilizá-la em vários computadores?",
   "m151": "Mantenha os iniciadores compatíveis junto da mesma pasta CarryOnData e desloque a coleção completa. Continua a ser necessário um computador Mac, Windows ou Linux compatível. Os modelos e o software opcional podem ser específicos de cada plataforma.",
-  "m152": "Está pronta para uma versão pública?",
-  "m153": "A publicação está a ser preparada enquanto prosseguem os testes finais. As notas públicas da versão distinguirão os testes de plataforma verificados das limitações restantes. Esta pré-visualização não publica executáveis nem o repositório de código-fonte.",
+  "m152": "Onde posso encontrar os ficheiros para descarregar e o código-fonte?",
+  "m153": "O CarryOnDrive já está disponível. Descarregue a versão atual e o código-fonte no GitHub. As notas da versão indicam as plataformas suportadas e as limitações conhecidas.",
   "m154": "Construída sobre um mundo já existente de conhecimento sem ligação.",
   "m155": "Projeto independente. Os nomes identificam ecossistemas de fontes, não parcerias nem apoios. O conteúdo das fontes mantém os seus próprios termos.",
-  "m156": "Conhecimento útil. Mesmo sem ligação.",
+  "m156": "Consulte a Wikipédia, mapas e guias sem ligação à internet.",
   "m157": "Pré-visualização local · Publicação no GitHub pendente",
   "m158": "Voltar ao topo ↑",
   "m159": "Captura do computador",
@@ -216,5 +216,12 @@
   "m215": "Guarda a documentação de Python, DevDocs e coleções selecionadas do Stack Exchange para programar e resolver problemas técnicos do dia a dia.",
   "m216": "Fontes para o teu país",
   "m217": "Adiciona guias oficiais de emergência, mapas da Europa e camadas de dados sobre águas disponíveis para os locais que te interessam.",
-  "m218": "Cada transferência é uma edição guardada, não um site atualizado em direto. Os idiomas do conteúdo, os formatos multimédia e a disponibilidade variam conforme a fonte; consulta a edição e o tamanho da transferência na aplicação."
+  "m218": "Cada transferência é uma edição guardada, não um site atualizado em direto. Os idiomas do conteúdo, os formatos multimédia e a disponibilidade variam conforme a fonte; consulta a edição e o tamanho da transferência na aplicação.",
+  "m219": "De quanto espaço de armazenamento preciso?",
+  "m220": "64-128 GB: uma seleção de guias, livros, uma edição da Wikipédia e mapas de alguns países.",
+  "m221": "256 GB: uma coleção maior, por exemplo, a Wikipédia em inglês, guias e mapas selecionados.",
+  "m222": "500 GB: uma coleção abrangente. A minha seleção atual cabe em 500 GB, sem o arquivo completo do Project Gutenberg em inglês.",
+  "m223": "1 TB ou mais: várias edições grandes da Wikipédia em diferentes línguas, coleções extensas de livros, mais modelos e índices.",
+  "m224": "Para ter uma ideia: a Wikipédia com imagens ocupa cerca de 24 GB em neerlandês e 130 GB em inglês. O Project Gutenberg completo em inglês ocupa cerca de 221 GB. Os mapas dos países variam de dezenas de MB a vários GB, consoante o país e o nível de detalhe.",
+  "m225": "Estes são exemplos, não tamanhos fixos de pacotes. Escolha os ficheiros a descarregar na aplicação e deixe espaço para índices, atualizações e extração. Deixar cerca de 15-20% livre é um bom ponto de partida."
 }

@@ -150,11 +150,11 @@
   "m149": "A támogatott helyi modellek letöltés után a számítógépén futnak. A könyvtár tartalmáról való kérdezéshez előkészített index kell. Az MI választható, tévedhet, és ellenőrizni kell az eredeti források alapján. A modellformátumok és a teljesítmény a platformtól és a memóriától függnek.",
   "m150": "Használhatom több számítógépen?",
   "m151": "Tartsa a támogatott indítóprogramokat ugyanazon CarryOnData mappa mellett, és a teljes gyűjteményt helyezze át. Továbbra is kompatibilis Mac-, Windows- vagy Linux-számítógépre van szükség. A modellek és a választható szoftverek platformfüggők lehetnek.",
-  "m152": "Készen áll a nyilvános kiadásra?",
-  "m153": "A közzététel előkészítése a végső tesztekkel párhuzamosan zajlik. A nyilvános kiadási megjegyzések elkülönítik az ellenőrzött platformteszteket a fennmaradó korlátoktól. Ez az előnézet nem tesz közzé futtatható fájlokat vagy forráskód-tárolót.",
+  "m152": "Hol találom a letöltéseket és a forráskódot?",
+  "m153": "A CarryOnDrive már elérhető. Töltsd le az aktuális verziót és a forráskódot a GitHubról. A kiadási megjegyzések felsorolják a támogatott platformokat és az ismert korlátozásokat.",
   "m154": "Az offline tudás meglévő világára építve.",
   "m155": "Független projekt. A nevek a források ökoszisztémáit jelölik, nem partnerséget vagy támogatást. A forrástartalmakra saját feltételeik érvényesek.",
-  "m156": "Hasznos tudás. Akkor is, ha a kapcsolat nem működik.",
+  "m156": "Olvass Wikipédiát, térképeket és útmutatókat internetkapcsolat nélkül.",
   "m157": "Helyi előnézet · GitHub-közzététel előkészítés alatt",
   "m158": "Vissza a tetejére ↑",
   "m159": "Asztali képernyőkép",
@@ -216,5 +216,12 @@
   "m215": "Mentsd el a Python dokumentációját, a DevDocsot és válogatott Stack Exchange-gyűjteményeket programozáshoz és hétköznapi műszaki problémák megoldásához.",
   "m216": "Források az országodhoz",
   "m217": "Adj hozzá hivatalos veszélyhelyzeti útmutatókat, európai térképeket és elérhető vízi rétegeket a számodra fontos helyekhez.",
-  "m218": "Minden letöltés egy mentett kiadás, nem élő weboldal. A tartalom nyelve, a média és az elérhetőség forrásonként eltér; ellenőrizd a kiadást és a letöltési méretet az alkalmazásban."
+  "m218": "Minden letöltés egy mentett kiadás, nem élő weboldal. A tartalom nyelve, a média és az elérhetőség forrásonként eltér; ellenőrizd a kiadást és a letöltési méretet az alkalmazásban.",
+  "m219": "Mennyi tárhelyre van szükségem?",
+  "m220": "64-128 GB: útmutatók és könyvek célzott válogatása, egy Wikipédia-kiadás és néhány országtérkép.",
+  "m221": "256 GB: nagyobb gyűjtemény, például az angol Wikipédia útmutatókkal és kiválasztott térképekkel.",
+  "m222": "500 GB: átfogó gyűjtemény. A saját válogatásom jelenleg elfér 500 GB-on, a teljes angol Project Gutenberg-archívum nélkül.",
+  "m223": "1 TB vagy több: a Wikipédia több nagy nyelvi kiadása, bő könyvgyűjtemények, több modell és index.",
+  "m224": "Viszonyításként: a képeket is tartalmazó Wikipédia hollandul körülbelül 24 GB, angolul 130 GB. A teljes angol Project Gutenberg körülbelül 221 GB. Az országtérképek mérete néhány tíz MB-tól több GB-ig terjed, országtól és részletességtől függően.",
+  "m225": "Ezek példák, nem rögzített csomagméretek. Válaszd ki a letöltéseket az alkalmazásban, és hagyj helyet az indexeknek, frissítéseknek és kicsomagolásnak. Körülbelül 15-20% szabad hely hasznos kiindulópont."
 }

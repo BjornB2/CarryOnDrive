@@ -150,11 +150,11 @@
   "m149": "Studd staðbundin líkön keyra á tölvunni eftir niðurhal. Spurningar um safnefnið krefjast undirbúins leitarvísis. Gervigreind er valfrjáls, getur gert mistök og ætti að sannreyna við frumheimildir. Líkanssnið og afköst ráðast af kerfi og minni.",
   "m150": "Get ég notað þetta á mörgum tölvum?",
   "m151": "Geymdu studd ræsiforrit við hlið sömu CarryOnData-möppu og færðu allt safnið. Enn þarf samhæfa Mac-, Windows- eða Linux-tölvu. Líkön og valfrjáls hugbúnaður geta verið kerfissértæk.",
-  "m152": "Er það tilbúið til opinberrar útgáfu?",
-  "m153": "Útgáfan er í undirbúningi meðan lokaprófanir halda áfram. Opinberar útgáfulýsingar munu greina staðfestar kerfisprófanir frá takmörkunum sem eftir standa. Þessi forskoðun birtir hvorki forritaskrár né frumkóðasafnið.",
+  "m152": "Hvar finn ég niðurhal og frumkóða?",
+  "m153": "CarryOnDrive er nú fáanlegt. Sæktu núverandi útgáfu og frumkóðann á GitHub. Útgáfuupplýsingarnar tilgreina studda verkvanga og þekktar takmarkanir.",
   "m154": "Byggt á fyrirliggjandi heimi þekkingar án nets.",
   "m155": "Sjálfstætt verkefni. Nöfn vísa til vistkerfa heimilda, ekki samstarfs eða meðmæla. Heimildaefni heldur eigin skilmálum.",
-  "m156": "Gagnleg þekking. Líka þegar tengingin bregst.",
+  "m156": "Lestu Wikipediu, kort og leiðbeiningar án nettengingar.",
   "m157": "Staðbundin forskoðun · GitHub-birting bíður",
   "m158": "Efst á síðu ↑",
   "m159": "Skjámynd úr tölvu",
@@ -216,5 +216,12 @@
   "m215": "Vistaðu Python-skjölun, DevDocs og valin Stack Exchange-söfn fyrir forritun og lausnir á daglegum tæknivandamálum.",
   "m216": "Heimildir fyrir landið þitt",
   "m217": "Bættu við opinberum neyðarleiðbeiningum, kortum af Evrópu og tiltækum vatnagagnalögum fyrir staði sem skipta þig máli.",
-  "m218": "Hvert niðurhal er vistuð útgáfa, ekki vefsíða sem uppfærist í rauntíma. Tungumál efnis, miðlar og framboð eru mismunandi eftir heimildum; skoðaðu útgáfuna og stærð niðurhalsins í forritinu."
+  "m218": "Hvert niðurhal er vistuð útgáfa, ekki vefsíða sem uppfærist í rauntíma. Tungumál efnis, miðlar og framboð eru mismunandi eftir heimildum; skoðaðu útgáfuna og stærð niðurhalsins í forritinu.",
+  "m219": "Hversu mikið geymslupláss þarf ég?",
+  "m220": "64-128 GB: afmarkað úrval leiðbeininga, bóka, ein tungumálaútgáfa Wikipediu og kort af nokkrum löndum.",
+  "m221": "256 GB: stærra safn, til dæmis enska Wikipedia ásamt leiðbeiningum og völdum kortum.",
+  "m222": "500 GB: umfangsmikið safn. Mitt eigið úrval rúmast nú innan 500 GB, án alls enska Project Gutenberg-safnsins.",
+  "m223": "1 TB eða meira: nokkrar stórar tungumálaútgáfur Wikipediu, umfangsmikil bókasöfn, fleiri líkön og atriðaskrár.",
+  "m224": "Til samanburðar: Wikipedia með myndum tekur um 24 GB á hollensku og 130 GB á ensku. Allt enska Project Gutenberg-safnið tekur um 221 GB. Landakort eru frá tugum MB upp í nokkur GB, eftir landi og nákvæmni.",
+  "m225": "Þetta eru dæmi, ekki fastar pakkastærðir. Veldu niðurhal í forritinu og skildu eftir pláss fyrir atriðaskrár, uppfærslur og afþjöppun. Gott er að byrja á því að halda um 15-20% lausu."
 }

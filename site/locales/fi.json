@@ -150,11 +150,11 @@
   "m149": "Tuetut paikalliset mallit toimivat tietokoneellasi lataamisen jälkeen. Kirjaston sisältöä koskevat kysymykset vaativat valmiin hakuindeksin. Tekoäly on valinnainen, voi erehtyä ja sen vastaukset kannattaa tarkistaa alkuperäisistä lähteistä. Mallimuodot ja suorituskyky riippuvat alustasta ja muistista.",
   "m150": "Voinko käyttää sitä useilla tietokoneilla?",
   "m151": "Pidä tuetut käynnistysohjelmat saman CarryOnData-kansion vieressä ja siirrä koko kokoelma. Tarvitset yhä yhteensopivan Mac-, Windows- tai Linux-tietokoneen. Mallit ja valinnaiset ohjelmistot voivat olla alustakohtaisia.",
-  "m152": "Onko se valmis julkiseen julkaisuun?",
-  "m153": "Julkaisua valmistellaan lopputestien jatkuessa. Julkiset julkaisutiedot erottelevat varmennetut alustatestit jäljellä olevista rajoituksista. Tämä esikatselu ei julkaise ohjelmatiedostoja eikä lähdekoodivarastoa.",
+  "m152": "Mistä löydän ladattavat tiedostot ja lähdekoodin?",
+  "m153": "CarryOnDrive on nyt saatavilla. Lataa nykyinen versio ja lähdekoodi GitHubista. Julkaisutiedoissa kerrotaan tuetut alustat ja tunnetut rajoitukset.",
   "m154": "Rakennettu olemassa olevan paikallisen tiedon maailman varaan.",
   "m155": "Itsenäinen projekti. Nimet yksilöivät lähde-ekosysteemejä, eivät kumppanuuksia tai suosituksia. Lähdesisällöllä on omat ehtonsa.",
-  "m156": "Hyödyllistä tietoa. Silloinkin, kun yhteys ei toimi.",
+  "m156": "Lue Wikipediaa, karttoja ja oppaita ilman internetyhteyttä.",
   "m157": "Paikallinen esikatselu · GitHub-julkaisu odottaa",
   "m158": "Takaisin ylös ↑",
   "m159": "Työpöydän kuvakaappaus",
@@ -216,5 +216,12 @@
   "m215": "Tallenna Pythonin dokumentaatio, DevDocs ja valittuja Stack Exchange -kokoelmia ohjelmointia ja arjen teknisten ongelmien ratkaisua varten.",
   "m216": "Oman maasi lähteet",
   "m217": "Lisää virallisia varautumisoppaita, Euroopan karttoja ja saatavilla olevia vesikarttatasoja sinulle tärkeistä paikoista.",
-  "m218": "Jokainen lataus on tallennettu julkaisu, ei ajantasainen verkkosivusto. Kielet, media ja saatavuus vaihtelevat lähteittäin; tarkista julkaisu ja latauksen koko sovelluksesta."
+  "m218": "Jokainen lataus on tallennettu julkaisu, ei ajantasainen verkkosivusto. Kielet, media ja saatavuus vaihtelevat lähteittäin; tarkista julkaisu ja latauksen koko sovelluksesta.",
+  "m219": "Kuinka paljon tallennustilaa tarvitsen?",
+  "m220": "64-128 GB: rajattu valikoima oppaita, kirjoja, yksi Wikipedia-versio ja muutama maakartta.",
+  "m221": "256 GB: laajempi kokoelma, esimerkiksi englanninkielinen Wikipedia sekä oppaita ja valittuja karttoja.",
+  "m222": "500 GB: monipuolinen kokoelma. Oma valikoimani mahtuu tällä hetkellä 500 GB:n tilaan ilman koko englanninkielistä Project Gutenberg -arkistoa.",
+  "m223": "1 TB tai enemmän: useita suuria Wikipedian kieliversioita, laajoja kirjakokoelmia sekä enemmän malleja ja indeksejä.",
+  "m224": "Esimerkkejä: kuvallinen Wikipedia vie hollanniksi noin 24 GB ja englanniksi 130 GB. Koko englanninkielinen Project Gutenberg vie noin 221 GB. Maakarttojen koko vaihtelee kymmenistä megatavuista useisiin gigatavuihin maan ja tarkkuustason mukaan.",
+  "m225": "Nämä ovat esimerkkejä, eivät kiinteitä pakettikokoja. Valitse lataukset sovelluksessa ja jätä tilaa indekseille, päivityksille ja tiedostojen purkamiselle. Noin 15-20% vapaata tilaa on hyvä lähtökohta."
 }

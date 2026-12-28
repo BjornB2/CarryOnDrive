@@ -43,13 +43,23 @@ export function finishTime(seconds:number,nl:boolean,now=new Date()){
     ...(same?{}:{day:"numeric",month:"short",...(end.getFullYear()===now.getFullYear()?{}:{year:"numeric"})})});
 }
 
+export function roughIndexTime(seconds:number,nl:boolean) {
+  if(!Number.isFinite(seconds)||seconds<=0)return "0 min";
+  if(seconds<60)return "< 1 min";
+  let value:number,unit:"minute"|"hour"|"day";
+  if(seconds<3600){unit="minute";value=seconds<300?Math.ceil(seconds/60):Math.ceil(seconds/300)*5;}
+  else if(seconds<86400){unit="hour";value=Math.ceil(seconds/3600);}
+  else {unit="day";value=Math.ceil(seconds/86400);}
+  return new Intl.NumberFormat(intlLocales(formatLocale(nl)),{style:"unit",unit,unitDisplay:"long",maximumFractionDigits:0}).format(value);
+}
 export function indexTimeSummary(summary:ReturnType<typeof summarizeIndex>,nl:boolean) {
-  const duration=(summary.seconds>=60?"± ":"")+timeLeft(summary.seconds,nl);
-  const detail:string[]=[];
-  if(summary.missing) {
-    if(summary.seconds>0)detail.push(uiPair(nl,"Bekend deel","Known part")+": "+duration);
-    detail.push(uiPair(nl,"Zonder schatting","Without an estimate")+": "+summary.missing);
-  }
-  if(summary.provisional)detail.push(uiPair(nl,"Grove schatting","Rough estimate")+": "+timeLeft(summary.lowSeconds,nl)+" … "+timeLeft(summary.highSeconds,nl));
-  return {label:summary.missing?uiPair(nl,"Totaal nog onbekend","Total not yet known"):duration,detail};
+  return {label:summary.missing?uiPair(nl,"Snelheid meten…","Measuring speed…"):(summary.seconds>0?"± ":"")+roughIndexTime(summary.seconds,nl)};
+}
+export function indexFinishTime(seconds:number,nl:boolean,now=new Date()) {
+  if(!Number.isFinite(seconds)||seconds<=0)return "";
+  const end=new Date(now.getTime()+seconds*1000);
+  if(seconds>=86400)return end.toLocaleDateString(intlLocales(formatLocale(nl)),{day:"numeric",month:"short",...(end.getFullYear()===now.getFullYear()?{}:{year:"numeric"})});
+  if(seconds>=3600){if(end.getMinutes()||end.getSeconds()||end.getMilliseconds())end.setHours(end.getHours()+1,0,0,0);}
+  else end.setMinutes(Math.ceil((end.getMinutes()+end.getSeconds()/60+end.getMilliseconds()/60000)/5)*5,0,0);
+  return finishTime((end.getTime()-now.getTime())/1000,nl,now);
 }

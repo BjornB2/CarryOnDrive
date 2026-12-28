@@ -1,19 +1,21 @@
 # Platform test record
 
-Application release candidate `v1.0.0-rc.3` is built from clean canonical source snapshot `5cd0e625d64184ab780cee77ee6fe7d7abe97528`. Runtime component assets and pinned model/index identities remain unchanged at `v1.0.0-rc.1`.
+Application release `v1.0.0` is prepared from canonical source snapshot `286d23bdd9e329075cbd8182ed5b87ae4c8fe524`. Runtime component assets and pinned model/index identities remain unchanged at `v1.0.0-rc.1`.
 
-## Candidate application artifacts
+## Application build status
 
-| Target | Launcher SHA-256 | Current evidence |
-|---|---|---|
-| macos-universal | `e9fe94b68067f75da9a1ca8350f167bd5666c12a59939c7e5c32ac664381971c` | Universal2 strict ad-hoc signature; actual empty full-process startup on Apple Silicon and through Rosetta; actual same-profile browser reopening on Apple Silicon. |
-| windows-x64 | `57532177bee335cc84e2b619529d453ee908dd908b7b6f0f5a918bec62069c84` | Cross-build and architecture/hash checks. No new physical execution round for this candidate. |
-| linux-x64 | `033cd2d1f0fb203860d4eef72a050fed7e01610d75960de8ee0b44200c32b9b6` | Cross-build and architecture/hash checks. No new physical execution round for this candidate. |
-| linux-arm64 | `f3f2b07f3ffa0eb5b8e9bfad0bbecbd743ff242c65bd1da04b8ad23f636b3f63` | Cross-build and architecture/hash checks. No new physical execution round for this candidate. |
+| Target | SHA-256 |
+|---|---|
+| macos-universal | `820e5482c6a087e388f503225dba74fc045332f16bd008bd903e2d13a4fefeda` |
+| windows-x64 | `43bbc764cdb530091887881f57a53ac23e7c9c7cc99b6e7152d81df91117643a` |
+| linux-x64 | `0acc32b04a360a0339cca084c20ceba8f844d662e86a5be2aee2340f9813aa43` |
+| linux-arm64 | `cebfa8f3dd32ff28095355468c57d12443715154baf12b5203b6dce81e0d4d52` |
 
-The Mac reopening smoke used the actual Universal2 launcher, a temporary empty installation and the same browser profile. Native ARM and Rosetta-backed empty startup passed. The opt-in smoke-test source was then corrected without changing production inputs; rebuilding all four launchers from the final source commit produced byte-identical files. Rosetta is not physical Intel-Mac acceptance.
+All four files passed architecture/hash checks. The exact final Mac Universal2 passed strict ad-hoc signing, empty startup/setup/shutdown on Apple Silicon and through Rosetta, and authenticated browser reopening on Apple Silicon. See [APP-BUILD.json](APP-BUILD.json).
 
-The ETA changes passed targeted source/calibration/cache tests, the full Go suite and vet, frontend type/build checks and browser/i18n fixtures. These are software checks, not a performance benchmark or a claim that every source's forecast is accurate. The terminal prints a plain local origin; reopening is bounded to the running instance, its authorized browser profile and the existing idle timeout.
+Earlier Mac Universal2 checks passed strict ad-hoc signature validation, actual empty full-process startup on Apple Silicon and through Rosetta, and same-profile browser reopening on Apple Silicon. Rosetta is not physical Intel-Mac acceptance.
+
+The simplified ETA change passed targeted source/calibration/cache tests, frontend type/build checks and applicable AI setup/i18n fixtures. These software checks are not a performance benchmark or a promise that every forecast is accurate. The terminal prints a plain local origin; reopening is bounded to the running instance, its authorized browser profile and the existing idle timeout.
 
 ## Earlier actual empty-install rounds
 
@@ -29,7 +31,7 @@ See [detailed acceptance](RUNTIME-INSTALLATION-ACCEPTANCE.md), its bounded JSON 
 
 ## Previous physical baseline and limits
 
-Physical Windows x64 and Linux x64 functional acceptance previously passed for the existing runtime bytes, including models, Nomic, offline reading/search/maps and restart. The rc3 changes are covered by software fixtures and the Mac-hosted rounds above, not a repeated physical round on those computers.
+Physical Windows x64 and Linux x64 functional acceptance previously passed for the existing runtime bytes, including models, Nomic, offline reading/search/maps and restart. The new application changes have software-fixture coverage; they have not received a repeated physical round on those computers.
 
 Physical Intel Mac and Linux ARM64, Windows GPU/Vulkan, abrupt USB/power loss, thermal endurance and exhaustive private collections remain unperformed. The low-power Linux laptop is substantially slower for AI; no Mac-like speed is promised. One isolated synthetic Linux null-byte observation remains in historical evidence; later save/open/restart checks passed without modifying user data.
 

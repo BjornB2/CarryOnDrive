@@ -150,11 +150,11 @@
   "m149": "Understøttede lokale modeller kører på din computer efter download. Spørgsmål om bibliotekets indhold kræver et forberedt indeks. AI er valgfri, kan begå fejl og bør kontrolleres mod originalkilderne. Modelformater og ydeevne afhænger af din platform og hukommelse.",
   "m150": "Kan jeg bruge det på flere computere?",
   "m151": "Gem de understøttede startprogrammer ved siden af den samme CarryOnData-mappe, og flyt hele samlingen. Der kræves stadig en kompatibel Mac-, Windows- eller Linux-computer. Modeller og valgfri software kan være platformspecifikke.",
-  "m152": "Er det klar til offentlig udgivelse?",
-  "m153": "Udgivelsen forberedes, mens de sidste tests fortsætter. De offentlige udgivelsesnoter vil skelne verificerede platformstests fra resterende begrænsninger. Denne forhåndsvisning offentliggør hverken programfiler eller kildekodelageret.",
+  "m152": "Hvor finder jeg downloads og kildekode?",
+  "m153": "CarryOnDrive er nu tilgængelig. Download den aktuelle version og kildekoden fra GitHub. Udgivelsesnoterne viser understøttede platforme og kendte begrænsninger.",
   "m154": "Bygget på en eksisterende verden af offlineviden.",
   "m155": "Uafhængigt projekt. Navne identificerer kildeøkosystemer, ikke partnerskaber eller anbefalinger. Kildeindhold beholder sine egne vilkår.",
-  "m156": "Nyttig viden. Også når forbindelsen svigter.",
+  "m156": "Læs Wikipedia, kort og vejledninger uden internetforbindelse.",
   "m157": "Lokal forhåndsvisning · GitHub-udgivelse afventes",
   "m158": "Til toppen ↑",
   "m159": "Skærmbillede fra computeren",
@@ -216,5 +216,12 @@
   "m215": "Gem Python-dokumentation, DevDocs og udvalgte Stack Exchange-samlinger til programmering og løsning af hverdagens tekniske problemer.",
   "m216": "Kilder til dit land",
   "m217": "Tilføj officielle beredskabsvejledninger, europæiske kort og tilgængelige vandlag for de steder, der betyder noget for dig.",
-  "m218": "Hver download er en gemt udgave, ikke et livewebsted. Sprog, medier og tilgængelighed varierer efter kilde; se udgaven og downloadstørrelsen i appen."
+  "m218": "Hver download er en gemt udgave, ikke et livewebsted. Sprog, medier og tilgængelighed varierer efter kilde; se udgaven og downloadstørrelsen i appen.",
+  "m219": "Hvor meget lagerplads har jeg brug for?",
+  "m220": "64-128 GB: et målrettet udvalg af vejledninger, bøger, en Wikipedia-udgave og nogle få landekort.",
+  "m221": "256 GB: en større samling, for eksempel engelsk Wikipedia samt vejledninger og udvalgte kort.",
+  "m222": "500 GB: en bred samling. Mit eget udvalg kan i øjeblikket være på 500 GB, uden det komplette engelske Project Gutenberg-arkiv.",
+  "m223": "1 TB eller mere: flere store sprogudgaver af Wikipedia, omfattende bogsamlinger, flere modeller og indekser.",
+  "m224": "Til sammenligning: Wikipedia med billeder fylder cirka 24 GB på nederlandsk og 130 GB på engelsk. Det komplette engelske Project Gutenberg fylder cirka 221 GB. Landekort spænder fra nogle få dusin MB til flere GB afhængigt af land og detaljeniveau.",
+  "m225": "Dette er eksempler, ikke faste pakkestørrelser. Vælg dine downloads i appen, og hold plads fri til indekser, opdateringer og udpakning. Omkring 15-20% ledig plads er et nyttigt udgangspunkt."
 }

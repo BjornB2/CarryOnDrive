@@ -150,11 +150,11 @@
   "m149": "Toetatud kohalikud mudelid töötavad pärast allalaadimist sinu arvutis. Raamatukogu sisu kohta küsimine nõuab ettevalmistatud indeksit. Tehisaru on valikuline, võib eksida ning seda tuleb kontrollida algallikate põhjal. Mudelivormingud ja jõudlus sõltuvad platvormist ja mälust.",
   "m150": "Kas saan seda kasutada mitmes arvutis?",
   "m151": "Hoia toetatud käivitusprogrammid sama CarryOnData kausta kõrval ja teisalda terve kollektsioon. Vaja on endiselt ühilduvat Maci, Windowsi või Linuxi arvutit. Mudelid ja valikuline tarkvara võivad olla platvormipõhised.",
-  "m152": "Kas see on avalikuks väljalaskeks valmis?",
-  "m153": "Avaldamist valmistatakse ette, samal ajal kui lõppkatsed jätkuvad. Avalikes väljalaskemärkmetes eristatakse kontrollitud platvormiteste allesjäänud piirangutest. See eelvaade ei avalda programmifaile ega lähtekoodihoidlat.",
+  "m152": "Kust leian allalaaditavad failid ja lähtekoodi?",
+  "m153": "CarryOnDrive on nüüd saadaval. Laadi praegune versioon ja lähtekood alla GitHubist. Väljalaskemärkmetes on kirjas toetatud platvormid ja teadaolevad piirangud.",
   "m154": "Rajatud olemasolevale võrguühenduseta teadmiste maailmale.",
   "m155": "Sõltumatu projekt. Nimed tähistavad allikate ökosüsteeme, mitte partnerlust ega heakskiitu. Allikate sisu säilitab oma tingimused.",
-  "m156": "Kasulikud teadmised. Ka siis, kui ühendus ei toimi.",
+  "m156": "Loe Vikipeediat, kaarte ja juhendeid ilma internetiühenduseta.",
   "m157": "Kohalik eelvaade · GitHubis avaldamine ootel",
   "m158": "Tagasi üles ↑",
   "m159": "Töölaua kuvatõmmis",
@@ -216,5 +216,12 @@
   "m215": "Salvesta Pythoni dokumentatsioon, DevDocs ja valitud Stack Exchange’i kogud programmeerimiseks ning igapäevaste tehniliste probleemide lahendamiseks.",
   "m216": "Allikad sinu riigi jaoks",
   "m217": "Lisa ametlikke hädaolukorra juhendeid, Euroopa kaarte ja saadaolevaid veekaardikihte sinu jaoks oluliste paikade kohta.",
-  "m218": "Iga allalaadimine on salvestatud väljaanne, mitte reaalajas veebisait. Sisu keeled, meedia ja saadavus sõltuvad allikast; vaata väljaannet ja allalaadimise mahtu rakenduses."
+  "m218": "Iga allalaadimine on salvestatud väljaanne, mitte reaalajas veebisait. Sisu keeled, meedia ja saadavus sõltuvad allikast; vaata väljaannet ja allalaadimise mahtu rakenduses.",
+  "m219": "Kui palju salvestusruumi vajan?",
+  "m220": "64-128 GB: kindla otstarbega valik juhendeid ja raamatuid, üks Vikipeedia väljaanne ning mõned riigikaardid.",
+  "m221": "256 GB: suurem kogu, näiteks ingliskeelne Vikipeedia koos juhendite ja valitud kaartidega.",
+  "m222": "500 GB: mitmekülgne kogu. Minu enda valik mahub praegu 500 GB sisse, ilma täieliku ingliskeelse Project Gutenbergi arhiivita.",
+  "m223": "1 TB või rohkem: mitu suurt Vikipeedia keeleversiooni, ulatuslikud raamatukogud, rohkem mudeleid ja indekseid.",
+  "m224": "Võrdluseks: piltidega Vikipeedia võtab hollandi keeles umbes 24 GB ja inglise keeles 130 GB. Täielik ingliskeelne Project Gutenberg võtab umbes 221 GB. Riigikaardid ulatuvad kümnetest MB-dest mitme GB-ni, olenevalt riigist ja detailsusest.",
+  "m225": "Need on näited, mitte pakettide kindlad suurused. Vali allalaadimised rakenduses ning jäta ruumi indeksitele, uuendustele ja failide lahtipakkimisele. Umbes 15-20% vaba ruumi on kasulik lähtekoht."
 }

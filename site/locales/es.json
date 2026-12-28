@@ -150,11 +150,11 @@
   "m149": "Los modelos locales compatibles funcionan en tu ordenador después de descargarlos. Para preguntar sobre el contenido de la biblioteca hace falta un índice preparado. La IA es opcional, puede equivocarse y debe contrastarse con las fuentes originales. Los formatos de modelos y el rendimiento dependen de tu plataforma y memoria.",
   "m150": "¿Puedo usarla en varios ordenadores?",
   "m151": "Guarda los lanzadores compatibles junto a la misma carpeta CarryOnData y traslada toda la colección. Sigue haciendo falta un ordenador Mac, Windows o Linux compatible. Los modelos y el software opcional pueden ser específicos de cada plataforma.",
-  "m152": "¿Está lista para una versión pública?",
-  "m153": "Se prepara la publicación mientras continúan las pruebas finales. Las notas públicas de la versión distinguirán las pruebas verificadas de cada plataforma de las limitaciones pendientes. Esta vista previa no publica binarios ni el repositorio de código fuente.",
+  "m152": "¿Dónde puedo encontrar las descargas y el código fuente?",
+  "m153": "CarryOnDrive ya está disponible. Descarga la versión actual y el código fuente desde GitHub. Las notas de la versión indican las plataformas compatibles y las limitaciones conocidas.",
   "m154": "Basada en todo un mundo de conocimiento sin conexión ya existente.",
   "m155": "Proyecto independiente. Los nombres identifican ecosistemas de fuentes, no asociaciones ni respaldos. El contenido original conserva sus propias condiciones.",
-  "m156": "Conocimiento útil. Incluso sin conexión.",
+  "m156": "Consulta Wikipedia, mapas y guías sin conexión a internet.",
   "m157": "Vista previa local · Publicación en GitHub pendiente",
   "m158": "Volver arriba ↑",
   "m159": "Captura del escritorio",
@@ -216,5 +216,12 @@
   "m215": "Guarda la documentación de Python, DevDocs y colecciones seleccionadas de Stack Exchange para programar y resolver problemas técnicos cotidianos.",
   "m216": "Fuentes para tu país",
   "m217": "Añade guías oficiales para emergencias, mapas de Europa y las capas de datos acuáticos disponibles para los lugares que te importan.",
-  "m218": "Cada descarga es una edición guardada, no una web actualizada en directo. Los idiomas del contenido, los medios y la disponibilidad varían según la fuente; consulta la edición y el tamaño de descarga en la aplicación."
+  "m218": "Cada descarga es una edición guardada, no una web actualizada en directo. Los idiomas del contenido, los medios y la disponibilidad varían según la fuente; consulta la edición y el tamaño de descarga en la aplicación.",
+  "m219": "¿Cuánto espacio de almacenamiento necesito?",
+  "m220": "64-128 GB: una selección de guías, libros, una edición de Wikipedia y mapas de algunos países.",
+  "m221": "256 GB: una colección mayor, por ejemplo, Wikipedia en inglés, guías y mapas seleccionados.",
+  "m222": "500 GB: una colección amplia. Mi selección actual cabe en 500 GB, sin el archivo completo de Project Gutenberg en inglés.",
+  "m223": "1 TB o más: varias ediciones grandes de Wikipedia en distintos idiomas, colecciones extensas de libros, más modelos e índices.",
+  "m224": "Como referencia: Wikipedia con imágenes ocupa unos 24 GB en neerlandés y 130 GB en inglés. Project Gutenberg completo en inglés ocupa unos 221 GB. Los mapas de países van desde decenas de MB hasta varios GB, según el país y el nivel de detalle.",
+  "m225": "Son ejemplos, no tamaños fijos de paquetes. Elige las descargas en la aplicación y deja espacio para índices, actualizaciones y descompresión. Dejar alrededor de un 15-20% libre es un buen punto de partida."
 }

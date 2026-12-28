@@ -34,8 +34,9 @@ func (f *indexForecast) tick(now time.Time, running bool) {
 func (c *aiIndexControl) displayEstimate(row *AIIndexSourceStatus, s aiIndexSource, r aiIndexRecord, e aiIndexEstimate, now time.Time, running bool) {
 	f := &c.forecast
 	cached, ok := f.rows[s.ID]
-	_, reliable, measured := c.learnedIndexRate(s.Format).forecastBasis(s.ID)
-	profile := c.calibrationHost + "\x00" + c.indexCalibrationFormat(s.Format)
+	rates := c.forecastIndexRates(s.Format, s.ID)
+	reliable, measured := rates.Calibrated, rates.Basis != ""
+	profile := c.calibrationHost + "\x00" + c.indexCalibrationFormat(s.Format) + "\x00" + rates.Basis
 	if !running || row.State == "complete" || !ok || cached.fingerprint != s.Fingerprint || cached.profile != profile || !measured || cached.remaining <= 0 || cached.calibrated != reliable {
 		c.applyIndexEstimate(row, s, r, e, now)
 		if running && row.State != "complete" {

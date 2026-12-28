@@ -150,11 +150,11 @@
   "m149": "Ondersteunde lokale modellen draaien na het downloaden op je computer. Vragen over bibliotheekinhoud vereisen een voorbereide index. AI is optioneel, kan fouten maken en moet aan de oorspronkelijke bronnen worden getoetst. Modelformaten en snelheid hangen af van je platform en werkgeheugen.",
   "m150": "Kan ik de schijf op meerdere computers gebruiken?",
   "m151": "Bewaar de ondersteunde launchers naast dezelfde CarryOnData-map en verplaats de hele verzameling. Een geschikte Mac-, Windows- of Linux-computer blijft nodig. Modellen en optionele software kunnen platformgebonden zijn.",
-  "m152": "Is de app klaar voor een publieke uitgave?",
-  "m153": "De publicatie wordt voorbereid terwijl de laatste tests doorgaan. De openbare uitgavenotities maken onderscheid tussen geverifieerde platformtests en resterende beperkingen. Dit voorbeeld publiceert geen programmabestanden of broncoderepository.",
+  "m152": "Waar vind ik de downloads en broncode?",
+  "m153": "CarryOnDrive is nu beschikbaar. Download de huidige versie en broncode via GitHub. In de uitgavenotities staan de ondersteunde platforms en bekende beperkingen.",
   "m154": "Gebouwd op een bestaande wereld van offline kennis.",
   "m155": "Onafhankelijk project. Namen duiden bronprojecten aan, geen samenwerkingen of aanbevelingen. Voor broninhoud blijven de eigen voorwaarden gelden.",
-  "m156": "Praktische kennis. Ook als de verbinding ontbreekt.",
+  "m156": "Lees Wikipedia, kaarten en handleidingen zonder internetverbinding.",
   "m157": "Lokaal voorbeeld · GitHub-publicatie volgt",
   "m158": "Terug naar boven ↑",
   "m159": "Desktopscreenshot",
@@ -216,5 +216,12 @@
   "m215": "Bewaar Python-documentatie, DevDocs en geselecteerde Stack Exchange-collecties om te programmeren en alledaagse technische problemen op te lossen.",
   "m216": "Bronnen voor jouw land",
   "m217": "Voeg officiële noodgidsen, Europese kaarten en beschikbare waterlagen toe voor de plaatsen die voor jou belangrijk zijn.",
-  "m218": "Elke download is een opgeslagen editie, geen live website. Talen, media en beschikbaarheid verschillen per bron; bekijk de editie en downloadgrootte in de app."
+  "m218": "Elke download is een opgeslagen editie, geen live website. Talen, media en beschikbaarheid verschillen per bron; bekijk de editie en downloadgrootte in de app.",
+  "m219": "Hoeveel opslagruimte heb ik nodig?",
+  "m220": "64-128 GB: een gerichte selectie handleidingen, boeken, een Wikipedia-editie en enkele landkaarten.",
+  "m221": "256 GB: een grotere verzameling, bijvoorbeeld de Engelse Wikipedia met handleidingen en geselecteerde kaarten.",
+  "m222": "500 GB: een brede verzameling. Mijn eigen selectie past momenteel binnen 500 GB, zonder het volledige Engelse Project Gutenberg-archief.",
+  "m223": "1 TB of meer: meerdere grote taalversies van Wikipedia, uitgebreide boekencollecties, meer modellen en indexen.",
+  "m224": "Ter indicatie: Wikipedia met afbeeldingen is ongeveer 24 GB in het Nederlands en 130 GB in het Engels. Het volledige Engelse Project Gutenberg is ongeveer 221 GB. Landkaarten variëren van tientallen MB tot meerdere GB, afhankelijk van het land en detailniveau.",
+  "m225": "Dit zijn voorbeelden, geen vaste pakketgroottes. Kies je downloads in de app en houd ruimte over voor indexen, updates en het uitpakken van bestanden. Ongeveer 15-20% vrijhouden is een bruikbaar uitgangspunt."
 }
