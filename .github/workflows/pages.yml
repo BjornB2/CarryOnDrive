@@ -1,0 +1,75 @@
+name: Publish project website
+
+# Deliberately manual until the publication gates have been reviewed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  website:
+    if: github.repository == 'BjornB2/CarryOnDrive' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify static website input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s site/index.html
+          if find site -type l -print -quit | grep -q .; then
+            echo 'The website must not contain symbolic links.' >&2
+            exit 1
+          fi
+          if find site -type f -links +1 -print -quit | grep -q .; then
+            echo 'The website must not contain hard links.' >&2
+            exit 1
+          fi
+      - name: Set up Node for local website checks
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.7.0'
+          package-manager-cache: false
+      - name: Check languages, desktop captures and project-relative assets
+        run: node tools/check-site.mjs
+      - name: Prepare deployment-only website configuration
+        env:
+          PAGES_ANALYTICS_SCRIPT_SRC: ${{ secrets.PAGES_ANALYTICS_SCRIPT_SRC }}
+          PAGES_ANALYTICS_WEBSITE_ID: ${{ secrets.PAGES_ANALYTICS_WEBSITE_ID }}
+        run: python3 tools/prepare-pages.py --source site --out _pages_site --require-analytics
+      - name: Read existing Pages configuration
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: false
+      - name: Upload only the static website
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _pages_site/
+          retention-days: 1
+
+  deploy:
+    needs: website
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed website
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

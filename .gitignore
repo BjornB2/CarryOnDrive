@@ -1,0 +1,40 @@
+.tools/
+out/
+node_modules/
+dist/
+.DS_Store
+/Config/
+/Personal/
+/Updates/
+/Library/
+/Maps/
+/Launchers/
+START-HERE.html
+*.zim
+*.log
+.env*
+
+# Runtime library and local portable copies
+/CarryOnData/
+/Portable/
+# Private keys and large downloaded material; retain public .pub verification keys.
+*.pem
+*.key
+*.p12
+*.pfx
+*.gguf
+*.safetensors
+*.pmtiles
+*.osm.pbf
+# Do not exclude required *.json.gz map plans, .head inputs or pack-index.zip.
+
+# Generated Python workbench caches
+__pycache__/
+*.pyc
+
+# Preserve upstream legal texts even when their original directory is named dist.
+!third-party/**/dist/
+!third-party/**/dist/**
+
+# Pages-only artifact includes deployment configuration, never commit it.
+/_pages_site/

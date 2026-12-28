@@ -1,0 +1,133 @@
+.wiki .edition-updates {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+}
+.edition-updates h2 {
+  margin-bottom: 4px;
+}
+.edition-updates p {
+  max-width: 70ch;
+}
+.edition-row,
+.edition-updates details {
+  border-top: 1px solid #d8dbda;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.edition-row {
+  display: grid;
+  gap: 14px;
+}
+.edition-versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+}
+.edition-updates summary {
+  cursor: pointer;
+  color: #274d63;
+  font-weight: 550;
+  padding: 4px 0;
+}
+.edition-updates form {
+  display: grid;
+  gap: 14px;
+  max-width: 65ch;
+  margin-top: 16px;
+  justify-items: start;
+}
+.edition-updates select {
+  display: block;
+  margin-top: 6px;
+}
+.edition-updates input {
+  width: 18px;
+  height: 18px;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+  accent-color: #355a70;
+}
+.edition-updates :is(summary, input, select):focus-visible {
+  outline: 3px solid #355a70;
+  outline-offset: 3px;
+}
+.edition-updates .space-options details {
+  margin-top: 10px;
+  padding: 8px 0;
+}
+.space-options label,
+.space-options input[type="text"] {
+  width: 100%;
+  min-width: 0;
+}
+.space-options input[type="text"] {
+  display: block;
+  height: auto;
+  margin: 6px 0 0;
+  padding: 10px;
+  border: 1px solid #abb5b9;
+  border-radius: 7px;
+  font: inherit;
+  color: inherit;
+}
+.space-options form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.edition-updates .stage-status {
+  padding: 20px;
+  background: #edf1f3;
+  border: 0;
+  border-radius: 8px;
+}
+.stage-status h3,
+.stage-status p {
+  margin: 0;
+}
+.edition-updates button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.update-settings {
+  max-width: 62rem;
+  margin: 2rem auto;
+}
+.update-settings fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 2rem;
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+  min-width: 0;
+}
+.update-settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-top: 1px solid #ccd7db;
+  padding: 0.8rem 0;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.update-settings p {
+  font-size: 0.92rem;
+  color: #51636b;
+}
+.update-settings input[type="number"] {
+  width: 7rem;
+}
+.update-settings select {
+  width: auto;
+  max-width: 100%;
+}
+.edition-updates .wk-tabs {
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.update-settings select.keep-versions {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.9375rem;
+}

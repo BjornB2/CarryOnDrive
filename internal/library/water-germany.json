@@ -1,0 +1,38 @@
+[
+  {
+    "ID": "water-de-bkg-locks",
+    "Kind": "water",
+    "Country": "DEU",
+    "Category": "maps",
+    "Purpose": "de-locks",
+    "NL": "Duitsland · Sluisobjecten · BKG-overzicht 1:250.000",
+    "EN": "Germany · Lock objects · BKG overview 1:250,000",
+    "Publisher": "Bundesamt für Kartographie und Geodäsie · DLM250 INSPIRE",
+    "License": "GeoNutzV",
+    "Language": "mul",
+    "Version": "2026-12-27",
+    "Size": 49898,
+    "Digest": "380250c7d91862f8580fa7cdc0aec7423a9032b9b0910ab8eb1b348458b03316",
+    "URL": "https://sgx.geodatenzentrum.de/wfs_dlm250_inspire?count=1000&outputFormat=application%2Fgeo%2Bjson&request=GetFeature&service=WFS&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&typeNames=hy-p%3ALock&version=2.0.0",
+    "DescriptionNL": "Gegeneraliseerde hydrographie 1:250.000; productpeildatum juni 2023. Alleen oriëntatie, geen actuele of volledige vaarinformatie. Duikers zijn geen bruggen en ontbreken in de brugkeuze.",
+    "DescriptionEN": "Generalised hydrography at 1:250,000; product reference date June 2023. Orientation only, not current or complete navigational information. Culverts are not bridges and are excluded from the bridge choice."
+  },
+  {
+    "ID": "water-de-bkg-bridges",
+    "Kind": "water",
+    "Country": "DEU",
+    "Category": "maps",
+    "Purpose": "de-bridges",
+    "NL": "Duitsland · Brugobjecten · BKG-overzicht 1:250.000",
+    "EN": "Germany · Bridge objects · BKG overview 1:250,000",
+    "Publisher": "Bundesamt für Kartographie und Geodäsie · DLM250 INSPIRE",
+    "License": "GeoNutzV",
+    "Language": "mul",
+    "Version": "2026-12-27",
+    "Size": 1544,
+    "Digest": "4e7e8dc12532288df83d5c9d709df551659e540c76dc68dab2ddbfe22445fc4a",
+    "URL": "https://sgx.geodatenzentrum.de/wfs_dlm250_inspire?count=1000&outputFormat=application%2Fgeo%2Bjson&request=GetFeature&service=WFS&srsName=urn%3Aogc%3Adef%3Acrs%3AOGC%3A1.3%3ACRS84&typeNames=hy-p%3ACrossing&version=2.0.0",
+    "DescriptionNL": "Gegeneraliseerde hydrographie 1:250.000; productpeildatum juni 2023. Alleen oriëntatie, geen actuele of volledige vaarinformatie. Duikers zijn geen bruggen en ontbreken in de brugkeuze.",
+    "DescriptionEN": "Generalised hydrography at 1:250,000; product reference date June 2023. Orientation only, not current or complete navigational information. Culverts are not bridges and are excluded from the bridge choice."
+  }
+]

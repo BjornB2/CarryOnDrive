@@ -1,0 +1,111 @@
+{
+  "Version": 1,
+  "ReleaseTag": "v1.0.0-rc.1",
+  "Published": true,
+  "Packages": [
+    {
+      "ID": "ai-indexer-darwin-arm64",
+      "Target": "darwin-arm64",
+      "Platform": "darwin-arm64",
+      "Filename": "CarryOnDrive-ai-indexer-darwin-arm64.zip",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-indexer-darwin-arm64.zip",
+      "Size": 249708506,
+      "SHA256": "c8d8cffc880b7a8c11784030db5f1e7dd4eefd41b15886cb0e185058d9ab11c8",
+      "UnpackedSize": 791694788,
+      "ManifestSHA256": "808a5c6f60c926418d0dc70720bd771aecabf5250edb3607474e590ca397c398",
+      "FileCount": 123,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82",
+      "NoticeSize": 1328866,
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    },
+    {
+      "ID": "ai-indexer-darwin-amd64",
+      "Target": "darwin-amd64",
+      "Platform": "darwin-amd64",
+      "Filename": "CarryOnDrive-ai-indexer-darwin-amd64.zip",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-indexer-darwin-amd64.zip",
+      "Size": 125815719,
+      "SHA256": "0119724c1c40fc1faed9922d3bfb85d03dcf7c2cbd348b70eb1bd5f997735fe1",
+      "UnpackedSize": 356467531,
+      "ManifestSHA256": "ea73a0188501e4c9399eadfddc8244a2e4b8250f9b7ad79a776abde07c306001",
+      "FileCount": 131,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82",
+      "NoticeSize": 1328866,
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    },
+    {
+      "ID": "ai-indexer-linux-amd64",
+      "Target": "linux-amd64",
+      "Platform": "linux-amd64",
+      "Filename": "CarryOnDrive-ai-indexer-linux-amd64.zip",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-indexer-linux-amd64.zip",
+      "Size": 109674863,
+      "SHA256": "f764a635ae77d492b50d6df4a67982504e56d677ac296b7101569268976575bb",
+      "UnpackedSize": 298376806,
+      "ManifestSHA256": "a4729b867e01054dff4de52c2809b7974cabb0bd39f8ef33a34661f1074b1609",
+      "FileCount": 122,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82",
+      "NoticeSize": 1328866,
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    },
+    {
+      "ID": "ai-indexer-linux-arm64",
+      "Target": "linux-arm64",
+      "Platform": "linux-arm64",
+      "Filename": "CarryOnDrive-ai-indexer-linux-arm64.zip",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-indexer-linux-arm64.zip",
+      "Size": 101840919,
+      "SHA256": "9da5bbfe47d0a165e005db0d73268c2b6212d10cb143fdbb8817701286e8ecf0",
+      "UnpackedSize": 279239926,
+      "ManifestSHA256": "13165ca71613116c83d7221cf389514151e573b9abbe5b070e49c1d434f9c9a6",
+      "FileCount": 110,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82",
+      "NoticeSize": 1328866,
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    },
+    {
+      "ID": "ai-indexer-windows-amd64",
+      "Target": "windows-amd64",
+      "Platform": "windows-amd64",
+      "Filename": "CarryOnDrive-ai-indexer-windows-amd64.zip",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-indexer-windows-amd64.zip",
+      "Size": 86130815,
+      "SHA256": "53123f275cd74aa1ec772b7c81ab02a2f4a84fd660676eca31cdcaefacca3ab5",
+      "UnpackedSize": 228162532,
+      "ManifestSHA256": "35bbfbb80783e40c0e0bc171f9fe753c0ab7cfc97b5facffa5bdf23f394ac2a5",
+      "FileCount": 104,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82",
+      "NoticeSize": 1328866,
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    }
+  ],
+  "AdditionalAssets": [
+    {
+      "ID": "ai-llama-mac-x64",
+      "Filename": "llama-b13646-bin-macos-x64-local.tar.gz",
+      "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/llama-b13646-bin-macos-x64-local.tar.gz",
+      "Size": 16916559,
+      "SHA256": "8a1abb37cd0a3c53cdd54c96b803f3830b77d977b4779b7202c81489c6474edd",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "SourceSHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+      "SourceSize": 526199190
+    }
+  ],
+  "SourceBundle": {
+    "Filename": "CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+    "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+    "Size": 526199190,
+    "SHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+    "Files": 344
+  }
+}

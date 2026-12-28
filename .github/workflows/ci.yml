@@ -1,0 +1,129 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Static publication site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.7.0'
+          package-manager-cache: false
+      - name: Check languages, desktop captures and local assets
+        run: node tools/check-site.mjs
+      - name: Check source packaging and publication activation without downloads
+        run: |
+          python3 -m unittest discover -s tools/ai-index -p test_activate_downloads.py
+          python3 -m unittest discover -s tools/ai-index -p test_package_sources.py
+          python3 -m unittest discover -s tools -p test_prepare_pages.py
+
+  checks:
+    name: Go and TypeScript (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      CGO_ENABLED: '0'
+      GOTOOLCHAIN: local
+      GOTELEMETRY: 'off'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.7.0'
+          cache: npm
+          cache-dependency-path: package-lock.json
+          package-manager-cache: false
+      - name: Set up Go from the source module
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install locked frontend dependencies
+        run: npm ci
+      # web/assets.go embeds web/dist, so this must precede every Go command.
+      - name: Type-check and build frontend assets
+        run: npm run build
+      - name: Run local TypeScript helper tests
+        run: |
+          set -euo pipefail
+          for test in calculator hardware-advice map-intent package-intent supply-intent system-intent ai-evidence index-time index-retrieval retrieval-plan; do
+            node "tests/$test.mjs"
+          done
+      - name: Check embedding diagnostics and performance protocol
+        run: |
+          node --test tools/ai-index/embedding-diagnostics.test.mjs
+          node --test tools/ai-index/embedding-performance.test.mjs
+      - name: Test Go packages
+        run: go test -count=1 -timeout 10m ./...
+      - name: Vet Go packages
+        run: go vet ./...
+      - name: Compile the native launcher
+        run: go build -trimpath -buildvcs=false ./cmd/launcher
+
+  browser:
+    name: Local browser fixtures (macOS)
+    needs: checks
+    # Existing screenshot fixtures use /private/tmp; keep them on macOS.
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.7.0'
+          cache: npm
+          cache-dependency-path: package-lock.json
+          package-manager-cache: false
+      - name: Install locked frontend dependencies
+        run: npm ci
+      - name: Install the Chrome channel used by the existing tests
+        run: npx --no-install playwright-core install --with-deps chrome
+      - name: Run isolated browser fixtures sequentially
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in i18n-offline europe-locales europe-catalog map-installed water-catalog water-source ai-setup portable-model hardware-warning ai-empty-answer ai-question-route ai-source-budget ai-cancel wizard-m10; do
+            node "tests/$test.mjs"
+          done
+      - name: Check isolated embedding runner and worker protocol
+        run: |
+          node --test tools/ai-index/embedding-runner.test.mjs
+          node tools/ai-index/worker-protocol.test.mjs
+# These are source/protocol/browser checks, not a native Windows embedding or
+# physical Linux acceptance test. Native-runtime integration remains separate.
+# Live publisher downloads, real drive tests and release publication are opt-in
+# outside this workflow. No COD_* live-review/volume flags are enabled here.

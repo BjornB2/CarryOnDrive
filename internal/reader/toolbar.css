@@ -1,0 +1,217 @@
+/* CarryOnDrive toolbar. The article lives in a separate document. */
+@media screen {
+  #kiwixtoolbar {
+    --carryondrive-reader: 1;
+    background: #fafaf8;
+    border-bottom: 1px solid #cdd8dd;
+    padding: 12px max(16px, calc((100% - 1120px) / 2));
+    gap: 12px;
+    align-items: center;
+    color: #24292c;
+    font:
+      16px/1.35 system-ui,
+      sans-serif;
+    transition: none;
+  }
+  #kiwixtoolbar .kiwix_centered {
+    max-width: none;
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #kiwixtoolbar .kiwix_searchform {
+    order: 2;
+    margin-left: auto;
+    width: min(46%, 440px);
+    float: none;
+    min-width: 0;
+  }
+  #kiwixtoolbar .kiwix_button_cont {
+    min-width: 0;
+    flex: 1;
+  }
+  #kiwixtoolbar #kiwix_serve_taskbar_book_ui_group:not([style*="none"]) {
+    max-width: 100%;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+  }
+  #kiwixtoolbar #kiwix_serve_taskbar_home_button {
+    min-width: 0;
+  }
+  #kiwixtoolbar .kiwixsearch {
+    height: 44px;
+  }
+  #kiwixtoolbar .autoComplete_wrapper {
+    width: 100%;
+    max-width: none;
+  }
+  .kiwix #kiwixtoolbar button:where(:not(#cod-return)),
+  .kiwix #kiwixtoolbar #kiwixsearchform input[type="text"] {
+    height: 44px !important;
+    margin: 0 !important;
+    font:
+      520 16px/1.3 system-ui,
+      sans-serif !important;
+    color: #264b62 !important;
+    background: white !important;
+    border: 1px solid #9db1bd !important;
+    border-radius: 7px !important;
+    padding: 0 14px !important;
+    max-width: 100%;
+  }
+  .kiwix #kiwixtoolbar #kiwixsearchform input[type="text"] {
+    padding-left: 42px !important;
+    color: #23282c !important;
+    font-weight: 400 !important;
+  }
+  #kiwixtoolbar input::placeholder {
+    color: #60727d !important;
+    opacity: 1;
+  }
+  .kiwix #kiwixtoolbar button:where(:not(#cod-return)):hover {
+    background: #e8f1f5 !important;
+  }
+  #kiwixtoolbar :is(input, button, a):focus-visible {
+    outline: 3px solid #355b72 !important;
+    outline-offset: 3px;
+  }
+  #kiwixtoolbar label[for="kiwixsearchbox"] {
+    width: 20px;
+    height: 20px;
+    top: 12px;
+    left: 13px;
+    font-size: 0;
+    background: center/contain no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23355b72' stroke-width='2' fill='none'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E");
+  }
+  .kiwix #kiwixtoolbar #kiwix_serve_taskbar_random_button button {
+    width: 44px;
+    padding: 0 !important;
+    font-size: 0 !important;
+    background: white center/23px no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23355b72' stroke-width='1.8' fill='none' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath stroke-linecap='round' stroke-width='3' d='M8 8h.1M12 12h.1M16 16h.1'/%3E%3C/svg%3E") !important;
+  }
+  #kiwixtoolbar .autoComplete_wrapper ul {
+    font:
+      16px/1.45 system-ui,
+      sans-serif !important;
+    border-radius: 8px !important;
+    max-height: 65vh !important;
+    overflow: auto !important;
+  }
+  #kiwixtoolbar .autoComplete_wrapper a {
+    color: #254b62;
+    font-family: system-ui, sans-serif;
+  }
+  #kiwixtoolbar .autoComplete_wrapper li:hover {
+    background: #e7f0f3;
+  }
+  #uiLanguageSelector .modal,
+  .loader {
+    font-family: system-ui, sans-serif;
+    color: #23282c;
+  }
+  .spinner {
+    border-top-color: #355b72;
+  }
+  #kiwixtoolbar a:has(> #uiLanguageSelectorButton) {
+    display: none !important;
+  }
+  #kiwixtoolbar #cod-return {
+    flex: none !important;
+    align-self: flex-start !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    width: 44px !important;
+    height: 44px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent center/34px no-repeat
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMzNTViNzAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNSA0LjM3NSkgc2NhbGUoMS4yNSkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjY1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPgo8cGF0aCBkPSJNMyAxNkw2IDRIMThMMjEgMTZWMjFIM1pNMyAxNkgyMSIvPgo8cGF0aCBkPSJNMTYgMTguNUgxOCIgc3Ryb2tlPSIjODZlNGMxIi8+CjwvZz48L3N2Zz4K") !important;
+    color: #24292c !important;
+    font: 760 23px/1.2 system-ui !important;
+    letter-spacing: -1.15px !important;
+    text-align: left !important;
+    border-radius: 6px !important;
+  }
+  #kiwixtoolbar #cod-return:hover {
+    background-color: #e7f0f3 !important;
+  }
+  #kiwixtoolbar #cod-return:focus-visible {
+    outline: 3px solid #355b72;
+  }
+  #cod-return span {
+    display: none;
+  }
+  @media (min-width: 950px) {
+    #kiwixtoolbar #cod-return {
+      width: auto !important;
+      padding: 0 12px 0 46px !important;
+      background-position: left center !important;
+      background-size: 38px !important;
+    }
+    #cod-return span {
+      display: block;
+    }
+    #cod-return span::before {
+      display: block;
+      content: "Keep calm and";
+      color: #355b72;
+      font: 580 12px/1.15 system-ui;
+      letter-spacing: 0.35px;
+    }
+  }
+  @media (max-width: 645px) {
+    #kiwixtoolbar {
+      padding: 9px 10px;
+      gap: 8px;
+    }
+    #kiwixtoolbar .kiwix_centered {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #kiwixtoolbar .kiwix_searchform {
+      flex: 1;
+    }
+    #kiwixtoolbar .kiwix_button_cont {
+      flex-basis: 100%;
+      order: 3;
+    }
+    #kiwixtoolbar .kiwix_searchform.full_width {
+      width: 100%;
+    }
+    #kiwixtoolbar > a {
+      align-self: flex-start;
+    }
+    #kiwixtoolbar label[for="kiwix_button_show_toggle"] {
+      border: 1px solid #9db1bd;
+      border-radius: 7px;
+      background: white;
+      padding: 6px;
+      height: 44px;
+      box-sizing: border-box;
+    }
+  }
+}
+@media screen {
+  #kiwixtoolbar #kiwix_serve_taskbar_book_ui_group > a {
+    display: flex;
+    align-items: center;
+  }
+  #kiwixtoolbar #kiwix_serve_taskbar_book_ui_group button {
+    display: block;
+  }
+  #kiwixtoolbar label[for="kiwix_button_show_toggle"] img {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23355b72' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+  #kiwixtoolbar .kiwix_button_cont {
+    padding: 0;
+  }
+}
+
+#kiwixtoolbar .autoComplete_wrapper:not(:focus-within) ul {
+  display: none !important;
+}

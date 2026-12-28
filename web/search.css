@@ -1,0 +1,242 @@
+.finder {
+  width: min(730px, 100%);
+  margin: 0 auto;
+}
+.finder:not(.queried) {
+  text-align: center;
+  padding: clamp(44px, 17vh, 200px) 0 0;
+}
+.finder h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 0 0 30px;
+}
+.finder.queried h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+.finder form,
+.library-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 20px;
+  border: 1px solid #94acb9;
+  border-radius: 15px;
+  background: white;
+  color: #355b72;
+  box-shadow: 0 5px 16px #173a4b09;
+}
+.finder form:focus-within,
+.library-input:focus-within {
+  box-shadow: 0 0 0 3px #355b7222;
+  border-color: #355b72;
+}
+.finder svg,
+.library-input svg,
+.lib-side svg {
+  width: 23px;
+  height: 23px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.finder input[type="search"],
+.library-input input[type="search"] {
+  border: 0;
+  outline: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 0;
+  background: none;
+  color: #24292c;
+  font: inherit;
+  font-size: 17px;
+  box-shadow: none;
+}
+.finder form button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 10px;
+}
+.finder p {
+  margin: 18px 0;
+  color: #526773;
+  font-size: 15px;
+}
+.finder .hit-group {
+  margin: 32px 0;
+}
+.finder .hit-group h2 {
+  margin-bottom: 3px;
+}
+.finder .hit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: none;
+  border-bottom: 1px solid #d5dfe0;
+  border-radius: 0;
+  text-align: left;
+  background: none;
+  padding: 16px 4px;
+  color: #23292c;
+  font-weight: 400;
+}
+.finder .hit:hover {
+  background: #edf4f6;
+}
+.finder .hit strong {
+  display: block;
+  font: 620 18px/1.45 system-ui;
+  color: #264e67;
+}
+.finder .hit span {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.55;
+}
+.finder .more {
+  margin-top: 14px;
+}
+.lib-grid {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 26px;
+}
+.lib-sections {
+  position: sticky;
+  top: calc(var(--bar-height, 0px) + 16px);
+  display: grid;
+  gap: 6px;
+  align-self: start;
+}
+.lib-sections .lib-side[aria-pressed="false"] {
+  background: transparent;
+}
+.lib-sections .lib-side:hover {
+  background: #dcebef;
+}
+.software-path {
+  display: block;
+  margin-block: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  user-select: all;
+}
+.lib-sections .lib-side {
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #22465e;
+  font-weight: 640;
+  background: #e7f0f3;
+  border-radius: 7px;
+  align-self: start;
+  padding: 12px;
+}
+.wiki .lib-grid .wk-local {
+  margin-top: 0;
+}
+.lib-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lib-row h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.lib-row .wk-source {
+  width: min(100%, 260px);
+  margin: 0;
+}
+.lib-row .wk-source select {
+  margin: 0;
+  width: 100%;
+}
+.library-input {
+  padding: 0 12px;
+  border-radius: 7px;
+  box-shadow: none;
+  margin: 18px 0;
+}
+.wiki .lib-grid .wk-row b {
+  font-size: 17px;
+}
+@media (max-width: 850px) {
+  .lib-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .finder form {
+    gap: 7px;
+    padding: 8px;
+  }
+  .finder form > svg {
+    display: none;
+  }
+  .finder input[type="search"] {
+    font-size: 16px;
+    padding-left: 4px;
+  }
+  .finder:not(.queried) {
+    padding-top: 7vh;
+  }
+}
+.finder form button svg {
+  color: inherit;
+}
+.finder mark {
+  background: #ffe9ac;
+  color: inherit;
+}
+.software-description {
+  display: block;
+  max-width: 62ch;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .lib-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .lib-sections {
+    position: static;
+    max-width: 380px;
+  }
+  .lib-sections .lib-side {
+    justify-content: center;
+    min-width: 0;
+    gap: 8px;
+    padding-inline: 5px;
+    border: 1px solid #b6c8d2;
+  }
+}
+@media (max-width: 380px) {
+  .lib-sections svg {
+    display: none;
+  }
+}
+@media (min-width: 1051px) {
+  .wk-controls.software-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

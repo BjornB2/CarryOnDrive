@@ -1,0 +1,34 @@
+{
+  "acceptanceScope": "runtime/model installation on the explicitly selected filesystem; no inference in this round",
+  "downloadRequests": 10,
+  "externalRequestsDenied": 0,
+  "inferenceExercised": false,
+  "mockedInference": false,
+  "nativeArchitecture": "darwin-arm64",
+  "originalLibraryWrites": 0,
+  "passed": true,
+  "provider": "loopback HTTP serving actual pinned ZIP/model bytes",
+  "publicGitHubDeliveryTested": false,
+  "records": [
+    {
+      "check": "fresh empty library: reachable explicit setup and zero material/download requests",
+      "seconds": 0.021811625
+    },
+    {
+      "check": "real Nomic download cancellation leaves no installed receipt",
+      "seconds": 0.023991459
+    },
+    {
+      "check": "real pinned Nomic HTTP resume and verification",
+      "seconds": 0.893922041,
+      "count": 1
+    },
+    {
+      "check": "all five real runtime archives installed through normal explicit queue",
+      "seconds": 16.276671166,
+      "count": 5
+    }
+  ],
+  "resumeRangeRequests": 1,
+  "runtimeTargetsInstalled": 5
+}

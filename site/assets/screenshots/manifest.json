@@ -1,0 +1,126 @@
+{
+  "build": "Per-image development build; catalogue and genuine-use sessions",
+  "captured": "2026-12-27 and 2026-12-28",
+  "interfaceLanguage": "en",
+  "device": "desktop",
+  "viewport": {
+    "width": 1600,
+    "height": 1100,
+    "deviceScaleFactor": 1
+  },
+  "environment": "Two isolated sessions: original empty-library public catalogue choices, and actual offline usage of original demonstration documents. No personal user library or conversations.",
+  "selectionExamples": "Catalogue captures show optional choices; usage captures show original seed-notebook PDF reading, real seed search and an indexed local model answer with a checked original-source link.",
+  "privacy": "No personal user library, private conversations, session secrets or user paths in captures. Only original, labelled demonstration documents and public catalogue choices.",
+  "images": [
+    {
+      "file": "countries-languages.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "951420cc3d8c412eac6979c1e3ca3ad30ac6306e1d382afa9f71ead28775fe6b",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "documents.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "79970c8f1c99b78ac7b5071c462811ec8d21b3fe529e97d58ca651c2779df001",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "europe-maps-detail.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "6c2688eac303c82d4f77f8b6490f6a471c479fd608b0c926f0c53a97a261f0b4",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "europe-maps.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "40654fed00b790cbc9bd0b7c91e1522145a997a787b13a32a2e710a1418d1d4e",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "local-ai.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "15e19f53c86503ebdcd09a0df27e3a37762af347707487f4f9ed5b5f21993806",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "profiles.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "163600a9e46472cd56699a6af2e69af84b6a210e47faed7393bc8780bca5239e",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "supply-planner.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "e584ea9663f57b6b5fb2fa65f021ec3d0fe2a9386d7d0e8610d426b347acdff4",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "water-layers.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "48c964de96c1b371965fd0bc3edc866bff3dc61aa2c0606ac240b51939272945",
+      "capture": "Actual desktop browser screenshot; no image compositing or generated UI",
+      "build": "CarryOnDrive-1mp4on",
+      "captureDate": "2026-12-27"
+    },
+    {
+      "file": "reading.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "d4b52066b38f062ea4cf891a67912b3f4979aa00b92c516ce6664dc33f1828f1",
+      "capture": "Actual saved PDF opened from CarryOnDrive in the desktop PDF viewer. Original two-page Seed-starting notebook demonstration.",
+      "captureDate": "2026-12-28",
+      "build": "CarryOnDrive-KZriPZ"
+    },
+    {
+      "file": "search-results.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "f514b84c3b7723f8e9ba784c049298a4dcf28ea2fa9af67b955ceac9f320ebaf",
+      "capture": "Actual offline full-text search for seed in imported sample PDF/TXT, matching documents and highlighted passages. No UI or endpoint mock.",
+      "captureDate": "2026-12-28",
+      "build": "CarryOnDrive-KZriPZ"
+    },
+    {
+      "file": "ai-answer.png",
+      "width": 1600,
+      "height": 1100,
+      "sha256": "b2ad3664e8bdc66233a9be61852d8f1b5267e29981a545f0d499edd60ff0d549",
+      "capture": "Actual browser question in Library only mode; real Qwen0.8B answer with [1] and working source link. Original sample text; no prefilled answer or mocked source.",
+      "captureDate": "2026-12-28",
+      "build": "CarryOnDrive-KZriPZ"
+    }
+  ],
+  "usageSession": {
+    "date": "2026-12-28",
+    "build": "CarryOnDrive-KZriPZ",
+    "launcherSHA256": "09b95802037b68a667d70ef69be769b6cc04c3ef20356255396d0f066aba7920",
+    "readingSearchPlatform": "macOS Apple Silicon",
+    "aiPlatform": "same unmodified universal launcher, x86_64 via Rosetta on Apple Silicon; not a native Intel hardware test",
+    "model": "Qwen3.5 0.8B GGUF, existing verified model bytes",
+    "aiEvidence": "Actual source import,14 Nomic index chunks, real browser-submitted question, local inference, numbered reference and successful original-source open; no response/API/UI mocks",
+    "network": "Always offline app preference, external browser requests blocked, normal local AI process network sandbox; no model/content downloads",
+    "examples": "Original demonstration documents, not official guidance; retained privately under publication/review/example-documents"
+  }
+}

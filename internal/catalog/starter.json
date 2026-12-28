@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "contact",
+      "kind": "text",
+      "version": "1",
+      "region": "World",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Contactplan voor thuis",
+      "text": "Oefening · Noteer wie je belt en waar je afspreekt. Bewaar één exemplaar op papier.\n\nExercise · Write down whom to call and where to meet. Keep a paper copy.",
+      "titles": {
+        "nl": "Contactplan voor thuis",
+        "en": "Household contact plan"
+      },
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "profiles": [
+        "Essential"
+      ],
+      "needs": []
+    },
+    {
+      "id": "nl-neighbourhood",
+      "kind": "text",
+      "version": "1",
+      "region": "Local",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Mijn buurt in Nederland",
+      "text": "Oefening · Vul op papier de naam van je gemeente en een buurtcontact in.\n\nExercise · Write down your municipality and a local contact.",
+      "titles": {
+        "nl": "Mijn buurt in Nederland",
+        "en": "My neighbourhood in the Netherlands"
+      },
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "profiles": [
+        "Essential"
+      ],
+      "needs": []
+    },
+    {
+      "id": "be-neighbourhood",
+      "kind": "text",
+      "version": "1",
+      "region": "Local",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Mijn gemeente in België",
+      "text": "Oefening · Noteer de naam van je gemeente en je deelgemeente.\n\nExercise · Record your municipality and district.",
+      "titles": {
+        "nl": "Mijn gemeente in België",
+        "en": "My municipality in Belgium"
+      },
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "profiles": [
+        "Essential"
+      ],
+      "needs": []
+    },
+    {
+      "id": "eu-trip",
+      "kind": "text",
+      "version": "1",
+      "region": "Europe",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Reisnotitie Europa",
+      "text": "Oefening · Noteer je bestemming en terugreis.\n\nExercise · Record your destination and return trip.",
+      "titles": {
+        "nl": "Reisnotitie Europa",
+        "en": "European trip notes"
+      },
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "profiles": [
+        "Voyager"
+      ],
+      "needs": []
+    },
+    {
+      "id": "map",
+      "kind": "map",
+      "version": "1",
+      "region": "World",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Kaartproef Amsterdam en Brussel",
+      "text": "{\"type\": \"MultiPoint\", \"coordinates\": [[4.9, 52.37], [4.35, 50.85]]}",
+      "titles": {
+        "nl": "Kaartproef Amsterdam en Brussel",
+        "en": "Amsterdam and Brussels sample map"
+      },
+      "languages": [],
+      "profiles": [
+        "Voyager",
+        "Maritime"
+      ],
+      "needs": [
+        "map-style"
+      ]
+    },
+    {
+      "id": "map-style",
+      "kind": "style",
+      "version": "1",
+      "region": "World",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Kaartstijl",
+      "text": "{\"color\":\"#355a70\"}",
+      "titles": {
+        "nl": "Kaartstijl",
+        "en": "Map style"
+      },
+      "languages": [],
+      "profiles": [],
+      "needs": []
+    },
+    {
+      "id": "wiki",
+      "kind": "unavailable",
+      "version": "1",
+      "region": "World",
+      "publisher": "CarryOnDrive",
+      "license": "local-test",
+      "revised": "2026-12-21",
+      "audience": "test",
+      "subject": "Wikipedia",
+      "text": "",
+      "titles": {
+        "nl": "Wikipedia",
+        "en": "Wikipedia"
+      },
+      "languages": [
+        "nl",
+        "en"
+      ],
+      "profiles": [
+        "Education"
+      ],
+      "needs": []
+    }
+  ],
+  "countries": {
+    "NL": [
+      "nl-neighbourhood"
+    ],
+    "BE": [
+      "be-neighbourhood"
+    ]
+  }
+}

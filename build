@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+# ./build keeps the native development workflow. ./build --all builds the
+# Launchers folder for a portable drive, using macOS tools for Universal 2.
+case "$#:${1-}" in
+  0:) ;;
+  1:--all) command -v lipo >/dev/null && command -v codesign >/dev/null || {
+    echo 'Universal macOS build requires lipo and codesign.' >&2
+    exit 1
+  } ;;
+  *) echo 'Usage: ./build [--all]' >&2; exit 2 ;;
+esac
+npm run build
+mkdir -p out
+dir=$(mktemp -d "$PWD/out/CarryOnDrive-XXXXXX")
+mkdir "$dir/Launchers"
+launcher="$dir/Launchers/CarryOnDrive"
+build_launcher() {
+  ./dev build -trimpath -buildvcs=false -o "$1" ./cmd/launcher
+}
+
+if [ "$#" -eq 0 ]; then
+  build_launcher "$launcher"
+else
+  GOOS=darwin GOARCH=arm64 build_launcher "$dir/mac-arm64"
+  GOOS=darwin GOARCH=amd64 build_launcher "$dir/mac-amd64"
+  lipo -create "$dir/mac-arm64" "$dir/mac-amd64" -output "$launcher"
+  codesign --force --sign - --timestamp=none "$launcher"
+  codesign --verify --all-architectures "$launcher"
+  case "$(lipo -archs "$launcher")" in "arm64 x86_64"|"x86_64 arm64") ;; *) exit 1 ;; esac
+  rm "$dir/mac-arm64" "$dir/mac-amd64"
+  GOOS=windows GOARCH=amd64 build_launcher "$launcher.exe"
+  GOOS=linux GOARCH=amd64 build_launcher "$launcher-linux-x64"
+  GOOS=linux GOARCH=arm64 build_launcher "$launcher-linux-arm64"
+  if [ "${COD_NATIVE_EXPERIMENT:-0}" = 1 ]; then sh tools/build-mac-app.sh "$launcher"; fi
+  portable="$dir/Portable"
+  mkdir -p "$portable/CarryOnData"
+  cp -X "$launcher" "$portable/Start macOS"
+  cp -X "$launcher.exe" "$portable/Start Windows.exe"
+  cp -X "$launcher-linux-x64" "$portable/Start Linux x64"
+  cp -X "$launcher-linux-arm64" "$portable/Start Linux ARM64"
+  (cd "$dir" && find Launchers Portable -type f -exec shasum -a 256 {} + > SHA256SUMS)
+fi
+echo "$dir"

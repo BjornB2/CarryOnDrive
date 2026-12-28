@@ -1,0 +1,10 @@
+{
+  "name": "@chonkiejs/core",
+  "version": "0.0.7",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chonkie-inc/chonkie-ts.git",
+    "directory": "packages/core"
+  }
+}

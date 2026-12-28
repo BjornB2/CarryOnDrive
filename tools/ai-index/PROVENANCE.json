@@ -1,0 +1,18 @@
+{
+  "OriginalCommit": "893c8034cf9760e0cc477cff8019969359108315",
+  "OriginalRepository": "https://github.com/Crosstalk-Solutions/project-nomad",
+  "Model": "nomic-embed-text:v1.5",
+  "ModelBlobSHA256": "970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+  "Dimensions": 768,
+  "DocumentPrefix": "search_document: ",
+  "QueryPrefix": "search_query: ",
+  "Chunker": "@chonkiejs/core 0.0.7 TokenChunker(character,3000,300)",
+  "PlatformAdaptations": [
+    "Original extraction/dedupe/chunker bundled by esbuild; original source bytes preserved in original-nomad.",
+    "Adonis logger is no-op; BullMQ UnrecoverableError is plain Error subclass adapter; no Adonis/BullMQ workers or Docker.",
+    "Native per-source SQLite resume/status/upsert and own private Ollama lifecycle; two CPU threads, batch8.",
+    "HTML8MiB/cache64MiB caps and explicit skips; original section SHA1 dedupe persisted by native sections table."
+  ],
+  "Runtime": "darwin-arm64,Node22.23.5,Ollama0.40.22,libzimNode4.7.0,sqlite-vec0.1.9",
+  "NoWorkspaceLinks": true
+}

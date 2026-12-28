@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "status": "New runtime-installer release candidates from frozen source; not published or installed on CarryOn",
+  "emptyPayload": true,
+  "userDataCopied": false,
+  "runtimePayloadCopied": false,
+  "published": false,
+  "artifacts": [
+    {
+      "target": "macos-universal",
+      "launcher": "Start macOS",
+      "sha256": "2a4de6a072a26376c8b0b25abc4320554c8eb4b9862ad49cf164a7e54d726df6",
+      "bytes": 179602768,
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-macos-universal.zip",
+      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
+    },
+    {
+      "target": "windows-x64",
+      "launcher": "Start Windows.exe",
+      "sha256": "dfb3a84370ff38d755809cd5fd9f83b773b4db33f4b1defb0fe0dd7a787e8306",
+      "bytes": 89998336,
+      "architectures": [
+        "x86_64"
+      ],
+      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-windows-x64.zip",
+      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
+    },
+    {
+      "target": "linux-x64",
+      "launcher": "Start Linux x64",
+      "sha256": "2f41ab2ba9188d5fa67b5ae51945fe8bda35b1a8191fbf898aa45188945f13a5",
+      "bytes": 89487016,
+      "architectures": [
+        "x86_64"
+      ],
+      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-linux-x64.zip",
+      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
+    },
+    {
+      "target": "linux-arm64",
+      "launcher": "Start Linux ARM64",
+      "sha256": "3161fa24ec2200027ff267bfd82896e9141c4548284996d32531dc6034b300fb",
+      "bytes": 87706440,
+      "architectures": [
+        "aarch64"
+      ],
+      "sourceProvenance": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-linux-arm64.zip",
+      "acceptance": "New release candidate from frozen source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
+    }
+  ],
+  "remainingGates": [
+    "Publish the separately authorized app release v1.0.0-rc.2 with final five ZIPs and exact source; runtime assets v1.0.0-rc.1 are already verified and metadata activated",
+    "Run actual public GitHub CI/Pages checks and verify hosted app asset hashes and download/source links"
+  ],
+  "releaseBlockers": [],
+  "licenseDecision": "GPL-3.0-only approved by owner; official unmodified license and collected source/launcher notices present",
+  "completedChecks": [
+    "Explicit runtime/Nomic downloads implemented; all six hosted runtime assets and matching source were verified through actual HTTPS, and metadata Published:true activated",
+    "Exact complete runtime corresponding-source archive and original notices prepared and independently verified",
+    "Empty-library native Mac install/index/answer and Rosetta tests recorded separately by root",
+    "Four new candidates built from frozen source dac2d4f51bce3b4694013e08a2812fc28daeb842; architecture/hash checks and Universal2 strict ad-hoc signature passed"
+  ],
+  "sourceCommit": "dac2d4f51bce3b4694013e08a2812fc28daeb842",
+  "applicationReleaseTag": "v1.0.0-rc.2",
+  "runtimeReleaseTag": "v1.0.0-rc.1",
+  "runtimeMetadataPublished": true
+}

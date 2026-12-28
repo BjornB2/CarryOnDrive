@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest an improvement or a new downloadable source.
+title: '[Feature]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you want to solve. Please keep private documents and chats out of public issues.
+        CarryOnDrive starts empty: new sources should normally be optional download choices.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL, if relevant
+      description: For new content, provide an official public source and licence information if known.
+      placeholder: https://…
+    validations:
+      required: false
+  - type: input
+    id: scope
+    attributes:
+      label: Country, language or platform, if relevant
+    validations:
+      required: false
+  - type: textarea
+    id: offline
+    attributes:
+      label: Offline use and storage considerations
+      description: Explain what should work without internet and whether an extra download would be needed.
+    validations:
+      required: false

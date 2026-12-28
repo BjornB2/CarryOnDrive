@@ -1,0 +1,107 @@
+.own-nav,
+.own-drop,
+.own form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.own-nav {
+  padding-block: 1rem;
+  border-bottom: 1px solid #cad6db;
+}
+.own-nav [aria-pressed="true"] {
+  background: #365b70;
+  color: white;
+}
+.own {
+  overflow-wrap: anywhere;
+  max-width: 60rem;
+}
+.own p {
+  max-width: 73ch;
+}
+.own-drop {
+  padding: 2rem 1rem;
+  border: 1px dashed #608198;
+  background: white;
+  border-radius: 0.5rem;
+  justify-content: center;
+}
+.own-row {
+  border-top: 1px solid #cad6db;
+  padding-block: 0.85rem;
+}
+.own summary {
+  cursor: pointer;
+  color: #294c60;
+  font-weight: 600;
+}
+.own form {
+  align-items: end;
+  padding-block: 1rem;
+}
+.own label {
+  min-width: 0;
+  flex: 1 1 11rem;
+}
+.own input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+}
+.own input[hidden] {
+  display: none;
+}
+.own small {
+  color: #405967;
+}
+.own summary:focus-visible,
+.own input:focus-visible,
+.own-nav button:focus-visible {
+  outline: 3px solid #264c62;
+  outline-offset: 3px;
+}
+.own summary {
+  padding-block: 0.5rem;
+}
+.own [role="alert"] {
+  color: #8e3418;
+}
+.own-row details[open] {
+  margin-bottom: 0.5rem;
+}
+.own-row small:empty {
+  display: none;
+}
+@media (max-width: 480px) {
+  .own-nav button,
+  .own-drop button,
+  .own form button {
+    width: 100%;
+  }
+  .own form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.own input:not([hidden]) {
+  min-height: 46px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid #718894;
+  background: white;
+  color: #23282c;
+  font: inherit;
+}
+.own-drop strong {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.own p:first-child {
+  margin-top: 0;
+}
+.own button {
+  min-height: 44px;
+}

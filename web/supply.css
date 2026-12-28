@@ -1,0 +1,197 @@
+.supplies,
+.supplies fieldset,
+.supplies label {
+  min-width: 0;
+}
+.supplies fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.supplies .sup-head,
+.sup-tabs,
+.sup-add,
+.supplies li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.supplies .sup-head,
+.supplies li {
+  justify-content: space-between;
+}
+.wiki .supplies h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.03em;
+}
+.supplies p,
+.supplies details {
+  font-size: 14px;
+  color: #465964;
+  line-height: 1.55;
+  margin: 12px 0 20px;
+}
+.sup-house,
+.sup-line {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.supplies label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: #415969;
+  font-weight: 600;
+  align-content: start;
+}
+.supplies input,
+.supplies strong {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  min-height: 44px;
+  background: white;
+  border: 1px solid #91aab8;
+  color: #23282b;
+  padding: 8px;
+  border-radius: 7px;
+}
+.supplies strong {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding-left: 0;
+}
+.sup-line {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
+      155px,
+      1fr
+    );
+  padding: 16px 0;
+  border-top: 1px solid #ced8dc;
+}
+.sup-line > div {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+.supplies small {
+  display: block;
+  color: #12654d;
+  font-size: 14px;
+}
+.supplies .short,
+.supplies [role="alert"] {
+  color: #964014;
+}
+.supplies .sup-tabs button[aria-pressed="true"] {
+  background: #355b72;
+  color: white;
+}
+.supplies .sup-remove {
+  font-size: 14px;
+  padding: 0;
+  border: none;
+  text-decoration: underline;
+  min-height: 32px;
+}
+.sup-add input {
+  flex: 1;
+}
+.supplies ul {
+  padding: 0;
+}
+.supplies li {
+  padding: 12px 0;
+  border-bottom: 1px solid #ced8dc;
+  overflow-wrap: anywhere;
+}
+.supplies pre {
+  white-space: pre-wrap;
+}
+@media (max-width: 1050px) {
+  .sup-line {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sup-house {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sup-line label:has(input[type="date"]) {
+    grid-column: 1/-1;
+  }
+  .sup-line > div {
+    grid-column: 1/-1;
+  }
+  .sup-tabs button {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .supplies .sup-tabs {
+    gap: 5px;
+  }
+}
+.lib-sections.tool-sections {
+  grid-template-columns: 1fr;
+}
+.supplies .sup-group {
+  margin: 28px 0 8px;
+  color: #315971;
+  font-size: 18px;
+}
+.wiki .supplies {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.supplies .sup-line strong {
+  letter-spacing: normal;
+}
+.supplies .sup-state {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 18px;
+}
+.supplies .sup-state p {
+  margin: 0;
+}
+.supplies .sup-state button {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  font-size: 14px;
+  padding: 0 6px;
+}
+@media (max-width: 560px) {
+  .lib-grid .lib-sections:not(.catalog-sections) .lib-side {
+    min-height: 44px;
+  }
+}
+.sup-origin {
+  display: block;
+  color: #52636b;
+  font-size: 13px;
+  margin: 3px 0;
+}
+@media print {
+  body:has(.sup-print) *:not(:has(.sup-print), .sup-print, .sup-print *) {
+    display: none !important;
+  }
+  body:has(.sup-print) *:has(.sup-print) {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  .sup-print li {
+    break-inside: avoid;
+  }
+  .sup-print b:before {
+    content: "☐  ";
+  }
+}

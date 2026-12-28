@@ -1,0 +1,14 @@
+{
+  "RuntimeManifestSHA256": "808a5c6f60c926418d0dc70720bd771aecabf5250edb3607474e590ca397c398",
+  "FrozenWorkerSHA256": "bd7fb2f5d34dc8bbef89da61102048aa9dbdc5fa657a52748194591dc8fd0544",
+  "FrozenExtractorSHA256": "a3271d1a8d4ceb0c824dde69101ff3c6d236f5e904f70c7fea042440c56935fd",
+  "PinnedDependencies": {
+    "@chonkiejs/core": "0.0.7",
+    "@openzim/libzim": "4.7.0",
+    "cheerio": "1.2.0",
+    "esbuild": "0.25.12"
+  },
+  "LockPackages": 78,
+  "NoDownloadPerformed": true,
+  "NoRuntimeBinaryCopied": true
+}

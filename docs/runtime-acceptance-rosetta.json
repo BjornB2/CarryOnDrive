@@ -1,0 +1,22 @@
+{
+  "answerCharacters": 25,
+  "architecture": "darwin-amd64",
+  "downloadRequests": 9,
+  "embeddingDimensions": 768,
+  "execution": "Rosetta on Apple Silicon",
+  "externalRequestsDenied": 0,
+  "hits": 2,
+  "mockedInference": false,
+  "originalLibraryWrites": 0,
+  "passed": true,
+  "physicalIntelHardware": false,
+  "publicGitHubDeliveryTested": false,
+  "records": [
+    "fresh empty Intel-target library: no downloads before explicit selection",
+    "real Intel engine, amd64 index runtime, pinned Nomic and GGUF0.8B downloaded through normal queue",
+    "genuine GGUF inference using the freshly downloaded Intel runtime under Rosetta",
+    "genuine Nomic 768-dimensional indexing and semantic query using newly installed amd64 runtime",
+    "Intel-target runtime/model readiness retained after close/reopen"
+  ],
+  "seconds": 49.591543833
+}

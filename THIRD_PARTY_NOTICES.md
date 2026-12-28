@@ -1,0 +1,68 @@
+# Third-party software and asset notices
+
+CarryOnDrive's own code is licensed under GNU GPL version 3 only; see [LICENSE](LICENSE). That choice does not replace the licenses of external code, fonts, data or downloaded material.
+
+This notice set accompanies the source export and the launcher-only release packages under preparation. It preserves actual license/copyright texts rather than treating SPDX labels alone as notices. Exact versions, collected-file hashes, lockfile identities, unresolved texts and source provenance are recorded in [third-party/inventory.json](third-party/inventory.json).
+
+## Included notice sets
+
+| Component | Scope and retained texts |
+|---|---|
+| Frontend npm dependencies | Every one of the 116 locked package entries is inventoried, including transitive dependencies, development tools and platform-specific optional packages. Exact-version locally available texts are retained under `third-party/npm/`. Inventory is broader than code actually bundled into a launcher. |
+| PDF.js 5.4.624 | Apache license plus separate notices for CMaps, ICC profiles, Foxit/Liberation standard fonts, OpenJPEG, QCMS and JBIG2 WebAssembly components are preserved under `third-party/npm/pdfjs-dist_5.4.624/`. Do not replace these with the top-level Apache notice alone. |
+| Go main module | All 16 required modules from `go.mod`, with actual license files and accompanying notices/patent notices available in their exact-version module caches. Includes the MongoDB driver's third-party notices. See `third-party/go/`. |
+| Go toolchain | Go 1.27.5 LICENSE and PATENTS, retained under `third-party/go-toolchain/`. |
+| Fonts | Roboto: Copyright 2011 The Roboto Project Authors. Noto Symbols: Copyright 2022 The Noto Project Authors. Inter: Copyright (c) 2016 The Inter Project Authors. Their complete SIL Open Font License 1.1 texts are retained under `third-party/assets/` and beside the original source font files. |
+| Tracker-derived code | MIT license, Copyright (c) 2026 Tomi Tuhkanen, retained under `third-party/assets/tracker_source-snapshot/` and `web/tracker.LICENSE`. |
+| Extractor provenance | Existing Project NOMAD Apache-2.0 and exact existing extractor notices/metadata retained under `third-party/extractor/`. Original extraction source/provenance remains in `tools/ai-index/`. Additional exact locked dependency notices were recovered from integrity-verified official npm archives and immutable upstream revisions; see `third-party/extractor-npm/`. |
+| Separate SQLite indexer source | Exact `github.com/mattn/go-sqlite3` v1.14.32 license from the module cache, the existing SQLite-driver license and sqlite-vec MIT notice retained under `third-party/indexer-go/` and `third-party/indexer-assets/`. |
+
+PMTiles 4.5.0 and qrcode-generator 2.0.4 do not include a standalone license text in the installed npm package. Their complete upstream LICENSE files were retrieved at the exact Git commits identified by the official npm version metadata. Those immutable source URLs and the retrieved text hashes are in the inventory. MurmurHash's complete MIT notice was extracted from the installed package's own README license section, with the original README hash recorded.
+
+## Explicit collection gaps
+
+The inventory does not mark a declared SPDX identifier or an empty metadata file as a collected license text.
+
+- Platform-specific optional packages unavailable in the local installation remain inventoried with `missing-license-text`, rather than acquiring guessed notices from a different version. The installed `@napi-rs/canvas-darwin-arm64` and build-only `@rolldown/binding-darwin-arm64` packages also lack standalone texts in their package directories. Their parent-package notices are collected, but this is not evidence that all native component obligations have been satisfied. No npm native binary is copied into this notice set or a launcher-only ZIP.
+- Existing extractor entries `AI Doomsday_unknown` and `esm_unknown` contain only `{}` metadata. Neither identifies a real locked dependency, and neither constitutes a license text. They remain explicitly labeled historical placeholders. The old `boolbase` metadata is now linked to the complete ISC notice recovered from a pinned upstream revision whose `index.js` bytes exactly match the official 1.0.0 npm archive. `project-nomad-admin` metadata points to the actual retained Project NOMAD Apache text; it is not treated as an additional unnamed software component.
+- The extractor's separate lockfile has 78 package entries. All 52 non-optional locked entries now have collected exact-version or exact-source-matched notices. The other 26 entries are optional esbuild platform binaries; they are inventoried and are not included in the source or launcher-only ZIPs. Native runtime payloads require their own payload-specific review below.
+- Native runtime payloads have their own completed, exact-payload notice and corresponding-source/build dossier described below. Keep that dossier and the actual runtime notices with the distributed assets; this general source/launcher collection does not replace them.
+
+These gaps must be assessed against the actual artifact contents before distribution. A dependency appearing in a lockfile does not prove that its code or optional binary is embedded in a particular launcher, and omission from the launcher does not authorize redistribution elsewhere.
+
+## Catalog material and website
+
+Catalog references do not relicense publications, maps, Kiwix collections, models, software installers or firmware. Those remain separate downloads under their publisher's terms. No such content is included in the source/launcher-only packages. Dataset attribution and scope are documented separately in `DATA-SOURCES.md` and the app's source information.
+
+Website screenshots, example documents and fonts have separate provenance in `site/assets/PROVENANCE.md` in the source tree. Do not silently include personal documents or downloaded publications as examples.
+
+## Prepared runtime corresponding source
+
+The five manifest-pinned indexing/Ollama runtime ZIPs and separate Intel Mac
+GGUF engine are technical download choices, not preinstalled content. Each
+indexer ZIP retains every original manifest-pinned payload and a separately
+hash-pinned `COD-DISTRIBUTION-NOTICES.txt`; the Intel engine retains its MIT
+notice. Nomic model weights are a separate explicit choice under their own
+Apache-2.0 terms, with pinned manifest/config/params/license metadata.
+
+The common `CarryOnDrive-ai-runtime-corresponding-source.tar.gz` asset is
+526,199,190 bytes, SHA-256
+`50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667`.
+Its 344-file manifest covers exact source variants, original licenses, immutable
+upstream identities, source archives, patches and build recipes for the actual
+runtime components. It includes Node/Ollama/native sources, released ZIM-binding
+sources and dependencies, exact GNU support-library sourceRPMs, NOMAD/worker
+variants and SQLite/sqlite-vec source. All archived file hashes were reread and
+verified. Upstream preferred-form sources accompany the locked JavaScript
+packages rather than relying solely on generated bundles.
+
+Build and correspondence documentation is inside the source archive. These are
+observed/source-provenance claims, not legal certification, a bit-identical
+rebuild promise or additional physical-platform acceptance. General unmodified
+compiler/system SDK tools are build prerequisites, not a preinstalled toolchain.
+
+Runtime `SourceCodeURL` links expose the matching dossier through technical
+source details after publication. Current future URLs remain gated: the
+publication verifier must confirm all six runtime assets and this common source
+archive before generating reviewable `Published:true` download definitions.
+No runtime or source asset is claimed to be published by this preparation.

@@ -1,0 +1,115 @@
+@media screen {
+  html,
+  html body,
+  .mw-page-container,
+  body.mediawiki #content {
+    color-scheme: light;
+    color: #24292c;
+    background: #fafaf8;
+  }
+  html body,
+  body
+    :is(h1, h2, h3, h4, p, li, blockquote, button, input, select, textarea, a) {
+    font-family: system-ui, sans-serif;
+  }
+  body :is(h1, h2, h3) {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  body :is(article, main, section) p,
+  body > p {
+    line-height: 1.65;
+  }
+  body :is(p, li, blockquote) a:where([href]) {
+    text-underline-offset: 0.16em;
+  }
+  body a:hover {
+    text-decoration: underline;
+  }
+  body :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #477895;
+    outline-offset: 3px;
+  }
+  body :is(input[type="checkbox"], input[type="radio"], progress) {
+    accent-color: #365b70;
+  }
+  body :is(input[type="search"], input[type="text"], select) {
+    border-radius: 7px;
+    border-color: #829eaf;
+  }
+  .mw-page-container {
+    padding-top: clamp(18px, 3vw, 40px);
+  }
+  body #firstHeading {
+    font:
+      700 clamp(2rem, 4vw, 3rem)/1.15 system-ui,
+      sans-serif;
+    letter-spacing: -0.04em;
+    color: #24292c;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid #cdd8dd;
+  }
+  #mw-content-text {
+    font:
+      400 clamp(16px, 1.35vw, 18px)/1.68 system-ui,
+      sans-serif;
+    color: #24292c;
+  }
+  #mw-content-text p {
+    margin: 0 0 1em;
+  }
+  #mw-content-text :is(p, li, .infobox) a:not(.new) {
+    color: #285d7b;
+    text-underline-offset: 0.15em;
+  }
+  #mw-content-text a:hover {
+    text-decoration: underline;
+  }
+  #mw-content-text :is(h2, h3) {
+    font-family: inherit;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  #mw-content-text .infobox {
+    background: white;
+    color: #24292c;
+    border: 1px solid #cdd8dd;
+    border-radius: 10px;
+    padding: 0.6em;
+    line-height: 1.45;
+    font-size: 0.86em;
+  }
+  #mw-content-text .infobox :is(th, td) {
+    padding: 0.3em;
+  }
+}
+
+@media screen {
+  /* Use framework colour tokens so nested panels follow their surface. */
+  html body .v-theme--light {
+    --v-theme-background: 250, 250, 248;
+    --v-theme-on-background: 36, 41, 44;
+    --v-theme-surface: 255, 255, 255;
+    --v-theme-on-surface: 36, 41, 44;
+    --v-theme-surface-variant: 225, 237, 242;
+    --v-theme-on-surface-variant: 35, 68, 87;
+    --v-theme-primary: 54, 91, 112;
+    --v-theme-on-primary: 255, 255, 255;
+    --v-theme-secondary: 40, 93, 123;
+    --v-theme-on-secondary: 255, 255, 255;
+    color-scheme: light;
+  }
+  body :is(a, article, section, div):has(> img):where(:not(.infobox *)) {
+    border-radius: 8px;
+  }
+  body :is(a, button):hover {
+    text-underline-offset: 0.2em;
+  }
+  body :is(article, main, section) :is(h1, h2, h3, p, a) {
+    font-family: system-ui, sans-serif;
+  }
+  body :is(article, main) p > a:not([class]) {
+    color: #285d7b;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,51 @@
+.wiki .integrity {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+}
+.integrity h2 {
+  margin-bottom: 4px;
+}
+.integrity p {
+  max-width: 70ch;
+}
+.integrity > .wk-title > div,
+.integrity-item > div {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+.integrity-item,
+.integrity details {
+  border-top: 1px solid #d8dbda;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.integrity summary {
+  cursor: pointer;
+  color: #274d63;
+  font-weight: 550;
+  padding: 4px 0;
+}
+.integrity summary:focus-visible {
+  outline: 3px solid #355a70;
+  outline-offset: 3px;
+}
+.integrity button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.integrity-good,
+.integrity-attention {
+  display: block;
+  font-weight: 550;
+  margin-top: 5px;
+  font-size: 15px;
+}
+.integrity-good {
+  color: #237451;
+}
+.integrity-attention {
+  color: #8e3617;
+}
+.integrity > small {
+  margin-top: 16px;
+}

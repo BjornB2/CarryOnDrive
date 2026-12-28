@@ -1,0 +1,48 @@
+{
+  "published": false,
+  "USBWrites": false,
+  "externalDownloads": false,
+  "userLibraryRead": false,
+  "fixture": "One original synthetic article created by the native ARM runtime",
+  "packages": {
+    "darwin-arm64": {
+      "zipSHA256": "c8d8cffc880b7a8c11784030db5f1e7dd4eefd41b15886cb0e185058d9ab11c8",
+      "manifestSHA256": "808a5c6f60c926418d0dc70720bd771aecabf5250edb3607474e590ca397c398",
+      "verifiedFiles": 123,
+      "hashes": "PASS",
+      "modes": "PASS"
+    },
+    "darwin-amd64": {
+      "zipSHA256": "0119724c1c40fc1faed9922d3bfb85d03dcf7c2cbd348b70eb1bd5f997735fe1",
+      "manifestSHA256": "ea73a0188501e4c9399eadfddc8244a2e4b8250f9b7ad79a776abde07c306001",
+      "verifiedFiles": 131,
+      "hashes": "PASS",
+      "modes": "PASS"
+    }
+  },
+  "executions": [
+    {
+      "result": "PASS",
+      "architecture": "arm64",
+      "created": true,
+      "articleRead": true,
+      "iteratedArticle": true,
+      "binding": "@openzim/libzim",
+      "execution": "native Apple Silicon",
+      "seconds": 1.118
+    },
+    {
+      "result": "PASS",
+      "architecture": "x64",
+      "created": false,
+      "articleRead": true,
+      "iteratedArticle": true,
+      "binding": "@leonsilicon/napi-libzim",
+      "execution": "Rosetta x86_64; not physical Intel hardware",
+      "seconds": 10.267
+    }
+  ],
+  "fixtureSHA256": "4316731fd077d90f8a77ed6934f5167d5a68d819f7d7079fe90d36ed7244822f",
+  "fixtureBytes": 35355,
+  "result": "PASS"
+}

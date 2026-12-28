@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible problem with CarryOnDrive.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve CarryOnDrive. Issues are public.
+        Do not include passwords, API keys, session tokens, chats or private documents.
+        Redact personal names and file paths from screenshots and log excerpts.
+        Do not disclose security-sensitive details in a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: CarryOnDrive version or build
+      description: Include the release name, build identifier or commit. Write unknown if needed.
+      placeholder: e.g. release name or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating system and architecture
+      options:
+        - macOS — Apple Silicon
+        - macOS — Intel
+        - Windows — x64
+        - Linux — x64
+        - Linux — ARM64
+        - Other or unknown
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: Operating system version
+      placeholder: e.g. macOS version, Windows version or Linux distribution
+    validations:
+      required: false
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection mode when the problem occurred
+      options:
+        - Always offline
+        - Automatic connection
+        - Unknown or not relevant
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include which screen or source was selected. Do not share private library content.
+      placeholder: |
+        1. Open …
+        2. Select …
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include any visible error message and whether this also happens after restarting.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional redacted screenshot or short log excerpt
+      description: Only include relevant, non-sensitive details. Do not upload a full library or index.
+    validations:
+      required: false

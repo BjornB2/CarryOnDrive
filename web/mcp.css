@@ -1,0 +1,126 @@
+.mcp {
+  width: min(100%, 760px);
+  margin: 1rem auto;
+  overflow-wrap: anywhere;
+  color: #273f50;
+}
+.mcp-chat {
+  background: white;
+  border: 1px solid #cdd9de;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+.mcp summary,
+.mcp-settings h2 {
+  cursor: pointer;
+  font-weight: 600;
+  color: #355a70;
+}
+.mcp-settings h2 {
+  cursor: initial;
+  font-size: 1.15rem;
+}
+.mcp p,
+.mcp small {
+  display: block;
+  margin: 0.5rem 0;
+  color: #465b65;
+  line-height: 1.5;
+}
+.mcp [role="alert"] {
+  color: #963811;
+}
+.mcp fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.mcp .mcp-entry {
+  border-block-end: 1px solid #d8e2e7;
+  padding: 0.7rem 0;
+  margin-bottom: 0.75rem;
+}
+.mcp .mcp-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+.mcp .mcp-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+}
+.mcp label {
+  display: block;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 550;
+  flex: 1 1 11rem;
+}
+.mcp .mcp-actions label:has(input[type="checkbox"]) {
+  align-self: center;
+}
+.mcp input:not([type="checkbox"]),
+.mcp select,
+.mcp textarea[name="args"] {
+  display: block;
+  width: 100%;
+  margin: 0.3rem 0 0;
+  background: white;
+  min-width: 0;
+  color: #273f50;
+  border: 1px solid #94acb9;
+  border-radius: 7px;
+  padding: 0.55rem;
+  font: inherit;
+  font-weight: 400;
+}
+.mcp textarea[name="args"]:focus {
+  outline: 2px solid #355a70;
+  outline-offset: 1px;
+}
+.mcp details,
+.mcp .mcp-review {
+  margin: 0.75rem 0;
+}
+.mcp pre,
+.mcp textarea[name="args"] {
+  font:
+    0.9rem/1.5 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 18rem;
+  overflow: auto;
+  tab-size: 2;
+}
+.mcp pre {
+  background: #f0f5f7;
+  border-radius: 7px;
+  padding: 0.75rem;
+}
+.mcp button {
+  font-size: 0.92rem;
+  padding: 0.54rem 0.8rem;
+}
+.mcp .mcp-primary {
+  background: #355a70;
+  color: white;
+  border-color: #355a70;
+}
+.mcp .mcp-primary:hover {
+  background: #28485c;
+}
+.mcp button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 540px) {
+  .mcp .mcp-fields {
+    grid-template-columns: 1fr;
+  }
+}

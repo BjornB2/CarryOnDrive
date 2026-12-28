@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { hardwareAdvice } from "../web/model-advice.ts";
+const host={Supported:true,System:"darwin / amd64",Memory:8*2**30,Available:6*2**30,CPUThreads:4};
+assert.match(hardwareAdvice(host,true),/0,8B of 2B/);
+assert.match(hardwareAdvice({...host,Packages:[{Name:"ai-qwen-35-4b-mlx",Ready:true}]},true),/alleen MLX/);
+assert.match(hardwareAdvice({...host,Available:1e9},true),/niet aan te raden/);
+assert.equal(hardwareAdvice({...host,System:"darwin / arm64",Memory:24*2**30,Available:12*2**30},true),"");
+assert.equal(hardwareAdvice({...host,Memory:0},false),"");
+assert.match(hardwareAdvice({...host,System:"unsupported"},true),/niet beschikbaar/);
+console.log("Hardware advice: 6 cases passed");

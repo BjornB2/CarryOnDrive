@@ -1,0 +1,167 @@
+{
+  "Starter": {
+    "compact": ["nl-denk-vooruit", "be-noodplan", "be-first-aid", "who-water", "who-food", "fao-garden"],
+    "standard": ["energypedia_en_all", "repair"],
+    "extended": ["zimgit-water_en", "zimgit-food-preparation_en", "zimgit-post-disaster_en", "gardening.stackexchange.com_en_all"]
+  },
+  "Essential": {
+    "compact": [
+      "reference",
+      "medicine",
+      "zimgit-water_en",
+      "nl-denk-vooruit",
+      "be-noodplan"
+    ],
+    "standard": ["zimgit-post-disaster_en"],
+    "extended": ["zimgit-food-preparation_en"]
+  },
+  "Voyager": {
+    "compact": ["travel", "maps"],
+    "standard": [
+      "travel.stackexchange.com_en_all",
+      "bicycles.stackexchange.com_en_all"
+    ],
+    "extended": [
+      "dictionary",
+      "languagelearning.stackexchange.com_en_all",
+      "mechanics.stackexchange.com_en_all"
+    ]
+  },
+  "Maritime": {
+    "compact": ["wikipedia_en_knots", "maps"],
+    "standard": ["zimgit-knots_en"],
+    "extended": []
+  },
+  "Off-grid": {
+    "compact": [
+      "zimgit-water_en",
+      "zimgit-food-preparation_en",
+      "sustainability.stackexchange.com_en_all",
+      "based.cooking_en_all",
+      "foss.cooking_en_all"
+    ],
+    "standard": [
+      "solar.lowtechmagazine.com_mul_all",
+      "gardening.stackexchange.com_en_all",
+      "appropedia_en_all",
+      "energypedia_en_all",
+      "cooking.stackexchange.com_en_all",
+      "who-water"
+    ],
+    "extended": [
+      "repair",
+      "cd3wdproject.org_en_all",
+      "diy.stackexchange.com_en_all",
+      "woodworking.stackexchange.com_en_all",
+      "lrnselfreliance_en_all"
+    ]
+  },
+  "Preparedness": {
+    "compact": [
+      "zimgit-post-disaster_en",
+      "zimgit-water_en",
+      "zimgit-food-preparation_en",
+      "nl-denk-vooruit",
+      "be-noodplan"
+    ],
+    "standard": [
+      "medicine",
+      "scoutwiki.org",
+      "zimgit-knots_en",
+      "ready.gov_en_all",
+      "who-water"
+    ],
+    "extended": ["outdoors.stackexchange.com_en_all", "repair"]
+  },
+  "Maker": {
+    "compact": [
+      "wiki.freecad.org_en_all",
+      "restarters_en_all",
+      "3dprinting.stackexchange.com_en_all",
+      "arduino.stackexchange.com_en_all",
+      "raspberrypi.stackexchange.com_en_all",
+      "devdocs_en_python",
+      "openstax-873"
+    ],
+    "standard": [
+      "repair",
+      "electronics.stackexchange.com_en_all",
+      "woodworking.stackexchange.com_en_all",
+      "mechanics.stackexchange.com_en_all",
+      "openstax-775"
+    ],
+    "extended": [
+      "diy.stackexchange.com_en_all",
+      "robotics.stackexchange.com_en_all",
+      "docs.python.org_en_all",
+      "blender.stackexchange.com_en_all",
+      "openstax-603"
+    ]
+  },
+  "Education": {
+    "compact": ["reference", "phet", "vikidia", "openstax-550"],
+    "standard": [
+      "books",
+      "open-textbook-library",
+      "wikiversity",
+      "libretexts.org_en_phys",
+      "openstax-34",
+      "openstax-603"
+    ],
+    "extended": [
+      "wikipedia_en-simple_all",
+      "dictionary",
+      "libretexts.org_en_math",
+      "libretexts.org_en_chem",
+      "libretexts.org_en_bio",
+      "ted_mul_ted-ed",
+      "openstax-207",
+      "openstax-298",
+      "openstax-847"
+    ]
+  },
+  "Radio": {
+    "compact": ["ham.stackexchange.com_en_all"],
+    "standard": ["dsp.stackexchange.com_en_all", "openstax-94"],
+    "extended": ["electronics.stackexchange.com_en_all"]
+  },
+  "Medical": {
+    "compact": ["medicine", "nhs.uk_en_medicines"],
+    "standard": ["medlineplus.gov", "openstax-815"],
+    "extended": ["libretexts.org_en_med", "openstax-585"]
+  },
+  "IT & Computing": {
+    "compact": [
+      "devdocs_en_python",
+      "devdocs_en_git",
+      "devdocs_en_bash",
+      "devdocs_en_html",
+      "devdocs_en_css",
+      "devdocs_en_javascript",
+      "openstax-775"
+    ],
+    "standard": [
+      "devdocs_en_node",
+      "devdocs_en_docker",
+      "devdocs_en_react",
+      "unix.stackexchange.com_en_all",
+      "openstax-847"
+    ],
+    "extended": [
+      "askubuntu.com_en_all",
+      "serverfault.com_en_all",
+      "superuser.com_en_all",
+      "openstax-865"
+    ]
+  },
+  "Books & Culture": {
+    "compact": ["wikiquote"],
+    "standard": ["wikisource", "openstax-601"],
+    "extended": [
+      "gutenberg_nl_all",
+      "gutenberg_en_lcc-pr",
+      "openstax-690",
+      "openstax-623"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "boolbase",
+  "version": "1.0.0",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fb55/boolbase"
+  }
+}

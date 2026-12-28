@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarryOnDrive · USB</title>
+<style>
+body{max-width:44rem;margin:auto;padding:2rem 5%;font:1.04rem/1.6 system-ui,sans-serif;background:#fafaf8;color:#23282b}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid #bdcbd3;padding-bottom:1rem;color:#355b72}
+a,h2{color:#294f68}h1{line-height:1.1;letter-spacing:-.04em;font-size:clamp(2rem,6vw,3rem)}
+h2{font-size:1.3rem;margin:1.6rem 0 .4rem}p,li{margin:.5rem 0}ol{padding-left:1.3rem}
+aside{border-left:4px solid #9a4122;padding:1rem;background:#fff2e9}
+#en,#en:target~#nl{display:none}#en:target{display:block}article{scroll-margin:6rem}
+@media print{nav{display:none}h2{break-after:avoid}li,aside{break-inside:avoid}}
+</style>
+<header><strong>CarryOnDrive · USB</strong><nav><a href="#nl">Nederlands</a><a href="#en" lang="en">English</a></nav></header>
+<article id="en" lang="en">
+<h1>Create a bootable USB drive</h1>
+<aside><strong>Writing erases the entire selected drive.</strong> Use a separate, empty USB stick. We recommend 16 GB for any one of these images. Never select CarryOnDrive, TEST or an internal drive.</aside>
+<h2>1. Prepare before going offline</h2>
+<p>These images boot x64 PCs, including Intel and AMD, not ARM devices. Choose the writer for the computer making the stick. In Library → Software save the image and writer to that computer. For files over 4 GB use a local folder outside FAT32. Save or print these instructions too.</p>
+<p>Install and open the writer in advance. You may need administrator access, drivers or additional Linux libraries. Back up your files and keep disk recovery keys available. Close CarryOnDrive, safely eject it and disconnect other external disks.</p>
+<p>For Memtest86+ extract the ISO from the ZIP first. Windows users can instead use the separate Memtest86+ USB installer. Raspberry Pi Imager is for writing a local image via Use custom. It does not turn an x64 system into an ARM system.</p>
+<h2>2. Write one image</h2>
+<ol>
+<li>Connect the empty stick. Verify its model and capacity. If unsure, stop.</li>
+<li><strong>Etcher on macOS, Linux or Windows</strong> · Extract the Linux package if needed. Choose Flash from file → ISO → Select target. For Memtest86+ first extract memtest.iso from the ZIP.</li>
+<li><strong>Alternatively on Windows</strong> · For Ubuntu or SystemRescue open Rufus, select Device, then SELECT and the ISO. Keep the recommended defaults and use ISO mode if prompted. For Memtest86+ you can instead use its dedicated USB Installer without an ISO.</li>
+<li>Recheck the target before Flash, START or Create. Wait until writing and any validation finish. Decline any system prompt to format the stick. Eject safely.</li>
+</ol>
+<h2>3. Boot the x64 PC</h2>
+<p>Insert the stick and use the one-time boot menu at startup (often F12, Esc or F9). Select the USB device. If Secure Boot blocks it, check compatibility before changing any security settings.</p>
+<p><strong>Ubuntu, Debian Live, Linux Mint</strong> · Choose Try, Live or Start. Test the desktop first. Installing can erase the disk. Updates and some drivers need internet access.</p>
+<p><strong>SystemRescue</strong> · Copy important files to a separate backup first. <strong>Rescuezilla</strong> · Choose Backup to create an image. Restore overwrites the destination. <strong>GParted Live</strong> · Inspect the disk before making changes. Apply can destroy data.</p>
+<p><strong>Memtest86+</strong> · Let at least one full pass finish. Record any errors. Press Esc to exit. Shut down and remove the stick before booting normally.</p>
+</article>
+<article id="nl">
+<h1>Een opstartbare USB-stick maken</h1>
+<aside><strong>Schrijven wist de hele gekozen schijf.</strong> Gebruik een aparte, lege stick. Voor elk van deze images adviseren we 16 GB per stick. Kies nooit CarryOnDrive, TEST of een interne schijf.</aside>
+<h2>1. Bereid je voor zolang je online bent</h2>
+<p>De images starten op x64-pc’s van Intel en AMD. Ze zijn ongeschikt voor ARM. Kies de schrijftool voor de computer waarmee je de stick maakt. Sla via Bibliotheek → Software het image en de tool op die computer op. Kies voor bestanden boven 4 GB een lokale map buiten FAT32. Bewaar of print ook deze uitleg.</p>
+<p>Installeer en open de schrijftool vooraf. Soms zijn beheerdersrechten, stuurprogramma’s of extra Linux-bibliotheken nodig. Maak een back-up en houd herstelsleutels bij de hand. Sluit CarryOnDrive, werp de schijf veilig uit en koppel andere externe schijven los.</p>
+<p>Pak voor Memtest86+ eerst de ISO uit het ZIP-bestand. Onder Windows kun je ook de aparte USB-installer van Memtest86+ gebruiken. In Raspberry Pi Imager kun je een lokaal image kiezen via Use custom. Een x64-image blijft voor x64 bedoeld, ook als je het op een ARM-computer schrijft.</p>
+<h2>2. Schrijf één image</h2>
+<ol>
+<li>Sluit de lege stick aan. Controleer model en capaciteit. Stop bij twijfel.</li>
+<li><strong>Etcher op macOS, Linux of Windows</strong> · Pak zo nodig het Linux-pakket uit. Kies Flash from file → ISO → Select target. Pak bij Memtest86+ eerst memtest.iso uit het ZIP-bestand.</li>
+<li><strong>Alternatief op Windows</strong> · Open voor Ubuntu of SystemRescue Rufus. Kies bij Apparaat de stick en via Selecteren de ISO. Behoud de aanbevolen instellingen en kies bij een vraag de ISO-modus. Voor Memtest86+ kun je ook de eigen USB Installer gebruiken zonder losse ISO.</li>
+<li>Controleer het doel opnieuw vóór Flash, Start of Create. Wacht tot het schrijven en de eventuele controle klaar zijn. Weiger verzoeken van je systeem om de stick te formatteren. Werp hem veilig uit.</li>
+</ol>
+<h2>3. Start de x64-pc op</h2>
+<p>Plaats de stick en open tijdens het starten het eenmalige opstartmenu (vaak F12, Esc of F9). Kies het USB-apparaat. Blokkeert Secure Boot de stick? Controleer eerst de compatibiliteit voordat je beveiligingsinstellingen wijzigt.</p>
+<p><strong>Ubuntu, Debian Live, Linux Mint</strong> · Kies Try, Live of Start. Probeer eerst de desktop. Installeren kan de schijf wissen. Updates en sommige stuurprogramma’s vereisen internet.</p>
+<p><strong>SystemRescue</strong> · Kopieer eerst belangrijke bestanden naar een aparte back-upschijf. <strong>Rescuezilla</strong> · Kies Backup voor een schijfkopie. Restore overschrijft het doel. <strong>GParted Live</strong> · Bekijk eerst de schijf. Met Apply kun je gegevens verliezen.</p>
+<p><strong>Memtest86+</strong> · Laat minstens één volledige testronde lopen. Noteer eventuele fouten. Sluit af met Esc. Zet de pc uit en verwijder de stick voordat je normaal opstart.</p>
+</article></html>

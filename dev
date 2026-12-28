@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+# Prefer an explicitly prepared project-local toolchain when present; otherwise
+# use Go from PATH. Cache locations remain controlled by the developer/CI.
+if [ -x "$PWD/.tools/go/bin/go" ]; then
+  PATH="$PWD/.tools/go/bin:$PATH"
+  export PATH
+fi
+export CGO_ENABLED="${CGO_ENABLED:-0}" GOTELEMETRY="${GOTELEMETRY:-off}"
+exec go "$@"

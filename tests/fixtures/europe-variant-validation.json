@@ -1,0 +1,828 @@
+[
+  {
+    "ID": "map-eu-denmark-full-15",
+    "Country": "DNK",
+    "ManualOnly": false,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/denmark_20260320.pmtiles",
+    "Size": 884746596,
+    "Digest": "f3fd43a7ffbaf89630e6bd8cfe8ff926983917df7661d654d375e4742ff83bb1",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      8.07,
+      54.56,
+      15.16,
+      57.75
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "landuse",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-austria-full-15",
+    "Country": "AUT",
+    "ManualOnly": false,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/austria_20260320.pmtiles",
+    "Size": 2005165805,
+    "Digest": "a130dd91df0f1ae036d9fb1c40c63502a18b6cbd8571686ff14bf6af489ddf86",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      9.53,
+      46.37,
+      17.16,
+      49.02
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "roads"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-france-northwest-region-15",
+    "Country": "FRA-EXTRA-NW",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_northwest_20260320.pmtiles",
+    "Size": 1217609308,
+    "Digest": "407f1f6d88934741511f822096be968d844d9e4eeb051310695f9bc0d3c0ad9d",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -5.14,
+      47.5,
+      2,
+      51.09
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-france-se-east-region-15",
+    "Country": "FRA-EXTRA-SE-E",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_se_east_20260320.pmtiles",
+    "Size": 1257182721,
+    "Digest": "402e9c047c4b4ba3bae8cab92d3ccdbd41e3a9b569e3aeac414b69736b7b411e",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      5,
+      42.33,
+      8.23,
+      47.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-france-southwest-region-15",
+    "Country": "FRA-EXTRA-SW",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_southwest_20260320.pmtiles",
+    "Size": 1667380802,
+    "Digest": "562f007fe7d3c1fbd45d4c754787451c8a891ac292e5047bc72910820fe812e5",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -5.14,
+      42.33,
+      2,
+      47.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-france-se-west-region-15",
+    "Country": "FRA-EXTRA-SE-W",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_se_west_20260320.pmtiles",
+    "Size": 1090759270,
+    "Digest": "459b66566858396d8bab7b78c4bab4c492f18caead794affd906c7d9609942ea",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      2,
+      42.33,
+      5,
+      47.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "places",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-italy-center-region-15",
+    "Country": "ITA-EXTRA-C",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/italy_center_20260320.pmtiles",
+    "Size": 657648973,
+    "Digest": "b1199a6d30249371502e4afbf044b0adc3f9371da2364ea9887f0a3bf1312429",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      9.5,
+      40.5,
+      16.7,
+      43.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-italy-north-region-15",
+    "Country": "ITA-EXTRA-N",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/italy_north_20260320.pmtiles",
+    "Size": 1891152166,
+    "Digest": "fe0b28125f11b7002cb0ebba88c3a167cc5ae43050d83fb84612e3787a97656c",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      6.63,
+      43.5,
+      13.1,
+      47.09
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-italy-south-region-15",
+    "Country": "ITA-EXTRA-S",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/italy_south_20260320.pmtiles",
+    "Size": 262730547,
+    "Digest": "c755161e3c946db0dbe34983d1a4c71f82bb10b5e09baa13f266f24671222f90",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      13.5,
+      36.62,
+      18.52,
+      40.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-norway-north-region-15",
+    "Country": "NOR-EXTRA-N",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/norway_north_20260320.pmtiles",
+    "Size": 1861040252,
+    "Digest": "ec46bf3609cd3f2bc5167ec67e87b6d67cb876eb46e691eb6cb6afb242b93c93",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      12,
+      64,
+      31.08,
+      71.19
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-norway-south-region-15",
+    "Country": "NOR-EXTRA-S",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/norway_south_20260320.pmtiles",
+    "Size": 1763039685,
+    "Digest": "92557e1a8c98d3246d6178a90203f2c3c24e07171586c95085eabb101e518343",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      4.63,
+      57.96,
+      12,
+      64
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "pois"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-spain-north-west-region-15",
+    "Country": "ESP-EXTRA-NW",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/spain_north_west_20260320.pmtiles",
+    "Size": 1039449800,
+    "Digest": "592879fb386261bf7e67dfebd23ef823a7254c748f76b419d6e91cfe63f6a67f",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -9.39,
+      40,
+      -2.5,
+      43.79
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "earth",
+      "landuse",
+      "places",
+      "roads"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-slovenia-full-15",
+    "Country": "SVN",
+    "ManualOnly": false,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/slovenia_20260320.pmtiles",
+    "Size": 622252201,
+    "Digest": "233cb520c5ef35419ed4bdf1afcd1c64a759729eff291d04d8ca135144548d05",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      13.38,
+      45.42,
+      16.61,
+      46.88
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-spain-south-region-15",
+    "Country": "ESP-EXTRA-S",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/spain_south_20260320.pmtiles",
+    "Size": 1024552047,
+    "Digest": "41b121e57c4b8198f8a0b235e8d07b4cab7e65bb1e4f888f6f792e145ff9e518",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -9.39,
+      35.95,
+      4.33,
+      40
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-sweden-south-lower-region-15",
+    "Country": "SWE-EXTRA-S-L",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/sweden_south_lower_20260320.pmtiles",
+    "Size": 924404060,
+    "Digest": "75a23eac5adddb6991657bd78aa218ea0e7dbba209c0df1861ad73e3b17c0ff9",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      11.11,
+      55.34,
+      24.17,
+      58.5
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-sweden-north-region-15",
+    "Country": "SWE-EXTRA-N",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/sweden_north_20260320.pmtiles",
+    "Size": 1065353787,
+    "Digest": "6bdad84b1add55e85c8bf933e2de1cbd1ab2861e04fddda513d10b724844ea01",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      14,
+      62,
+      24.17,
+      69.06
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-switzerland-full-15",
+    "Country": "CHE",
+    "ManualOnly": false,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/switzerland_20260320.pmtiles",
+    "Size": 977131172,
+    "Digest": "7dedd7e65c24aeae7a2c73757faed35bd1231416cdd08e91eceb3f41e23a5665",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      5.96,
+      45.82,
+      10.49,
+      47.81
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-sweden-south-upper-region-15",
+    "Country": "SWE-EXTRA-S-U",
+    "ManualOnly": true,
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/sweden_south_upper_20260320.pmtiles",
+    "Size": 1323232115,
+    "Digest": "0cb2f79b38c8bd2f7b895d3f05196b19229c706788ce39a6e4cc888ada560e67",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      11.11,
+      58.5,
+      24.17,
+      62
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse"
+    ],
+    "Publisher": "Protomaps · whitespring"
+  },
+  {
+    "ID": "map-eu-andorra-full-15",
+    "Country": "AND",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/andorra-protomaps.pmtiles",
+    "Size": 4207534,
+    "Digest": "8c9b348ab79cafb522a0f5bb2430d79b42a8c2d1148ed92a9b8be28410623bca",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      1.412368,
+      42.4276,
+      1.787481,
+      42.65717
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-albania-full-15",
+    "Country": "ALB",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/albania-protomaps.pmtiles",
+    "Size": 84812381,
+    "Digest": "09c552b863e99911e46f72664d63d337c219b9851ddedb4e31b442e09af7350d",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      18.896483,
+      39.627375,
+      21.0628509,
+      42.663125
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "places"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-bosnia-herzegovina-full-15",
+    "Country": "BIH",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/bosnia-herzegovina-protomaps.pmtiles",
+    "Size": 314772198,
+    "Digest": "3b6f801bf695b499c08edc40600c38ffd8a3f61a05afd8e6c6cb72d25b32a97d",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      15.715599,
+      42.552385,
+      19.626388,
+      45.278027
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "pois",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-bulgaria-full-15",
+    "Country": "BGR",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/bulgaria-protomaps.pmtiles",
+    "Size": 332723787,
+    "Digest": "20efa9c6c1986886baf5c560d4bb85a472624928c6d2c88ea2bc8338ed853ac7",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      22.34875,
+      41.22681,
+      29.18819,
+      44.21777
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "earth",
+      "landuse",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-cyprus-full-15",
+    "Country": "CYP",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/cyprus-protomaps.pmtiles",
+    "Size": 53796080,
+    "Digest": "02718833dc3d23c82e6e94e3be009d7841360796da4bb7e91c4dfa9f3c027c0d",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      31.95244,
+      34.2337399,
+      34.96147,
+      36.00323
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-czech-republic-full-15",
+    "Country": "CZE",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/czech-republic-protomaps.pmtiles",
+    "Size": 1050969680,
+    "Digest": "b5dc125816cd885b89a4799e228afc91ce76ac8720c965bebe92e9a4fc674732",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      12.08477,
+      48.54292,
+      18.86321,
+      51.06426
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-estonia-full-15",
+    "Country": "EST",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/estonia-protomaps.pmtiles",
+    "Size": 241957094,
+    "Digest": "2502fd2039bf5fe051d7d84a73cc790422752556d44b0d89c18f6c6938867af1",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      20.85166,
+      57.49764,
+      28.21426,
+      59.99705
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-finland-full-15",
+    "Country": "FIN",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/finland-protomaps.pmtiles",
+    "Size": 1768069692,
+    "Digest": "cdc7befa764d11852c19d4fd55facd180fee5fd09072203e64547becd75bb261",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      19.02427,
+      59.28783,
+      31.615904,
+      70.09959
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-greece-full-15",
+    "Country": "GRC",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/greece-protomaps.pmtiles",
+    "Size": 494617482,
+    "Digest": "705ef9cb41373c536cfea18445e3ed9394a7bab952b5b3acf0d122dccfe57b3c",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      18.970641,
+      34.59111,
+      29.65683,
+      41.74954
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-hungary-full-15",
+    "Country": "HUN",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/hungary-protomaps.pmtiles",
+    "Size": 473170922,
+    "Digest": "551658d7cac68dccf50e4fad7b953c00a1c6869b0ed1d2f4cb535003bc8fc906",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      16.108446,
+      45.732067,
+      22.906494,
+      48.589212
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-iceland-full-15",
+    "Country": "ISL",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/iceland-protomaps.pmtiles",
+    "Size": 267420261,
+    "Digest": "d10d68271fe00a99d9f641d37326866412bc071c75771f866c30fded1437a9b6",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -25.7408499,
+      62.84553,
+      -12.41708,
+      67.50085
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-ireland-full-15",
+    "Country": "IRL",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/ireland-protomaps.pmtiles",
+    "Size": 456950536,
+    "Digest": "cf8c131db4e9316b4c92492f0c718d89d08210d2c9265d80001d45b44d6534dd",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      -16.30824,
+      47.96052,
+      -5.059265,
+      56.86553
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "earth",
+      "landuse",
+      "pois",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-liechtenstein-full-15",
+    "Country": "LIE",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/liechtenstein-protomaps.pmtiles",
+    "Size": 3891209,
+    "Digest": "a884f36a4361a7944d1995249808d0625fa5283506430647e67843dd39912d5b",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      9.471078,
+      47.04774,
+      9.636217,
+      47.27128
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "boundaries",
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-luxembourg-full-15",
+    "Country": "LUX",
+    "ManualOnly": false,
+    "URL": "https://media.githubusercontent.com/media/travelingnomad1/project-nomad-maps/edd046bf741bde5d4cf54662168418e2a9162ca3/pmtiles/europe/luxembourg-protomaps.pmtiles",
+    "Size": 60856198,
+    "Digest": "8b6f12ca80bd6f00016c1c7f7dbfef828d30ff1c324921c18d7e8fe3b8829871",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      5.733033,
+      49.44553,
+      6.532249,
+      50.1849599
+    ],
+    "SampleZoom": 15,
+    "SampleLayers": [
+      "buildings",
+      "earth",
+      "landuse",
+      "pois",
+      "roads",
+      "water"
+    ],
+    "Publisher": "Protomaps · travelingnomad1"
+  },
+  {
+    "ID": "map-eu-france-ne-east-2026032014",
+    "Country": "FRA-NE-E",
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_ne_east_20260320.pmtiles",
+    "Size": 1384834290,
+    "Digest": "97f4a79af186a2050ff92453b9cb27d6bf4120a4a3daf975e87cabdd43c76339",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      5,
+      47.5,
+      8.23,
+      51.09
+    ],
+    "SampleZoom": 15
+  },
+  {
+    "ID": "map-eu-france-ne-west-2026032014",
+    "Country": "FRA-NE-W",
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/france_ne_west_20260320.pmtiles",
+    "Size": 1128617018,
+    "Digest": "74de60c09b905ae03edcdd031c9fb0744d07ca621adcc00c1c30f47e0b322e24",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      2,
+      47.5,
+      5,
+      51.09
+    ],
+    "SampleZoom": 15
+  },
+  {
+    "ID": "map-eu-croatia-2026032014",
+    "Country": "HRV",
+    "URL": "https://github.com/whitespring/project-nomad-maps-europe/releases/download/v1/croatia_20260320.pmtiles",
+    "Size": 1193651240,
+    "Digest": "6c17a5f66691ddad91189ecea6498144d4848ed5fb4b403cbeaa110f6a94698a",
+    "MinZoom": 0,
+    "MaxZoom": 15,
+    "Bounds": [
+      13.49,
+      42.39,
+      19.45,
+      46.55
+    ],
+    "SampleZoom": 15
+  }
+]

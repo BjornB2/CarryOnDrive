@@ -1,0 +1,18 @@
+{
+  "name": "carryon-ai-index-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <27"
+  },
+  "scripts": {
+    "build:extractor": "node build-extractor.mjs"
+  },
+  "dependencies": {
+    "@chonkiejs/core": "0.0.7",
+    "@openzim/libzim": "4.7.0",
+    "cheerio": "1.2.0",
+    "esbuild": "0.25.12"
+  }
+}

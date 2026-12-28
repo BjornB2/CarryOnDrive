@@ -1,0 +1,58 @@
+{
+  "answerCharacters": 5,
+  "downloadRequests": 636,
+  "embeddingDimensions": 768,
+  "externalRequestsDenied": 0,
+  "libraryInitiallyEmpty": true,
+  "mockedInference": false,
+  "nativeArchitecture": "darwin-arm64",
+  "originalLibraryWrites": 0,
+  "passed": true,
+  "provider": "loopback HTTP serving actual pinned ZIP/model bytes",
+  "publicGitHubDeliveryTested": false,
+  "records": [
+    {
+      "check": "fresh empty library: reachable explicit setup and zero material/download requests",
+      "seconds": 0.024895041
+    },
+    {
+      "check": "real Nomic download cancellation leaves no installed receipt",
+      "seconds": 0.019313334
+    },
+    {
+      "check": "real pinned Nomic HTTP resume and verification",
+      "seconds": 0.650267666,
+      "count": 1
+    },
+    {
+      "check": "all five real runtime archives installed through normal explicit queue",
+      "seconds": 18.272055667,
+      "count": 5
+    },
+    {
+      "check": "real explicit Qwen2B model download into the initially empty library",
+      "seconds": 8.781774333,
+      "count": 626
+    },
+    {
+      "check": "genuine native MLX answer after fresh runtime/model installation",
+      "seconds": 4.85713525
+    },
+    {
+      "check": "real Nomic indexing paused at an active checkpoint",
+      "seconds": 2.822568542
+    },
+    {
+      "check": "genuine Nomic resume and 768-dimensional semantic query",
+      "seconds": 31.566488625,
+      "count": 6
+    },
+    {
+      "check": "installed runtime, model and real index survive close/reopen",
+      "seconds": 2.838360709,
+      "count": 6
+    }
+  ],
+  "resumeRangeRequests": 1,
+  "runtimeTargetsInstalled": 5
+}

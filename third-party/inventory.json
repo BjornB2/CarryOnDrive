@@ -1,0 +1,4544 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local locked frontend/tooling, main Go and indexer Go dependencies, fonts, tracker and retained extractor notices. Optional downloaded runtimes need a separate corresponding-source and notice dossier.",
+  "inputHashes": {
+    "package-lock.json": "af9d0926e4ad5e235e3d863a839534c387363fe42f9ba914b7f85621e934da06",
+    "go.mod": "40da604850df778ce0e7e39550d788c23217712adc591fffbd2e793369494323",
+    "go.sum": "fb1da64add71a58e54773fdc62133244c2ae64eb4ff4c5e236cc49d04cc54944",
+    "tools/ai-index/package-lock.json": "437fce7fea7631fbd500617ba66997da2ac82d86589ba5902f9c008600c2dcd8",
+    "tools/ai-index/sqlite-rag/go.mod": "2909bafc3f4e0fdeefb8de75c90d67a796c033e8c78f67bc86ecc7f546d50325"
+  },
+  "records": [
+    {
+      "kind": "npm",
+      "name": "@mapbox/jsonlint-lines-primitives",
+      "version": "2.0.3",
+      "lockPath": "node_modules/@mapbox/jsonlint-lines-primitives",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-0SElaV0uMxEnxzBhhX9WTuPyUeMsAN/SS0i16tjuba4/mio63MG9khjC1a0JAiPGXAwvwm4UfHJURCN7nyudQg==",
+      "resolved": "https://registry.npmjs.org/@mapbox/jsonlint-lines-primitives/-/jsonlint-lines-primitives-2.0.3.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_jsonlint-lines-primitives_2.0.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "5dcae6b71018b5454d00228bd08ccbcd9801ee27b19959b88ebcb55602604e6d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/point-geometry",
+      "version": "1.1.0",
+      "lockPath": "node_modules/@mapbox/point-geometry",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-YGcBz1cg4ATXDCM/71L9xveh4dynfGmcLDqufR+nQQy3fKwsAZsWd/x4621/6uJaeB9mwOHE6hPeDgXz9uViUQ==",
+      "resolved": "https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-1.1.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_point-geometry_1.1.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0c0ede0036a425ff8b2d49341ea9aa8eccbeeae1ac4eb59874c9dd8bcf5186d3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/tiny-sdf",
+      "version": "2.3.0",
+      "lockPath": "node_modules/@mapbox/tiny-sdf",
+      "declaredLicense": "BSD-2-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-gBvcNDBBB66bgQYvnaJ6Jk+VCaMmVq5+IZR2kWPisT88Z8s0kBQt6hfVi8QgRW8Vpg0UWZzBA4ZSyzHHC+VeRA==",
+      "resolved": "https://registry.npmjs.org/@mapbox/tiny-sdf/-/tiny-sdf-2.3.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_tiny-sdf_2.3.0/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "4f78063c6c0757df950aa3440cef9a2a6bd1c552c994c32237c3acc283e72ee6"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/unitbezier",
+      "version": "0.0.1",
+      "lockPath": "node_modules/@mapbox/unitbezier",
+      "declaredLicense": "BSD-2-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw==",
+      "resolved": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-0.0.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_unitbezier_0.0.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "f0dc305ad097eddbc66eebb79288c92d8a5043818ace81206383a4c1a3268fe3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/vector-tile",
+      "version": "3.0.0",
+      "lockPath": "node_modules/@mapbox/vector-tile",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-Qf10S1uIHMk20ri/IVBnpS+esUEkVaR5Hftmz88jTInrpmWgPGJfPe3LVjjlE77trLx8tH6qjTG7uWH9hIq/0Q==",
+      "resolved": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-3.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_vector-tile_3.0.0/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "5b09a507df6f21d6c2112c46dcaf2927b9dbd8b580a08b542d8ec2f9191d783d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/whoots-js",
+      "version": "3.1.0",
+      "lockPath": "node_modules/@mapbox/whoots-js",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-Es6WcD0nO5l+2BOQS4uLfNPYQaNDfbot3X1XUoloz+x0mPDS3eeORZJl06HXjwBG1fOGwCRnzK88LMdxKRrd6Q==",
+      "resolved": "https://registry.npmjs.org/@mapbox/whoots-js/-/whoots-js-3.1.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_whoots-js_3.1.0/LICENSE.md",
+          "sourceRelativePath": "LICENSE.md",
+          "sha256": "27043d1a6a0e1985fde12660decbbd3b23c67de900b00609c90d4f0aa492f425"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@maplibre/geojson-vt",
+      "version": "6.3.3",
+      "lockPath": "node_modules/@maplibre/geojson-vt",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-sfftN4326foT7uex0aN0jqr+vq/lfgeTfASOd+kvdUd0uMMIgXZDPdntCazKFKKcxPH002NPCy4j396peanWCg==",
+      "resolved": "https://registry.npmjs.org/@maplibre/geojson-vt/-/geojson-vt-6.3.3.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_maplibre_geojson-vt_6.3.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "9eb90e1c920aeccc6d630bd48c1512683d454c669701d46ff8c4c41f922dc4f3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@maplibre/maplibre-gl-style-spec",
+      "version": "24.10.0",
+      "lockPath": "node_modules/@maplibre/maplibre-gl-style-spec",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-lichxSiagMEBBrqHF0trtMQH9RKh+9jUlIJl0qW0QHvt2H/tbvUWdE+ZzI2Jd0/pT7j/iavLonlPu7EQ/ixTOw==",
+      "resolved": "https://registry.npmjs.org/@maplibre/maplibre-gl-style-spec/-/maplibre-gl-style-spec-24.10.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_maplibre_maplibre-gl-style-spec_24.10.0/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "bfd4cb919eec574e9213e1e61f880831eb5fc372d467be429fd0a8d51d1df890"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/unitbezier",
+      "version": "1.0.0",
+      "lockPath": "node_modules/@maplibre/maplibre-gl-style-spec/node_modules/@mapbox/unitbezier",
+      "declaredLicense": "BSD-2-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-fqd515fjBmANKGGsQ286E2Wvj/XvDFpGzwJxq4CI6jMQue6Oy04uCKp+JWKF00xRTmk6cEu1jPJ9p3xqH8YWqQ==",
+      "resolved": "https://registry.npmjs.org/@mapbox/unitbezier/-/unitbezier-1.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_unitbezier_1.0.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "f0dc305ad097eddbc66eebb79288c92d8a5043818ace81206383a4c1a3268fe3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@maplibre/mlt",
+      "version": "1.6.1",
+      "lockPath": "node_modules/@maplibre/mlt",
+      "declaredLicense": "(MIT OR Apache-2.0)",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-694WeDCy2pqlrbgY6wjNLz+IUzkgOUi/2xfDhoXWXTMciiSPBS+Q7g/KNZpNwg1pJlJe12dMQ9IWMHiPugRb8g==",
+      "resolved": "https://registry.npmjs.org/@maplibre/mlt/-/mlt-1.6.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_maplibre_mlt_1.6.1/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "3c0a2cc8dfe44b856c2577b4d6fe30a999557c795686d52b159a6e1659ea8023"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@maplibre/vt-pbf",
+      "version": "4.3.5",
+      "lockPath": "node_modules/@maplibre/vt-pbf",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-2loiHy9DHRxNihvx59J1S8xl2xf75DztBQjkrWeBiO7sv7yP0i8CrPH9zN/x594APWnQMxWe7dnmJaG8MeeXvA==",
+      "resolved": "https://registry.npmjs.org/@maplibre/vt-pbf/-/vt-pbf-4.3.5.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_maplibre_vt-pbf_4.3.5/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "4c61c5753d4b021bc3b07f21d2a830506974ce200c19cfadf3d4a25e747fc853"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-xglYA6q3XO5P3BNJYxVZ1IV7DLVjp1Py6nwag88YntrS+3vKHyYcMqXVS4ZztJmwz2uGvz1FWhI/4LgbR5uQDA==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.100.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_napi-rs_canvas_0.1.100/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6"
+        }
+      ],
+      "status": "collected",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-android-arm64",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-android-arm64",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-hjhCKhntPv9+t4ckHymdx0phYNcVW+GKQR6Lzw2zE+pOVjOplSmtx9nNNknTjbEDLcuLZqA1y8ufKg1XfgftzQ==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-darwin-arm64",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-darwin-arm64",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-2PcswRaC7Ly645DGt88///zuFDhJxJYdKAs1uU3mfk1atYkXufgcgLfBpk6Tm12nCQBaNt1wpybuPZ4qOhTo8A==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-0.1.100.tgz",
+      "installedExactVersion": true,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-darwin-x64",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-darwin-x64",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-ePNZtj7pNIva/siZMg+HmbeozkIjqUIYdoymH8HaA3qK7LfzFN4WMBM8G6HQ9ZC+H3+Dnn5pqtiXpgLykaPOhw==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-arm-gnueabihf",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-arm-gnueabihf",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-d5cDB48oWFGU8/XPhUOFAlySgb/VAu7D+s8fi55K1Pcfg8aPplHWqMgibhVLU8ky7Pyg/fuiVLz4Nf3JrSTuUA==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-arm64-gnu",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-arm64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-rDxgxRu69RvDlX/bh9o22DxLsGr8EqsNgotL9+RwQE1S0b0cqeatqsw6aW45mukm0B42DIAaAacKaYQ8cqS1nw==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-arm64-musl",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-arm64-musl",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-K3mDW66N+xT2/V439u1alFANiBUjdEx2gLiNYnCmUsva5jZMxWTjafBYwTzYK+EMFMHrUoabuU+T1BIP5CgbYQ==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-riscv64-gnu",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-riscv64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-mooqUBTIsccZpnoQC4NgrC1v6C1vof39etLNMnBwCY+p0gajWJvAHLGQ6g/gGyS5YrpDW+GefSN4+Cvcr08UWw==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-x64-gnu",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-x64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-1eCvkDCazm7FFhsT7DfGOdSaHgZVK3bt/dSBl5EWHOWmnz+I7j8tPseJqqD81NF+MH21jKUK4wQSDjN0mdhnTg==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-linux-x64-musl",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-linux-x64-musl",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-20arT6lnI19S68qNlii73TSEDbECNgzMz2EpldC1V3mZFuRkeujXkcebRk0LRJe9SEUAooYiLokfMViY8IX7yA==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-win32-arm64-msvc",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-win32-arm64-msvc",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-DZFFT1wIAg37LJw37yhMRFfjATd3vTQzjZ1Yki8u2vhO6Hi5VE6BVaGQ1aaDu7xb4iMErz+9EOwjpS7xcxFeBw==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-win32-arm64-msvc/-/canvas-win32-arm64-msvc-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "0.1.100",
+      "lockPath": "node_modules/@napi-rs/canvas-win32-x64-msvc",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-MyT1j3mHC2+Lu4pBi9mKyMJhtP6U7k7EldY7sj/uS5gJA65gTXt8MefJQXLJo5d/vZbuWmfxzkEUNc/urV3pHA==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.100.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@oxc-project/types",
+      "version": "0.163.0",
+      "lockPath": "node_modules/@oxc-project/types",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==",
+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_oxc-project_types_0.163.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-android-arm-eabi",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-android-arm64",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-darwin-arm64",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
+      "installedExactVersion": true,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-darwin-x64",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOhyUsVjBtVvJyaNE4OAY8xLTz7M0+25YxHTPV/ryiAyEvGOSv1HTnUNd2DXQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-freebsd-x64",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-pkyga8EVQe6g6JlPm8Qsx1UQSPKKV56b3FsZi7Gwm6ojrZYgsuxiqLsFlFmTT3yy3IqIJKgG+NHfUwocCtODxg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-rZmS50ekyXBRBIiVCIV1PJT/JBnaON/5wTHJprgz1vXGo8c+MsFviaR0BV9oveelE+uc1pg3cW/nPBrTAk7lgQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-vvm+sVfYdnlvOS4dnwQcbb073UofKXT/zKkexXfOpo1JvYfLjQZypfQoKNLCmuft1+T4uvcNvmJKVAPox2gXbQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-JSgb8j4QgWrgy7jAahyXi9rzDO7NBWVcUsuQXm+D7EDMii26mmUzPgHdEHkHuSioRPMr294zYw6lE7biBM70wQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-czYIoOm19bvWk25s7SANOyC7qVQsOXY53jB9qS2T78cR01JtuK4L0XITSatoc+/35HnigrKFIA/aIhzhm/TvTA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-RIlcvgIY44YYm+BpfnMjA8q99+5mXB+ZCmD51hQgva4Hvly1sGxsMEvfYdW+dVlxlvw2xkW7u2LrxSK1MP/ofA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-yzBS3zezW2JNz2r7yaMNafe5A6bJ+Tno/ZaKPsNDF6Kocor7Km+Hom+OBOw00FwtwfFT7d0uIlT+7S8yT+D45Q==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-linux-x64-musl",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-kdjVQjMca17YQINBABfgA8VTjD+T99DEtIqvRfb7RSOuzNu1L0X7SqPJ05uAVkMX9U3TddfWB4dGiBhNwZo1jg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-openharmony-arm64",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-MuRe65OibGqW1SaXKIZHnnVqMYlbXeSWZyHs5eKjCDVtY/iQGNsK8Tuz2DphcZI9XXBKccpEPQXw2tFwoPmgHQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-wasm32-wasi",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-Uo9BtMJVVStHrMSkvo2Q2vzPt5lfpUyQe1QYP9qBQhJP2uYmJNrCY+uZjoc79qSJS3b7zDZKgXAWjS0nbqrQqg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-69FF2FOqQQRH/HOyqBmhYrjc9bm4nJC78xT4dd+CBtulJR7Srzo1wDAzonfR3aPR9F1BMINQPI4ktAZ9genu7A==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.5.1",
+      "lockPath": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-I2xXFSIQL7tWyHfSSlDvzPH/wi9dF4vUNtMjKwQHQxCenDcRKeOjPNquunqPk6hbHDMkMp5nsz3laQ6WXU0Kig==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.1.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
+      "lockPath": "node_modules/@rolldown/pluginutils",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_rolldown_pluginutils_1.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@types/geojson",
+      "version": "7946.0.16",
+      "lockPath": "node_modules/@types/geojson",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==",
+      "resolved": "https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_types_geojson_7946.0.16/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@types/node",
+      "version": "26.6.12",
+      "lockPath": "node_modules/@types/node",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_types_node_26.6.12/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-aix-ppc64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-aix-ppc64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-android-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-android-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-darwin-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-darwin-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_typescript_typescript-darwin-arm64_7.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        },
+        {
+          "path": "npm/_typescript_typescript-darwin-arm64_7.1.2/NOTICE.txt",
+          "sourceRelativePath": "NOTICE.txt",
+          "sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966"
+        }
+      ],
+      "status": "collected",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-darwin-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-darwin-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-freebsd-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-freebsd-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-freebsd-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-freebsd-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-arm",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-arm",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-loong64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-loong64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-mips64el",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-mips64el",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-mips64el/-/typescript-linux-mips64el-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-ppc64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-ppc64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-ppc64/-/typescript-linux-ppc64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-riscv64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-riscv64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-riscv64/-/typescript-linux-riscv64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-s390x",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-s390x",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-s390x/-/typescript-linux-s390x-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-linux-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-linux-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-x64/-/typescript-linux-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-netbsd-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-netbsd-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-arm64/-/typescript-netbsd-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-netbsd-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-netbsd-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-netbsd-x64/-/typescript-netbsd-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-openbsd-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-openbsd-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-arm64/-/typescript-openbsd-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-openbsd-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-openbsd-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-openbsd-x64/-/typescript-openbsd-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-sunos-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-sunos-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-sunos-x64/-/typescript-sunos-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-win32-arm64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-win32-arm64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-arm64/-/typescript-win32-arm64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "@typescript/typescript-win32-x64",
+      "version": "7.1.2",
+      "lockPath": "node_modules/@typescript/typescript-win32-x64",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==",
+      "resolved": "https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.2.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "lockPath": "node_modules/detect-libc",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/detect-libc_2.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "earcut",
+      "version": "3.3.0",
+      "lockPath": "node_modules/earcut",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-hgZvDTH+v/vKMPC83r0x7UiIl/FJeX0+OG16INfInE9Ch7oytO5wrYq3oVwPLZ2+4Cwnjo3DbAdFVYWW3VKBaQ==",
+      "resolved": "https://registry.npmjs.org/earcut/-/earcut-3.3.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/earcut_3.3.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0b348fff56384b43dbb37593906904e56d0f9deb51eae590d4dc6d427fbf1808"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "fdir",
+      "version": "6.5.0",
+      "lockPath": "node_modules/fdir",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/fdir_6.5.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "fflate",
+      "version": "0.8.4",
+      "lockPath": "node_modules/fflate",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==",
+      "resolved": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/fflate_0.8.4/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "lockPath": "node_modules/fsevents",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/fsevents_2.3.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "2a8a5d6197bb97a018b8a190dd3ed853d750ca87c8e80c17aad41d6c6ff448e1"
+        }
+      ],
+      "status": "collected",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "gl-matrix",
+      "version": "3.4.4",
+      "lockPath": "node_modules/gl-matrix",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+      "resolved": "https://registry.npmjs.org/gl-matrix/-/gl-matrix-3.4.4.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/gl-matrix_3.4.4/LICENSE.md",
+          "sourceRelativePath": "LICENSE.md",
+          "sha256": "af62d31a0cdc1bf95d5e19428c3e0de368b727d9d5b6b6cdb466f8a52e68ad06"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "iso-639-3",
+      "version": "3.0.1",
+      "lockPath": "node_modules/iso-639-3",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-SdljCYXOexv/JmbQ0tvigHN43yECoscVpe2y2hlEqy/CStXQlroPhZLj7zKLRiGqLJfw8k7B973UAMDoQczVgQ==",
+      "resolved": "https://registry.npmjs.org/iso-639-3/-/iso-639-3-3.0.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/iso-639-3_3.0.1/license",
+          "sourceRelativePath": "license",
+          "sha256": "9966260ba3ea9d6a5f839297dca80ddc99735a34b4ae82811cac7b956d2e3afd"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "json-stringify-pretty-compact",
+      "version": "4.0.0",
+      "lockPath": "node_modules/json-stringify-pretty-compact",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==",
+      "resolved": "https://registry.npmjs.org/json-stringify-pretty-compact/-/json-stringify-pretty-compact-4.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/json-stringify-pretty-compact_4.0.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "2d51145876dda3dd13253463b852aa83b78aa598b90fca1709f39f1740ff9a2f"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "jsqr",
+      "version": "1.4.0",
+      "lockPath": "node_modules/jsqr",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==",
+      "resolved": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/jsqr_1.4.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "kdbush",
+      "version": "4.1.0",
+      "lockPath": "node_modules/kdbush",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-e9vurzrXJQrFX6ckpHP3bvj5l+9CnYzkxDNnNQ1h2QTqdWsUAJgXiKdGNcOa1EY85dU8KbQ+z/FdQdB7P+9yfQ==",
+      "resolved": "https://registry.npmjs.org/kdbush/-/kdbush-4.1.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/kdbush_4.1.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0aba693a2c2e5b1b1465f9e06d29c21769450add9dbb7dc915b41a60e900196f"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==",
+      "resolved": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/lightningcss_1.33.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-android-arm64",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==",
+      "resolved": "https://registry.npmjs.org/lightningcss-android-arm64/-/lightningcss-android-arm64-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-darwin-arm64",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg==",
+      "resolved": "https://registry.npmjs.org/lightningcss-darwin-arm64/-/lightningcss-darwin-arm64-1.33.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/lightningcss-darwin-arm64_1.33.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "status": "collected",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-darwin-x64",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ==",
+      "resolved": "https://registry.npmjs.org/lightningcss-darwin-x64/-/lightningcss-darwin-x64-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-freebsd-x64",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg==",
+      "resolved": "https://registry.npmjs.org/lightningcss-freebsd-x64/-/lightningcss-freebsd-x64-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-linux-arm-gnueabihf",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ==",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf/-/lightningcss-linux-arm-gnueabihf-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-linux-arm64-gnu",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg==",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-linux-arm64-musl",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-linux-x64-gnu",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-linux-x64-musl",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==",
+      "resolved": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-win32-arm64-msvc",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==",
+      "resolved": "https://registry.npmjs.org/lightningcss-win32-arm64-msvc/-/lightningcss-win32-arm64-msvc-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "lockPath": "node_modules/lightningcss-win32-x64-msvc",
+      "declaredLicense": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==",
+      "resolved": "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "maplibre-gl",
+      "version": "5.24.2",
+      "lockPath": "node_modules/maplibre-gl",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-DDk/s+91kHQ7FTz967meLpVdb1+H0g8Sn6izPaT7Mlm2LUcOk+VqcMjiTxoMuWsnvTnrkcIEgDSx7hIVAcqWWQ==",
+      "resolved": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-5.24.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/maplibre-gl_5.24.2/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+        },
+        {
+          "path": "npm/maplibre-gl_5.24.2/dist/LICENSE.txt",
+          "sourceRelativePath": "dist/LICENSE.txt",
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "@mapbox/vector-tile",
+      "version": "2.0.5",
+      "lockPath": "node_modules/maplibre-gl/node_modules/@mapbox/vector-tile",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-pXj8m7KTsqZt+1jsE0xIpGvqTSbblfkuEJL/NJmNePMtEwxO8V3XMDo9WMSfDeqHvCtBI9Lmt4mGcGR10zecmw==",
+      "resolved": "https://registry.npmjs.org/@mapbox/vector-tile/-/vector-tile-2.0.5.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/_mapbox_vector-tile_2.0.5/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "5b09a507df6f21d6c2112c46dcaf2927b9dbd8b580a08b542d8ec2f9191d783d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "pbf",
+      "version": "4.0.2",
+      "lockPath": "node_modules/maplibre-gl/node_modules/pbf",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-J0ajxARhZfpUEebxYs1vhMGMuLSXtBe1e+fFPDrf2uA2hgo+UshKfNUWOz92HJNz6/NFEXseQPddnHkTreWRqg==",
+      "resolved": "https://registry.npmjs.org/pbf/-/pbf-4.0.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/pbf_4.0.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "85a46bda3ddc8bb2fe2a6c361ed8ab75898c81b5d054a57a0722f1fa364c0136"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "marked",
+      "version": "18.4.4",
+      "lockPath": "node_modules/marked",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==",
+      "resolved": "https://registry.npmjs.org/marked/-/marked-18.4.4.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/marked_18.4.4/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "minimist",
+      "version": "1.2.8",
+      "lockPath": "node_modules/minimist",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "resolved": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/minimist_1.2.8/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "murmurhash-js",
+      "version": "1.0.0",
+      "lockPath": "node_modules/murmurhash-js",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==",
+      "resolved": "https://registry.npmjs.org/murmurhash-js/-/murmurhash-js-1.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/murmurhash-js_1.0.0/LICENSE-from-README.txt",
+          "sourceRelativePath": "README.md#License (MIT)",
+          "sourceFileSHA256": "e137ced8967fc334ec9b5fc5c8500992f9e49d2e9cc0f6e2439e46af2f2481a4",
+          "sha256": "a24f19e201627eb16f32fda7f2a65d948a176ac334b3ce422668f4d61210a7b9"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "nanoid",
+      "version": "3.3.20",
+      "lockPath": "node_modules/nanoid",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/nanoid_3.3.20/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "lockPath": "node_modules/napi-windows-process-start-time",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": true,
+      "integrity": "sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==",
+      "resolved": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+      "installedExactVersion": false,
+      "texts": [],
+      "status": "missing-license-text",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "node-readable-to-web-readable-stream",
+      "version": "0.4.2",
+      "lockPath": "node_modules/node-readable-to-web-readable-stream",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": true,
+      "integrity": "sha512-/cMZNI34v//jUTrI+UIo4ieHAB5EZRY/+7OmXZgBxaWBMcW2tGdceIw06RFxWxrKZ5Jp3sI2i5TsRo+CBhtVLQ==",
+      "resolved": "https://registry.npmjs.org/node-readable-to-web-readable-stream/-/node-readable-to-web-readable-stream-0.4.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/node-readable-to-web-readable-stream_0.4.2/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "d1b111f5a5b6edd4f16268f519d9649c6d99e8791493f12602e0081fa7df2d28"
+        }
+      ],
+      "status": "collected",
+      "distributionScope": "Optional platform dependency inventoried, not copied as a native package into the source or launcher ZIP."
+    },
+    {
+      "kind": "npm",
+      "name": "pbf",
+      "version": "5.2.1",
+      "lockPath": "node_modules/pbf",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-5s6y6g3akGMF98eemb+3QZAWTCUHyox40TJOwcY4M1w40RvoXrfbRUVmY02RlRiEPyE6KVaM0xxfF4+4vjSJTQ==",
+      "resolved": "https://registry.npmjs.org/pbf/-/pbf-5.2.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/pbf_5.2.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "fdf1d5279107d760c7df8c6edab1faab2b72ba17528273a8b417b08f1e12ebbe"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "pdfjs-dist",
+      "version": "5.4.624",
+      "lockPath": "node_modules/pdfjs-dist",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-sm6TxKTtWv1Oh6n3C6J6a8odejb5uO4A4zo/2dgkHuC0iu8ZMAXOezEODkVaoVp8nX1Xzr+0WxFJJmUr45hQzg==",
+      "resolved": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.624.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/pdfjs-dist_5.4.624/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/cmaps/LICENSE",
+          "sourceRelativePath": "cmaps/LICENSE",
+          "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/iccs/LICENSE",
+          "sourceRelativePath": "iccs/LICENSE",
+          "sha256": "286e4fd7b447330b2c88e23890e3cd0a9d38cb398d4a59cb247f578ccbda3213"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/standard_fonts/LICENSE_FOXIT",
+          "sourceRelativePath": "standard_fonts/LICENSE_FOXIT",
+          "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/standard_fonts/LICENSE_LIBERATION",
+          "sourceRelativePath": "standard_fonts/LICENSE_LIBERATION",
+          "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_JBIG2",
+          "sourceRelativePath": "wasm/LICENSE_JBIG2",
+          "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_OPENJPEG",
+          "sourceRelativePath": "wasm/LICENSE_OPENJPEG",
+          "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_PDFJS_JBIG2",
+          "sourceRelativePath": "wasm/LICENSE_PDFJS_JBIG2",
+          "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_PDFJS_OPENJPEG",
+          "sourceRelativePath": "wasm/LICENSE_PDFJS_OPENJPEG",
+          "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_PDFJS_QCMS",
+          "sourceRelativePath": "wasm/LICENSE_PDFJS_QCMS",
+          "sha256": "eb5104ca33552be007857a28351bc408f379ddd4bfacab1226b09c6d1e9fd7c4"
+        },
+        {
+          "path": "npm/pdfjs-dist_5.4.624/wasm/LICENSE_QCMS",
+          "sourceRelativePath": "wasm/LICENSE_QCMS",
+          "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "picocolors",
+      "version": "1.1.1",
+      "lockPath": "node_modules/picocolors",
+      "declaredLicense": "ISC",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/picocolors_1.1.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "picomatch",
+      "version": "4.0.7",
+      "lockPath": "node_modules/picomatch",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/picomatch_4.0.7/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "playwright-core",
+      "version": "1.66.1",
+      "lockPath": "node_modules/playwright-core",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==",
+      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/playwright-core_1.66.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+        },
+        {
+          "path": "npm/playwright-core_1.66.1/NOTICE",
+          "sourceRelativePath": "NOTICE",
+          "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+        },
+        {
+          "path": "npm/playwright-core_1.66.1/ThirdPartyNotices.txt",
+          "sourceRelativePath": "ThirdPartyNotices.txt",
+          "sha256": "a549d329bad8806fe279f0ecae0fc0270dec7e7c2dc8ec10f90e394f7c32b144"
+        },
+        {
+          "path": "npm/playwright-core_1.66.1/lib/serverRegistry.js.LICENSE",
+          "sourceRelativePath": "lib/serverRegistry.js.LICENSE",
+          "sha256": "3098a6efcbc11752cbdf6075fa65480f5470f78c8d981fab9c0796dc9a41cefe"
+        },
+        {
+          "path": "npm/playwright-core_1.66.1/lib/utilsBundle.js.LICENSE",
+          "sourceRelativePath": "lib/utilsBundle.js.LICENSE",
+          "sha256": "028005f9a80aa21866d959a6feca478bdf4d3563e773641196dcfc84917aef4f"
+        },
+        {
+          "path": "npm/playwright-core_1.66.1/lib/webp_codec.LICENSE",
+          "sourceRelativePath": "lib/webp_codec.LICENSE",
+          "sha256": "995c7ee35aceb7666829b7a501ca89c0864e12b493c1174b155774ab1e03d831"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "lockPath": "node_modules/pmtiles",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-CBeD4SoUluFziGdy/8k7FOjQxQy486n+929W/tWophauvMICpkZ26vGBWhDt/6b1FZQWNaf4jFdT/5+q0Wii5w==",
+      "resolved": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/pmtiles_4.5.0/LICENSE",
+          "sourceURL": "https://raw.githubusercontent.com/protomaps/PMTiles/3b10e67edb65c6b04549f74c0279cef8328d859c/LICENSE",
+          "versionMetadataURL": "https://registry.npmjs.org/pmtiles/4.5.0",
+          "versionMetadataGitHead": "3b10e67edb65c6b04549f74c0279cef8328d859c",
+          "sha256": "0371c38f338835f7fc13ed71176f3d92144e22c8b736a31cced57adbbeb647b3"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "postcss",
+      "version": "8.5.35",
+      "lockPath": "node_modules/postcss",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/postcss_8.5.35/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "potpack",
+      "version": "2.1.0",
+      "lockPath": "node_modules/potpack",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-pcaShQc1Shq0y+E7GqJqvZj8DTthWV1KeHGdi0Z6IAin2Oi3JnLCOfwnCo84qc+HAp52wT9nK9H7FAJp5a44GQ==",
+      "resolved": "https://registry.npmjs.org/potpack/-/potpack-2.1.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/potpack_2.1.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "cfec0482fb785fe27e3b368a2d9e84bf7a61b275e83ec582bf288e98cd530bb0"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "preact",
+      "version": "11.3.0",
+      "lockPath": "node_modules/preact",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==",
+      "resolved": "https://registry.npmjs.org/preact/-/preact-11.3.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/preact_11.3.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "prettier",
+      "version": "3.10.3",
+      "lockPath": "node_modules/prettier",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==",
+      "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.3.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/prettier_3.10.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c"
+        },
+        {
+          "path": "npm/prettier_3.10.3/THIRD-PARTY-NOTICES.md",
+          "sourceRelativePath": "THIRD-PARTY-NOTICES.md",
+          "sha256": "5321c18612f8d72985609157ad87017df9d344619cb284126611b50a371046f9"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "protocol-buffers-schema",
+      "version": "3.6.1",
+      "lockPath": "node_modules/protocol-buffers-schema",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+      "resolved": "https://registry.npmjs.org/protocol-buffers-schema/-/protocol-buffers-schema-3.6.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/protocol-buffers-schema_3.6.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "qrcode-generator",
+      "version": "2.0.4",
+      "lockPath": "node_modules/qrcode-generator",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==",
+      "resolved": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/qrcode-generator_2.0.4/LICENSE",
+          "sourceURL": "https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/LICENSE",
+          "versionMetadataURL": "https://registry.npmjs.org/qrcode-generator/2.0.4",
+          "versionMetadataGitHead": "83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8",
+          "sha256": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "quickselect",
+      "version": "3.0.0",
+      "lockPath": "node_modules/quickselect",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==",
+      "resolved": "https://registry.npmjs.org/quickselect/-/quickselect-3.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/quickselect_3.0.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "238ddb00e12a420a54e060afa19bdab4f70bf49e0e2a8ebb1a5e851f9ef447df"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "resolve-protobuf-schema",
+      "version": "2.1.0",
+      "lockPath": "node_modules/resolve-protobuf-schema",
+      "declaredLicense": "MIT",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-kI5ffTiZWmJaS/huM8wZfEMer1eRd7oJQhDuxeCLe3t7N7mX3z94CN0xPxBQxFYQTSNz9T0i+v6inKqSdK8xrQ==",
+      "resolved": "https://registry.npmjs.org/resolve-protobuf-schema/-/resolve-protobuf-schema-2.1.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/resolve-protobuf-schema_2.1.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c0993ca46cd47c09710a977d3a3d51602cff96f19e8d2eb8d5887aa20a7beead"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "rolldown",
+      "version": "1.5.1",
+      "lockPath": "node_modules/rolldown",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-KWyt0TfYKmhdnGQk1+fXT2KWrH6bwdBL3hbUk4or2hA5NO3pVaKSY4905CwzntZi1pXIp9tcKNazviqlm0JAwQ==",
+      "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/rolldown_1.5.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+        },
+        {
+          "path": "npm/rolldown_1.5.1/THIRD-PARTY-LICENSE",
+          "sourceRelativePath": "THIRD-PARTY-LICENSE",
+          "sha256": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "lockPath": "node_modules/source-map-js",
+      "declaredLicense": "BSD-3-Clause",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/source-map-js_1.3.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "lockPath": "node_modules/tinyglobby",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/tinyglobby_0.2.17/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "tinyqueue",
+      "version": "3.0.0",
+      "lockPath": "node_modules/tinyqueue",
+      "declaredLicense": "ISC",
+      "developmentOnly": false,
+      "optional": false,
+      "integrity": "sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==",
+      "resolved": "https://registry.npmjs.org/tinyqueue/-/tinyqueue-3.0.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/tinyqueue_3.0.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "780453e05abdc22307ee01c706a2e73f508d3e484fc4c804485ebf6fe0964694"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "typescript",
+      "version": "7.1.2",
+      "lockPath": "node_modules/typescript",
+      "declaredLicense": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.2.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/typescript_7.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61"
+        },
+        {
+          "path": "npm/typescript_7.1.2/NOTICE.txt",
+          "sourceRelativePath": "NOTICE.txt",
+          "sha256": "7550906c9fa208c0d6065cf510ef5d22f10ab3550184f60716c2b66b59e62966"
+        },
+        {
+          "path": "npm/typescript_7.1.2/vendor/vscode-jsonrpc/License.txt",
+          "sourceRelativePath": "vendor/vscode-jsonrpc/License.txt",
+          "sha256": "ec9ee83580841e8eb687aca9867f221503809ba6426c7f876ede17d91b9fcfd0"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "lockPath": "node_modules/undici-types",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/undici-types_8.9.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "npm",
+      "name": "vite",
+      "version": "8.4.5",
+      "lockPath": "node_modules/vite",
+      "declaredLicense": "MIT",
+      "developmentOnly": true,
+      "optional": false,
+      "integrity": "sha512-D1pBGmAqvuYEVw9z3VK+O6fJfBwr5/C8DFo7oTls79y0gf3lLyXI1zGn8T1mQMenZtdcSPtsB6ag0VsX3sLAhA==",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.5.tgz",
+      "installedExactVersion": true,
+      "texts": [
+        {
+          "path": "npm/vite_8.4.5/LICENSE.md",
+          "sourceRelativePath": "LICENSE.md",
+          "sha256": "32176de26c02f99a2f1b3e0a7f4c2bdc48b267ca54d08c3c4f95ab8a1376d56d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/modelcontextprotocol/go-sdk",
+      "version": "v1.9.1",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_modelcontextprotocol_go-sdk_v1.9.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/paulmach/orb",
+      "version": "v0.12.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_paulmach_orb_v0.12.0/LICENSE.md",
+          "sourceRelativePath": "LICENSE.md",
+          "sha256": "91d97518f7a7bd54f8f5fa763a1ae268d23477f37317d787e348d66f56ff7b42"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/santhosh-tekuri/jsonschema/v6",
+      "version": "v6.0.2",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_santhosh-tekuri_jsonschema_v6_v6.0.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c8858a5a76440bbca484e134cf7df46385d090dd18b2c58e650f939258802e5b"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/net",
+      "version": "v0.47.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_net_v0.47.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go/golang.org_x_net_v0.47.0/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/text",
+      "version": "v0.45.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_text_v0.45.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go/golang.org_x_text_v0.45.0/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/gogo/protobuf",
+      "version": "v1.3.2",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_gogo_protobuf_v1.3.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "3f571768c0ba2f330e5fee90de89bfe5141f48c1939be8008fa61461c30ca07f"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/google/jsonschema-go",
+      "version": "v0.4.3",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_google_jsonschema-go_v0.4.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "2d56c53449691d85d9aea245eb8dac12713e9075d70d5557b82ae1e94805b357"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/paulmach/protoscan",
+      "version": "v0.2.1",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_paulmach_protoscan_v0.2.1/LICENSE.md",
+          "sourceRelativePath": "LICENSE.md",
+          "sha256": "090b1a8f17981e9dcd17561ce28f9bcfcdeb0675dfa43130aa3d6f03f6ec6e98"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/segmentio/asm",
+      "version": "v1.1.3",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_segmentio_asm_v1.1.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "e2a78de21d6d8ded2dff0f3189cd32e011630d785da127ebfbc8949012c0947b"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/segmentio/encoding",
+      "version": "v0.5.4",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_segmentio_encoding_v0.5.4/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "d6d71a1f7dc6539e371120cc7af6e3257e55ca79634d473211f217b8965b0f16"
+        },
+        {
+          "path": "go/github.com_segmentio_encoding_v0.5.4/json/fuzz/LICENSE",
+          "sourceRelativePath": "json/fuzz/LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/yosida95/uritemplate/v3",
+      "version": "v3.0.2",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_yosida95_uritemplate_v3_v3.0.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "0761aadfb1921103752869ee942d4a71bdd54494697684d4b13dc17ad9781191"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "go.mongodb.org/mongo-driver",
+      "version": "v1.11.4",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/go.mongodb.org_mongo-driver_v1.11.4/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "go/go.mongodb.org_mongo-driver_v1.11.4/THIRD-PARTY-NOTICES",
+          "sourceRelativePath": "THIRD-PARTY-NOTICES",
+          "sha256": "2a703a955a36c25fe0a0f576dbbcbb6aae3fffe21230af4534ed5cce8bbe0434"
+        },
+        {
+          "path": "go/go.mongodb.org_mongo-driver_v1.11.4/etc/add_license.sh",
+          "sourceRelativePath": "etc/add_license.sh",
+          "sha256": "03ad7ea9823d735a43bce2043baf41fddb4366ac4ff8e247be82c613351eee82"
+        },
+        {
+          "path": "go/go.mongodb.org_mongo-driver_v1.11.4/etc/generate_notices.pl",
+          "sourceRelativePath": "etc/generate_notices.pl",
+          "sha256": "d4b4f0a658ef779fe5a03aa5c5eaf788ab17b42a9696fc2c7019d2cddabbf864"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/oauth2",
+      "version": "v0.35.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_oauth2_v0.35.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_sync_v0.25.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go/golang.org_x_sync_v0.25.0/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/sys",
+      "version": "v0.41.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_sys_v0.41.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go/golang.org_x_sys_v0.41.0/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "golang.org/x/time",
+      "version": "v0.15.0",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/golang.org_x_time_v0.15.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go/golang.org_x_time_v0.15.0/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go-toolchain",
+      "name": "Go",
+      "version": "1.27.5",
+      "texts": [
+        {
+          "path": "go-toolchain/Go_1.27.5/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "go-toolchain/Go_1.27.5/PATENTS",
+          "sourceRelativePath": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "assets",
+      "name": "OFL.txt",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "assets/OFL.txt_source-snapshot/OFL.txt",
+          "sourceRelativePath": "OFL.txt",
+          "sha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "assets",
+      "name": "Symbols-OFL.txt",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "assets/Symbols-OFL.txt_source-snapshot/Symbols-OFL.txt",
+          "sourceRelativePath": "Symbols-OFL.txt",
+          "sha256": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "assets",
+      "name": "Inter-OFL.txt",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "assets/Inter-OFL.txt_source-snapshot/Inter-OFL.txt",
+          "sourceRelativePath": "Inter-OFL.txt",
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "assets",
+      "name": "tracker",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "assets/tracker_source-snapshot/tracker.LICENSE",
+          "sourceRelativePath": "tracker.LICENSE",
+          "sha256": "f58cae05217ee5b64a82a6bcd6c5038c513b77f968203b86f016d93d916807fd"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "AI Doomsday_unknown",
+      "version": "unknown",
+      "declaredLicense": null,
+      "placeholderMetadata": true,
+      "texts": [
+        {
+          "path": "extractor/AI_Doomsday_unknown_unknown/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ],
+      "status": "unidentified-placeholder-not-a-locked-package",
+      "explanation": "Empty retained historical metadata; does not identify a dependency or constitute a license notice."
+    },
+    {
+      "kind": "extractor",
+      "name": "project-nomad",
+      "version": "893c8034cf9760e0cc477cff8019969359108315",
+      "texts": [
+        {
+          "path": "extractor/project-nomad_893c8034cf9760e0cc477cff8019969359108315/PROJECT-NOMAD-APACHE-2.0.txt",
+          "sourceRelativePath": "PROJECT-NOMAD-APACHE-2.0.txt",
+          "sha256": "e4f125622d3c03c2ebd7caf0eb9f0e9a10029349f75b7e342699cb1a0c212aee"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "@chonkiejs/core",
+      "version": "0.0.7",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/_chonkiejs_core_0.0.7/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "1079ad051bf4331280ebc71f78cc5e7898171749e3212f86fd6b96c870f26281"
+        },
+        {
+          "path": "extractor/_chonkiejs_core_0.0.7/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "bd466254b3d6911b712b3c11968f78ab81145d158158959e151f2098cdec77aa"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "boolbase",
+      "version": "1.0.0",
+      "declaredLicense": "ISC",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/boolbase_1.0.0/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "76bbdc41badabcbc84ee794acc9b1db976a0ca7c2f61d4b5614a6fce1caffdbd"
+        }
+      ],
+      "status": "covered-by-collected-record",
+      "noticeRecordReferences": [
+        "extractor-npm/boolbase@1.0.0"
+      ]
+    },
+    {
+      "kind": "extractor",
+      "name": "css-what",
+      "version": "6.2.2",
+      "declaredLicense": "BSD-2-Clause",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/css-what_6.2.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        },
+        {
+          "path": "extractor/css-what_6.2.2/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "4ee2570db39990a4a2585f59fb932cc9a83662325d65f338ca7cc78a2beabf2d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "esm_unknown",
+      "version": "unknown",
+      "declaredLicense": null,
+      "placeholderMetadata": true,
+      "texts": [
+        {
+          "path": "extractor/esm_unknown_unknown/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ],
+      "status": "unidentified-placeholder-not-a-locked-package",
+      "explanation": "Empty retained historical metadata; does not identify a dependency or constitute a license notice."
+    },
+    {
+      "kind": "extractor",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/iconv-lite_0.6.3/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d"
+        },
+        {
+          "path": "extractor/iconv-lite_0.6.3/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "2576ff2535245ae5577be3ab52981ce9a3a668d28a55fabbdf2d5a73c1159877"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "parse5-htmlparser2-tree-adapter",
+      "version": "7.1.0",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/parse5-htmlparser2-tree-adapter_7.1.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
+        },
+        {
+          "path": "extractor/parse5-htmlparser2-tree-adapter_7.1.0/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "3c2784a2a2fdf76dc1097ee087aec757072be5b151c8042cb0530d3a1201654d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "parse5-parser-stream",
+      "version": "7.1.2",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/parse5-parser-stream_7.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
+        },
+        {
+          "path": "extractor/parse5-parser-stream_7.1.2/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "21d956ce0053ad8fabdf06414cc227fbf8a24944474e42086dbc649b027b05d6"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "parse5",
+      "version": "7.3.0",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/parse5_7.3.0/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
+        },
+        {
+          "path": "extractor/parse5_7.3.0/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "19d33e13bcaa7c0359a26f05edcb86e377fed25b57afa254ae75b8914360b99c"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "project-nomad-admin",
+      "version": "0.0.0",
+      "declaredLicense": "Apache-2.0",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/project-nomad-admin_0.0.0/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "1a229a8bba6df86ab86ff41cea5ff3b4e0a3195d170f75db594dec1799a12e52"
+        }
+      ],
+      "status": "covered-by-collected-project-notice",
+      "noticeRecordReferences": [
+        "extractor/project-nomad@893c8034cf9760e0cc477cff8019969359108315"
+      ]
+    },
+    {
+      "kind": "extractor",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/safer-buffer_2.1.2/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9"
+        },
+        {
+          "path": "extractor/safer-buffer_2.1.2/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "ff6e00d72eb8d9ddb571022d6f6bdfe212342d7f3f2b6e6669e97ddd2e4b4deb"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "undici",
+      "version": "7.30.1",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/undici_7.30.1/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        },
+        {
+          "path": "extractor/undici_7.30.1/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "3ffead2156f298ebaf57b98f757705fea9ee8b187ae1b63865303d8f0315f43d"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/whatwg-encoding_3.1.1/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa"
+        },
+        {
+          "path": "extractor/whatwg-encoding_3.1.1/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "becea5f77490b4768df550816f1fa32da3af91066bf828801849af83e678dd1e"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor",
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "declaredLicense": "MIT",
+      "placeholderMetadata": false,
+      "texts": [
+        {
+          "path": "extractor/whatwg-mimetype_4.0.0/LICENSE.txt",
+          "sourceRelativePath": "LICENSE.txt",
+          "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa"
+        },
+        {
+          "path": "extractor/whatwg-mimetype_4.0.0/package.json",
+          "sourceRelativePath": "package.json",
+          "sha256": "a17965a68dc5b216524be70082e3133991cde8e94e407cfd47ec0b408dbee619"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "indexer-assets",
+      "name": "sqlite-rag-SQLITE-DRIVER-LICENSE",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "indexer-assets/sqlite-rag-SQLITE-DRIVER-LICENSE_source-snapshot/SQLITE-DRIVER-LICENSE",
+          "sourceRelativePath": "SQLITE-DRIVER-LICENSE",
+          "sha256": "afa48e5e64dc610298d80b010ae7a3450f61a79500a9f1d1697ff6dcbbfa1f72"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "indexer-assets",
+      "name": "vec-LICENSE-MIT",
+      "version": "source-snapshot",
+      "texts": [
+        {
+          "path": "indexer-assets/vec-LICENSE-MIT_source-snapshot/LICENSE-MIT",
+          "sourceRelativePath": "LICENSE-MIT",
+          "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "@chonkiejs/chunk",
+      "version": "0.9.3",
+      "lockPath": "node_modules/@chonkiejs/chunk",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "optional": false,
+      "integrity": "sha512-uUOeoFGY3s6kzAoKskI50weZN0zvW3oLwUijA1uX7Wxuy9yZStF2IvGuXRigMgP2g/L85lsotYGkjpBMLjQnrg==",
+      "resolved": "https://registry.npmjs.org/@chonkiejs/chunk/-/chunk-0.9.3.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/_chonkiejs_chunk_0.9.3/LICENSE-MIT",
+          "sourceURL": "https://raw.githubusercontent.com/chonkie-inc/chunk/c393e4fb9b308bb73a9f8a2d990a52c933b88e40/LICENSE-MIT",
+          "versionMetadataURL": "https://registry.npmjs.org/@chonkiejs/chunk/0.9.3",
+          "versionMetadataGitHead": "c393e4fb9b308bb73a9f8a2d990a52c933b88e40",
+          "sha256": "1e890ad9bc27df01123ee94bcccacb278aa1c399f888c1182bf6bc0c1c040406"
+        },
+        {
+          "path": "extractor-npm/_chonkiejs_chunk_0.9.3/LICENSE-APACHE",
+          "sourceURL": "https://raw.githubusercontent.com/chonkie-inc/chunk/c393e4fb9b308bb73a9f8a2d990a52c933b88e40/LICENSE-APACHE",
+          "versionMetadataURL": "https://registry.npmjs.org/@chonkiejs/chunk/0.9.3",
+          "versionMetadataGitHead": "c393e4fb9b308bb73a9f8a2d990a52c933b88e40",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "lockPath": "node_modules/@isaacs/fs-minipass",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+      "resolved": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/_isaacs_fs-minipass_4.0.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "@openzim/libzim",
+      "version": "4.7.0",
+      "lockPath": "node_modules/@openzim/libzim",
+      "declaredLicense": "GPL-3.0",
+      "optional": false,
+      "integrity": "sha512-leQotHvF7PPL6hHv+xb2NjLYUHOvhtdnUohZrkT/dyfSiJlLHgZQnrcY3+RtR/O/yC2EiqoVSMdArxbZxErodA==",
+      "resolved": "https://registry.npmjs.org/@openzim/libzim/-/libzim-4.7.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/_openzim_libzim_4.7.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/@openzim/libzim/-/libzim-4.7.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-leQotHvF7PPL6hHv+xb2NjLYUHOvhtdnUohZrkT/dyfSiJlLHgZQnrcY3+RtR/O/yC2EiqoVSMdArxbZxErodA==",
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "@types/node",
+      "version": "24.13.1",
+      "lockPath": "node_modules/@openzim/libzim/node_modules/@types/node",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-RSpUJGmvsJ1ZeBehQZFhIdpsz+bIpES0nIQXko4Ybq+N+kX6XvOq3Jo+iJ82FWLdblFq85AsMikd3m35jgezYg==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.13.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/_types_node_24.13.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/@types/node/-/node-24.13.1.tgz",
+          "sourceArchiveMember": "node v24.13/LICENSE",
+          "archiveIntegrity": "sha512-RSpUJGmvsJ1ZeBehQZFhIdpsz+bIpES0nIQXko4Ybq+N+kX6XvOq3Jo+iJ82FWLdblFq85AsMikd3m35jgezYg==",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "undici-types",
+      "version": "7.18.2",
+      "lockPath": "node_modules/@openzim/libzim/node_modules/undici-types",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.18.2.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/undici-types_7.18.2/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/undici-types/-/undici-types-7.18.2.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "abbrev",
+      "version": "5.0.0",
+      "lockPath": "node_modules/abbrev",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==",
+      "resolved": "https://registry.npmjs.org/abbrev/-/abbrev-5.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/abbrev_5.0.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/abbrev/-/abbrev-5.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==",
+          "sha256": "9e0d5c7989f7e9f07d7c4b158aceff270f235eb7464ace41c5e7b200834a43e0"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "bindings",
+      "version": "1.5.0",
+      "lockPath": "node_modules/bindings",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
+      "resolved": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/bindings_1.5.0/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
+          "sha256": "85fde19744c84cfacb04aed732c0392ba221231b26090d3271d2ed865bfc0792"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "boolbase",
+      "version": "1.0.0",
+      "lockPath": "node_modules/boolbase",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
+      "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/boolbase_1.0.0/LICENSE",
+          "sourceURL": "https://raw.githubusercontent.com/fb55/boolbase/458ff2476b307fd69ef0097984686c62852b432c/LICENSE",
+          "verifiedSourceIdentity": {
+            "npmArchiveURL": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
+            "archiveMember": "package/index.js",
+            "upstreamSourceURL": "https://raw.githubusercontent.com/fb55/boolbase/458ff2476b307fd69ef0097984686c62852b432c/index.js",
+            "exactBytesEqual": true,
+            "sha256": "c62510fca8738c7444cdf5012bdd0ce214a1b6f7eaff7facb3a919e4656d7341"
+          },
+          "sha256": "cdf4d87ae0a6c160227263bf4e39a0a10e30e89ae7256e0f7ac7bde0836552c6"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "cheerio",
+      "version": "1.2.0",
+      "lockPath": "node_modules/cheerio",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==",
+      "resolved": "https://registry.npmjs.org/cheerio/-/cheerio-1.2.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/cheerio_1.2.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/cheerio/-/cheerio-1.2.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==",
+          "sha256": "61c1e21d3a8ff20f9b69abe15104a75584688080febc22f60a4cbf3854becf4e"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "cheerio-select",
+      "version": "2.1.0",
+      "lockPath": "node_modules/cheerio-select",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==",
+      "resolved": "https://registry.npmjs.org/cheerio-select/-/cheerio-select-2.1.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/cheerio-select_2.1.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/cheerio-select/-/cheerio-select-2.1.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "chownr",
+      "version": "3.0.0",
+      "lockPath": "node_modules/chownr",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+      "resolved": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/chownr_3.0.0/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+          "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "css-select",
+      "version": "5.2.2",
+      "lockPath": "node_modules/css-select",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==",
+      "resolved": "https://registry.npmjs.org/css-select/-/css-select-5.2.2.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/css-select_5.2.2/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/css-select/-/css-select-5.2.2.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "dom-serializer",
+      "version": "2.0.0",
+      "lockPath": "node_modules/dom-serializer",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==",
+      "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/dom-serializer_2.0.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==",
+          "sha256": "94cfe87de9b178e8fee313a19178e625129e2ce559db32e772e7bd95114ee6ff"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "domelementtype",
+      "version": "2.3.0",
+      "lockPath": "node_modules/domelementtype",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
+      "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/domelementtype_2.3.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "domhandler",
+      "version": "5.0.3",
+      "lockPath": "node_modules/domhandler",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==",
+      "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-5.0.3.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/domhandler_5.0.3/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/domhandler/-/domhandler-5.0.3.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "domutils",
+      "version": "3.2.2",
+      "lockPath": "node_modules/domutils",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==",
+      "resolved": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/domutils_3.2.2/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "encoding-sniffer",
+      "version": "0.2.1",
+      "lockPath": "node_modules/encoding-sniffer",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-5gvq20T6vfpekVtqrYQsSCFZ1wEg5+wW0/QaZMWkFr6BqD3NfKs0rLCx4rrVlSWJeZb5NBJgVLswK/w2MWU+Gw==",
+      "resolved": "https://registry.npmjs.org/encoding-sniffer/-/encoding-sniffer-0.2.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/encoding-sniffer_0.2.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/encoding-sniffer/-/encoding-sniffer-0.2.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-5gvq20T6vfpekVtqrYQsSCFZ1wEg5+wW0/QaZMWkFr6BqD3NfKs0rLCx4rrVlSWJeZb5NBJgVLswK/w2MWU+Gw==",
+          "sha256": "14ea882b80407e75e92b36d6f3b5e70d38427502747717ac1842f9b3e8d7302e"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "entities",
+      "version": "4.5.0",
+      "lockPath": "node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/entities_4.5.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "env-paths",
+      "version": "2.2.1",
+      "lockPath": "node_modules/env-paths",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==",
+      "resolved": "https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/env-paths_2.2.1/license",
+          "sourceArchiveURL": "https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz",
+          "sourceArchiveMember": "package/license",
+          "archiveIntegrity": "sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==",
+          "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "esbuild",
+      "version": "0.25.12",
+      "lockPath": "node_modules/esbuild",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/esbuild_0.25.12/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==",
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "lockPath": "node_modules/exponential-backoff",
+      "declaredLicense": "Apache-2.0",
+      "optional": false,
+      "integrity": "sha512-ZgEeZXj30q+I0EN+CbSSpIyPaJ5HVQD18Z1m+u1FXbAeT94mr1zw50q4q6jiiC447Nl/YTcIYSAftiGqetwXCA==",
+      "resolved": "https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.3.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/exponential-backoff_3.1.3/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/exponential-backoff/-/exponential-backoff-3.1.3.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-ZgEeZXj30q+I0EN+CbSSpIyPaJ5HVQD18Z1m+u1FXbAeT94mr1zw50q4q6jiiC447Nl/YTcIYSAftiGqetwXCA==",
+          "sha256": "f5afc95c69e116ea6b1755f91a8763f53eadb78b4f1582a08d2d18586a03a117"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "file-uri-to-path",
+      "version": "1.0.0",
+      "lockPath": "node_modules/file-uri-to-path",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
+      "resolved": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/file-uri-to-path_1.0.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
+          "sha256": "75070206e4ee2a749be52444cecc05101ca8d314c9d6d335ff914046cbf086a0"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "lockPath": "node_modules/graceful-fs",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==",
+      "resolved": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/graceful-fs_4.2.11/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==",
+          "sha256": "f65c5d9f22a317b2a10803bd1868461ce6499c2ed7217bc80c0cc772a748789c"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "htmlparser2",
+      "version": "10.1.0",
+      "lockPath": "node_modules/htmlparser2",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==",
+      "resolved": "https://registry.npmjs.org/htmlparser2/-/htmlparser2-10.1.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/htmlparser2_10.1.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/htmlparser2/-/htmlparser2-10.1.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==",
+          "sha256": "204cfa747341660e4da64cd23e8c876c6b20279d247f48564993d3fc4a2eab47"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "entities",
+      "version": "7.0.1",
+      "lockPath": "node_modules/htmlparser2/node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/entities_7.0.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "minipass",
+      "version": "7.1.3",
+      "lockPath": "node_modules/minipass",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/minipass_7.1.3/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "minizlib",
+      "version": "3.1.0",
+      "lockPath": "node_modules/minizlib",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+      "resolved": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/minizlib_3.1.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+          "sha256": "df05697a04b8997c79d423930534e59cc18828f6e22d0c8c2d62fcbea1c4f50b"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "node-addon-api",
+      "version": "8.9.2",
+      "lockPath": "node_modules/node-addon-api",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+      "resolved": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/node-addon-api_8.9.2/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+          "sha256": "89024017b88a9f2b763f79b941a4f2db3b4428edfcacdc0b23866b2da633ad0c"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "node-gyp",
+      "version": "13.1.0",
+      "lockPath": "node_modules/node-gyp",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+      "resolved": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/node-gyp_13.1.0/gyp/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+          "sourceArchiveMember": "package/gyp/LICENSE",
+          "archiveIntegrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+          "sha256": "ca90abb6ed71de0774461ef9f928de33e748b617aeb79f9e52415cf08d69230e"
+        },
+        {
+          "path": "extractor-npm/node-gyp_13.1.0/gyp/pylib/packaging/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+          "sourceArchiveMember": "package/gyp/pylib/packaging/LICENSE",
+          "archiveIntegrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "extractor-npm/node-gyp_13.1.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+          "sha256": "662a1b0115251cfb29c6aed0f221f8847bc49c6365d1c53a62c9f4bccc2489c3"
+        },
+        {
+          "path": "extractor-npm/node-gyp_13.1.0/gyp/pylib/packaging/LICENSE.APACHE",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+          "sourceArchiveMember": "package/gyp/pylib/packaging/LICENSE.APACHE",
+          "archiveIntegrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "extractor-npm/node-gyp_13.1.0/gyp/pylib/packaging/LICENSE.BSD",
+          "sourceArchiveURL": "https://registry.npmjs.org/node-gyp/-/node-gyp-13.1.0.tgz",
+          "sourceArchiveMember": "package/gyp/pylib/packaging/LICENSE.BSD",
+          "archiveIntegrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "isexe",
+      "version": "4.0.0",
+      "lockPath": "node_modules/node-gyp/node_modules/isexe",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==",
+      "resolved": "https://registry.npmjs.org/isexe/-/isexe-4.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/isexe_4.0.0/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/isexe/-/isexe-4.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "undici",
+      "version": "8.14.1",
+      "lockPath": "node_modules/node-gyp/node_modules/undici",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+      "resolved": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/undici_8.14.1/lib/web/fetch/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+          "sourceArchiveMember": "package/lib/web/fetch/LICENSE",
+          "archiveIntegrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+          "sha256": "a21d6c8d3fc631198b97e57584697f7f9c37805c71c6cf9a12e4442b40394b88"
+        },
+        {
+          "path": "extractor-npm/undici_8.14.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+          "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+        },
+        {
+          "path": "extractor-npm/undici_8.14.1/lib/milo/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+          "sourceArchiveMember": "package/lib/milo/LICENSE.md",
+          "archiveIntegrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+          "sha256": "ca5cc852fbcbe4598fe1f8b04c103c8073a64fa9cbb14b358bfdd87232ae8bd9"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "which",
+      "version": "7.0.0",
+      "lockPath": "node_modules/node-gyp/node_modules/which",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-RancgH2dmbLdHl6LRhEqvklWMgl/Hdnun0Y90KhBOLkMefg8Qa7/Zel8Sm+8HEcP6DEjzsWzpkuBQEZok58isA==",
+      "resolved": "https://registry.npmjs.org/which/-/which-7.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/which_7.0.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/which/-/which-7.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-RancgH2dmbLdHl6LRhEqvklWMgl/Hdnun0Y90KhBOLkMefg8Qa7/Zel8Sm+8HEcP6DEjzsWzpkuBQEZok58isA==",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "nopt",
+      "version": "10.0.1",
+      "lockPath": "node_modules/nopt",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-df3sBr/6ax9hSGuC3CspvLlbnX8cP5L5nZwXF8cGN8l0zSWR6BvzmQ6jPUKjvo6+/xdpkNvEcucBNUdBeeV13g==",
+      "resolved": "https://registry.npmjs.org/nopt/-/nopt-10.0.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/nopt_10.0.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/nopt/-/nopt-10.0.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-df3sBr/6ax9hSGuC3CspvLlbnX8cP5L5nZwXF8cGN8l0zSWR6BvzmQ6jPUKjvo6+/xdpkNvEcucBNUdBeeV13g==",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "nth-check",
+      "version": "2.1.1",
+      "lockPath": "node_modules/nth-check",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==",
+      "resolved": "https://registry.npmjs.org/nth-check/-/nth-check-2.1.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/nth-check_2.1.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/nth-check/-/nth-check-2.1.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "entities",
+      "version": "6.0.1",
+      "lockPath": "node_modules/parse5/node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/entities_6.0.1/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "picomatch",
+      "version": "4.0.4",
+      "lockPath": "node_modules/picomatch",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==",
+      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/picomatch_4.0.4/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==",
+          "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "proc-log",
+      "version": "7.0.0",
+      "lockPath": "node_modules/proc-log",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-FYgfaA69XZ93zaXLoMNQ+ViDXGGBgR8aLh03txzcFhV+9xOXx7+8DLCULrKKpR9+GsH9ZfHm82aSUPpozX0Ztg==",
+      "resolved": "https://registry.npmjs.org/proc-log/-/proc-log-7.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/proc-log_7.0.0/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/proc-log/-/proc-log-7.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-FYgfaA69XZ93zaXLoMNQ+ViDXGGBgR8aLh03txzcFhV+9xOXx7+8DLCULrKKpR9+GsH9ZfHm82aSUPpozX0Ztg==",
+          "sha256": "dc32a0dee275e0a9aeffbc974dbf4899a30dcdc2e5ffa8934aecb69261065864"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "semver",
+      "version": "7.8.6",
+      "lockPath": "node_modules/semver",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/semver_7.8.6/LICENSE",
+          "sourceArchiveURL": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+          "sourceArchiveMember": "package/LICENSE",
+          "archiveIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "tar",
+      "version": "7.5.16",
+      "lockPath": "node_modules/tar",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-56adEpPMouktRlBLXiaYFFzZ/3+JXa8P9n7WbR+ibIjtviN55mEaOkiysCnPnWm+7kkui1Dn8J9l+g6zV8731w==",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.16.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/tar_7.5.16/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/tar/-/tar-7.5.16.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-56adEpPMouktRlBLXiaYFFzZ/3+JXa8P9n7WbR+ibIjtviN55mEaOkiysCnPnWm+7kkui1Dn8J9l+g6zV8731w==",
+          "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        }
+      ]
+    },
+    {
+      "kind": "extractor-npm",
+      "name": "yallist",
+      "version": "5.0.0",
+      "lockPath": "node_modules/tar/node_modules/yallist",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+      "resolved": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "extractor-npm/yallist_5.0.0/LICENSE.md",
+          "sourceArchiveURL": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
+          "sourceArchiveMember": "package/LICENSE.md",
+          "archiveIntegrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+          "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09"
+        }
+      ]
+    }
+  ],
+  "extractorLockPackages": [
+    {
+      "name": "@chonkiejs/chunk",
+      "version": "0.9.3",
+      "lockPath": "node_modules/@chonkiejs/chunk",
+      "declaredLicense": "MIT OR Apache-2.0",
+      "optional": false,
+      "integrity": "sha512-uUOeoFGY3s6kzAoKskI50weZN0zvW3oLwUijA1uX7Wxuy9yZStF2IvGuXRigMgP2g/L85lsotYGkjpBMLjQnrg==",
+      "noticeRecordReferences": [
+        "extractor-npm/@chonkiejs/chunk@0.9.3"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "@chonkiejs/core",
+      "version": "0.0.7",
+      "lockPath": "node_modules/@chonkiejs/core",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-R17OW9TT1x7B6lDKTCaMd6NluAObleN/cCQtUbMK2UcFOguJtQz/cL0n1t0AzJWBFMVgYP8EcqTFn/fcKhzPiA==",
+      "noticeRecordReferences": [
+        "extractor/@chonkiejs/core@0.0.7"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "@esbuild/aix-ppc64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/aix-ppc64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/android-arm",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-VJ+sKvNA/GE7Ccacc9Cha7bpS8nyzVv0jdVgwNDaR4gDMC/2TTRc33Ip8qrNYUcpkOHUT5OZ0bUcNNVZQ9RLlg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/android-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-6AAmLG7zwD1Z159jCKPvAxZd4y/VTO0VkprYy+3N2FtJ8+BQWFXU+OxARIwA46c5tdD9SsKGZ/1ocqBS/gAKHg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/android-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-5jbb+2hhDHx5phYR2By8GTWEzn6I9UqR11Kwf22iKbNpYrsmRB18aX/9ivc5cabcUiAT/wM+YIZ6SG9QO6a8kg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/darwin-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-N3zl+lxHCifgIlcMUP5016ESkeQjLj/959RxxNYIthIg+CQHInujFuXeWbWMgnTo4cp5XVHqFPmpyu9J65C1Yg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/darwin-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-HQ9ka4Kx21qHXwtlTUVbKJOAnmG1ipXhdWTmNXiPzPfWKpXqASVcWdnf2bnL73wgjNrFXAa3yYvBSd9pzfEIpA==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/freebsd-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-gA0Bx759+7Jve03K1S0vkOu5Lg/85dou3EseOGUes8flVOGxbhDDh/iZaoek11Y8mtyKPGF3vP8XhnkDEAmzeg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/freebsd-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-TGbO26Yw2xsHzxtbVFGEXBFH0FRAP7gtcPE7P5yP7wGy7cXK2oO7RyOhL5NLiqTlBh47XhmIUXuGciXEqYFfBQ==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-arm",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-lPDGyC1JPDou8kGcywY0YILzWlhhnRjdof3UlcoqYmS9El818LLfJJc3PXXgZHrHCAKs/Z2SeZtDJr5MrkxtOw==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-8bwX7a8FghIgrupcxb4aUmYDLp8pX06rGh5HqDT7bB+8Rdells6mHvrFHHW2JAOPZUbnjUpKTLg6ECyzvas2AQ==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-ia32",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-0y9KrdVnbMM2/vG8KfU0byhUN+EFCny9+8g202gYqSSVMonbsCfLjUO+rCci7pM0WBEtz+oK/PIwHkzxkyharA==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-loong64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-h///Lr5a9rib/v1GGqXVGzjL4TMvVTv+s1DPoxQdz7l/AYv6LDSxdIwzxkrPW438oUXiDtwM10o9PmwS/6Z0Ng==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-mips64el",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-iyRrM1Pzy9GFMDLsXn1iHUm18nhKnNMWscjmp4+hpafcZjrr2WbT//d20xaGljXDBYHqRcl8HnxbX6uaA/eGVw==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-ppc64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-9meM/lRXxMi5PSUqEXRCtVjEZBGwB7P/D4yT8UG/mwIdze2aV4Vo6U5gD3+RsoHXKkHCfSxZKzmDssVlRj1QQA==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-riscv64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-Zr7KR4hgKUpWAwb1f3o5ygT04MzqVrGEGXGLnj15YQDJErYu/BGg+wmFlIDOdJp0PmB0lLvxFIOXZgFRrdjR0w==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-s390x",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-MsKncOcgTNvdtiISc/jZs/Zf8d0cl/t3gYWX8J9ubBnVOwlk65UIEEvgBORTiljloIWnBzLs4qhzPkJcitIzIg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/linux-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-uqZMTLr/zR/ed4jIGnwSLkaHmPjOjJvnm6TVVitAa08SLS9Z0VM8wIRx7gWbJB5/J54YuIMInDquWyYvQLZkgw==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/netbsd-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-xXwcTq4GhRM7J9A8Gv5boanHhRa/Q9KLVmcyXHCTaM4wKfIpWkdXiMog/KsnxzJ0A1+nD+zoecuzqPmCRyBGjg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/netbsd-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-Ld5pTlzPy3YwGec4OuHh1aCVCRvOXdH8DgRjfDy/oumVovmuSzWfnSJg+VtakB9Cm0gxNO9BzWkj6mtO1FMXkQ==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/openbsd-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-fF96T6KsBo/pkQI950FARU9apGNTSlZGsv1jZBAlcLL1MLjLNIWPBkj5NlSz8aAzYKg+eNqknrUJ24QBybeR5A==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/openbsd-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-MZyXUkZHjQxUvzK7rN8DJ3SRmrVrke8ZyRusHlP+kuwqTcfWLyqMOE3sScPPyeIXN/mDJIfGXvcMqCgYKekoQw==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/openharmony-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-rm0YWsqUSRrjncSXGA7Zv78Nbnw4XL6/dzr20cyrQf7ZmRcsovpcRBdhD43Nuk3y7XIoW2OxMVvwuRvk9XdASg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/sunos-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-3wGSCDyuTHQUzt0nV7bocDy72r2lI33QL3gkDNGkod22EsYl04sMf0qLb8luNKTOmgF/eDEDP5BFNwoBKH441w==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/win32-arm64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-rMmLrur64A7+DKlnSuwqUdRKyd3UE7oPJZmnljqEptesKM8wx9J8gx5u0+9Pq0fQQW8vqeKebwNXdfOyP+8Bsg==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/win32-ia32",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-HkqnmmBoCbCwxUKKNPBixiWDGCpQGVsrQfJoVGYLPT41XWF8lHuE5N6WhVia2n4o5QK5M4tYr21827fNhi4byQ==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.25.12",
+      "lockPath": "node_modules/@esbuild/win32-x64",
+      "declaredLicense": "MIT",
+      "optional": true,
+      "integrity": "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA==",
+      "noticeRecordReferences": [],
+      "status": "not-collected"
+    },
+    {
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "lockPath": "node_modules/@isaacs/fs-minipass",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==",
+      "noticeRecordReferences": [
+        "extractor-npm/@isaacs/fs-minipass@4.0.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "@openzim/libzim",
+      "version": "4.7.0",
+      "lockPath": "node_modules/@openzim/libzim",
+      "declaredLicense": "GPL-3.0",
+      "optional": false,
+      "integrity": "sha512-leQotHvF7PPL6hHv+xb2NjLYUHOvhtdnUohZrkT/dyfSiJlLHgZQnrcY3+RtR/O/yC2EiqoVSMdArxbZxErodA==",
+      "noticeRecordReferences": [
+        "extractor-npm/@openzim/libzim@4.7.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.13.1",
+      "lockPath": "node_modules/@openzim/libzim/node_modules/@types/node",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-RSpUJGmvsJ1ZeBehQZFhIdpsz+bIpES0nIQXko4Ybq+N+kX6XvOq3Jo+iJ82FWLdblFq85AsMikd3m35jgezYg==",
+      "noticeRecordReferences": [
+        "extractor-npm/@types/node@24.13.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "undici-types",
+      "version": "7.18.2",
+      "lockPath": "node_modules/@openzim/libzim/node_modules/undici-types",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==",
+      "noticeRecordReferences": [
+        "extractor-npm/undici-types@7.18.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "abbrev",
+      "version": "5.0.0",
+      "lockPath": "node_modules/abbrev",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-/XrFJgzQQQHpti1raDJC6m4ws6aNktmjBlhk8Fdlk7LwCEuDoieEJJY9OFHjfiFJFFRM2tK+Ky/IsfbbmlMu1w==",
+      "noticeRecordReferences": [
+        "extractor-npm/abbrev@5.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "bindings",
+      "version": "1.5.0",
+      "lockPath": "node_modules/bindings",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==",
+      "noticeRecordReferences": [
+        "extractor-npm/bindings@1.5.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "boolbase",
+      "version": "1.0.0",
+      "lockPath": "node_modules/boolbase",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
+      "noticeRecordReferences": [
+        "extractor-npm/boolbase@1.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "cheerio",
+      "version": "1.2.0",
+      "lockPath": "node_modules/cheerio",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-WDrybc/gKFpTYQutKIK6UvfcuxijIZfMfXaYm8NMsPQxSYvf+13fXUJ4rztGGbJcBQ/GF55gvrZ0Bc0bj/mqvg==",
+      "noticeRecordReferences": [
+        "extractor-npm/cheerio@1.2.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "cheerio-select",
+      "version": "2.1.0",
+      "lockPath": "node_modules/cheerio-select",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-9v9kG0LvzrlcungtnJtpGNxY+fzECQKhK4EGJX2vByejiMX84MFNQw4UxPJl3bFbTMw+Dfs37XaIkCwTZfLh4g==",
+      "noticeRecordReferences": [
+        "extractor-npm/cheerio-select@2.1.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "undici",
+      "version": "7.30.1",
+      "lockPath": "node_modules/cheerio/node_modules/undici",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==",
+      "noticeRecordReferences": [
+        "extractor/undici@7.30.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "chownr",
+      "version": "3.0.0",
+      "lockPath": "node_modules/chownr",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==",
+      "noticeRecordReferences": [
+        "extractor-npm/chownr@3.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "css-select",
+      "version": "5.2.2",
+      "lockPath": "node_modules/css-select",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==",
+      "noticeRecordReferences": [
+        "extractor-npm/css-select@5.2.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "css-what",
+      "version": "6.2.2",
+      "lockPath": "node_modules/css-what",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==",
+      "noticeRecordReferences": [
+        "extractor/css-what@6.2.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "dom-serializer",
+      "version": "2.0.0",
+      "lockPath": "node_modules/dom-serializer",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==",
+      "noticeRecordReferences": [
+        "extractor-npm/dom-serializer@2.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "domelementtype",
+      "version": "2.3.0",
+      "lockPath": "node_modules/domelementtype",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
+      "noticeRecordReferences": [
+        "extractor-npm/domelementtype@2.3.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "domhandler",
+      "version": "5.0.3",
+      "lockPath": "node_modules/domhandler",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==",
+      "noticeRecordReferences": [
+        "extractor-npm/domhandler@5.0.3"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "domutils",
+      "version": "3.2.2",
+      "lockPath": "node_modules/domutils",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==",
+      "noticeRecordReferences": [
+        "extractor-npm/domutils@3.2.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "encoding-sniffer",
+      "version": "0.2.1",
+      "lockPath": "node_modules/encoding-sniffer",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-5gvq20T6vfpekVtqrYQsSCFZ1wEg5+wW0/QaZMWkFr6BqD3NfKs0rLCx4rrVlSWJeZb5NBJgVLswK/w2MWU+Gw==",
+      "noticeRecordReferences": [
+        "extractor-npm/encoding-sniffer@0.2.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "entities",
+      "version": "4.5.0",
+      "lockPath": "node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==",
+      "noticeRecordReferences": [
+        "extractor-npm/entities@4.5.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1",
+      "lockPath": "node_modules/env-paths",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==",
+      "noticeRecordReferences": [
+        "extractor-npm/env-paths@2.2.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.25.12",
+      "lockPath": "node_modules/esbuild",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==",
+      "noticeRecordReferences": [
+        "extractor-npm/esbuild@0.25.12"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "lockPath": "node_modules/exponential-backoff",
+      "declaredLicense": "Apache-2.0",
+      "optional": false,
+      "integrity": "sha512-ZgEeZXj30q+I0EN+CbSSpIyPaJ5HVQD18Z1m+u1FXbAeT94mr1zw50q4q6jiiC447Nl/YTcIYSAftiGqetwXCA==",
+      "noticeRecordReferences": [
+        "extractor-npm/exponential-backoff@3.1.3"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "lockPath": "node_modules/fdir",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+      "noticeRecordReferences": [
+        "npm/fdir@6.5.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "file-uri-to-path",
+      "version": "1.0.0",
+      "lockPath": "node_modules/file-uri-to-path",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-0Zt+s3L7Vf1biwWZ29aARiVYLx7iMGnEUl9x33fbB/j3jR81u/O2LbqK+Bm1CDSNDKVtJ/YjwY7TUd5SkeLQLw==",
+      "noticeRecordReferences": [
+        "extractor-npm/file-uri-to-path@1.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "lockPath": "node_modules/graceful-fs",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==",
+      "noticeRecordReferences": [
+        "extractor-npm/graceful-fs@4.2.11"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "htmlparser2",
+      "version": "10.1.0",
+      "lockPath": "node_modules/htmlparser2",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-VTZkM9GWRAtEpveh7MSF6SjjrpNVNNVJfFup7xTY3UpFtm67foy9HDVXneLtFVt4pMz5kZtgNcvCniNFb1hlEQ==",
+      "noticeRecordReferences": [
+        "extractor-npm/htmlparser2@10.1.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "lockPath": "node_modules/htmlparser2/node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==",
+      "noticeRecordReferences": [
+        "extractor-npm/entities@7.0.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "lockPath": "node_modules/iconv-lite",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==",
+      "noticeRecordReferences": [
+        "extractor/iconv-lite@0.6.3"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "lockPath": "node_modules/minipass",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+      "noticeRecordReferences": [
+        "extractor-npm/minipass@7.1.3"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "minizlib",
+      "version": "3.1.0",
+      "lockPath": "node_modules/minizlib",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-KZxYo1BUkWD2TVFLr0MQoM8vUUigWD3LlD83a/75BqC+4qE0Hb1Vo5v1FgcfaNXvfXzr+5EhQ6ing/CaBijTlw==",
+      "noticeRecordReferences": [
+        "extractor-npm/minizlib@3.1.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "node-addon-api",
+      "version": "8.9.2",
+      "lockPath": "node_modules/node-addon-api",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+      "noticeRecordReferences": [
+        "extractor-npm/node-addon-api@8.9.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "node-gyp",
+      "version": "13.1.0",
+      "lockPath": "node_modules/node-gyp",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==",
+      "noticeRecordReferences": [
+        "extractor-npm/node-gyp@13.1.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "isexe",
+      "version": "4.0.0",
+      "lockPath": "node_modules/node-gyp/node_modules/isexe",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw==",
+      "noticeRecordReferences": [
+        "extractor-npm/isexe@4.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "undici",
+      "version": "8.14.1",
+      "lockPath": "node_modules/node-gyp/node_modules/undici",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+      "noticeRecordReferences": [
+        "extractor-npm/undici@8.14.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "which",
+      "version": "7.0.0",
+      "lockPath": "node_modules/node-gyp/node_modules/which",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-RancgH2dmbLdHl6LRhEqvklWMgl/Hdnun0Y90KhBOLkMefg8Qa7/Zel8Sm+8HEcP6DEjzsWzpkuBQEZok58isA==",
+      "noticeRecordReferences": [
+        "extractor-npm/which@7.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "nopt",
+      "version": "10.0.1",
+      "lockPath": "node_modules/nopt",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-df3sBr/6ax9hSGuC3CspvLlbnX8cP5L5nZwXF8cGN8l0zSWR6BvzmQ6jPUKjvo6+/xdpkNvEcucBNUdBeeV13g==",
+      "noticeRecordReferences": [
+        "extractor-npm/nopt@10.0.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "nth-check",
+      "version": "2.1.1",
+      "lockPath": "node_modules/nth-check",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==",
+      "noticeRecordReferences": [
+        "extractor-npm/nth-check@2.1.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "parse5",
+      "version": "7.3.0",
+      "lockPath": "node_modules/parse5",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==",
+      "noticeRecordReferences": [
+        "extractor/parse5@7.3.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "parse5-htmlparser2-tree-adapter",
+      "version": "7.1.0",
+      "lockPath": "node_modules/parse5-htmlparser2-tree-adapter",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-ruw5xyKs6lrpo9x9rCZqZZnIUntICjQAd0Wsmp396Ul9lN/h+ifgVV1x1gZHi8euej6wTfpqX8j+BFQxF0NS/g==",
+      "noticeRecordReferences": [
+        "extractor/parse5-htmlparser2-tree-adapter@7.1.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "parse5-parser-stream",
+      "version": "7.1.2",
+      "lockPath": "node_modules/parse5-parser-stream",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-JyeQc9iwFLn5TbvvqACIF/VXG6abODeB3Fwmv/TGdLk2LfbWkaySGY72at4+Ty7EkPZj854u4CrICqNk2qIbow==",
+      "noticeRecordReferences": [
+        "extractor/parse5-parser-stream@7.1.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "entities",
+      "version": "6.0.1",
+      "lockPath": "node_modules/parse5/node_modules/entities",
+      "declaredLicense": "BSD-2-Clause",
+      "optional": false,
+      "integrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
+      "noticeRecordReferences": [
+        "extractor-npm/entities@6.0.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.4",
+      "lockPath": "node_modules/picomatch",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==",
+      "noticeRecordReferences": [
+        "extractor-npm/picomatch@4.0.4"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "proc-log",
+      "version": "7.0.0",
+      "lockPath": "node_modules/proc-log",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-FYgfaA69XZ93zaXLoMNQ+ViDXGGBgR8aLh03txzcFhV+9xOXx7+8DLCULrKKpR9+GsH9ZfHm82aSUPpozX0Ztg==",
+      "noticeRecordReferences": [
+        "extractor-npm/proc-log@7.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "lockPath": "node_modules/safer-buffer",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
+      "noticeRecordReferences": [
+        "extractor/safer-buffer@2.1.2"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "lockPath": "node_modules/semver",
+      "declaredLicense": "ISC",
+      "optional": false,
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "noticeRecordReferences": [
+        "extractor-npm/semver@7.8.6"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "tar",
+      "version": "7.5.16",
+      "lockPath": "node_modules/tar",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-56adEpPMouktRlBLXiaYFFzZ/3+JXa8P9n7WbR+ibIjtviN55mEaOkiysCnPnWm+7kkui1Dn8J9l+g6zV8731w==",
+      "noticeRecordReferences": [
+        "extractor-npm/tar@7.5.16"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "yallist",
+      "version": "5.0.0",
+      "lockPath": "node_modules/tar/node_modules/yallist",
+      "declaredLicense": "BlueOak-1.0.0",
+      "optional": false,
+      "integrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
+      "noticeRecordReferences": [
+        "extractor-npm/yallist@5.0.0"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "lockPath": "node_modules/tinyglobby",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+      "noticeRecordReferences": [
+        "npm/tinyglobby@0.2.17"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "whatwg-encoding",
+      "version": "3.1.1",
+      "lockPath": "node_modules/whatwg-encoding",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==",
+      "noticeRecordReferences": [
+        "extractor/whatwg-encoding@3.1.1"
+      ],
+      "status": "collected-reference"
+    },
+    {
+      "name": "whatwg-mimetype",
+      "version": "4.0.0",
+      "lockPath": "node_modules/whatwg-mimetype",
+      "declaredLicense": "MIT",
+      "optional": false,
+      "integrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==",
+      "noticeRecordReferences": [
+        "extractor/whatwg-mimetype@4.0.0"
+      ],
+      "status": "collected-reference"
+    }
+  ]
+}

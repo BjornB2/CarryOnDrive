@@ -1,0 +1,47 @@
+import { launchBrowser, screenshotPath } from "./browser.mjs";
+import {createServer} from 'vite';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const base=process.cwd();
+const packages=['catalog','europe','extract-catalog'].flatMap(n=>JSON.parse(readFileSync(`${base}/internal/library/mapdata/${n}.json`))).filter(p=>p.Country!=='REG');
+const books=packages.map(p=>({ID:'document:'+p.ID+':'+(p.ExtractID?'extract-'+p.ExtractID:p.Digest),Name:p.ID,Title:p.NL,Country:p.Country,Category:'maps',Purpose:p.Purpose,ManualOnly:p.ManualOnly,LegacyMap:p.LegacyMap,Format:'PMTILES',Publisher:p.Publisher,Language:'mul',Flavour:'',File:'',Size:p.Size,Date:p.Version}));
+const find=(country,purpose)=>books.find(b=>b.Country===country&&b.Purpose===purpose&&!b.LegacyMap);
+const world=books.find(b=>b.Name==='map-world6'),nlCompact=find('NLD','compact'),nlFull=find('NLD','full'),beStandard=find('BEL','standard'),autFull=find('AUT','full'),frStandard=find('FRA','standard'),frFull=find('FRA','full');
+const legacyFrance=books.filter(b=>b.LegacyMap&&['FRA-NW','FRA-NE-E','FRA-NE-W','FRA-SE','FRA-SW'].includes(b.Country));
+const oldAlbania=books.find(b=>b.LegacyMap&&b.Country==='ALB'&&b.Purpose==='standard');
+const installed=[nlCompact,beStandard,autFull,legacyFrance[0],oldAlbania],queued=[find('DEU','standard')];
+assert.equal(legacyFrance.length,5);
+const harness=`import {h,render} from 'preact';import {Wikipedia} from '/wiki.tsx';import '/style.css';render(h(Wikipedia,{initialManage:true,destination:'map-downloads',catalog:true,home:false,composer:null,driveWritable:true,mapPage:false,navigate:()=>{},onManage:()=>{},compose:()=>{},unavailable:[],offline:false,setup:false,prepared:()=>{},geography:{prefs:{Language:'nl',Preferred:['nld'],Countries:['NL'],Country:'NL',Languages:[]},regions:{}},preferred:['nld'],locale:'nl',session:'fixture',free:1e12,total:1e12}),document.getElementById('root'));`;
+const server=await createServer({configFile:false,root:base+'/web',plugins:[{name:'map-state-test',resolveId(id){if(id==='/map-harness.tsx')return id},load(id){if(id==='/map-harness.tsx')return harness}}],server:{host:'127.0.0.1',port:0,watch:null,hmr:false},logLevel:'error'});
+await server.listen();const origin=server.resolvedUrls.local[0];const browser=await launchBrowser();const errors=[],outside=[];
+const lightness=fill=>{const parts=fill.match(/[\d.]+/g)?.map(Number);assert(parts?.length>=3,'Expected a solid downloaded-detail fill, got '+fill);return parts[0]*.2126+parts[1]*.7152+parts[2]*.0722};
+async function scenario(installedRows){
+ const p=await browser.newPage({viewport:{width:1600,height:1000}});p.setDefaultTimeout(5000);const batches=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route('**/*',r=>{const url=new URL(r.request().url());if(!url.href.startsWith(origin)){outside.push(url.href);return r.abort()}if(url.pathname==='/map-test')return r.fulfill({contentType:'text/html',body:'<main><div id="root"></div></main><script type="module" src="/map-harness.tsx"></script>'});if(url.pathname==='/api/wiki/state')return r.fulfill({json:{Books:books,Installed:installedRows,Queue:queued,Pending:[],Job:{},Writable:true,Reader:true,Updated:'2026-12-27'}});if(url.pathname==='/api/wiki/batch'){batches.push(r.request().postDataJSON());return r.fulfill({json:true})}if(url.pathname==='/api/library')return r.fulfill({json:{Available:0,Installed:installedRows.length,Series:{},Coverage:{}}});if(url.pathname.startsWith('/api/'))return r.fulfill({json:[]});return r.continue()});
+ await p.goto(origin+'map-test');const picker=p.locator('.map-picker');await picker.locator('[data-map]').first().waitFor();return {p,picker,batches,fill:cc=>picker.locator(`path[data-country="${cc}"]`).evaluate(e=>getComputedStyle(e).fill)};
+}
+try{
+ const {p,picker,batches,fill}=await scenario(installed);
+ const availableFill=await fill('ESP'),compactFill=await fill('NLD'),standardFill=await fill('BEL'),fullFill=await fill('AUT');
+ assert.equal(new Set([availableFill,compactFill,standardFill,fullFill]).size,4);assert(lightness(availableFill)>lightness(compactFill));assert(lightness(compactFill)>lightness(standardFill));assert(lightness(standardFill)>lightness(fullFill));assert.match(await fill('FRA'),/^url\(/);assert(![compactFill,standardFill,fullFill].includes(await fill('DEU')));
+ for(const b of [nlCompact,beStandard,autFull,oldAlbania]){const button=picker.locator(`[data-map="${b.Name}"]`);assert.equal(await button.getAttribute('aria-pressed'),'true');assert(await button.isDisabled());assert.match(await button.innerText(),/In bibliotheek/)}
+ assert.equal(await fill('ALB'),standardFill,'A usable legacy whole-country map retains its detail colour');
+ const q=picker.locator(`[data-map="${queued[0].Name}"]`);assert(await q.isDisabled());assert.match(await q.innerText(),/In wachtrij/);
+ const rows=picker.locator('.map-region');assert.equal(await rows.count(),42,'42 countries, no legacy archive rows in fresh choices');
+ for(const row of await rows.all()){assert.equal(await row.locator('[data-map]').count(),3,'Each country offers exactly three detail levels');const text=await row.innerText();for(const name of ['Compact','Standaard','Uitgebreid'])assert(text.includes(name))}
+ assert.equal(await picker.locator('[data-map="map-eu-france-se-east-region-15"]').count(),0,'Retired optional source archives do not become extra country choices');
+ const franceRow=rows.filter({has:p.locator(`[data-map="${frStandard.Name}"]`)});assert.equal(await franceRow.locator('.map-legacy-regions').count(),1,'Existing regional map stays accessible');
+ const worldButton=picker.locator('[data-map="map-world6"]'),search=picker.getByRole('searchbox',{name:'Kaartgebied'});
+ assert.equal(await worldButton.count(),1);assert(await worldButton.isVisible());assert.match(await worldButton.innerText(),/Wereld/);assert.doesNotMatch(await worldButton.innerText(),/001/);assert.equal(await picker.locator('.map-region [data-map="map-world6"]').count(),0);
+ const worldBox=await worldButton.boundingBox(),searchBox=await search.boundingBox();assert(worldBox.y+worldBox.height<=searchBox.y+1);assert.equal(await worldButton.getAttribute('aria-pressed'),'false');assert(await picker.getByRole('button',{name:'Downloaden (0)',exact:true}).isDisabled());
+ await worldButton.click();await picker.getByRole('button',{name:'Downloaden (1)',exact:true}).waitFor();await picker.locator('.map-submit').getByText('45,21 MB',{exact:true}).waitFor();await search.fill('Frankrijk');assert.equal(await rows.count(),1);assert(await worldButton.isVisible());assert.equal(await worldButton.getAttribute('aria-pressed'),'true');await picker.getByRole('button',{name:'Downloaden (1)',exact:true}).click();assert.deepEqual(batches[0],[world.ID]);await search.fill('');await worldButton.click();
+ for(const cc of ['BEL','ALB']){await picker.locator(`path[data-country="${cc}"]`).focus();await p.keyboard.press('Enter');assert(await picker.getByRole('button',{name:'Downloaden (0)',exact:true}).isDisabled(),'Country click skips already covered areas')}
+ const france=picker.locator('path[data-country="FRA"]');await france.focus();await p.keyboard.press('Enter');await picker.getByRole('button',{name:'Downloaden (1)',exact:true}).click();assert.deepEqual(batches[1],[frStandard.ID],'Country click selects one complete current country map');
+ await picker.locator(`[data-map="${frFull.Name}"]`).click();assert.equal(await picker.locator(`[data-map="${frStandard.Name}"]`).getAttribute('aria-pressed'),'false');await picker.getByRole('button',{name:'Downloaden (1)',exact:true}).click();assert.deepEqual(batches[2],[frFull.ID],'Changing detail replaces the choice rather than adding a second level');
+ await search.fill('Finland');assert.equal(await rows.count(),1);await picker.getByRole('button',{name:'Downloaden (1)',exact:true}).waitFor();await search.fill('');
+ for(const width of [1600,1280,390]){await p.setViewportSize({width,height:1000});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await picker.scrollIntoViewIfNeeded();await p.screenshot({path:screenshotPath(`cod-map-installed-${width}.png`)});const row=rows.filter({hasText:'Albanië'});assert((await row.boundingBox()).height<155)}
+ await p.close();
+ const high=await scenario([nlCompact,nlFull,beStandard,autFull,frStandard,frFull,world]);assert.equal(await high.fill('NLD'),await high.fill('AUT'));assert.equal(await high.fill('FRA'),await high.fill('AUT'));assert.doesNotMatch(await high.fill('FRA'),/^url\(/);const installedWorld=high.picker.locator('[data-map="map-world6"]');assert(await installedWorld.isDisabled());assert.equal(await installedWorld.getAttribute('aria-pressed'),'true');assert.match(await installedWorld.innerText(),/In bibliotheek/);assert(await high.picker.getByRole('button',{name:'Downloaden (0)',exact:true}).isDisabled());await high.p.close();
+ const old=await scenario(legacyFrance);assert.match(await old.fill('FRA'),/^url\(/,'The gapped legacy regional mix must not pretend to cover the complete new country area');await old.p.close();
+ assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS actual map catalogue: 42 country triplets, detail shades, exact legacy installed editions, regional legacy access, one whole-France choice, world opt-in/45.21MB/dedup/filter retention, no false complete legacy coverage, 390/1280/1600px, no external requests');
+}finally{await browser.close();await server.close()}

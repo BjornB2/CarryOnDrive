@@ -1,0 +1,293 @@
+[
+  {
+    "country": "AT",
+    "publisher": "Bundesministerium für Inneres",
+    "url": "https://www.bmi.gv.at/204/download/start.html",
+    "downloads": [
+      "at-earthquakes"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "BE",
+    "publisher": "Nationaal Crisiscentrum / Centre de crise National",
+    "url": "https://crisiscentrum.be/nl",
+    "downloads": [
+      "be-noodplan",
+      "be-first-aid"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "BG",
+    "publisher": "Ministry of Interior · Civil Protection",
+    "url": "https://www.mvr.bg/gdpbzn",
+    "downloads": [
+      "bg-floods"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "HR",
+    "publisher": "Ravnateljstvo civilne zaštite",
+    "url": "https://civilna-zastita.gov.hr/publikacije-i-video-materijali/7679",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": true,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "CY",
+    "publisher": "Civil Defence · Republic of Cyprus",
+    "url": "https://www.gov.cy/moi-cd/en/documents/flyers/",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": true,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "CZ",
+    "publisher": "Ministerstvo vnitra · Hasičský záchranný sbor",
+    "url": "https://www.72h.gov.cz/en/download",
+    "downloads": [
+      "cz-72-hours-cs",
+      "cz-72-hours-en"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "DK",
+    "publisher": "Beredskabsstyrelsen",
+    "url": "https://www.brs.dk/en/prepared",
+    "downloads": [
+      "dk-prepared-checklist"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "EE",
+    "publisher": "Päästeamet · Ole valmis",
+    "url": "https://www.olevalmis.ee/en",
+    "downloads": [
+      "ee-be-prepared"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "FI",
+    "publisher": "Ministry of the Interior · Suomi.fi",
+    "url": "https://www.suomi.fi/guides/preparedness",
+    "downloads": [
+      "fi-crisis-preparedness-en"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "FR",
+    "publisher": "Direction générale de la sécurité civile et de la gestion des crises",
+    "url": "https://www.securite-civile.interieur.gouv.fr/reagir/comment-se-preparer-face-aux-risques/kit-durgence",
+    "downloads": [
+      "fr-72-hour-kit"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "DE",
+    "publisher": "Bundesamt für Bevölkerungsschutz und Katastrophenhilfe",
+    "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Ratgeber-Checkliste/ratgeber-checkliste_node.html",
+    "downloads": [
+      "de-crisis-preparedness"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "GR",
+    "publisher": "Ministry of Climate Crisis and Civil Protection",
+    "url": "https://civilprotection.gov.gr/en/odigies-prostasias",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": true,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "HU",
+    "publisher": "Országos Katasztrófavédelmi Főigazgatóság",
+    "url": "https://www.katasztrofavedelem.hu/62/lakossagfelkeszites",
+    "downloads": [
+      "hu-emergency-knowledge"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "IE",
+    "publisher": "Department of Defence · Office of Emergency Planning",
+    "url": "https://www.gov.ie/BeEmergencyReady/",
+    "downloads": [
+      "ie-winter-ready",
+      "ie-emergency-ready"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "IT",
+    "publisher": "Dipartimento della Protezione Civile · Io non rischio",
+    "url": "https://iononrischio.protezionecivile.gov.it/it/scopri-di-piu/sfogliabile-multirischio/",
+    "downloads": [
+      "it-civil-protection-families",
+      "it-io-non-rischio-multirisk",
+      "it-io-non-rischio-earthquake"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "LV",
+    "publisher": "Valsts ugunsdzēsības un glābšanas dienests",
+    "url": "https://www.112.lv/lv",
+    "downloads": [
+      "lv-emergency-guide"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "LT",
+    "publisher": "LT72 · Civil Protection",
+    "url": "https://lt72.lt/lt72",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": true,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "LU",
+    "publisher": "Gouvernement du Grand-Duché de Luxembourg · Infocrise",
+    "url": "https://infocrise.public.lu/en.html",
+    "downloads": [
+      "lu-nuclear-alert-fr"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "MT",
+    "publisher": "Civil Protection Department",
+    "url": "https://homeaffairs.gov.mt/publications/civil-protection-department-information-leaflets/",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "NL",
+    "publisher": "Denk vooruit · NCTV",
+    "url": "https://www.denkvooruit.nl/",
+    "downloads": [
+      "nl-denk-vooruit"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "PL",
+    "publisher": "Government of Poland · RCB, MSWiA, MON",
+    "url": "https://www.gov.pl/web/poradnikbezpieczenstwa/nasze-publikacje",
+    "downloads": [],
+    "status": "official-website",
+    "pdfVerificationPending": true,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "PT",
+    "publisher": "Autoridade Nacional de Emergência e Proteção Civil",
+    "url": "https://prociv.gov.pt/",
+    "downloads": [
+      "pt-earthquakes"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "RO",
+    "publisher": "Departamentul pentru Situații de Urgență · Fii pregătit",
+    "url": "https://fiipregatit.ro/",
+    "downloads": [
+      "ro-family-plan"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "SK",
+    "publisher": "Ministerstvo vnútra SR · Sekcia krízového riadenia",
+    "url": "https://www.minv.sk/?co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu",
+    "downloads": [
+      "sk-crisis-armed-conflict",
+      "sk-crisis-armed-conflict-en"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-27"
+  },
+  {
+    "country": "SI",
+    "publisher": "Uprava Republike Slovenije za zaščito in reševanje",
+    "url": "https://www.gov.si/teme/potres/",
+    "downloads": [
+      "si-earthquake-fire"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "ES",
+    "publisher": "Dirección General de Protección Civil y Emergencias",
+    "url": "https://www.proteccioncivil.es/",
+    "downloads": [
+      "es-floods"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  },
+  {
+    "country": "SE",
+    "publisher": "Myndigheten för civilt försvar · MCF",
+    "url": "https://www.mcf.se/en/advice-for-individuals/the-brochure-in-case-of-crisis-or-war/download-and-order-the-brochure-in-case-of-crisis-or-war/",
+    "downloads": [
+      "se-crisis-or-war-en"
+    ],
+    "status": "verified-download",
+    "pdfVerificationPending": false,
+    "checked": "2026-12-26"
+  }
+]
