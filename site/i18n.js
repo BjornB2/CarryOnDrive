@@ -27,10 +27,11 @@
   // Retain original text nodes: no translated HTML insertion, rebuilt DOM or
   // event-handler loss. Dynamic widgets refresh separately on language change.
   const textBindings=[],attributeBindings=[];
+  const keyedBindings=[...document.querySelectorAll('[data-i18n]')].map(element=>({element,id:element.dataset.i18n}));
   const ignored='.brand, .language-ribbon, #site-language, #country-select, #country-name, #country-documents, .country-chips';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   for(let node;node=walker.nextNode();) {
-    if(node.parentElement?.closest('script,style,noscript,'+ignored))continue;
+    if(node.parentElement?.closest('script,style,noscript,[data-i18n],'+ignored))continue;
     const original=node.textContent,id=ids.get(normalizeText(original));
     if(id)textBindings.push({node,original,id});
   }
@@ -52,6 +53,10 @@
     locale=supported(value)||'en';
     document.documentElement.lang=locale;
     document.documentElement.dir='ltr';
+    for(const {element,id} of keyedBindings) {
+      const value=data[locale]?.[id]||english[id];
+      if(typeof value==='string')element.textContent=value;
+    }
     for(const {node,original}of textBindings)if(node.isConnected)node.textContent=original.match(/^\s*/)[0]+t(normalizeText(original))+original.match(/\s*$/)[0];
     for(const {element,attr,original}of attributeBindings)element.setAttribute(attr,t(original));
     document.title=t(title);

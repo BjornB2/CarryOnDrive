@@ -2947,14 +2947,14 @@
     },
     {
       "path": "site/i18n.js",
-      "bytes": 3793,
-      "sha256": "f46423f16aab41e16f9d84e9cab786f69d76d571eeea23a44b1295fa00575eb7",
+      "bytes": 4088,
+      "sha256": "fb57a88af75dfa0554a3b3adccd5c07a2f10c895bdcd4a90a0789f306feddc41",
       "origin": "publication-overlay"
     },
     {
       "path": "site/index.html",
-      "bytes": 36707,
-      "sha256": "fa8aabbd006ca6b1f255fcb3e95c7d805ee78a405accb3c87c901b717e2d90b4",
+      "bytes": 36862,
+      "sha256": "3f3ddb02e29908ff8ae69ccd0eb4030ecc59392f1d8e2bd5bb447460ef640d92",
       "origin": "publication-overlay"
     },
     {
