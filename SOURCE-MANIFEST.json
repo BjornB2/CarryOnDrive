@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+  "sourceCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
   "published": false,
@@ -61,8 +61,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8867,
-      "sha256": "15daa8fa092423b69b2c08d34fb70a51aa64105b3895cdeef83847b89cd254f8",
+      "bytes": 8871,
+      "sha256": "4aadd0581588c054086dbffb797c4926161d7a7953f4eb1cdcd0b0c60b01def4",
       "origin": "publication-overlay"
     },
     {
@@ -361,8 +361,8 @@
     },
     {
       "path": "docs/APP-BUILD.json",
-      "bytes": 13627,
-      "sha256": "b60079cd8d2bbbb291438f31ec67a2c9b49600a5eac480ebcccf009a58b13169",
+      "bytes": 13633,
+      "sha256": "a49a218dfed045b140ef83be2b3b30923eb70593cfe4c6d65ba5fcbbde287a76",
       "origin": "publication-overlay"
     },
     {
@@ -373,8 +373,8 @@
     },
     {
       "path": "docs/KNOWN-LIMITATIONS.md",
-      "bytes": 9828,
-      "sha256": "d6331475e7d6a705e858c004b35766bda061432095847b3c95ec987fb175298e",
+      "bytes": 9833,
+      "sha256": "ee2a5f784237222fbca02f8fc7fc3c71607bb3aeedc2dbd1732c795ee161f0ff",
       "origin": "publication-overlay"
     },
     {
@@ -386,19 +386,19 @@
     {
       "path": "docs/PLATFORM-STATUS.md",
       "bytes": 3665,
-      "sha256": "34774dfc11ca523cc5d0ed244b72f0caf467fc20f63e5d7bca3a0390ca3c32e6",
+      "sha256": "d423f705529599dd8f3ed832ac5accb6c44ffdb7a536760d504ba00bf7415abe",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
-      "bytes": 3571,
-      "sha256": "fefdcd8db9758eeefb0fc4a2c93ea63f4309901c7668901ade07e1564f060a44",
+      "bytes": 3651,
+      "sha256": "9d73e8051c0bdc212c86153e52961d56a6bc884da892ac59a7860f6692d66755",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 2221,
-      "sha256": "6a105f89ddbf22255e0c9f65b9e764b6e1f1fbcdc42f38516061a26837be4fd3",
+      "bytes": 2169,
+      "sha256": "4cb221951bb38440e1e22168ecbdb663dae03f8d4dc9dfaf73f6fbf17e08090d",
       "origin": "publication-overlay"
     },
     {
@@ -4153,8 +4153,8 @@
     },
     {
       "path": "tests/map-installed.mjs",
-      "bytes": 10223,
-      "sha256": "1eb6de771bd9b5286205192a4232a60e67e0a163519dadfe813a92bcc8b7f008",
+      "bytes": 10546,
+      "sha256": "3fca27a5b3094381c5816e22d33d94d67f3a8a1f78bf474d9e34adab4f84ab26",
       "origin": "source"
     },
     {
@@ -6493,8 +6493,8 @@
     },
     {
       "path": "web/maps.tsx",
-      "bytes": 20023,
-      "sha256": "ccace5029915f2849bc138b0732760f78913349239847647064d55f90679d5ff",
+      "bytes": 20346,
+      "sha256": "788f6100b38d34b63e9aebe8ce2f7e5c011b483f14ee12ea0908296ce920eaee",
       "origin": "source"
     },
     {

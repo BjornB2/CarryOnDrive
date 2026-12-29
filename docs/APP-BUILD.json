@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "published": false,
   "deployedToCarryOn": false,
-  "sourceCommit": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+  "sourceCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
   "applicationReleaseTag": "v1.0.1",
   "runtimeReleaseTag": "v1.0.0-rc.1",
   "runtimeMetadataPublished": true,
@@ -21,7 +21,7 @@
     {
       "name": "Go version",
       "result": "PASS",
-      "seconds": 0.01
+      "seconds": 0.03
     },
     {
       "name": "Node version",
@@ -31,17 +31,17 @@
     {
       "name": "npm version",
       "result": "PASS",
-      "seconds": 0.08
+      "seconds": 0.06
     },
     {
       "name": "frontend typecheck build",
       "result": "PASS",
-      "seconds": 0.48
+      "seconds": 0.42
     },
     {
       "name": "compile darwin arm64",
       "result": "PASS",
-      "seconds": 2.03
+      "seconds": 1.26
     },
     {
       "name": "build info darwin arm64",
@@ -51,7 +51,7 @@
     {
       "name": "compile darwin amd64",
       "result": "PASS",
-      "seconds": 2.0
+      "seconds": 1.14
     },
     {
       "name": "build info darwin amd64",
@@ -61,7 +61,7 @@
     {
       "name": "Mac Universal2",
       "result": "PASS",
-      "seconds": 0.12
+      "seconds": 0.07
     },
     {
       "name": "Mac ad-hoc signature",
@@ -81,7 +81,7 @@
     {
       "name": "compile windows amd64",
       "result": "PASS",
-      "seconds": 1.87
+      "seconds": 0.94
     },
     {
       "name": "build info windows amd64",
@@ -91,7 +91,7 @@
     {
       "name": "compile linux amd64",
       "result": "PASS",
-      "seconds": 1.85
+      "seconds": 1.03
     },
     {
       "name": "build info linux amd64",
@@ -101,7 +101,7 @@
     {
       "name": "compile linux arm64",
       "result": "PASS",
-      "seconds": 1.93
+      "seconds": 1.1
     },
     {
       "name": "build info linux arm64",
@@ -123,13 +123,13 @@
     {
       "target": "macos-universal",
       "launcher": "Start macOS",
-      "sha256": "69972586c165cc2ebc7fe770168057c7327e0c342c7db297cce2fe90210a401f",
+      "sha256": "bf2f6365df124b92f7f4aee61fc09a2b11f5e9c1902a9991a2239e1c9356f381",
       "bytes": 288483504,
       "architectures": [
         "x86_64",
         "arm64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-macos-universal.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
@@ -164,12 +164,12 @@
     {
       "target": "windows-x64",
       "launcher": "Start Windows.exe",
-      "sha256": "0f1210a94c1c158b5a84c230318bdc05b8524605af8a44ee1f25962bb3d3d632",
+      "sha256": "5619c07847d3c6b9846057e84ef9fe1c8035f89ec4cc8275415e0c201f176f5c",
       "bytes": 144180736,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-windows-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
@@ -204,12 +204,12 @@
     {
       "target": "linux-x64",
       "launcher": "Start Linux x64",
-      "sha256": "33f22c4d0054307bf438195174a40d9cdf9d71db72023885c0e524a50fd1eb55",
+      "sha256": "a902b008977e500dca68badd12758766455de72ebc3157f79781f4b000fd4dc0",
       "bytes": 143670661,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
@@ -244,12 +244,12 @@
     {
       "target": "linux-arm64",
       "launcher": "Start Linux ARM64",
-      "sha256": "e4780a4fdb5d677167a23c767ce812b945a57fa07acee610863c643772250e60",
+      "sha256": "bab41b03e65d3c29c10ac4bc3dae1a6277dc044a47335d48ab60bfa9e875b95e",
       "bytes": 141905069,
       "architectures": [
         "aarch64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-arm64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance.",
@@ -289,7 +289,7 @@
     "node": "v26.7.0",
     "npm": "11.19.0"
   },
-  "buildDirectory": "publication/release-preparation/v1.0.1/staged-launchers",
+  "buildDirectory": "publication/release-preparation/v1.0.1-final/staged-launchers",
   "buildFlags": [
     "-trimpath",
     "-buildvcs=false"
@@ -306,5 +306,5 @@
     "strictAllArchitecturesVerified": true,
     "appleNotarized": false
   },
-  "builtAtUTC": "2026-12-29T08:50:40.068883+00:00"
+  "builtAtUTC": "2026-12-29T09:03:31.545586+00:00"
 }

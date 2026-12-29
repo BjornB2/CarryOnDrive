@@ -4,7 +4,7 @@
 
 CarryOnDrive helps you prepare a portable library of reference material, maps, practical guides, useful software and optional local AI. Download what you need while connected, then use the saved material offline.
 
-> Application release `v1.0.1` fixes expired Protomaps map downloads while preserving installed editions. Map choices use the officially retained patch4.15.1 snapshot dated11August2026. See [map source details](docs/MAP-DOWNLOADS.md). Runtime components remain at the already published and verified `v1.0.1-rc.1` release. See the release notes for exact artifact status and checksums.
+> Application release `v1.0.1` fixes expired Protomaps map downloads while preserving installed editions. Map choices use the officially retained patch 4.15.1 snapshot dated 11 August 2026. See [map source details](docs/MAP-DOWNLOADS.md). Runtime components remain at the already published and verified `v1.0.1-rc.1` release. See the release notes for exact artifact status and checksums.
 
 ## Choose what you carry
 

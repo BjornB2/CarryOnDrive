@@ -54,7 +54,10 @@ export function MapPicker({
         .map((b) => [b.Name, b]),
     ).values(),
   ];
-  const worldMap = maps.find(b => b.Name === "map-world6") || maps.find(b => b.Purpose === "world");
+  const currentWorldMap = maps.find(b => b.Name === "map-world6") || maps.find(b => b.Purpose === "world");
+  const worldMap = currentWorldMap && (installed.has(currentWorldMap.ID) || queued.has(currentWorldMap.ID)) ? currentWorldMap
+    : allMaps.find(b => b.LegacyMap && b.Purpose === "world" && installed.has(b.ID))
+      || allMaps.find(b => b.LegacyMap && b.Purpose === "world" && queued.has(b.ID)) || currentWorldMap;
   const areas = [...new Set(maps.filter(b => b.Purpose !== "world" && b.Country !== "WLD").map((b) => b.Country!))].sort((a,b) => (maps.find(m => m.Country === a)?.Title || a).localeCompare(maps.find(m => m.Country === b)?.Title || b, locale));
   const blocked = (b: Book) => installed.has(b.ID) || queued.has(b.ID);
   const chosen = maps.filter((b) => choice[b.Country!] === b.ID && !blocked(b) && !allMaps.some(old => old.LegacyMap && old.Country === b.Country && old.Purpose === b.Purpose && blocked(old)));

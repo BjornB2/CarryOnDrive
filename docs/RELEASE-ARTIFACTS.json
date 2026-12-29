@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "Four 1.0.1 launchers built from reviewed source; provider acceptance and offline regressions passed; remote publication pending",
+  "status": "Final 1.0.1 four launchers built; all provider/offline tests and world legacy UI fixture passed; draft release replacement pending",
   "emptyPayload": true,
   "userDataCopied": false,
   "runtimePayloadCopied": false,
@@ -9,13 +9,13 @@
     {
       "target": "macos-universal",
       "launcher": "Start macOS",
-      "sha256": "69972586c165cc2ebc7fe770168057c7327e0c342c7db297cce2fe90210a401f",
+      "sha256": "bf2f6365df124b92f7f4aee61fc09a2b11f5e9c1902a9991a2239e1c9356f381",
       "bytes": 288483504,
       "architectures": [
         "x86_64",
         "arm64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-macos-universal.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -23,12 +23,12 @@
     {
       "target": "windows-x64",
       "launcher": "Start Windows.exe",
-      "sha256": "0f1210a94c1c158b5a84c230318bdc05b8524605af8a44ee1f25962bb3d3d632",
+      "sha256": "5619c07847d3c6b9846057e84ef9fe1c8035f89ec4cc8275415e0c201f176f5c",
       "bytes": 144180736,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-windows-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -36,12 +36,12 @@
     {
       "target": "linux-x64",
       "launcher": "Start Linux x64",
-      "sha256": "33f22c4d0054307bf438195174a40d9cdf9d71db72023885c0e524a50fd1eb55",
+      "sha256": "a902b008977e500dca68badd12758766455de72ebc3157f79781f4b000fd4dc0",
       "bytes": 143670661,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -49,12 +49,12 @@
     {
       "target": "linux-arm64",
       "launcher": "Start Linux ARM64",
-      "sha256": "e4780a4fdb5d677167a23c767ce812b945a57fa07acee610863c643772250e60",
+      "sha256": "bab41b03e65d3c29c10ac4bc3dae1a6277dc044a47335d48ab60bfa9e875b95e",
       "bytes": 141905069,
       "architectures": [
         "aarch64"
       ],
-      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+      "sourceProvenance": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-arm64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -68,11 +68,11 @@
   "licenseDecision": "GPL-3.0-only approved by owner; runtime pins/notices unchanged",
   "completedChecks": [
     "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified",
-    "FullGo/vet and frontendbuild passed",
-    "127source-specific plans validated; installed legacy retention and separate staging tested",
-    "Actual Andorra3variants +world download/install/receipt/read; Extended pause/resume passed"
+    "Real AND3variants +world download/install/receipt/read; Extended pause/resume passed",
+    "Full offline Go/vet before UI-only worldfix; frontendbuild and complete map-installed migration browserfixture passed after it",
+    "Exact final Mac startup native/Rosetta, browser reopen, fresh API127choices passed"
   ],
-  "sourceCommit": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+  "sourceCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
   "applicationReleaseTag": "v1.0.1",
   "runtimeReleaseTag": "v1.0.0-rc.1",
   "runtimeMetadataPublished": true

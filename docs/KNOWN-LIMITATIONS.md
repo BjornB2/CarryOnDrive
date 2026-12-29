@@ -1,6 +1,6 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.1`, prepared from source snapshot `0d99b95257b4f99ac3499c3b9e954f82f908c819`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers the existing native baseline and application release `v1.0.1`, prepared from source snapshot `87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
@@ -82,4 +82,4 @@ LAN guest sharing/hotspot, selective content transfer from another library, an e
 
 ## Map source snapshots
 
-Map choices use retained Protomaps patch4.15.1 (11August2026), replacing the expired22December daily build. This deliberately older snapshot is not a live map feed. Existing installed editions remain accessible. External provider availability is not guaranteed permanently. See [map source details](MAP-DOWNLOADS.md).
+Map choices use retained Protomaps patch 4.15.1 (11 August 2026), replacing the expired 22 December daily build. This deliberately older snapshot is not a live map feed. Existing installed editions remain accessible. External provider availability is not guaranteed permanently. See [map source details](MAP-DOWNLOADS.md).
