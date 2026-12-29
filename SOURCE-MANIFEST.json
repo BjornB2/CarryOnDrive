@@ -4016,7 +4016,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 462,
-      "sha256": "f5c5d0a79671f90940234d35ef4c0c67144889482c1421c410a6be9d774511fc",
+      "sha256": "0531e722a90026b83537521ad268f147c154dd6f5ed3b488f3e318de01672783",
       "origin": "publication-overlay"
     },
     {
@@ -6882,6 +6882,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "v1.0.4 draft: native Authenticode verification, exact official installer pin, source/browser and clean Windows dependency/reader evidence; final native hook gate checked separately before activation.",
+  "releaseStatus": "Official v1.0.4 published: all seven public assets hash-verified; native app signature/preflight and Kiwix reader passed in clean Windows Server Core container; CarryOn intentionally remains v1.0.3 for update-notification testing.",
   "productionBuildCommit": "6558e26c355059988cb59bb25fc3093d56b0435e"
 }
