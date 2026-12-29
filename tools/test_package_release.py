@@ -114,35 +114,40 @@ class PackageTests(unittest.TestCase):
         out = self.root / 'output'
         self.invoke(out)
         self.assertEqual(len(list(out.glob('*.zip'))), 5)
-        for path in out.glob('*.zip'):
+        report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
+        self.assertFalse(report['published'])
+        self.assertTrue(report['candidate'])
+        self.assertEqual(report['SPDXLicenseIdentifier'], 'GPL-3.0-only')
+        for artifact in report['artifacts']:
+            path = out / artifact['filename']
             with zipfile.ZipFile(path) as archive:
                 self.assertIsNone(archive.testzip())
-                metadata = json.loads(archive.read('RELEASE-METADATA.json'))
-                is_bundle = metadata['packageTarget'] == m.BUNDLE_TARGET
-                self.assertEqual(len(archive.namelist()), 10 if is_bundle else 7)
-                self.assertFalse(any('CarryOnData' in name for name in archive.namelist()))
-                self.assertFalse(metadata['published'])
-                self.assertTrue(metadata['candidate'])
-                self.assertEqual(metadata['SPDXLicenseIdentifier'], 'GPL-3.0-only')
-                self.assertEqual(metadata['sourceCommit'], SOURCE_COMMIT)
-                expected = m.TARGETS.values() if is_bundle else [m.TARGETS[metadata['packageTarget']]]
+                is_bundle = artifact['target'] == m.BUNDLE_TARGET
+                expected = set(m.TARGETS.values()) if is_bundle else {m.TARGETS[artifact['target']]}
+                self.assertEqual(set(archive.namelist()), expected | {'README.txt'})
+                self.assertEqual(len(archive.namelist()), 5 if is_bundle else 2)
+                self.assertTrue(all('/' not in name for name in archive.namelist()))
+                self.assertEqual(artifact['sourceCommit'], SOURCE_COMMIT)
+                readme = archive.read('README.txt')
+                self.assertIn((self.project / 'LICENSE').read_bytes(), readme)
+                self.assertIn((self.project / 'third-party/example-LICENSE.txt').read_bytes(), readme)
+                self.assertLess(readme.index(b'GET STARTED'), readme.index(b'LEGAL NOTICES'))
+                self.assertEqual(stat.S_IMODE(archive.getinfo('README.txt').external_attr >> 16), 0o644)
                 for name in expected:
                     self.assertEqual(stat.S_IMODE(archive.getinfo(name).external_attr >> 16), 0o755)
                     self.assertEqual(archive.read(name), (self.build / name).read_bytes())
-        checksum_lines = (out / 'SHA256SUMS').read_text().splitlines()
+        checksum_lines = (out / 'SHA256SUMS-minimal').read_text().splitlines()
         self.assertEqual(len(checksum_lines), 5)
         for line in checksum_lines:
             digest, name = line.split('  ')
             self.assertEqual(digest, m.sha(out / name))
-        report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
         bundle = next(item for item in report['artifacts'] if item['target'] == m.BUNDLE_TARGET)
         self.assertEqual(len(bundle['launchers']), 4)
         self.assertEqual({item['filename'] for item in bundle['launchers']}, set(m.TARGETS.values()))
-        self.assertEqual(bundle['sourceCommit'], SOURCE_COMMIT)
         with self.assertRaisesRegex(SystemExit, 'Existing output'):
             self.invoke(out)
 
-    def test_all_platform_bundle_has_common_docs_and_no_unreviewed_material(self):
+    def test_only_launchers_and_readme_no_unreviewed_material(self):
         (self.project / 'docs/Guide with spaces.md').write_text('Shared offline guide\n')
         (self.build / 'model.gguf').write_bytes(b'not included')
         (self.build / 'CarryOnData').mkdir()
@@ -151,22 +156,41 @@ class PackageTests(unittest.TestCase):
         (self.build / 'Apps/runtime.bin').write_bytes(b'not included')
         out = self.root / 'output with spaces'
         self.invoke(out)
-        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms.zip') as bundle, \
-                zipfile.ZipFile(out / 'CarryOnDrive-windows-x64.zip') as single:
-            self.assertEqual(bundle.read('docs/Guide with spaces.md'), b'Shared offline guide\n')
-            common = set(single.namelist()) - {'Start Windows.exe', 'RELEASE-METADATA.json'}
-            self.assertEqual(set(bundle.namelist()), common | set(m.TARGETS.values()) | {'RELEASE-METADATA.json'})
-            for name in common:
-                self.assertEqual(bundle.read(name), single.read(name))
-                self.assertEqual(stat.S_IMODE(bundle.getinfo(name).external_attr >> 16), 0o644)
-            self.assertFalse(any(name.startswith(('Apps/', 'CarryOnData/', 'Software/', 'Models/')) or
-                                 name.endswith(('.gguf', '.safetensors')) for name in bundle.namelist()))
-            metadata = json.loads(bundle.read('RELEASE-METADATA.json'))
-            self.assertFalse(metadata['modelsIncluded'])
-            self.assertFalse(metadata['runtimeIncluded'])
-            self.assertTrue(metadata['emptyLibrary'])
-            self.assertEqual(len(metadata['artifacts']), 4)
-            self.assertEqual(metadata['artifact']['target'], m.BUNDLE_TARGET)
+        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms-minimal.zip') as bundle, \
+                zipfile.ZipFile(out / 'CarryOnDrive-windows-x64-minimal.zip') as single:
+            self.assertEqual(set(bundle.namelist()), set(m.TARGETS.values()) | {'README.txt'})
+            self.assertEqual(set(single.namelist()), {'Start Windows.exe', 'README.txt'})
+            self.assertEqual(bundle.read('README.txt'), single.read('README.txt'))
+            self.assertNotIn(b'Shared offline guide', bundle.read('README.txt'))
+        report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
+        self.assertFalse(report['modelsIncluded'])
+        self.assertFalse(report['runtimeIncluded'])
+        self.assertEqual(report['emptyPayload'], 'PASS')
+
+    def test_complete_notices_only_exact_duplicates_combined(self):
+        identical = b'Copyright Synthetic Authors\nUnique preserved license text\r\n'
+        distinct = identical.replace(b'\r\n', b'\n')
+        (self.project / 'third-party/first.txt').write_bytes(identical)
+        (self.project / 'third-party/second.txt').write_bytes(identical)
+        (self.project / 'third-party/different-newline.txt').write_bytes(distinct)
+        required, texts, plan, _ = self.validate()
+        readme, summary = m.readme_text(self.project, self.project / 'third-party', texts, plan)
+        self.assertEqual(readme.count(identical), 1)
+        self.assertEqual(readme.count(distinct), 1)
+        for name in ['first.txt', 'second.txt', 'different-newline.txt']:
+            self.assertIn(('third-party/' + name).encode(), readme)
+        self.assertGreaterEqual(summary['exactDuplicatesCombined'], 1)
+        self.assertEqual(summary['sourceNoticeFiles'], len(texts) + 2)
+
+    def test_release_links_are_pinned_to_valid_tag(self):
+        required, texts, plan, _ = self.validate()
+        plan['applicationReleaseTag'] = 'v1.0.4'
+        readme, _ = m.readme_text(self.project, self.project / 'third-party', texts, plan)
+        self.assertIn(b'/releases/tag/v1.0.4', readme)
+        self.assertIn(b'/releases/download/v1.0.4/CarryOnDrive-source-v1.0.4.tar.gz', readme)
+        plan['applicationReleaseTag'] = '../unreviewed'
+        with self.assertRaisesRegex(ValueError, 'release tag'):
+            m.readme_text(self.project, self.project / 'third-party', texts, plan)
 
     def test_check_only_creates_no_outputs(self):
         out = self.root / 'not created'
@@ -179,11 +203,10 @@ class PackageTests(unittest.TestCase):
         self.plan.write_text(json.dumps(plan))
         out = self.root / 'final-input-fixture'
         self.invoke(out, candidate=False)
-        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms.zip') as archive:
-            metadata = json.loads(archive.read('RELEASE-METADATA.json'))
-            self.assertFalse(metadata['candidate'])
-            self.assertFalse(metadata['published'])
-            self.assertEqual(metadata['releaseBlockers'], [])
+        report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
+        self.assertFalse(report['candidate'])
+        self.assertFalse(report['published'])
+        self.assertEqual(report['releaseBlockers'], [])
 
 
 if __name__ == '__main__':

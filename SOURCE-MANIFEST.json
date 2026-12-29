@@ -6175,8 +6175,8 @@
     },
     {
       "path": "tools/package-release.py",
-      "bytes": 12034,
-      "sha256": "7f104744fa68735650b8e638684991a50a71eda83622f91d019be97e51c8d89d",
+      "bytes": 15369,
+      "sha256": "ba99d7293fd72ab49d772328e67207c45ad90746c7bc3291736fb390c0ec535d",
       "origin": "publication-overlay"
     },
     {
@@ -6223,8 +6223,8 @@
     },
     {
       "path": "tools/test_package_release.py",
-      "bytes": 9342,
-      "sha256": "341d2957e27e8bcb191b256bca8a570beb580cefdf36d66c1742bfb8341fbb5f",
+      "bytes": 10695,
+      "sha256": "14348013de321644fd64830e9b3586ce690b4c656e6e201994aa8efa2c0e81d1",
       "origin": "publication-overlay"
     },
     {
@@ -6882,6 +6882,8 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Official v1.0.4 published: all seven public assets hash-verified; native app signature/preflight and Kiwix reader passed in clean Windows Server Core container; CarryOn intentionally remains v1.0.3 for update-notification testing.",
-  "productionBuildCommit": "6558e26c355059988cb59bb25fc3093d56b0435e"
+  "releaseStatus": "v1.0.4 minimal user-package layout; application binaries, version and original release assets unchanged; exact legal texts retained in README.txt.",
+  "productionBuildCommit": "6558e26c355059988cb59bb25fc3093d56b0435e",
+  "packagingOnlyRevision": true,
+  "applicationBinariesChanged": false
 }

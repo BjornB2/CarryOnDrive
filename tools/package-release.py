@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import stat
 import subprocess
@@ -98,22 +99,78 @@ def inputs(project, build, licenses, plan, candidate):
     return required, texts, metadata, blockers
 
 
-def common_documents(project):
-    documents = []
-    for path in sorted((project / 'docs').rglob('*')):
-        if path.is_symlink():
-            raise ValueError('Documentation symlink rejected')
-        if path.is_file():
-            regular(path)
-            documents.append((path, path.relative_to(project).as_posix(), 0o644))
-    for name in ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'COPYING.md',
-                 'DATA-SOURCES.md', 'RELEASE-CHECKLIST.md', 'site/assets/PROVENANCE.md',
-                 'site/assets/screenshots/manifest.json']:
-        path = project / name
-        if path.exists():
-            regular(path)
-            documents.append((path, name, 0o644))
-    return documents
+def readme_text(project, licenses, texts, plan):
+    """Keep the install folder minimal while retaining every notice offline."""
+    tag = plan.get('applicationReleaseTag', '')
+    if tag and not re.fullmatch(r'v(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)', tag):
+        raise ValueError('Invalid application release tag')
+    repo = 'https://github.com/BjornB2/CarryOnDrive'
+    release = repo + ('/releases/tag/' + tag if tag else '/releases/latest')
+    source = (repo + '/releases/download/' + tag + '/CarryOnDrive-source-' + tag + '.tar.gz'
+              if tag else repo)
+    intro = f"""CarryOnDrive{(' ' + tag) if tag else ''}
+
+GET STARTED
+1. Extract the ZIP. Keep all four launchers together when switching computers.
+2. Copy the files to the root of a fast USB drive, or a folder on internal storage.
+   For a drive shared by macOS, Windows and Linux, use exFAT.
+   Use an SSD or a fast USB drive; slow promotional sticks and old USB 2 drives
+   are unsuitable for large collections and local AI. Formatting erases a drive.
+3. Run the launcher for this computer:
+   Start macOS           - Apple Silicon or Intel Mac
+   Start Windows.exe     - Windows x64
+   Start Linux x64       - Linux x64
+   Start Linux ARM64     - Linux ARM64
+   On Linux, allow execution of the matching file if required.
+4. Keep the launcher window open. It prints the address to reopen in your browser.
+5. Choose content while online; read and search it later without internet.
+   The initial installation contains no downloaded material or AI models.
+
+UPDATING: close the app and replace the launcher files. KEEP CarryOnData.
+Do not overwrite or delete CarryOnData: it holds your content and settings.
+The Mac launcher is not Apple-notarized. Windows may offer Microsoft's official
+Visual C++ installer when Kiwix needs it; installation requires your approval.
+
+Website: https://bjornb2.github.io/CarryOnDrive/
+Release and checksums: {release}
+Matching source code: {source}
+Help and bug reports: {repo}/issues
+
+LEGAL NOTICES (offline copy)
+Original CarryOnDrive code: GPL-3.0-only; no warranty. Full terms follow.
+The complete source archive and documentation are on the release page above.
+The notice collection below is broader than the components embedded in a launcher.
+Identical texts appear once, with every original source listed. No unique notice
+is omitted. Separate content and runtime downloads retain their own licences.
+
+"""
+    groups = []
+    by_digest = {}
+    entries = [(project / 'LICENSE', 'LICENSE'),
+               (project / 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')]
+    entries += [(path, 'third-party/' + path.relative_to(licenses).as_posix()) for path in texts]
+    for path, name in entries:
+        data = path.read_bytes()
+        # README.txt must remain readable text; never silently alter legal bytes.
+        try:
+            data.decode('utf-8')
+        except UnicodeDecodeError as exc:
+            raise ValueError('Non-UTF-8 legal notice requires review: ' + name) from exc
+        digest = hashlib.sha256(data).hexdigest()
+        group = next((item for item in by_digest.get(digest, []) if item['data'] == data), None)
+        if group is None:
+            group = {'data': data, 'sources': [], 'sha256': digest}
+            groups.append(group)
+            by_digest.setdefault(digest, []).append(group)
+        group['sources'].append(name)
+    result = bytearray(intro.encode('utf-8'))
+    for group in groups:
+        result.extend(('=' * 72 + '\nSources: ' + '\n         '.join(group['sources']) + '\n' +
+                       '=' * 72 + '\n').encode('utf-8'))
+        result.extend(group['data'])
+        result.extend(b'\n\n')
+    return bytes(result), {'sourceNoticeFiles': len(entries), 'uniqueNoticeTexts': len(groups),
+                           'exactDuplicatesCombined': len(entries) - len(groups)}
 
 
 def source_commit(plan, artifacts):
@@ -134,25 +191,24 @@ def zip_info(name, mode):
     return info
 
 
-def package(output, files, metadata, launchers):
+def package(output, files, readme, metadata, launchers):
     paths = [name for _, name, _ in files]
-    if len(set(paths)) != len(paths) or 'RELEASE-METADATA.json' in paths:
-        raise ValueError('Duplicate archive input path')
+    if len(set(paths)) != len(paths) or set(paths) != {item['filename'] for item in launchers}:
+        raise ValueError('Unexpected or duplicate archive input path')
     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path, name, mode in files:
             with path.open('rb') as src, archive.open(zip_info(name, mode), 'w') as dst:
                 shutil.copyfileobj(src, dst)
-        archive.writestr(zip_info('RELEASE-METADATA.json', 0o644),
-                         json.dumps(metadata, indent=2) + '\n')
+        archive.writestr(zip_info('README.txt', 0o644), readme)
     with zipfile.ZipFile(output) as archive:
         if archive.testzip() is not None:
             raise ValueError('ZIP corruption')
         names = archive.namelist()
-        expected = set(paths) | {'RELEASE-METADATA.json'}
-        if len(names) != len(expected) or set(names) != expected:
+        expected = set(paths) | {'README.txt'}
+        if len(names) != len(expected) or set(names) != expected or any('/' in name for name in names):
             raise ValueError('Unexpected archive payload')
-        if any('/CarryOnData/' in '/' + name for name in names):
-            raise ValueError('Unexpected library material')
+        if archive.read('README.txt') != readme or stat.S_IMODE(archive.getinfo('README.txt').external_attr >> 16) != 0o644:
+            raise ValueError('README content or mode changed')
         for record in launchers:
             name = record['filename']
             if stat.S_IMODE(archive.getinfo(name).external_attr >> 16) != 0o755:
@@ -185,15 +241,12 @@ def main():
     try:
         required, texts, plan, blockers = inputs(args.project, args.build, license_dir,
                                                args.artifact_plan, args.candidate)
-        documents = common_documents(args.project)
+        readme, notice_summary = readme_text(args.project, license_dir, texts, plan)
     except (ValueError, KeyError, json.JSONDecodeError) as exc:
         raise SystemExit(str(exc))
     if args.check_only:
         print('Reviewed inputs PASS for four individual ZIPs and the all-platform ZIP; no files packaged or published.')
         return
-    common = [(required[0], 'LICENSE', 0o644), (required[1], 'THIRD_PARTY_NOTICES.md', 0o644)]
-    common += documents
-    common += [(path, 'third-party/' + path.relative_to(license_dir).as_posix(), 0o644) for path in texts]
     by_target = {item['target']: item for item in plan['artifacts']}
     inventory = [{'path': path.relative_to(license_dir).as_posix(), 'sha256': sha(path)} for path in texts]
     args.out.mkdir(parents=True)
@@ -214,19 +267,23 @@ def main():
                     'published': False, 'candidate': args.candidate, 'releaseBlockers': blockers,
                     'packageTarget': package_target, 'sourceCommit': commit,
                     'artifact': artifact, 'artifacts': artifacts,
-                    'thirdPartyLicenses': 'third-party/', 'emptyLibrary': True,
+                    'thirdPartyLicenses': 'README.txt', 'emptyLibrary': True,
                     'runtimeIncluded': False, 'modelsIncluded': False, 'thirdPartyInventory': inventory}
-        files = [(args.build / TARGETS[target], TARGETS[target], 0o755) for target in selected] + common
+        files = [(args.build / TARGETS[target], TARGETS[target], 0o755) for target in selected]
         try:
-            records.append(package(args.out / ('CarryOnDrive-' + package_target + '.zip'),
-                                   files, metadata, launchers))
+            records.append(package(args.out / ('CarryOnDrive-' + package_target + '-minimal.zip'),
+                                   files, readme, metadata, launchers))
         except ValueError as exc:
             raise SystemExit(str(exc))
-    (args.out / 'SHA256SUMS').write_text(''.join(f"{item['sha256']}  {item['filename']}\n" for item in records))
+    (args.out / 'SHA256SUMS-minimal').write_text(''.join(f"{item['sha256']}  {item['filename']}\n" for item in records))
     report = {'published': False, 'candidate': args.candidate, 'releaseBlockers': blockers,
               'sourceCommit': plan.get('sourceCommit'), 'archiveIntegrity': 'PASS',
               'launcherHashes': 'PASS', 'executableModes': 'PASS', 'emptyPayload': 'PASS',
-              'allPlatformBundle': 'CarryOnDrive-all-platforms.zip', 'artifacts': records}
+              'allPlatformBundle': 'CarryOnDrive-all-platforms-minimal.zip',
+              'readmeBytes': len(readme), 'noticeCollection': notice_summary,
+              'SPDXLicenseIdentifier': 'GPL-3.0-only', 'thirdPartyLicenses': 'README.txt',
+              'runtimeIncluded': False, 'modelsIncluded': False,
+              'thirdPartyInventory': inventory, 'artifacts': records}
     (args.out / 'PACKAGE-REPORT.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Five local candidate packages verified; no upload. Release blockers remain.' if blockers else
           'Five local packages verified, including all-platform bundle; no upload.')
