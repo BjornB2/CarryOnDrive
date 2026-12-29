@@ -3,7 +3,7 @@
   "sourceCommit": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
-  "published": false,
+  "published": true,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -397,8 +397,8 @@
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
-      "bytes": 3651,
-      "sha256": "9d73e8051c0bdc212c86153e52961d56a6bc884da892ac59a7860f6692d66755",
+      "bytes": 3793,
+      "sha256": "8390e9f424bac9174c20e3082ce4f2ab803fa2094ec993056339676f0475a104",
       "origin": "publication-overlay"
     },
     {
@@ -3764,7 +3764,7 @@
     {
       "path": "site/index.html",
       "bytes": 40286,
-      "sha256": "78dd18866258bae0f2748642de40f34a16a98d0d1eac34cc6ed9f726d8675699",
+      "sha256": "732dabff4988de9c6a3c36814cb6d3b37ed2c4f98e4fa7afa5a1e338d721fcb8",
       "origin": "publication-overlay"
     },
     {
@@ -3938,7 +3938,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 462,
-      "sha256": "5fdf3572a82dad5a85f140df90ddf5a3ef0f20ac38184f529b4f0c1194482ccc",
+      "sha256": "71c6fc4b2de313d3ea6d14439394756cb64118c94b2301c3d448dcaf3848a51a",
       "origin": "publication-overlay"
     },
     {
@@ -6744,6 +6744,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate.",
+  "releaseStatus": "Official 1.0.1 map fix published and remotely verified. CarryOn was not attached; existing managed-drive installation unchanged.",
   "productionBuildCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66"
 }

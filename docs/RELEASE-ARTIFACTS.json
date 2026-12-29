@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "status": "Final 1.0.1 four launchers built; all provider/offline tests and world legacy UI fixture passed; draft release replacement pending",
+  "status": "Official 1.0.1 map fix published; all seven public assets streamed and hash-verified; hosted Windows/Linux/site checks passed; full Mac source/browser checks passed locally (hosted Mac runner unavailable)",
   "emptyPayload": true,
   "userDataCopied": false,
   "runtimePayloadCopied": false,
-  "published": false,
+  "published": true,
   "artifacts": [
     {
       "target": "macos-universal",
@@ -60,20 +60,20 @@
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     }
   ],
-  "remainingGates": [
-    "Root exact Mac binary smoke and authorized safe CarryOn placement",
-    "Root reviewed application source/artifact publication"
-  ],
+  "remainingGates": [],
   "releaseBlockers": [],
   "licenseDecision": "GPL-3.0-only approved by owner; runtime pins/notices unchanged",
   "completedChecks": [
     "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified",
     "Real AND3variants +world download/install/receipt/read; Extended pause/resume passed",
     "Full offline Go/vet before UI-only worldfix; frontendbuild and complete map-installed migration browserfixture passed after it",
-    "Exact final Mac startup native/Rosetta, browser reopen, fresh API127choices passed"
+    "Exact final Mac startup native/Rosetta, browser reopen, fresh API127choices passed",
+    "Definitive public HTTPS hashes verified for all seven assets",
+    "Hosted Windows/Linux/site PASS; native Mac Go/browser/protocol PASS locally; hosted Mac unavailable"
   ],
   "sourceCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
   "applicationReleaseTag": "v1.0.1",
   "runtimeReleaseTag": "v1.0.0-rc.1",
-  "runtimeMetadataPublished": true
+  "runtimeMetadataPublished": true,
+  "deployedToCarryOn": false
 }
