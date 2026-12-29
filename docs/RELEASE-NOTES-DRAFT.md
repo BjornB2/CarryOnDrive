@@ -1,5 +1,7 @@
 # CarryOnDrive v1.0.4
 
+**Compact downloads:** [all four launchers + README.txt](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-all-platforms-minimal.zip). Individual compact ZIPs contain one launcher + README.txt. These use the unchanged v1.0.4 application files; verify them with SHA256SUMS-minimal.
+
 Fixes the missing Microsoft Visual C++ prerequisite for the Windows x64 Kiwix reader.
 
 - Detects missing system runtime libraries and offers an explicit **Install Microsoft Visual C++** action beside the Kiwix reader.

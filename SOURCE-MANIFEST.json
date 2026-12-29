@@ -67,8 +67,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8888,
-      "sha256": "fb4c57507a641436009c3a888b8d6071d29e38d8e31562752b9fc01053d491af",
+      "bytes": 8928,
+      "sha256": "17bb9d77a6f45c4b44084767fa5c093deb696bedcad247ff3233e6d669939c50",
       "origin": "publication-overlay"
     },
     {
@@ -373,8 +373,8 @@
     },
     {
       "path": "docs/INSTALL.md",
-      "bytes": 10189,
-      "sha256": "328480ed6bb73daffa0eb9b6e30aa93882594314f6d079385941991f4f2876c9",
+      "bytes": 10581,
+      "sha256": "f76b242ecd586c1fe7427c1ffd0fe7805e4c55fc4e4bfe6237b542bf75765d2e",
       "origin": "publication-overlay"
     },
     {
@@ -409,8 +409,8 @@
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 7612,
-      "sha256": "5fd9493c01c4e416e9d17055e963dbe598b0bfc3da8e7aa153039d6c10f483e1",
+      "bytes": 7922,
+      "sha256": "bcbe507bcf0de2f9c4bb19684b9af248c02d8d89ae81501f0097df31c1ed5789",
       "origin": "publication-overlay"
     },
     {
@@ -4015,8 +4015,8 @@
     },
     {
       "path": "site/release-config.js",
-      "bytes": 462,
-      "sha256": "0531e722a90026b83537521ad268f147c154dd6f5ed3b488f3e318de01672783",
+      "bytes": 502,
+      "sha256": "78cf2a796e31b5965eb1b55f52fcff000a2c5fc770f8fa75708337c02433dd12",
       "origin": "publication-overlay"
     },
     {

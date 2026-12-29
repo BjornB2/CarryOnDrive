@@ -5,10 +5,10 @@ window.COD_RELEASE = {
   published: true,
   tag: "v1.0.4",
   assets: {
-    all: "CarryOnDrive-all-platforms.zip",
-    macos: "CarryOnDrive-macos-universal.zip",
-    windows: "CarryOnDrive-windows-x64.zip",
-    "linux-x64": "CarryOnDrive-linux-x64.zip",
-    "linux-arm64": "CarryOnDrive-linux-arm64.zip",
+    all: "CarryOnDrive-all-platforms-minimal.zip",
+    macos: "CarryOnDrive-macos-universal-minimal.zip",
+    windows: "CarryOnDrive-windows-x64-minimal.zip",
+    "linux-x64": "CarryOnDrive-linux-x64-minimal.zip",
+    "linux-arm64": "CarryOnDrive-linux-arm64-minimal.zip",
   },
 };

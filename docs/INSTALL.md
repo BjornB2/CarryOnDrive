@@ -2,9 +2,12 @@
 
 Use the `v1.0.4` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
+
+The combined user ZIP contains exactly four launchers and README.txt. Each individual ZIP contains its launcher and README.txt. Setup instructions appear first in README.txt; complete offline licence notices follow in the same file. Full technical/source documentation remains in the source archive. Verify compact downloads with SHA256SUMS-minimal.
+
 ## Keep all launchers together
 
-Download `CarryOnDrive-all-platforms.zip` to carry all four launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer; compatible AI runtimes/models must also be selected before you go offline.
+Download `CarryOnDrive-all-platforms-minimal.zip` to carry all four launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer; compatible AI runtimes/models must also be selected before you go offline.
 
 For a USB drive shared across Mac, Windows and Linux, use **exFAT**. Formatting erases existing files, so back up what you want to keep before formatting. Internal storage can keep its existing file system. FAT32 is unsuitable for files larger than 4 GB.
 
@@ -14,10 +17,10 @@ Prefer an internal SSD or an external USB 3.x SSD for AI/indexing. Good USB 3.x 
 
 | Your computer | ZIP | Launcher inside the extracted folder |
 |---|---|---|
-| Mac with Apple Silicon or Intel | `CarryOnDrive-macos-universal.zip` | `Start macOS` |
-| Windows x64 | `CarryOnDrive-windows-x64.zip` | `Start Windows.exe` |
-| Linux x64 | `CarryOnDrive-linux-x64.zip` | `Start Linux x64` |
-| Linux ARM64 | `CarryOnDrive-linux-arm64.zip` | `Start Linux ARM64` |
+| Mac with Apple Silicon or Intel | `CarryOnDrive-macos-universal-minimal.zip` | `Start macOS` |
+| Windows x64 | `CarryOnDrive-windows-x64-minimal.zip` | `Start Windows.exe` |
+| Linux x64 | `CarryOnDrive-linux-x64-minimal.zip` | `Start Linux x64` |
+| Linux ARM64 | `CarryOnDrive-linux-arm64-minimal.zip` | `Start Linux ARM64` |
 
 These are the platform-specific asset names; the combined package includes every launcher. The published release notes must confirm the final names, supported system versions and remaining platform limitations. macOS Intel tests through Rosetta do not replace testing on an Intel Mac. See [known limitations](KNOWN-LIMITATIONS.md) and the [platform test record](PLATFORM-STATUS.md).
 

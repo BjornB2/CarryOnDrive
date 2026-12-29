@@ -21,7 +21,7 @@ The library, preferences and compatible indexes stay together in `CarryOnData`. 
 
 ## Getting started
 
-**[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.4)
+**[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-all-platforms-minimal.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.4)
 
 1. For a USB drive shared between Mac, Windows and Linux, use **exFAT**. Formatting erases existing files: back up anything you want to keep first. A folder on your internal storage needs no reformatting.
 2. Extract the ZIP and copy **all four launchers and the accompanying files** to the root of a fast USB drive*, or into one folder on your internal storage. Keep every launcher beside the same `CarryOnData` folder, which the app creates on first start.
@@ -35,10 +35,10 @@ If you only need one platform, individual packages are also available:
 
 | Target | Download |
 |---|---|
-| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-macos-universal.zip) |
-| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-windows-x64.zip) |
-| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-linux-x64.zip) |
-| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-linux-arm64.zip) |
+| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-macos-universal-minimal.zip) |
+| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-windows-x64-minimal.zip) |
+| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-linux-x64-minimal.zip) |
+| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.4/CarryOnDrive-linux-arm64-minimal.zip) |
 
 If you accidentally close the browser tab, the running launcher shows the local address to open again. Use the same browser profile. The address works only while that launcher is still running; a new launcher start supplies a new address. See [browser reopening](docs/INSTALL.md#reopen-the-browser) for details.
 
