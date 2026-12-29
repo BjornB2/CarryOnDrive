@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
+  "sourceCommit": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
   "published": true,
@@ -61,8 +61,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8871,
-      "sha256": "4aadd0581588c054086dbffb797c4926161d7a7953f4eb1cdcd0b0c60b01def4",
+      "bytes": 8945,
+      "sha256": "54166c28b5e3be6e591596a92d05333c9b64b4ac35b7d1a84d850453dd67bd29",
       "origin": "publication-overlay"
     },
     {
@@ -289,14 +289,14 @@
     },
     {
       "path": "cmd/launcher/native.go",
-      "bytes": 2025,
-      "sha256": "90a4f84b41ef019469edb41e24c2c4ae03c1a007a0bd27f77ec71f2202c311a9",
+      "bytes": 2957,
+      "sha256": "103ea19ff43d1103eb3688172762a05b3202a0aa99d94c992fca98b3903142cf",
       "origin": "source"
     },
     {
       "path": "cmd/launcher/native_test.go",
-      "bytes": 3225,
-      "sha256": "7c297bfab5c4a1eecf4ee5e4ba54e5849a50340952173f0f8c9118eaa82a815a",
+      "bytes": 6378,
+      "sha256": "b5d3efef951397b8433b72b31a00dfbbca9a31bf4ff35302995f6dfe6daf738e",
       "origin": "source"
     },
     {
@@ -361,26 +361,26 @@
     },
     {
       "path": "docs/APP-BUILD.json",
-      "bytes": 13633,
-      "sha256": "a49a218dfed045b140ef83be2b3b30923eb70593cfe4c6d65ba5fcbbde287a76",
+      "bytes": 13628,
+      "sha256": "fd337bd975c681ae8d29a2451c8d74d6ffc15e1d1497865755ff3ded5092423f",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/INSTALL.md",
       "bytes": 8961,
-      "sha256": "fe8f07cc695d2d0436aa7dc783303c3eaa70666238836e62db4c1f3446fefb57",
+      "sha256": "299205a4e9c9eac43c858464781e82ba33b84f0fc346568a24cf30a6156ac1d4",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/KNOWN-LIMITATIONS.md",
       "bytes": 9833,
-      "sha256": "ee2a5f784237222fbca02f8fc7fc3c71607bb3aeedc2dbd1732c795ee161f0ff",
+      "sha256": "a9ba73e338a1172a2229bbefaee7cea6d58423d27d96236b4a92f8a44b5332c1",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/LOCAL-MAC-VERIFICATION.json",
-      "bytes": 725,
-      "sha256": "2befc73f36b66548aa4db1f2736da5066651c5623da5de0fa483ae14560af703",
+      "bytes": 664,
+      "sha256": "eb1317f283d5fa1daff67c19bf74aaa4ea96e791cf64877f0a8c91125dde7993",
       "origin": "publication-overlay"
     },
     {
@@ -391,26 +391,26 @@
     },
     {
       "path": "docs/PLATFORM-STATUS.md",
-      "bytes": 3665,
-      "sha256": "d423f705529599dd8f3ed832ac5accb6c44ffdb7a536760d504ba00bf7415abe",
+      "bytes": 3447,
+      "sha256": "d505b293c349980ef5443c6f809f95e7384e94b078baf39aebd17fabad115172",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
-      "bytes": 3793,
-      "sha256": "8390e9f424bac9174c20e3082ce4f2ab803fa2094ec993056339676f0475a104",
+      "bytes": 3272,
+      "sha256": "a2e36de462b3bd524c7d616e0443ef6b599e408b7077421cfb9b897ffb682aed",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 2169,
-      "sha256": "4cb221951bb38440e1e22168ecbdb663dae03f8d4dc9dfaf73f6fbf17e08090d",
+      "bytes": 4053,
+      "sha256": "69d2367ac999c75563aec067ac8bf75f7b48ed5ba5ae8f49152783445fae3c19",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/REPRODUCIBILITY.json",
-      "bytes": 1038,
-      "sha256": "36ca776406ffc75b75cf9613feabecbfe5f59d3650806de1f2376e2fc0ca3e14",
+      "bytes": 3078,
+      "sha256": "0ccec39d9591eced13133e72710333b0eb95c7a280f39b6b9d260d26b48e4b7b",
       "origin": "publication-overlay"
     },
     {
@@ -418,6 +418,12 @@
       "bytes": 6933,
       "sha256": "c279a5d5067eab20225e0f922b0fdb8726aceb4f997e169e1bec391d2ddcbe26",
       "origin": "source"
+    },
+    {
+      "path": "docs/history/v1.0.1-REPRODUCIBILITY.json",
+      "bytes": 1038,
+      "sha256": "36ca776406ffc75b75cf9613feabecbfe5f59d3650806de1f2376e2fc0ca3e14",
+      "origin": "publication-overlay"
     },
     {
       "path": "docs/runtime-acceptance-arm64.json",
@@ -6744,6 +6750,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Official 1.0.1 map fix published and remotely verified. CarryOn was not attached; existing managed-drive installation unchanged.",
-  "productionBuildCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66"
+  "releaseStatus": "v1.0.2 rename fix: full Go/vet and exact Mac empty/rename API smokes PASS; all four platform binaries cross-built; no new physical Windows/Linux acceptance claim.",
+  "productionBuildCommit": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda"
 }

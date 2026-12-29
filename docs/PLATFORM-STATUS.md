@@ -1,21 +1,19 @@
 # Platform test record
 
-Application release `v1.0.1` is prepared from canonical source snapshot `87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66`. Runtime component assets and pinned model/index identities remain unchanged at `v1.0.0-rc.1`.
+Application release `v1.0.2` built from canonical source snapshot `deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda`. Runtime components remain at `v1.0.0-rc.1`.
 
 ## Application build status
 
 | Target | SHA-256 |
 |---|---|
-| macos-universal | `bf2f6365df124b92f7f4aee61fc09a2b11f5e9c1902a9991a2239e1c9356f381` |
-| windows-x64 | `5619c07847d3c6b9846057e84ef9fe1c8035f89ec4cc8275415e0c201f176f5c` |
-| linux-x64 | `a902b008977e500dca68badd12758766455de72ebc3157f79781f4b000fd4dc0` |
-| linux-arm64 | `bab41b03e65d3c29c10ac4bc3dae1a6277dc044a47335d48ab60bfa9e875b95e` |
+| macos-universal | `1fc4afbb5e6d17139b7a73935c663edc4a014119f7c5a66457190927cd6067e8` |
+| windows-x64 | `a5eb033719700c110a4fe7cbff528c5173e7e0db9bbe0d8b12593d9c7fbead37` |
+| linux-x64 | `d9382966ef33deecb8df878f0b046f9d231e4b7e8ae7ab79875c2154c023b0f4` |
+| linux-arm64 | `b72c2d02e0e3aea8dff02052a5f0dffa8aff79370dc7f119658f00dca4802ec5` |
 
-All four files passed architecture/hash checks. The exact final Mac Universal2 passed strict ad-hoc signing, empty startup/setup/shutdown on Apple Silicon and through Rosetta, and authenticated browser reopening on Apple Silicon. See [APP-BUILD.json](APP-BUILD.json).
+Full offline Go tests and vet passed on Apple Silicon. All four launchers passed architecture/hash checks. The Mac Universal2 binary passed strict ad-hoc signature checks and actual empty startup on Apple Silicon and through Rosetta. Five executable names per Mac architecture passed real local HTTP/API/session/shutdown and preserved the same library identity and sentinel after renaming. Browser opening was intercepted in these isolated tests.
 
-Earlier Mac Universal2 checks passed strict ad-hoc signature validation, actual empty full-process startup on Apple Silicon and through Rosetta, and same-profile browser reopening on Apple Silicon. Rosetta is not physical Intel-Mac acceptance.
-
-The simplified ETA change passed targeted source/calibration/cache tests, frontend type/build checks and applicable AI setup/i18n fixtures. These software checks are not a performance benchmark or a promise that every forecast is accurate. The terminal prints a plain local origin; reopening is bounded to the running instance, its authorized browser profile and the existing idle timeout.
+The shared root-selection tests cover Windows/Linux names and legacy layouts; cross-compilation is not new physical Windows/Linux acceptance. Earlier functional rounds below remain historical. See [APP-BUILD.json](APP-BUILD.json) and [LOCAL-MAC-VERIFICATION.json](LOCAL-MAC-VERIFICATION.json).
 
 ## Earlier actual empty-install rounds
 

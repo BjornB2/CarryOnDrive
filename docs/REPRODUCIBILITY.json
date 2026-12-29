@@ -1,34 +1,72 @@
 {
-  "result": "PASS",
-  "originalProductionCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
-  "testedSnapshotCommit": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
-  "allFourByteIdentical": true,
-  "compiledAssetsChanged": false,
-  "deploymentPerformed": false,
+  "schemaVersion": 1,
+  "applicationReleaseTag": "v1.0.2",
+  "sourceCommit": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+  "sourceArchive": "CarryOnDrive-source-v1.0.2.tar.gz",
+  "buildFlags": [
+    "-trimpath",
+    "-buildvcs=false"
+  ],
+  "go": "go1.27.5",
+  "node": "v26.7.0",
+  "CGO_ENABLED": "0",
+  "frontend": "npm ci then npm run build",
+  "build": "go build -trimpath -buildvcs=false ./cmd/launcher with GOOS/GOARCH per target; lipo both Mac binaries and ad-hoc sign Universal2",
+  "independentByteIdenticalRebuildClaimed": false,
+  "previousReleaseProof": "history/v1.0.1-REPRODUCIBILITY.json",
   "artifacts": [
     {
+      "target": "macos-universal",
       "launcher": "Start macOS",
-      "sha256": "bf2f6365df124b92f7f4aee61fc09a2b11f5e9c1902a9991a2239e1c9356f381",
-      "bytes": 288483504,
-      "byteIdentical": true
+      "sha256": "1fc4afbb5e6d17139b7a73935c663edc4a014119f7c5a66457190927cd6067e8",
+      "bytes": 288483552,
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "sourceProvenance": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-macos-universal.zip",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     },
     {
+      "target": "windows-x64",
       "launcher": "Start Windows.exe",
-      "sha256": "5619c07847d3c6b9846057e84ef9fe1c8035f89ec4cc8275415e0c201f176f5c",
-      "bytes": 144180736,
-      "byteIdentical": true
+      "sha256": "a5eb033719700c110a4fe7cbff528c5173e7e0db9bbe0d8b12593d9c7fbead37",
+      "bytes": 144183296,
+      "architectures": [
+        "x86_64"
+      ],
+      "sourceProvenance": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-windows-x64.zip",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     },
     {
+      "target": "linux-x64",
       "launcher": "Start Linux x64",
-      "sha256": "a902b008977e500dca68badd12758766455de72ebc3157f79781f4b000fd4dc0",
-      "bytes": 143670661,
-      "byteIdentical": true
+      "sha256": "d9382966ef33deecb8df878f0b046f9d231e4b7e8ae7ab79875c2154c023b0f4",
+      "bytes": 143671105,
+      "architectures": [
+        "x86_64"
+      ],
+      "sourceProvenance": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-linux-x64.zip",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     },
     {
+      "target": "linux-arm64",
       "launcher": "Start Linux ARM64",
-      "sha256": "bab41b03e65d3c29c10ac4bc3dae1a6277dc044a47335d48ab60bfa9e875b95e",
-      "bytes": 141905069,
-      "byteIdentical": true
+      "sha256": "b72c2d02e0e3aea8dff02052a5f0dffa8aff79370dc7f119658f00dca4802ec5",
+      "bytes": 141907305,
+      "architectures": [
+        "aarch64"
+      ],
+      "sourceProvenance": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+      "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
+      "plannedAsset": "CarryOnDrive-linux-arm64.zip",
+      "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     }
   ]
 }

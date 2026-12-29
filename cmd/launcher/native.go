@@ -9,7 +9,7 @@ import (
 )
 
 // A portable distribution may live in any folder, including one named
-// Launchers. Match the shipped entry points before trying the old layout.
+// Launchers. The executable name does not identify a portable data directory.
 func portableRoot(parent string) (string, error) {
 	root := filepath.Join(parent, "CarryOnData")
 	info, err := os.Lstat(root)
@@ -41,7 +41,7 @@ func nativeRoot(binary string) (string, error) {
 }
 
 func launcherRoot(binary string, native bool) (string, error) {
-	if native || filepath.Base(binary) == "CarryOnServer" {
+	if native || nativeBundleExecutable(binary) {
 		return nativeRoot(binary)
 	}
 	folder := filepath.Dir(binary)
@@ -50,9 +50,28 @@ func launcherRoot(binary string, native bool) (string, error) {
 		return portableRoot(folder)
 	}
 	if filepath.Base(folder) == "Launchers" {
-		return filepath.Dir(folder), nil
+		// These were the shipped names in the old layout, where Launchers
+		// lives inside the data directory rather than beside CarryOnData.
+		switch filepath.Base(binary) {
+		case "CarryOnDrive", "CarryOnDrive.exe", "CarryOnDrive-linux-x64", "CarryOnDrive-linux-arm64":
+			return filepath.Dir(folder), nil
+		}
+		// A renamed old launcher must still find its existing data. Do not
+		// create a second library when the old Config is damaged/inaccessible.
+		if _, err := os.Lstat(filepath.Join(filepath.Dir(folder), "Config")); !os.IsNotExist(err) {
+			return filepath.Dir(folder), nil
+		}
 	}
-	return "", fmt.Errorf("open de starter naast CarryOnData of vanuit Launchers")
+	return portableRoot(folder)
+}
+
+// A standalone launcher can itself be renamed CarryOnServer. Only an actual
+// .app/Contents/MacOS/CarryOnServer path uses the native bundle layout.
+func nativeBundleExecutable(binary string) bool {
+	dir := filepath.Dir(binary)
+	contents := filepath.Dir(dir)
+	return filepath.Base(binary) == "CarryOnServer" && filepath.Base(dir) == "MacOS" &&
+		filepath.Base(contents) == "Contents" && filepath.Ext(filepath.Dir(contents)) == ".app"
 }
 
 func nativeSession(in io.Reader, out io.Writer, url string, offline bool, stop func()) error {

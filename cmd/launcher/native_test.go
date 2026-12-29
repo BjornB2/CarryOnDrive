@@ -85,7 +85,7 @@ func TestPortableNoReinitialization(t *testing.T) {
 }
 
 func TestFreshStarters(t *testing.T) {
-	for _, name := range []string{"Start Windows.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS.app/Contents/MacOS/CarryOnServer"} {
+	for _, name := range []string{"Start Windows.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS", "Start macOS.app/Contents/MacOS/CarryOnServer", "startlinux64", "Start Windows (1).exe", "linux-arm64-custom", "Mac starter (1)", "CarryOnServer", "anything"} {
 		parent := t.TempDir()
 		exe := filepath.Join(parent, name)
 		root, e := launcherRoot(exe, false)
@@ -117,5 +117,102 @@ func TestFreshStarters(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(f); string(b) != "keep" {
 		t.Fatal("overwritten")
+	}
+}
+
+// Renaming must preserve the identity and contents of an existing portable
+// library; it must not redirect to the working directory or bootstrap a new one.
+func TestRenamedPortableKeepsExistingLibrary(t *testing.T) {
+	for _, folderName := range []string{"My portable drive", "Launchers"} {
+		t.Run(folderName, func(t *testing.T) {
+			parent := filepath.Join(t.TempDir(), folderName)
+			if err := os.Mkdir(parent, 0700); err != nil {
+				t.Fatal(err)
+			}
+			root, err := launcherRoot(filepath.Join(parent, "Start Linux x64"), false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			l, err := library.Open(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			id := l.Status().ID
+			l.Close()
+			original := filepath.Join(root, "Personal", "keep.txt")
+			if err := os.MkdirAll(filepath.Dir(original), 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(original, []byte("original material"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			for _, name := range []string{"startlinux64", "Start Windows (1).exe", "linux-arm64-custom", "Mac starter (1)", "CarryOnServer"} {
+				got, err := launcherRoot(filepath.Join(parent, name), false)
+				if err != nil || got != root {
+					t.Fatal(name, got, err)
+				}
+				l, err = library.Open(got)
+				if err != nil {
+					t.Fatal(name, err)
+				}
+				status := l.Status()
+				l.Close()
+				if id == "" || status.ID != id || status.Mode != "write" {
+					t.Fatal(name, status)
+				}
+				if b, err := os.ReadFile(original); err != nil || string(b) != "original material" {
+					t.Fatal(name, "original changed", err)
+				}
+			}
+		})
+	}
+}
+
+func TestRenamedLegacyKeepsDataRoot(t *testing.T) {
+	root := t.TempDir()
+	launchers := filepath.Join(root, "Launchers")
+	if err := os.Mkdir(launchers, 0700); err != nil {
+		t.Fatal(err)
+	}
+	l, err := library.Open(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := l.Status().ID
+	l.Close()
+	for _, name := range []string{"startlinux64", "Start Windows (1).exe", "CarryOnServer"} {
+		got, err := launcherRoot(filepath.Join(launchers, name), false)
+		if err != nil || got != root {
+			t.Fatal(name, got, err)
+		}
+		l, err = library.Open(got)
+		if err != nil {
+			t.Fatal(name, err)
+		}
+		status := l.Status()
+		l.Close()
+		if id == "" || status.ID != id || status.Mode != "write" {
+			t.Fatal(name, status)
+		}
+	}
+	if _, err := os.Lstat(filepath.Join(launchers, "CarryOnData")); !os.IsNotExist(err) {
+		t.Fatal("created a second data directory", err)
+	}
+}
+
+func TestRenamedPortableRejectsDataFile(t *testing.T) {
+	parent := t.TempDir()
+	file := filepath.Join(parent, "CarryOnData")
+	if err := os.WriteFile(file, []byte("keep"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := launcherRoot(filepath.Join(parent, "startlinux64"), false); err == nil {
+		t.Fatal("accepted a data file")
+	}
+	if b, err := os.ReadFile(file); err != nil || string(b) != "keep" {
+		t.Fatal("overwrote data file", err)
+	}
+	if _, err := launcherRoot(filepath.Join(parent, "CarryOnServer"), true); err == nil {
+		t.Fatal("accepted standalone executable as native app")
 	}
 }

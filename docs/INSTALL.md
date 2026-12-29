@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the `v1.0.1` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.2` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 ## Keep all launchers together
 

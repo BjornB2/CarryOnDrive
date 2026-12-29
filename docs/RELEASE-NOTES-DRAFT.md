@@ -1,4 +1,18 @@
-# Release v1.0.1
+# Release v1.0.2
+
+Fixes startup after renaming a standalone launcher ([issue #1](https://github.com/BjornB2/CarryOnDrive/issues/1)). Previously, names such as `startlinux64` or `Start Windows (1).exe` failed the data-folder check: the browser opened, then the local server stopped.
+
+- Standalone launchers for macOS, Windows x64, Linux x64 and Linux ARM64 can now be renamed. They use the adjacent `CarryOnData` folder instead of requiring a particular executable name.
+- Existing legacy `Launchers` layouts retain their data root. A standalone launcher called `CarryOnServer` is no longer mistaken for a native Mac app bundle.
+- Existing library material, models, preferences, indexes, maps and runtime pins are unchanged. There is no need to redownload content or rebuild an index for this fix.
+
+**Validation:** full offline Go tests and vet passed. All four launchers were rebuilt and their architectures/hashes checked. The Mac Universal2 build passed strict signature checks, empty startup and five renamed-executable HTTP/API/reopen tests on Apple Silicon and through Rosetta, preserving the same library identity and content. These are isolated software tests; no new physical Windows/Linux or Intel Mac acceptance is claimed.
+
+**Update:** close CarryOnDrive and replace the launcher files with this version. Keep `CarryOnData`. Download **CarryOnDrive-all-platforms.zip** to keep all four launchers together beside one data folder when switching computers.
+
+The base installer contains no downloaded material. Runtime components and full corresponding source remain pinned to [v1.0.0-rc.1](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.0-rc.1). macOS is ad-hoc signed, not Apple-notarized. Original code is GPL-3.0-only; retained third-party notices, source and build records accompany the packages. SHA256SUMS covers the five ZIPs and source archive.
+
+## Previous release: v1.0.1
 
 Fixes map downloads failing with **“Protomaps HTTP 404: unexpected range”**. The previously pinned daily build expired under the provider’s one-week retention policy.
 
