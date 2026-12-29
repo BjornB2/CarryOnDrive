@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4",
+  "sourceCommit": "6558e26c355059988cb59bb25fc3093d56b0435e",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
   "published": true,
@@ -3541,8 +3541,8 @@
     },
     {
       "path": "internal/reader/prerequisite_windows.go",
-      "bytes": 6216,
-      "sha256": "d29b70d1ab5559f7787c343dc980b88f435e9035dae8a0e0a4e291478b748cf4",
+      "bytes": 6497,
+      "sha256": "1b5be14178ac7824ec81e9b100ee87d34d443034cde189eac857c63de9a37476",
       "origin": "source"
     },
     {
@@ -4016,7 +4016,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 462,
-      "sha256": "f5c5d0a79671f90940234d35ef4c0c67144889482c1421c410a6be9d774511fc",
+      "sha256": "0531e722a90026b83537521ad268f147c154dd6f5ed3b488f3e318de01672783",
       "origin": "publication-overlay"
     },
     {
@@ -6882,6 +6882,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "v1.0.4 explicit Windows Kiwix prerequisite setup; source/browser/Mac regressions and clean Windows container dependency/reader test passed; interactive desktop UAC not claimed.",
+  "releaseStatus": "v1.0.4 pending native Authenticode hook verification; release draft, not activated",
   "productionBuildCommit": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4"
 }

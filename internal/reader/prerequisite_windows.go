@@ -4,17 +4,10 @@ package reader
 
 import (
 	"context"
-	"encoding/base64"
-	"encoding/binary"
 	"errors"
 	"golang.org/x/sys/windows"
-	"os/exec"
 	"path/filepath"
-	"strings"
 	"sync/atomic"
-	"syscall"
-	"time"
-	"unicode/utf16"
 	"unsafe"
 )
 
@@ -37,30 +30,44 @@ func platformPrerequisite() PrerequisiteStatus {
 	}
 	return s
 }
-func encodedPowerShell(script string) string {
-	text := utf16.Encode([]rune(script))
-	b := make([]byte, len(text)*2)
-	for i, c := range text {
-		binary.LittleEndian.PutUint16(b[i*2:], c)
-	}
-	return base64.StdEncoding.EncodeToString(b)
-}
+
+// Verify the exact reviewed Microsoft installer using Windows' native
+// Authenticode trust provider. The hash pin binds the file to the independently
+// verified Microsoft payload; no PowerShell version or command parser is involved.
 func verifyMicrosoftSignature(ctx context.Context, path string) error {
-	dir, e := windows.GetSystemDirectory()
-	if e != nil {
+	if err := verifyPrerequisiteFile(path); err != nil {
 		return ErrPrerequisiteSignature
 	}
-	// Use the OS copy rather than PATH/current-directory resolution. The literal
-	// path is not a command, and the script emits no certificate/path diagnostics.
-	script := "$ErrorActionPreference='Stop'; $s=Get-AuthenticodeSignature -LiteralPath '" + strings.ReplaceAll(path, "'", "''") + "'; if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '(^|,\\s*)CN=Microsoft Corporation(,|$)'){exit 1}; exit 0"
-	check, cancel := context.WithTimeout(ctx, 60*time.Second)
-	defer cancel()
-	cmd := exec.CommandContext(check, filepath.Join(dir, "WindowsPowerShell", "v1.0", "powershell.exe"), "-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand", encodedPowerShell(script))
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
-	if cmd.Run() != nil {
-		return ErrPrerequisiteSignature
+	if ctx.Err() != nil {
+		return ErrPrerequisiteCancelled
 	}
-	return nil
+	done := make(chan error, 1)
+	go func() {
+		file, err := windows.UTF16PtrFromString(path)
+		if err != nil {
+			done <- ErrPrerequisiteSignature
+			return
+		}
+		info := windows.WinTrustFileInfo{Size: uint32(unsafe.Sizeof(windows.WinTrustFileInfo{})), FilePath: file}
+		data := windows.WinTrustData{Size: uint32(unsafe.Sizeof(windows.WinTrustData{})), UIChoice: windows.WTD_UI_NONE,
+			RevocationChecks: windows.WTD_REVOKE_WHOLECHAIN, UnionChoice: windows.WTD_CHOICE_FILE,
+			StateAction: windows.WTD_STATEACTION_VERIFY, UIContext: windows.WTD_UICONTEXT_INSTALL,
+			ProvFlags: windows.WTD_DISABLE_MD2_MD4, FileOrCatalogOrBlobOrSgnrOrCert: unsafe.Pointer(&info)}
+		err = windows.WinVerifyTrustEx(windows.InvalidHWND, &windows.WINTRUST_ACTION_GENERIC_VERIFY_V2, &data)
+		data.StateAction = windows.WTD_STATEACTION_CLOSE
+		closeErr := windows.WinVerifyTrustEx(windows.InvalidHWND, &windows.WINTRUST_ACTION_GENERIC_VERIFY_V2, &data)
+		if err != nil || closeErr != nil {
+			done <- ErrPrerequisiteSignature
+			return
+		}
+		done <- nil
+	}()
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ErrPrerequisiteCancelled
+	}
 }
 
 type shellExecuteInfo struct {
