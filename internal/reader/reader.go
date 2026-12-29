@@ -158,6 +158,9 @@ func startFile(root, filename, skin string) (*Server, error) {
 	if e := Check(root); e != nil {
 		return nil, e
 	}
+	if prerequisite := CheckPrerequisite(); prerequisite.Required && !prerequisite.Ready {
+		return nil, ErrPrerequisiteMissing
+	}
 	ln, e := net.Listen("tcp4", "127.0.0.1:0")
 	if e != nil {
 		return nil, e

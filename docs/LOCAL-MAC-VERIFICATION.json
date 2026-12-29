@@ -1,18 +1,25 @@
 {
   "result": "PASS",
-  "applicationProductionSnapshot": "49909cf26e6c5778d249313ee50a41724de791fe",
-  "testedSourceSnapshot": "49909cf26e6c5778d249313ee50a41724de791fe",
+  "applicationProductionSnapshot": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4",
+  "testedSourceSnapshot": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4",
   "fullGo": "PASS",
   "goVet": "PASS",
   "browserFixtures": [
+    "reader-prerequisite",
     "app-update",
     "europe-locales(27languages)",
     "i18n-offline",
     "wizard-m10",
     "hardware-warning"
   ],
-  "actualMacUniversalEmptyStart": "Apple Silicon and Rosetta PASS; persistent opt-out/offline/current-version API included",
-  "renamedLauncherHTTPAPIReopen": "Five executable names on each Mac architecture PASS, same identity and sentinel retained",
+  "actualMacUniversalEmptyStart": "Apple Silicon and Rosetta PASS",
+  "renamedLauncherHTTPAPIReopen": "Five names per Mac architecture PASS",
+  "cleanWindowsContainer": "https://github.com/BjornB2/CarryOnDrive/actions/runs/52532546366",
+  "cleanWindowsBaselineMissingMSVCDLLs": true,
+  "unpatchedExit": "0xC0000135",
+  "officialInstallerExit": 0,
+  "actualKiwixVersionAndOriginalArticleRead": "PASS",
+  "physicalWindowsDesktopUACTested": false,
   "physicalWindowsLinuxRetested": false,
   "linuxARM64": "Cross-compiled only"
 }

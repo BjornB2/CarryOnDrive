@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the `v1.0.3` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.4` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 ## Keep all launchers together
 
@@ -86,8 +86,8 @@ After replacement, verify the release checksums and test startup with the existi
 
 ## Application update notifications
 
-From v1.0.3, the app checks official release metadata once per launch in the background after confirming an internet connection. Disable **Automatically check for app updates** in Settings to opt out. Always offline prevents the request. The notification links to the official release; updating is manual and keeps CarryOnData. Older launchers need this one manual update before they can show future notifications. No chats, documents, catalogue or personal settings are sent by this metadata request.
+From v1.0.4, the app checks official release metadata once per launch in the background after confirming an internet connection. Disable **Automatically check for app updates** in Settings to opt out. Always offline prevents the request. The notification links to the official release; updating is manual and keeps CarryOnData. Older launchers need this one manual update before they can show future notifications. No chats, documents, catalogue or personal settings are sent by this metadata request.
 
 ## Windows Kiwix prerequisite
 
-The bundled Windows x64 Kiwix reader depends on the Microsoft Visual C++ v14 x64 runtime. Some Windows installations already have it. If missing, install it from the [official Microsoft download](https://aka.ms/vc14/vc_redist.x64.exe); see [Microsoft prerequisite documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/). CarryOnDrive does not currently detect or automatically install this system prerequisite. The separate AI indexer package does not satisfy the reader prerequisite.
+The Windows x64 Kiwix reader needs the Microsoft Visual C++ v14 x64 runtime. If it is missing, CarryOnDrive offers **Install Microsoft Visual C++** beside the reader. Connect to the internet, click the button and complete Microsoft's normal licence/Windows permission prompts. The app downloads directly from Microsoft and checks the exact file and signature. It does not silently install the runtime or include it in our release packages. After installation it checks again; restart Windows if requested. No library download or reindex is needed. See [Microsoft's documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/).

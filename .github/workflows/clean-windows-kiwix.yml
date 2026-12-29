@@ -11,6 +11,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Set up the reviewed Go version
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+      - name: Build actual application prerequisite probe
+        shell: pwsh
+        env:
+          CGO_ENABLED: '0'
+          GOTOOLCHAIN: local
+          GOTELEMETRY: 'off'
+        run: go test -c -o "$env:RUNNER_TEMP/reader-prerequisite.test.exe" ./internal/reader
       - name: Parse PowerShell scripts before running
         shell: pwsh
         run: |
@@ -24,7 +35,7 @@ jobs:
         shell: pwsh
         run: |
           # Explicit CI-only acceptance of the official runtime EULA in the disposable container.
-          ./tools/ci/clean-windows/host-smoke.ps1 -FixtureZim "$env:GITHUB_WORKSPACE/tools/ci/clean-windows/fixture.zim" -FixtureSHA256 '709efd2c4947ebe67c8da745f21d6ca2e9d7078a648c92e73281b5eb6ebc843c' -OutputDirectory "$env:RUNNER_TEMP/cod-clean-windows-results"
+          ./tools/ci/clean-windows/host-smoke.ps1 -FixtureZim "$env:GITHUB_WORKSPACE/tools/ci/clean-windows/fixture.zim" -FixtureSHA256 '709efd2c4947ebe67c8da745f21d6ca2e9d7078a648c92e73281b5eb6ebc843c' -OutputDirectory "$env:RUNNER_TEMP/cod-clean-windows-results" -ReaderProbe "$env:RUNNER_TEMP/reader-prerequisite.test.exe"
       - name: Preserve bounded test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

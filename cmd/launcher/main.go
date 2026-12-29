@@ -765,6 +765,12 @@ func routesWithReady(l *library.Library, wiki *library.Kiwix, host, secret strin
 				}
 			}
 			json.NewEncoder(w).Encode(available)
+		case "/api/wiki/reader-prerequisite":
+			if e := wiki.StartReaderPrerequisite(); e != nil {
+				http.Error(w, e.Error(), http.StatusConflict)
+				return
+			}
+			json.NewEncoder(w).Encode(wiki.LibraryState())
 		case "/api/wiki/reader":
 			if e := wiki.InstallReader(r.Context()); e != nil {
 				http.Error(w, e.Error(), 400)

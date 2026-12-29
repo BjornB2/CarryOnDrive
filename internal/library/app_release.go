@@ -13,7 +13,7 @@ import (
 )
 
 // AppVersion identifies the launcher itself, independently of downloadable material.
-const AppVersion = "1.0.3"
+const AppVersion = "1.0.4"
 const appReleaseAPI = "https://api.github.com/repos/BjornB2/CarryOnDrive/releases/latest"
 const appReleasePage = "https://github.com/BjornB2/CarryOnDrive/releases/tag/v"
 const appReleaseCache = "Config/app-release.json"

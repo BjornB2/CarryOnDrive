@@ -1,6 +1,6 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.3`, prepared from source snapshot `49909cf26e6c5778d249313ee50a41724de791fe`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers the existing native baseline and application release `v1.0.4`, prepared from source snapshot `255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
@@ -86,4 +86,4 @@ Map choices use retained Protomaps patch 4.15.1 (11 August 2026), replacing the 
 
 ## Windows Kiwix system dependency
 
-The pinned Windows x64 Kiwix reader requires the Microsoft Visual C++ v14 x64 runtime. Its archive does not include the three MSVC runtime DLLs. Current reader validation checks the pinned archive, not that system dependency; missing prerequisites may still produce a generic reader-start error. Install the [official Microsoft runtime](https://aka.ms/vc14/vc_redist.x64.exe) when needed. This is a documented remaining limitation, not a prerequisite-detection fix in v1.0.3.
+The pinned reader depends on the Microsoft Visual C++ v14 x64 runtime. From v1.0.4, a System32 loader check and explicit official-installer action handle an absent runtime. A native Windows Server Core container with the three DLLs absent reproduced the failure; official runtime installation made the real reader/version/article test pass. Interactive EULA/UAC and restart screens were not exercised on a clean Windows desktop. Existing system policy can still deny installation; the app reports failure without silently changing that policy. No Microsoft installer/DLL is distributed in our ZIPs.

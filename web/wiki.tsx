@@ -1,3 +1,4 @@
+import {ReaderPrerequisite, type ReaderPrerequisiteState} from "./reader-prerequisite";
 import {displayNames, intlLocales} from "./intl.ts";
 import {translatePair as uiPair, formatLocale, uiText} from "./i18n.ts";
 import {estimate, recommendedMemory, recommendedModel} from "./model-advice";
@@ -62,6 +63,7 @@ export type Book = {
   File: string;
 };
 type State = {
+  ReaderPrerequisite?: ReaderPrerequisiteState;
   PackageWarning?: boolean;
   Audit?: { Running: boolean; Error?: string; Items?: { Status: string }[] };
   Notifications?:number; Checking?:boolean; Updates?: unknown[];
@@ -929,7 +931,7 @@ export function Wikipedia({
         const progress = await request("progress");
         if (alive) {
           if (
-            !indexing &&
+            !indexing && !state?.ReaderPrerequisite?.Running &&
             progress.ID === job?.ID &&
             ["downloading", "verifying"].includes(progress.Status)
           )
@@ -949,13 +951,13 @@ export function Wikipedia({
       alive = false;
       window.clearTimeout(timer);
     };
-  }, [active, busy, session, job?.ID, indexing]);
+  }, [active, busy, session, job?.ID, indexing, state?.ReaderPrerequisite?.Running]);
   useEffect(() => {
     if (active || busy) return;
     let alive = true;
     let timer: number;
     const interval =
-      state?.Checking || indexing ||
+      state?.Checking || indexing || state?.ReaderPrerequisite?.Running ||
       job?.Status === "paused" ||
       state?.Audit?.Running ||
       state?.External?.Running
@@ -965,7 +967,7 @@ export function Wikipedia({
       try {
         const delta = await request("activity");
         if (!alive) return;
-        if (delta.Audit.Running || delta.External?.Running) {
+        if ((delta.Audit.Running || delta.External?.Running) && !state?.ReaderPrerequisite?.Running) {
           set((old) =>
             old
               ? { ...old, Audit: delta.Audit, External: delta.External }
@@ -991,7 +993,7 @@ export function Wikipedia({
     session,
     indexing,
     job?.Status,
-    state?.Checking,tool,state?.External?.Running,
+    state?.Checking,tool,state?.External?.Running,state?.ReaderPrerequisite?.Running,
     state?.Audit?.Running,
   ]);
   const disable = queueBusy || active;
@@ -1586,6 +1588,12 @@ export function Wikipedia({
           <p>
             {t("Haal de Kiwix-lezer op via Beheren om deze edities te openen.")}
           </p>
+        )}
+      {state && !own && !radio && !maps && !softwareCatalog && !ai &&
+        (manage || installed.some(b => !b.Format)) && (
+          <ReaderPrerequisite state={state.ReaderPrerequisite} locale={locale}
+            offline={offline} writable={state.Writable} busy={!!busy || disable}
+            install={() => run("reader-prerequisite")} />
         )}
       {(busy === "reader" || (busy === "refresh" && !hasZim)) && (
         <p role="status">

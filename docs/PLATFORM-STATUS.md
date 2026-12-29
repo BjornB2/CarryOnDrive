@@ -1,17 +1,15 @@
 # Platform test record
 
-Application release `v1.0.3` built from canonical source snapshot `49909cf26e6c5778d249313ee50a41724de791fe`. Runtime components remain at `v1.0.0-rc.1`.
-
-## Application build status
+Application release `v1.0.4` built from canonical source `255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4`. AI runtime components remain at `v1.0.0-rc.1`.
 
 | Target | SHA-256 |
 |---|---|
-| macos-universal | `53d66c56bdf9083de98c0782d529320f1863c6eb8274f54c74c018a4ae0dc93b` |
-| windows-x64 | `752190de7437f9746d921f43010d20771224b5b85daa456d6902f18dac8a7f3c` |
-| linux-x64 | `338ae53502d565fe0df96e3e1ecdc9869a02e079b03499e527733c8435e82fa6` |
-| linux-arm64 | `f5e3a4bde8415153badf0b61a7181635ad8dbdc5d411a8439b7b82835debbe91` |
+| macos-universal | `f1812d644727d539dc8f826555de091f02e7765073eb2bf5543868aa42572d10` |
+| windows-x64 | `b0fdcf147ad6a35dfd56cd5dfbabcd830f84bcb6ce743e2887922b61dd61be4c` |
+| linux-x64 | `b3d96f2f6e0bc40a2464adf7a275d9e70b983bde7c7c1a5f1539f99e99fe4124` |
+| linux-arm64 | `5611f61fd03f91152bbc59affa10b675050060ed8117989dc49ce9c1d955526a` |
 
-Full offline Go tests/vet and browser fixtures for app notifications, settings save/offline/opt-out, all27locales, wizard and hardware warnings passed on Apple Silicon. All4binaries architecture/hash checked. Mac Universal2 empty HTTP/API startup, persistent opt-out/offline/current-version metadata and5renamed-executable identity/content tests passed on Apple Silicon and Rosetta. No new physical Windows/Linux/Intel acceptance is claimed. See [APP-BUILD.json](APP-BUILD.json) and [LOCAL-MAC-VERIFICATION.json](LOCAL-MAC-VERIFICATION.json).
+Full offline Go/vet and prerequisite/app-update/27locale/wizard/hardware Chrome fixtures PASS. Exact Mac Universal2 empty/rename regressions PASS on Apple Silicon and Rosetta. The clean Windows Server Core container test reproduced absent-MSVC loader failure, installed the verified official runtime and served an original ZIM article with actual Kiwix. This is container execution, not Windows desktop/UAC hardware acceptance. See [LOCAL-MAC-VERIFICATION.json](LOCAL-MAC-VERIFICATION.json) and [the CI run](https://github.com/BjornB2/CarryOnDrive/actions/runs/52532546366).
 
 ## Earlier actual empty-install rounds
 

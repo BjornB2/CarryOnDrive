@@ -1313,5 +1313,13 @@
   "A new version of CarryOnDrive is available": "Tá leagan nua de CarryOnDrive ar fáil",
   "Download update": "Íoslódáil an nuashonrú",
   "Replace the launchers and keep the CarryOnData folder.": "Cuir na comhaid lainseála nua in áit na seanchomhad agus coinnigh an fillteán CarryOnData.",
-  "Dismiss notification": "Dún an fógra"
+  "Dismiss notification": "Dún an fógra",
+  "Kiwix needs Microsoft Visual C++.": "Tá Microsoft Visual C++ ag teastáil ó Kiwix.",
+  "Install Microsoft Visual C++": "Suiteáil Microsoft Visual C++",
+  "Downloaded directly from Microsoft. Windows may ask for permission.": "Íoslódáiltear go díreach ó Microsoft é. Seans go n-iarrfaidh Windows cead ort.",
+  "Installation in progress…": "Suiteáil ar siúl…",
+  "Restart Windows, then try Kiwix again.": "Atosaigh Windows agus bain triail as Kiwix arís ansin.",
+  "Connect to the internet to install this.": "Ceangail leis an idirlíon chun é seo a shuiteáil.",
+  "Microsoft Visual C++ could not be installed. Try again.": "Níorbh fhéidir Microsoft Visual C++ a shuiteáil. Bain triail eile as.",
+  "Installation cancelled.": "Cealaíodh an tsuiteáil."
 }

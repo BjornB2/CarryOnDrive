@@ -1313,5 +1313,13 @@
   "A new version of CarryOnDrive is available": "CarryOnDrivesta on saatavilla uusi versio",
   "Download update": "Lataa päivitys",
   "Replace the launchers and keep the CarryOnData folder.": "Korvaa käynnistystiedostot ja säilytä CarryOnData-kansio.",
-  "Dismiss notification": "Sulje ilmoitus"
+  "Dismiss notification": "Sulje ilmoitus",
+  "Kiwix needs Microsoft Visual C++.": "Kiwix tarvitsee Microsoft Visual C++ -ajonaikaisen kirjaston.",
+  "Install Microsoft Visual C++": "Asenna Microsoft Visual C++",
+  "Downloaded directly from Microsoft. Windows may ask for permission.": "Ladataan suoraan Microsoftilta. Windows saattaa pyytää lupaa.",
+  "Installation in progress…": "Asennus on käynnissä…",
+  "Restart Windows, then try Kiwix again.": "Käynnistä Windows uudelleen ja kokeile sitten Kiwixiä uudelleen.",
+  "Connect to the internet to install this.": "Muodosta internetyhteys asennusta varten.",
+  "Microsoft Visual C++ could not be installed. Try again.": "Microsoft Visual C++ -asennus epäonnistui. Yritä uudelleen.",
+  "Installation cancelled.": "Asennus peruutettiin."
 }

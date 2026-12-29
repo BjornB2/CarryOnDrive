@@ -1313,5 +1313,13 @@
   "A new version of CarryOnDrive is available": "Hemm verżjoni ġdida ta’ CarryOnDrive disponibbli",
   "Download update": "Niżżel l-aġġornament",
   "Replace the launchers and keep the CarryOnData folder.": "Ibdel il-fajls tat-tħaddim u żomm il-folder CarryOnData.",
-  "Dismiss notification": "Agħlaq in-notifika"
+  "Dismiss notification": "Agħlaq in-notifika",
+  "Kiwix needs Microsoft Visual C++.": "Kiwix jeħtieġ Microsoft Visual C++.",
+  "Install Microsoft Visual C++": "Installa Microsoft Visual C++",
+  "Downloaded directly from Microsoft. Windows may ask for permission.": "Jitniżżel direttament mingħand Microsoft. Windows jista’ jitlob permess.",
+  "Installation in progress…": "L-installazzjoni għaddejja…",
+  "Restart Windows, then try Kiwix again.": "Erġa’ ibda Windows, imbagħad erġa’ pprova Kiwix.",
+  "Connect to the internet to install this.": "Ikkonnettja mal-internet biex tinstalla dan.",
+  "Microsoft Visual C++ could not be installed. Try again.": "Microsoft Visual C++ ma setax jiġi installat. Erġa’ pprova.",
+  "Installation cancelled.": "L-installazzjoni ġiet ikkanċellata."
 }

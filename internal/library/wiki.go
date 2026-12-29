@@ -44,6 +44,7 @@ type Pending struct {
 	Received int64
 }
 type WikiState struct {
+	ReaderPrerequisite   reader.PrerequisiteStatus
 	AppUpdate            *AppUpdateNotice
 	DefinitionsRevision  int64
 	RadioRestart         bool
@@ -68,16 +69,19 @@ type WikiState struct {
 	Updated              string
 }
 type Kiwix struct {
-	appUpdateStarted bool
-	appUpdateCancel  context.CancelFunc
-	appReleaseFetch  func(context.Context) (string, error)
-	startupCheck     bool
-	searches         chan struct{}
-	network          connectionControl
-	cancelID         string
-	ahead            *prefetch
-	external         *External
-	verify           func(context.Context, wiki.Book) (wiki.Document, []string, error)
+	readerPrerequisiteBusy    bool
+	readerPrerequisiteCheck   func() reader.PrerequisiteStatus
+	readerPrerequisiteInstall func(context.Context) (bool, error)
+	appUpdateStarted          bool
+	appUpdateCancel           context.CancelFunc
+	appReleaseFetch           func(context.Context) (string, error)
+	startupCheck              bool
+	searches                  chan struct{}
+	network                   connectionControl
+	cancelID                  string
+	ahead                     *prefetch
+	external                  *External
+	verify                    func(context.Context, wiki.Book) (wiki.Document, []string, error)
 
 	closing bool
 	l       *Library

@@ -1313,5 +1313,13 @@
   "A new version of CarryOnDrive is available": "Na voljo je nova različica CarryOnDrive",
   "Download update": "Prenesi posodobitev",
   "Replace the launchers and keep the CarryOnData folder.": "Zamenjajte zagonske datoteke in ohranite mapo CarryOnData.",
-  "Dismiss notification": "Zapri obvestilo"
+  "Dismiss notification": "Zapri obvestilo",
+  "Kiwix needs Microsoft Visual C++.": "Kiwix potrebuje Microsoft Visual C++.",
+  "Install Microsoft Visual C++": "Namesti Microsoft Visual C++",
+  "Downloaded directly from Microsoft. Windows may ask for permission.": "Prenese se neposredno od Microsofta. Windows lahko zahteva dovoljenje.",
+  "Installation in progress…": "Namestitev poteka…",
+  "Restart Windows, then try Kiwix again.": "Znova zaženite Windows in nato poskusite Kiwix še enkrat.",
+  "Connect to the internet to install this.": "Za namestitev se povežite z internetom.",
+  "Microsoft Visual C++ could not be installed. Try again.": "Microsoft Visual C++ ni bilo mogoče namestiti. Poskusite znova.",
+  "Installation cancelled.": "Namestitev je bila preklicana."
 }

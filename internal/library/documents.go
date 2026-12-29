@@ -50,6 +50,9 @@ func (r PackageState) entry(locale string) wiki.Book {
 // Keep ZIM-specific checks, updates and receipts isolated from the combined view.
 func (w *Kiwix) LibraryState() WikiState {
 	state := w.Snapshot()
+	w.mu.Lock()
+	state.ReaderPrerequisite = w.readerPrerequisiteStatus()
+	w.mu.Unlock()
 	if state.AppUpdate != nil && state.AppUpdate.Latest != "" {
 		state.Notifications++
 	}

@@ -1,5 +1,5 @@
 # CI-only host wrapper. No executable installer is run on the host.
-param([Parameter(Mandatory=$true)][string]$FixtureZim,[Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$FixtureSHA256,[string]$OutputDirectory)
+param([Parameter(Mandatory=$true)][string]$FixtureZim,[Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$FixtureSHA256,[string]$OutputDirectory,[string]$ReaderProbe)
 $ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'
 if (-not $OutputDirectory) { $OutputDirectory=Join-Path $env:RUNNER_TEMP 'cod-clean-windows-results' }
 $stage=Join-Path $env:RUNNER_TEMP ('cod-clean-windows-inputs-'+[Guid]::NewGuid().ToString('N'))
@@ -13,10 +13,12 @@ $info=& docker info --format '{{.OSType}}'; if ($LASTEXITCODE -ne 0 -or -not $in
 New-Item -ItemType Directory -Path $stage | Out-Null; New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 try {
  Require-Hash $FixtureZim $FixtureSHA256; Copy-Item -LiteralPath $FixtureZim -Destination (Join-Path $stage 'fixture.zim')
+ if ($ReaderProbe) { Copy-Item -LiteralPath $ReaderProbe -Destination (Join-Path $stage 'reader-probe.exe') }
  $zip=Join-Path $stage 'kiwix-tools_win-x86_64-3.8.1.zip'
  Invoke-WebRequest -UseBasicParsing -Uri 'https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-3.8.1.zip' -OutFile $zip -TimeoutSec 120 -MaximumRedirection 5
  Require-Hash $zip 'fcd01ed2b93e9a68632c7863c83b9f66bf64406a66357be1df7b8b75596f3e45'
  $redist=Join-Path $stage 'vc_redist.x64.exe'; Invoke-WebRequest -UseBasicParsing -Uri $redistURL -OutFile $redist -TimeoutSec 120 -MaximumRedirection 0; Require-Hash $redist $redistSHA
+ if ($ReaderProbe) { $env:COD_TEST_VCREDIST_PATH=$redist; & $ReaderProbe -test.run '^TestOfficialVCRedistSignature$' -test.v; if ($LASTEXITCODE -ne 0) { throw 'app-signature-check-failed' }; Remove-Item Env:COD_TEST_VCREDIST_PATH }
  $s=Get-AuthenticodeSignature -LiteralPath $redist; if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'redist-signature-invalid' }
  if ((Get-Item -LiteralPath $redist).Length -ne 18863152) { throw 'redist-size-mismatch' }
  Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'container-smoke.ps1') -Destination (Join-Path $stage 'container-smoke.ps1')

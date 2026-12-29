@@ -1,0 +1,26 @@
+import {createServer} from 'vite';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {launchBrowser} from './browser.mjs';
+const harness=`import {h,render} from 'preact';import {ReaderPrerequisite} from '/reader-prerequisite.tsx';import {loadLocale} from '/i18n.ts';window.calls=0;window.mode='defer';window.paint=async(props={})=>{await loadLocale(props.locale||'en');render(h(ReaderPrerequisite,{state:{Required:true,Ready:false,Running:false,RestartRequired:false,Error:''},locale:'en',offline:false,writable:true,busy:false,...props,install:()=>{window.calls++;if(window.mode==='reject')return Promise.reject(Error('private raw installer details'));return new Promise(resolve=>window.release=resolve)}}),document.getElementById('root'))};await window.paint();window.ready=true;`;
+const server=await createServer({configFile:false,root:'web',plugins:[{name:'reader-prerequisite-test',resolveId:id=>id==='/reader-prerequisite-harness.tsx'?id:undefined,load:id=>id==='/reader-prerequisite-harness.tsx'?harness:undefined}],server:{host:'127.0.0.1',port:0,watch:null,hmr:false},logLevel:'error'});await server.listen();const origin=server.resolvedUrls.local[0];const browser=await launchBrowser();const errors=[],outside=[];
+const missing={Required:true,Ready:false,Running:false,RestartRequired:false,Error:''};
+try{
+ const page=await browser.newPage();page.setDefaultTimeout(5000);page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{const url=new URL(route.request().url());if(!url.href.startsWith(origin)){outside.push(url.href);return route.abort()}if(url.pathname==='/prerequisite-test')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/reader-prerequisite-harness.tsx"></script>'});if(url.pathname.startsWith('/api/'))throw Error('Component must not call an API without an explicit action');return route.continue()});
+ await page.goto(origin+'prerequisite-test');await page.waitForFunction(()=>window.ready);const card=page.getByTestId('reader-prerequisite');await card.waitFor();assert.equal(await page.evaluate(()=>window.calls),0,'rendering must never launch an installer');
+ const paint=async props=>{await page.evaluate(props=>window.paint(props),props);await page.waitForTimeout(20)};
+ for(const props of [{offline:true},{writable:false},{busy:true},{state:{...missing,Running:true}}]){await paint(props);assert(await card.getByRole('button',{name:'Install Microsoft Visual C++',exact:true}).isDisabled());assert.equal(await page.evaluate(()=>window.calls),0)}
+ await paint({});await page.evaluate(()=>{const b=document.querySelector('[data-testid="reader-prerequisite"] button');b.click();b.click()});await page.getByText('Installation in progress…',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>window.calls),1,'duplicate rapid clicks must not start another installer');assert(await card.getByRole('button').isDisabled());
+ await paint({state:{...missing,Running:true}});await page.evaluate(()=>window.release());await page.waitForTimeout(20);assert(await card.getByRole('button').isDisabled(),'backend Running keeps the action disabled after its request returns');
+ await paint({state:{...missing,Ready:true}});assert.equal(await card.count(),0,'successful prerequisite check hides the prompt');
+ await paint({state:{...missing,Ready:true,RestartRequired:true}});await page.getByText('Restart Windows, then try Kiwix again.',{exact:true}).waitFor();assert.equal(await card.getByRole('button').count(),0,'restart is not another installer action');
+ await paint({state:{...missing,Error:'cancelled'}});await page.getByText('Installation cancelled.',{exact:true}).waitFor();
+ await paint({state:{...missing,Error:'private raw installer details'}});await page.getByText('Microsoft Visual C++ could not be installed. Try again.',{exact:true}).waitFor();assert(!(await page.locator('body').innerText()).includes('private raw installer details'));
+ await paint({});await page.evaluate(()=>window.mode='reject');await card.getByRole('button').click();await page.getByText('Microsoft Visual C++ could not be installed. Try again.',{exact:true}).waitFor();
+ for(const state of [undefined,{...missing,Required:false},{...missing,Ready:true}]){await paint({state});assert.equal(await card.count(),0)}
+ for(const code of Object.keys(JSON.parse(readFileSync('internal/uilocale/languages.json')))){
+  await paint({state:missing,locale:code});const expected=code==='nl'?'Kiwix heeft Microsoft Visual C++ nodig.':code==='en'?'Kiwix needs Microsoft Visual C++.':JSON.parse(readFileSync('web/locales/'+code+'.json'))['Kiwix needs Microsoft Visual C++.'];assert.equal(await card.locator('strong').innerText(),expected);
+  await page.setViewportSize({width:390,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code+' overflows at390px');
+ }
+ assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS reader prerequisite UI: explicit action only, duplicate guard, running/offline/read-only/busy gates, cancelled/generic errors without raw details, restart/success states, all27languages and390px; no external requests.');
+}finally{await browser.close();await server.close()}

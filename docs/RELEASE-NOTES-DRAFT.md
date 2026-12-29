@@ -1,4 +1,21 @@
-# CarryOnDrive v1.0.3
+# CarryOnDrive v1.0.4
+
+Fixes the missing Microsoft Visual C++ prerequisite for the Windows x64 Kiwix reader.
+
+- Detects missing system runtime libraries and offers an explicit **Install Microsoft Visual C++** action beside the Kiwix reader.
+- Fetches the unmodified installer directly from Microsoft only after a click. Exact size, SHA-256 and Microsoft Authenticode signature are checked before execution.
+- Opens Microsoft's normal installer, including its licence and Windows permission prompts. Nothing is silently installed and no installer or DLL payload is bundled in CarryOnDrive.
+- Rechecks the runtime and handles cancellation, offline/read-only states, repeated clicks and restart requirements. Existing Kiwix archives and library material remain in place.
+- App update notifications and renamed-launcher support from the previous releases are retained. Models, indexes and AI runtime pins are unchanged.
+
+**Test evidence:** full offline Go tests/vet and browser fixtures passed, including all27languages. A disposable native Windows Server Core container began without the three MSVC DLLs and reproduced loader exit0xC0000135. After installing the exact official runtime, Kiwix3.8.1 passed its version command and served an original synthetic ZIM article. This is clean Windows-container execution, not a physical Windows desktop/UAC test. Exact Mac Universal2 empty/rename regression checks passed on Apple Silicon and Rosetta; Linux ARM64 was cross-built.
+
+**Update:** close the app and replace the launcher files, keeping `CarryOnData`. On a Windows machine that needs the prerequisite, click its install button while online and complete the Microsoft prompts. Older launchers beforev1.0.3 need one manual update; v1.0.3 can notify you of this release at its next online start.
+
+The base installer remains empty. No Microsoft executable or DLL is included in our release ZIPs. Runtime components remain pinned to v1.0.0-rc.1. macOS is ad-hoc signed, not Apple-notarized. See SHA256SUMS and the corresponding public source archive.
+
+## Previous release: v1.0.3
+
 
 Adds a notification when a newer CarryOnDrive application release is available.
 
