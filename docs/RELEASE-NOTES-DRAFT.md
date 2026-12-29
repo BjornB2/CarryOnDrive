@@ -1,4 +1,19 @@
-# Release v1.0.2
+# CarryOnDrive v1.0.3
+
+Adds a notification when a newer CarryOnDrive application release is available.
+
+- Checks release metadata in the background once per launch, after an internet connection is established. The local app starts without waiting for GitHub.
+- Respects Always offline and adds a separate **Automatically check for app updates** setting, enabled by default.
+- Shows the available version and an official update link. Keep `CarryOnData` and replace the launcher files when updating.
+- This check only retrieves release metadata; it sends no chats, documents, library catalogue or personal settings, and does not install software automatically.
+- The renamed-launcher fix from v1.0.2 is retained. Runtime/model bytes and existing indexes are unchanged.
+
+Older launchers do not contain this notification feature; install v1.0.3 once to receive notifications for future versions.
+
+Full offline Go tests/vet and notification, opt-out/offline, 27-language, wizard and warning browser fixtures passed. Exact Mac Universal2 empty startup/current-version/opt-out and rename checks passed on Apple Silicon and Rosetta. All four launchers cross-built and architecture/hash verified; no repeated physical Windows/Linux acceptance is claimed. The installer remains empty; content, models and optional runtimes are selected separately. Runtime components remain pinned to v1.0.0-rc.1. macOS is ad-hoc signed, not Apple-notarized. See SHA256SUMS and the corresponding public source archive.
+
+## Previous release: v1.0.2
+
 
 Fixes startup after renaming a standalone launcher ([issue #1](https://github.com/BjornB2/CarryOnDrive/issues/1)). Previously, names such as `startlinux64` or `Start Windows (1).exe` failed the data-folder check: the browser opened, then the local server stopped.
 

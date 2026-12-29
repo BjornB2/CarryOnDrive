@@ -1,6 +1,6 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.2`, prepared from source snapshot `deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers the existing native baseline and application release `v1.0.3`, prepared from source snapshot `49909cf26e6c5778d249313ee50a41724de791fe`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
@@ -83,3 +83,7 @@ LAN guest sharing/hotspot, selective content transfer from another library, an e
 ## Map source snapshots
 
 Map choices use retained Protomaps patch 4.15.1 (11 August 2026), replacing the expired 22 December daily build. This deliberately older snapshot is not a live map feed. Existing installed editions remain accessible. External provider availability is not guaranteed permanently. See [map source details](MAP-DOWNLOADS.md).
+
+## Windows Kiwix system dependency
+
+The pinned Windows x64 Kiwix reader requires the Microsoft Visual C++ v14 x64 runtime. Its archive does not include the three MSVC runtime DLLs. Current reader validation checks the pinned archive, not that system dependency; missing prerequisites may still produce a generic reader-start error. Install the [official Microsoft runtime](https://aka.ms/vc14/vc_redist.x64.exe) when needed. This is a documented remaining limitation, not a prerequisite-detection fix in v1.0.3.

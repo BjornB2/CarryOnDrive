@@ -1,19 +1,17 @@
 # Platform test record
 
-Application release `v1.0.2` built from canonical source snapshot `deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda`. Runtime components remain at `v1.0.0-rc.1`.
+Application release `v1.0.3` built from canonical source snapshot `49909cf26e6c5778d249313ee50a41724de791fe`. Runtime components remain at `v1.0.0-rc.1`.
 
 ## Application build status
 
 | Target | SHA-256 |
 |---|---|
-| macos-universal | `1fc4afbb5e6d17139b7a73935c663edc4a014119f7c5a66457190927cd6067e8` |
-| windows-x64 | `a5eb033719700c110a4fe7cbff528c5173e7e0db9bbe0d8b12593d9c7fbead37` |
-| linux-x64 | `d9382966ef33deecb8df878f0b046f9d231e4b7e8ae7ab79875c2154c023b0f4` |
-| linux-arm64 | `b72c2d02e0e3aea8dff02052a5f0dffa8aff79370dc7f119658f00dca4802ec5` |
+| macos-universal | `53d66c56bdf9083de98c0782d529320f1863c6eb8274f54c74c018a4ae0dc93b` |
+| windows-x64 | `752190de7437f9746d921f43010d20771224b5b85daa456d6902f18dac8a7f3c` |
+| linux-x64 | `338ae53502d565fe0df96e3e1ecdc9869a02e079b03499e527733c8435e82fa6` |
+| linux-arm64 | `f5e3a4bde8415153badf0b61a7181635ad8dbdc5d411a8439b7b82835debbe91` |
 
-Full offline Go tests and vet passed on Apple Silicon. All four launchers passed architecture/hash checks. The Mac Universal2 binary passed strict ad-hoc signature checks and actual empty startup on Apple Silicon and through Rosetta. Five executable names per Mac architecture passed real local HTTP/API/session/shutdown and preserved the same library identity and sentinel after renaming. Browser opening was intercepted in these isolated tests.
-
-The shared root-selection tests cover Windows/Linux names and legacy layouts; cross-compilation is not new physical Windows/Linux acceptance. Earlier functional rounds below remain historical. See [APP-BUILD.json](APP-BUILD.json) and [LOCAL-MAC-VERIFICATION.json](LOCAL-MAC-VERIFICATION.json).
+Full offline Go tests/vet and browser fixtures for app notifications, settings save/offline/opt-out, all27locales, wizard and hardware warnings passed on Apple Silicon. All4binaries architecture/hash checked. Mac Universal2 empty HTTP/API startup, persistent opt-out/offline/current-version metadata and5renamed-executable identity/content tests passed on Apple Silicon and Rosetta. No new physical Windows/Linux/Intel acceptance is claimed. See [APP-BUILD.json](APP-BUILD.json) and [LOCAL-MAC-VERIFICATION.json](LOCAL-MAC-VERIFICATION.json).
 
 ## Earlier actual empty-install rounds
 

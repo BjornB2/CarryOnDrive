@@ -1307,5 +1307,11 @@
   "Total not yet known": "Níl an t-am iomlán ar eolas fós",
   "Known part": "An chuid atá ar eolas",
   "Without an estimate": "Gan meastachán",
-  "Rough estimate": "Meastachán garbh"
+  "Rough estimate": "Meastachán garbh",
+  "Automatically check for app updates": "Seiceáil go huathoibríoch le haghaidh nuashonruithe ar an aip",
+  "Checks in the background at each start, only with internet.": "Seiceálann sé sa chúlra ag gach tosú, ach amháin nuair atá nasc idirlín ann.",
+  "A new version of CarryOnDrive is available": "Tá leagan nua de CarryOnDrive ar fáil",
+  "Download update": "Íoslódáil an nuashonrú",
+  "Replace the launchers and keep the CarryOnData folder.": "Cuir na comhaid lainseála nua in áit na seanchomhad agus coinnigh an fillteán CarryOnData.",
+  "Dismiss notification": "Dún an fógra"
 }

@@ -1307,5 +1307,11 @@
   "Total not yet known": "Загальний час ще невідомий",
   "Known part": "Відома частина",
   "Without an estimate": "Без оцінки",
-  "Rough estimate": "Приблизна оцінка"
+  "Rough estimate": "Приблизна оцінка",
+  "Automatically check for app updates": "Автоматично перевіряти оновлення застосунку",
+  "Checks in the background at each start, only with internet.": "Перевіряє у фоновому режимі під час кожного запуску, лише за наявності інтернету.",
+  "A new version of CarryOnDrive is available": "Доступна нова версія CarryOnDrive",
+  "Download update": "Завантажити оновлення",
+  "Replace the launchers and keep the CarryOnData folder.": "Замініть файли запуску та збережіть папку CarryOnData.",
+  "Dismiss notification": "Закрити сповіщення"
 }

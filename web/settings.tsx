@@ -18,6 +18,7 @@ import { languages, translate, loadLocale, type Locale } from "./i18n.ts";
 import { english } from "./main-en";
 export type Preferences = {
   Connection?: "" | "auto" | "offline";
+  DisableAppUpdateChecks?: boolean;
   Language: Locale;
   Preferred: string[];
   Countries: string[];
@@ -60,6 +61,7 @@ export function Settings({
   const [offline, setOffline] = useState(
     current.Connection === "offline" || (!welcome && !current.Connection),
   );
+  const [appUpdateChecks, setAppUpdateChecks] = useState(!current.DisableAppUpdateChecks);
   const [step, go] = useState(0);
 
   const heading = useRef<HTMLHeadingElement>(null);
@@ -175,6 +177,7 @@ export function Settings({
               ? "offline"
               : "auto"
             : current.Connection,
+          DisableAppUpdateChecks: write ? !appUpdateChecks : !!current.DisableAppUpdateChecks,
           Language: ui,
           Preferred: order,
           Countries: countries,
@@ -439,6 +442,10 @@ export function Settings({
         {write && (!welcome || step === 2) && (
           <>
             <h2>{text("Verbinding", "Connection")}</h2>
+            <label class="app-update-setting">
+              <input type="checkbox" checked={appUpdateChecks} disabled={saving || !write} onChange={(e)=>setAppUpdateChecks(e.currentTarget.checked)} />
+              <span>{text("Automatisch controleren op appupdates","Automatically check for app updates")}<small>{text("Controleert bij elke start op de achtergrond, alleen met internet.","Checks in the background at each start, only with internet.")}</small></span>
+            </label>
             <p>
               {text(
                 "Automatisch controleert de bereikbaarheid bij Kiwix en OpenStax en maakt voor downloads contact met uitgevers.",

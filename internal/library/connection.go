@@ -14,6 +14,7 @@ import (
 )
 
 type Connection struct {
+	AppUpdate   *AppUpdateNotice
 	State       string
 	Unavailable []string
 }
@@ -56,6 +57,10 @@ func (w *Kiwix) SaveSettings(p Preferences) error {
 	if previous != p.Connection {
 		w.configure(p.Connection)
 	}
+	if p.DisableAppUpdateChecks && w.appUpdateCancel != nil {
+		w.appUpdateCancel()
+	}
+	w.startAppUpdateCheck()
 	return nil
 }
 func (w *Kiwix) allowed(source string) bool {
@@ -179,9 +184,12 @@ func (w *Kiwix) Connection(check bool) Connection {
 			w.afterCheck()
 		}()
 	}
-	return n.view
+	view := n.view
+	view.AppUpdate = w.appUpdateNotice()
+	return view
 }
 func (w *Kiwix) afterCheck() {
+	w.startAppUpdateCheck()
 	if w.startupCheck && !w.closing && w.allowed("GitHub") {
 		w.startupCheck = false
 		ctx, cancel := context.WithTimeout(w.network.ctx, 90*time.Second)

@@ -1,3 +1,4 @@
+import {AppUpdate, type AppUpdateNotice} from "./app-update";
 import {rememberedBrowserSession,rememberBrowserSession,forgetBrowserSession} from "./browser-session";
 import {displayNames, intlLocales} from "./intl.ts";
 import {translatePair as uiPair} from "./i18n.ts";
@@ -183,6 +184,7 @@ function App({
   const [network, networkState] = useState<{
     State: string;
     Unavailable: string[];
+    AppUpdate?: AppUpdateNotice;
   }>({
     State:
       prefs.Connection === "auto"
@@ -496,6 +498,7 @@ function App({
         </nav>
 
       </header>
+      <AppUpdate notice={network.AppUpdate} locale={locale} dismissible />
       {s.Mode === "read" && (
         <div class="read-notice" role="alert">
           <b>

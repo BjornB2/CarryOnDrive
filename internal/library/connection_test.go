@@ -181,6 +181,7 @@ func enableTestConnection(t *testing.T, l *Library) {
 	t.Helper()
 	p := l.Preferences()
 	p.Connection = "auto"
+	p.DisableAppUpdateChecks = true // unrelated network fixtures remain offline/deterministic
 	if e := l.SavePreferences(p); e != nil {
 		t.Fatal(e)
 	}

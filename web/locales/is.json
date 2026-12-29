@@ -1307,5 +1307,11 @@
   "Total not yet known": "Heildartími ekki enn þekktur",
   "Known part": "Þekktur hluti",
   "Without an estimate": "Án áætlunar",
-  "Rough estimate": "Gróf áætlun"
+  "Rough estimate": "Gróf áætlun",
+  "Automatically check for app updates": "Leita sjálfkrafa að uppfærslum fyrir forritið",
+  "Checks in the background at each start, only with internet.": "Leitar í bakgrunni við hverja ræsingu, aðeins þegar nettenging er til staðar.",
+  "A new version of CarryOnDrive is available": "Ný útgáfa af CarryOnDrive er tiltæk",
+  "Download update": "Sækja uppfærslu",
+  "Replace the launchers and keep the CarryOnData folder.": "Skiptu um ræsiforritin og haltu möppunni CarryOnData.",
+  "Dismiss notification": "Loka tilkynningu"
 }

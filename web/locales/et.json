@@ -1307,5 +1307,11 @@
   "Total not yet known": "Koguaeg pole veel teada",
   "Known part": "Teadaolev osa",
   "Without an estimate": "Hinnang puudub",
-  "Rough estimate": "Ligikaudne hinnang"
+  "Rough estimate": "Ligikaudne hinnang",
+  "Automatically check for app updates": "Kontrolli rakenduse värskendusi automaatselt",
+  "Checks in the background at each start, only with internet.": "Kontrollib igal käivitamisel taustal, ainult internetiühenduse korral.",
+  "A new version of CarryOnDrive is available": "CarryOnDrive’i uus versioon on saadaval",
+  "Download update": "Laadi värskendus alla",
+  "Replace the launchers and keep the CarryOnData folder.": "Asenda käivitusfailid ja säilita kaust CarryOnData.",
+  "Dismiss notification": "Sulge teavitus"
 }

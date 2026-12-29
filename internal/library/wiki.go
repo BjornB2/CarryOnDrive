@@ -44,6 +44,7 @@ type Pending struct {
 	Received int64
 }
 type WikiState struct {
+	AppUpdate            *AppUpdateNotice
 	DefinitionsRevision  int64
 	RadioRestart         bool
 	Retired              []wiki.Book
@@ -67,13 +68,16 @@ type WikiState struct {
 	Updated              string
 }
 type Kiwix struct {
-	startupCheck bool
-	searches     chan struct{}
-	network      connectionControl
-	cancelID     string
-	ahead        *prefetch
-	external     *External
-	verify       func(context.Context, wiki.Book) (wiki.Document, []string, error)
+	appUpdateStarted bool
+	appUpdateCancel  context.CancelFunc
+	appReleaseFetch  func(context.Context) (string, error)
+	startupCheck     bool
+	searches         chan struct{}
+	network          connectionControl
+	cancelID         string
+	ahead            *prefetch
+	external         *External
+	verify           func(context.Context, wiki.Book) (wiki.Document, []string, error)
 
 	closing bool
 	l       *Library
@@ -98,6 +102,7 @@ func NewKiwix(l *Library) *Kiwix {
 		w.configure("offline")
 	}
 	w.state = WikiState{Books: []wiki.Book{}, Installed: []wiki.Book{}, Job: Job{Status: "idle"}, Writable: l.writer() == nil, Reader: reader.Available(l.state.Path)}
+	w.loadAppRelease()
 	source := cache
 	if _, e := l.root.Lstat(cache); errors.Is(e, fs.ErrNotExist) {
 		source = "Config/catalog/wikipedia.xml"

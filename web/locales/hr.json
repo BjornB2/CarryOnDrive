@@ -1307,5 +1307,11 @@
   "Total not yet known": "Ukupno vrijeme još nije poznato",
   "Known part": "Poznati dio",
   "Without an estimate": "Bez procjene",
-  "Rough estimate": "Gruba procjena"
+  "Rough estimate": "Gruba procjena",
+  "Automatically check for app updates": "Automatski provjeravaj ažuriranja aplikacije",
+  "Checks in the background at each start, only with internet.": "Provjerava u pozadini pri svakom pokretanju, samo uz internetsku vezu.",
+  "A new version of CarryOnDrive is available": "Dostupna je nova verzija aplikacije CarryOnDrive",
+  "Download update": "Preuzmi ažuriranje",
+  "Replace the launchers and keep the CarryOnData folder.": "Zamijenite datoteke za pokretanje i zadržite mapu CarryOnData.",
+  "Dismiss notification": "Zatvori obavijest"
 }

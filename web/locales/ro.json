@@ -1307,5 +1307,11 @@
   "Total not yet known": "Durata totală nu este încă cunoscută",
   "Known part": "Partea cunoscută",
   "Without an estimate": "Fără estimare",
-  "Rough estimate": "Estimare aproximativă"
+  "Rough estimate": "Estimare aproximativă",
+  "Automatically check for app updates": "Verifică automat actualizările aplicației",
+  "Checks in the background at each start, only with internet.": "Verifică în fundal la fiecare pornire, doar cu o conexiune la internet.",
+  "A new version of CarryOnDrive is available": "Este disponibilă o nouă versiune CarryOnDrive",
+  "Download update": "Descarcă actualizarea",
+  "Replace the launchers and keep the CarryOnData folder.": "Înlocuiește fișierele de pornire și păstrează dosarul CarryOnData.",
+  "Dismiss notification": "Închide notificarea"
 }

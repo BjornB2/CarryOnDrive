@@ -1307,5 +1307,11 @@
   "Total not yet known": "Tiempo total aún desconocido",
   "Known part": "Parte conocida",
   "Without an estimate": "Sin estimación",
-  "Rough estimate": "Estimación aproximada"
+  "Rough estimate": "Estimación aproximada",
+  "Automatically check for app updates": "Buscar actualizaciones de la aplicación automáticamente",
+  "Checks in the background at each start, only with internet.": "Comprueba las actualizaciones en segundo plano al iniciar, solo con conexión a internet.",
+  "A new version of CarryOnDrive is available": "Hay una nueva versión de CarryOnDrive disponible",
+  "Download update": "Descargar actualización",
+  "Replace the launchers and keep the CarryOnData folder.": "Sustituye los archivos de inicio y conserva la carpeta CarryOnData.",
+  "Dismiss notification": "Cerrar notificación"
 }

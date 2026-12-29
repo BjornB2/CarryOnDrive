@@ -1307,5 +1307,11 @@
   "Total not yet known": "Общото време все още не е известно",
   "Known part": "Известна част",
   "Without an estimate": "Без оценка",
-  "Rough estimate": "Груба оценка"
+  "Rough estimate": "Груба оценка",
+  "Automatically check for app updates": "Автоматична проверка за обновления на приложението",
+  "Checks in the background at each start, only with internet.": "Проверява на заден план при всяко стартиране, само при връзка с интернет.",
+  "A new version of CarryOnDrive is available": "Налична е нова версия на CarryOnDrive",
+  "Download update": "Изтегляне на обновлението",
+  "Replace the launchers and keep the CarryOnData folder.": "Заменете стартиращите файлове и запазете папката CarryOnData.",
+  "Dismiss notification": "Затваряне на известието"
 }

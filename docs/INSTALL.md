@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the `v1.0.2` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.3` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 ## Keep all launchers together
 
@@ -83,3 +83,11 @@ A generated `CarryOnData/START-HERE.html` provides relative links to saved mater
 Close every session first. Keep a complete backup of the existing launchers and a separate backup of important user data. Follow the published release's replacement instructions; do not overwrite or delete `CarryOnData` as part of replacing a launcher.
 
 After replacement, verify the release checksums and test startup with the existing library. Do not copy release assets from an unknown source or substitute a plan identity for an asset checksum.
+
+## Application update notifications
+
+From v1.0.3, the app checks official release metadata once per launch in the background after confirming an internet connection. Disable **Automatically check for app updates** in Settings to opt out. Always offline prevents the request. The notification links to the official release; updating is manual and keeps CarryOnData. Older launchers need this one manual update before they can show future notifications. No chats, documents, catalogue or personal settings are sent by this metadata request.
+
+## Windows Kiwix prerequisite
+
+The bundled Windows x64 Kiwix reader depends on the Microsoft Visual C++ v14 x64 runtime. Some Windows installations already have it. If missing, install it from the [official Microsoft download](https://aka.ms/vc14/vc_redist.x64.exe); see [Microsoft prerequisite documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/). CarryOnDrive does not currently detect or automatically install this system prerequisite. The separate AI indexer package does not satisfy the reader prerequisite.

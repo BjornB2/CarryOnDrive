@@ -1,13 +1,18 @@
 {
   "result": "PASS",
-  "applicationProductionSnapshot": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
-  "testedSourceSnapshot": "deb5fa4d1b8ad5d418829a52a7dcf2d49755cdda",
+  "applicationProductionSnapshot": "49909cf26e6c5778d249313ee50a41724de791fe",
+  "testedSourceSnapshot": "49909cf26e6c5778d249313ee50a41724de791fe",
   "fullGo": "PASS",
   "goVet": "PASS",
-  "actualMacUniversalEmptyStart": "Apple Silicon and Rosetta PASS",
+  "browserFixtures": [
+    "app-update",
+    "europe-locales(27languages)",
+    "i18n-offline",
+    "wizard-m10",
+    "hardware-warning"
+  ],
+  "actualMacUniversalEmptyStart": "Apple Silicon and Rosetta PASS; persistent opt-out/offline/current-version API included",
   "renamedLauncherHTTPAPIReopen": "Five executable names on each Mac architecture PASS, same identity and sentinel retained",
-  "browserHandoff": "Default opener intercepted; actual local HTTP/API/session/shutdown",
   "physicalWindowsLinuxRetested": false,
-  "linuxARM64": "Cross-compiled only",
-  "scope": "Launcher fix; previous broad runtime/browser acceptance remains historical"
+  "linuxARM64": "Cross-compiled only"
 }

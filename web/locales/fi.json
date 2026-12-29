@@ -1307,5 +1307,11 @@
   "Total not yet known": "Kokonaisaika ei ole vielä tiedossa",
   "Known part": "Tunnettu osuus",
   "Without an estimate": "Ilman arviota",
-  "Rough estimate": "Karkea arvio"
+  "Rough estimate": "Karkea arvio",
+  "Automatically check for app updates": "Tarkista sovelluspäivitykset automaattisesti",
+  "Checks in the background at each start, only with internet.": "Tarkistaa päivitykset taustalla jokaisen käynnistyksen yhteydessä, vain internetyhteydellä.",
+  "A new version of CarryOnDrive is available": "CarryOnDrivesta on saatavilla uusi versio",
+  "Download update": "Lataa päivitys",
+  "Replace the launchers and keep the CarryOnData folder.": "Korvaa käynnistystiedostot ja säilytä CarryOnData-kansio.",
+  "Dismiss notification": "Sulje ilmoitus"
 }

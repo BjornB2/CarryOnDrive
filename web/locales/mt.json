@@ -1307,5 +1307,11 @@
   "Total not yet known": "Il-ħin totali għadu mhux magħruf",
   "Known part": "Il-parti magħrufa",
   "Without an estimate": "Mingħajr stima",
-  "Rough estimate": "Stima approssimattiva"
+  "Rough estimate": "Stima approssimattiva",
+  "Automatically check for app updates": "Iċċekkja awtomatikament għal aġġornamenti tal-app",
+  "Checks in the background at each start, only with internet.": "Jiċċekkja fl-isfond kull darba li tibda l-app, biss meta jkun hemm konnessjoni mal-internet.",
+  "A new version of CarryOnDrive is available": "Hemm verżjoni ġdida ta’ CarryOnDrive disponibbli",
+  "Download update": "Niżżel l-aġġornament",
+  "Replace the launchers and keep the CarryOnData folder.": "Ibdel il-fajls tat-tħaddim u żomm il-folder CarryOnData.",
+  "Dismiss notification": "Agħlaq in-notifika"
 }

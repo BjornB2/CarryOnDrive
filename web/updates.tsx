@@ -1,3 +1,4 @@
+import {AppUpdate} from "./app-update";
 import {intlLocales} from "./intl.ts";
 import {translatePair as uiPair, uiText} from "./i18n.ts";
 import { useEffect, useState, useRef } from "preact/hooks";
@@ -135,6 +136,7 @@ export function Updates({
   }
   return (
     <section class="edition-updates" aria-labelledby="edition-title">
+      <AppUpdate notice={state.AppUpdate} locale={locale} />
       <div class="wk-title">
         <div>
           <h2 id="edition-title">{" "}{uiText("Updates")}{" "}{entries.length > 0 && " (" + fmt.format(entries.length) + ")"}

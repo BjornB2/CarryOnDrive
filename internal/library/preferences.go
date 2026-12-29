@@ -25,10 +25,11 @@ func (l *Library) preferences() (map[string]json.RawMessage, error) {
 }
 
 type Preferences struct {
-	Connection string
-	Language   string
-	Preferred  []string
-	Countries  []string
+	DisableAppUpdateChecks bool
+	Connection             string
+	Language               string
+	Preferred              []string
+	Countries              []string
 }
 
 func (p Preferences) valid() bool {
@@ -60,6 +61,7 @@ func (l *Library) LanguageSettings() (Preferences, bool) {
 	configured := false
 	m, e := l.preferences()
 	if e == nil {
+		_ = json.Unmarshal(m["disableAppUpdateChecks"], &p.DisableAppUpdateChecks)
 		var mode string
 		if json.Unmarshal(m["connection"], &mode) == nil && (mode == "auto" || mode == "offline") {
 			p.Connection = mode
@@ -96,6 +98,7 @@ func (l *Library) SavePreferences(p Preferences) error {
 	if e != nil {
 		return e
 	}
+	m["disableAppUpdateChecks"], _ = json.Marshal(p.DisableAppUpdateChecks)
 	m["connection"], _ = json.Marshal(p.Connection)
 	m["interfaceLanguage"], _ = json.Marshal(p.Language)
 	m["preferredLanguages"], _ = json.Marshal(p.Preferred)

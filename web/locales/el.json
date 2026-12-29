@@ -1307,5 +1307,11 @@
   "Total not yet known": "Ο συνολικός χρόνος δεν είναι ακόμη γνωστός",
   "Known part": "Γνωστό μέρος",
   "Without an estimate": "Χωρίς εκτίμηση",
-  "Rough estimate": "Πρόχειρη εκτίμηση"
+  "Rough estimate": "Πρόχειρη εκτίμηση",
+  "Automatically check for app updates": "Αυτόματος έλεγχος για ενημερώσεις της εφαρμογής",
+  "Checks in the background at each start, only with internet.": "Ελέγχει στο παρασκήνιο σε κάθε εκκίνηση, μόνο με σύνδεση στο διαδίκτυο.",
+  "A new version of CarryOnDrive is available": "Υπάρχει νέα έκδοση του CarryOnDrive",
+  "Download update": "Λήψη ενημέρωσης",
+  "Replace the launchers and keep the CarryOnData folder.": "Αντικαταστήστε τα αρχεία εκκίνησης και διατηρήστε τον φάκελο CarryOnData.",
+  "Dismiss notification": "Κλείσιμο ειδοποίησης"
 }

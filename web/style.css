@@ -616,21 +616,21 @@ header.intro {
     flex: 1;
   }
 }
-.preferences .offline-choice {
+.preferences .offline-choice, .preferences .app-update-setting {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px 0;
   border-top: 1px solid #d8dbda;
 }
-.offline-choice input {
+.offline-choice input, .app-update-setting input {
   width: 18px;
   height: 18px;
   flex: none;
   margin: 3px 0;
   accent-color: #355a70;
 }
-.offline-choice small {
+.offline-choice small, .app-update-setting small {
   display: block;
   font-weight: 400;
   font-size: 14px;

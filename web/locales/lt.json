@@ -1307,5 +1307,11 @@
   "Total not yet known": "Bendra trukmė dar nežinoma",
   "Known part": "Žinoma dalis",
   "Without an estimate": "Be įverčio",
-  "Rough estimate": "Apytikslis įvertis"
+  "Rough estimate": "Apytikslis įvertis",
+  "Automatically check for app updates": "Automatiškai tikrinti programos naujinimus",
+  "Checks in the background at each start, only with internet.": "Tikrina fone kiekvieną kartą paleidus, tik esant interneto ryšiui.",
+  "A new version of CarryOnDrive is available": "Yra nauja CarryOnDrive versija",
+  "Download update": "Atsisiųsti naujinimą",
+  "Replace the launchers and keep the CarryOnData folder.": "Pakeiskite paleidimo failus ir išsaugokite aplanką CarryOnData.",
+  "Dismiss notification": "Uždaryti pranešimą"
 }

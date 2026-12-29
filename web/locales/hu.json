@@ -1307,5 +1307,11 @@
   "Total not yet known": "A teljes idő még nem ismert",
   "Known part": "Ismert rész",
   "Without an estimate": "Becslés nélkül",
-  "Rough estimate": "Hozzávetőleges becslés"
+  "Rough estimate": "Hozzávetőleges becslés",
+  "Automatically check for app updates": "Alkalmazásfrissítések automatikus keresése",
+  "Checks in the background at each start, only with internet.": "Minden indításkor ellenőriz a háttérben, csak internetkapcsolat esetén.",
+  "A new version of CarryOnDrive is available": "Elérhető a CarryOnDrive új verziója",
+  "Download update": "Frissítés letöltése",
+  "Replace the launchers and keep the CarryOnData folder.": "Cserélje le az indítófájlokat, és tartsa meg a CarryOnData mappát.",
+  "Dismiss notification": "Értesítés bezárása"
 }

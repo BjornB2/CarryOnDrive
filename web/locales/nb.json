@@ -1307,5 +1307,11 @@
   "Total not yet known": "Samlet tid er ennå ukjent",
   "Known part": "Kjent del",
   "Without an estimate": "Uten estimat",
-  "Rough estimate": "Grovt estimat"
+  "Rough estimate": "Grovt estimat",
+  "Automatically check for app updates": "Se etter appoppdateringer automatisk",
+  "Checks in the background at each start, only with internet.": "Sjekker i bakgrunnen ved hver oppstart, bare med internettilkobling.",
+  "A new version of CarryOnDrive is available": "En ny versjon av CarryOnDrive er tilgjengelig",
+  "Download update": "Last ned oppdatering",
+  "Replace the launchers and keep the CarryOnData folder.": "Bytt ut startfilene, og behold mappen CarryOnData.",
+  "Dismiss notification": "Lukk varsel"
 }

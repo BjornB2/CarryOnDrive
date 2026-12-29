@@ -1307,5 +1307,11 @@
   "Total not yet known": "Kopējais laiks vēl nav zināms",
   "Known part": "Zināmā daļa",
   "Without an estimate": "Bez aplēses",
-  "Rough estimate": "Aptuvena aplēse"
+  "Rough estimate": "Aptuvena aplēse",
+  "Automatically check for app updates": "Automātiski pārbaudīt lietotnes atjauninājumus",
+  "Checks in the background at each start, only with internet.": "Pārbauda fonā katrā palaišanas reizē, tikai tad, ja ir interneta savienojums.",
+  "A new version of CarryOnDrive is available": "Ir pieejama jauna CarryOnDrive versija",
+  "Download update": "Lejupielādēt atjauninājumu",
+  "Replace the launchers and keep the CarryOnData folder.": "Aizstājiet palaišanas failus un saglabājiet mapi CarryOnData.",
+  "Dismiss notification": "Aizvērt paziņojumu"
 }

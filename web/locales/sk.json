@@ -1307,5 +1307,11 @@
   "Total not yet known": "Celkový čas zatiaľ nie je známy",
   "Known part": "Známa časť",
   "Without an estimate": "Bez odhadu",
-  "Rough estimate": "Hrubý odhad"
+  "Rough estimate": "Hrubý odhad",
+  "Automatically check for app updates": "Automaticky kontrolovať aktualizácie aplikácie",
+  "Checks in the background at each start, only with internet.": "Pri každom spustení kontroluje aktualizácie na pozadí, iba s pripojením na internet.",
+  "A new version of CarryOnDrive is available": "Je dostupná nová verzia CarryOnDrive",
+  "Download update": "Stiahnuť aktualizáciu",
+  "Replace the launchers and keep the CarryOnData folder.": "Nahraďte spúšťacie súbory a ponechajte priečinok CarryOnData.",
+  "Dismiss notification": "Zavrieť oznámenie"
 }
