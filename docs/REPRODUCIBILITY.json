@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "originalProductionCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
+  "testedSnapshotCommit": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
+  "allFourByteIdentical": true,
+  "compiledAssetsChanged": false,
+  "deploymentPerformed": false,
+  "artifacts": [
+    {
+      "launcher": "Start macOS",
+      "sha256": "bf2f6365df124b92f7f4aee61fc09a2b11f5e9c1902a9991a2239e1c9356f381",
+      "bytes": 288483504,
+      "byteIdentical": true
+    },
+    {
+      "launcher": "Start Windows.exe",
+      "sha256": "5619c07847d3c6b9846057e84ef9fe1c8035f89ec4cc8275415e0c201f176f5c",
+      "bytes": 144180736,
+      "byteIdentical": true
+    },
+    {
+      "launcher": "Start Linux x64",
+      "sha256": "a902b008977e500dca68badd12758766455de72ebc3157f79781f4b000fd4dc0",
+      "bytes": 143670661,
+      "byteIdentical": true
+    },
+    {
+      "launcher": "Start Linux ARM64",
+      "sha256": "bab41b03e65d3c29c10ac4bc3dae1a6277dc044a47335d48ab60bfa9e875b95e",
+      "bytes": 141905069,
+      "byteIdentical": true
+    }
+  ]
+}

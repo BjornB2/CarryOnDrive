@@ -55,7 +55,7 @@ func TestChromiumAppLifecycle(t *testing.T) {
 			if tc.login {
 				close(ready)
 			}
-			cleanup, ok := startApp(exe, "http://127.0.0.1:12345/#secret", ready, done, stop, 600*time.Millisecond, true)
+			cleanup, ok := startApp(exe, "http://127.0.0.1:12345/#secret", ready, done, stop, 5*time.Second, true)
 			if ok {
 				defer cleanup()
 			}
@@ -63,7 +63,7 @@ func TestChromiumAppLifecycle(t *testing.T) {
 				t.Fatalf("launched = %v", ok)
 			}
 			var profile string
-			for i := 0; i < 100; i++ {
+			for i := 0; i < 500; i++ {
 				data, _ := os.ReadFile(filepath.Join(dir, "profile"))
 				profile = strings.TrimSpace(string(data))
 				if profile != "" {

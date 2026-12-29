@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "applicationProductionSnapshot": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
+  "testedSourceSnapshot": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
+  "fullGo": "PASS",
+  "goVet": "PASS",
+  "isolatedBrowserSuites": 14,
+  "browserSuites": "PASS",
+  "embeddingRunnerAndWorkerProtocol": "PASS",
+  "actualMacUniversalEmptyStart": "Apple Silicon and Rosetta PASS",
+  "actualChromeReopenAndFresh127MapChoices": "PASS",
+  "actualProviderChecks": "Andorra3variants +world; install/receipt/read; Extended pause/resume PASS",
+  "hostedWindowsLinuxAndStaticSite": "PASS for identical production source",
+  "hostedMac": "Runner unavailable; full checks performed locally",
+  "physicalWindowsLinuxRetested": false
+}

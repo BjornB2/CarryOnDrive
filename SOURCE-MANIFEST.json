@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66",
+  "sourceCommit": "860c168a4a39c30dbeb78a39e48ba21f7b0c096f",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
   "published": false,
@@ -151,8 +151,8 @@
     },
     {
       "path": "cmd/launcher/browser_test.go",
-      "bytes": 3442,
-      "sha256": "ec4cfc9ef7d86eb7c494f3a5409d16b0f6e9c721634d34e6a6fea2eb898406eb",
+      "bytes": 3435,
+      "sha256": "a87417a2971b35e8877190233b0453e067b6afb0f8dd67bbbd6656bebc8e651d",
       "origin": "source"
     },
     {
@@ -378,6 +378,12 @@
       "origin": "publication-overlay"
     },
     {
+      "path": "docs/LOCAL-MAC-VERIFICATION.json",
+      "bytes": 725,
+      "sha256": "2befc73f36b66548aa4db1f2736da5066651c5623da5de0fa483ae14560af703",
+      "origin": "publication-overlay"
+    },
+    {
       "path": "docs/MAP-DOWNLOADS.md",
       "bytes": 3472,
       "sha256": "675b6aa294c3b7234fed24e0a369f3b7badc38d6bce7ce7cfed779b7a24a416e",
@@ -399,6 +405,12 @@
       "path": "docs/RELEASE-NOTES-DRAFT.md",
       "bytes": 2169,
       "sha256": "4cb221951bb38440e1e22168ecbdb663dae03f8d4dc9dfaf73f6fbf17e08090d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.json",
+      "bytes": 1038,
+      "sha256": "36ca776406ffc75b75cf9613feabecbfe5f59d3650806de1f2376e2fc0ca3e14",
       "origin": "publication-overlay"
     },
     {
@@ -4356,156 +4368,6 @@
       "origin": "publication-overlay"
     },
     {
-      "path": "third-party/extractor/AI_Doomsday_unknown_unknown/package.json",
-      "bytes": 2,
-      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/_chonkiejs_core_0.0.7/LICENSE",
-      "bytes": 1064,
-      "sha256": "1079ad051bf4331280ebc71f78cc5e7898171749e3212f86fd6b96c870f26281",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/_chonkiejs_core_0.0.7/package.json",
-      "bytes": 212,
-      "sha256": "bd466254b3d6911b712b3c11968f78ab81145d158158959e151f2098cdec77aa",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/boolbase_1.0.0/package.json",
-      "bytes": 154,
-      "sha256": "76bbdc41badabcbc84ee794acc9b1db976a0ca7c2f61d4b5614a6fce1caffdbd",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/css-what_6.2.2/LICENSE",
-      "bytes": 1260,
-      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/css-what_6.2.2/package.json",
-      "bytes": 163,
-      "sha256": "4ee2570db39990a4a2585f59fb932cc9a83662325d65f338ca7cc78a2beabf2d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/esm_unknown_unknown/package.json",
-      "bytes": 2,
-      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/iconv-lite_0.6.3/LICENSE",
-      "bytes": 1064,
-      "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/iconv-lite_0.6.3/package.json",
-      "bytes": 166,
-      "sha256": "2576ff2535245ae5577be3ab52981ce9a3a668d28a55fabbdf2d5a73c1159877",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5-htmlparser2-tree-adapter_7.1.0/LICENSE",
-      "bytes": 1109,
-      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5-htmlparser2-tree-adapter_7.1.0/package.json",
-      "bytes": 181,
-      "sha256": "3c2784a2a2fdf76dc1097ee087aec757072be5b151c8042cb0530d3a1201654d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5-parser-stream_7.1.2/LICENSE",
-      "bytes": 1109,
-      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5-parser-stream_7.1.2/package.json",
-      "bytes": 170,
-      "sha256": "21d956ce0053ad8fabdf06414cc227fbf8a24944474e42086dbc649b027b05d6",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5_7.3.0/LICENSE",
-      "bytes": 1109,
-      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/parse5_7.3.0/package.json",
-      "bytes": 156,
-      "sha256": "19d33e13bcaa7c0359a26f05edcb86e377fed25b57afa254ae75b8914360b99c",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/project-nomad-admin_0.0.0/package.json",
-      "bytes": 84,
-      "sha256": "1a229a8bba6df86ab86ff41cea5ff3b4e0a3195d170f75db594dec1799a12e52",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/project-nomad_893c8034cf9760e0cc477cff8019969359108315/PROJECT-NOMAD-APACHE-2.0.txt",
-      "bytes": 10779,
-      "sha256": "e4f125622d3c03c2ebd7caf0eb9f0e9a10029349f75b7e342699cb1a0c212aee",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/safer-buffer_2.1.2/LICENSE",
-      "bytes": 1094,
-      "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/safer-buffer_2.1.2/package.json",
-      "bytes": 173,
-      "sha256": "ff6e00d72eb8d9ddb571022d6f6bdfe212342d7f3f2b6e6669e97ddd2e4b4deb",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/undici_7.30.1/LICENSE",
-      "bytes": 1090,
-      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/undici_7.30.1/package.json",
-      "bytes": 161,
-      "sha256": "3ffead2156f298ebaf57b98f757705fea9ee8b187ae1b63865303d8f0315f43d",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/whatwg-encoding_3.1.1/LICENSE.txt",
-      "bytes": 1069,
-      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/whatwg-encoding_3.1.1/package.json",
-      "bytes": 114,
-      "sha256": "becea5f77490b4768df550816f1fa32da3af91066bf828801849af83e678dd1e",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/whatwg-mimetype_4.0.0/LICENSE.txt",
-      "bytes": 1069,
-      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/extractor/whatwg-mimetype_4.0.0/package.json",
-      "bytes": 114,
-      "sha256": "a17965a68dc5b216524be70082e3133991cde8e94e407cfd47ec0b408dbee619",
-      "origin": "publication-overlay"
-    },
-    {
       "path": "third-party/extractor-npm/_chonkiejs_chunk_0.9.3/LICENSE-APACHE",
       "bytes": 11357,
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -4788,6 +4650,168 @@
       "origin": "publication-overlay"
     },
     {
+      "path": "third-party/extractor/AI_Doomsday_unknown_unknown/package.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/_chonkiejs_core_0.0.7/LICENSE",
+      "bytes": 1064,
+      "sha256": "1079ad051bf4331280ebc71f78cc5e7898171749e3212f86fd6b96c870f26281",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/_chonkiejs_core_0.0.7/package.json",
+      "bytes": 212,
+      "sha256": "bd466254b3d6911b712b3c11968f78ab81145d158158959e151f2098cdec77aa",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/boolbase_1.0.0/package.json",
+      "bytes": 154,
+      "sha256": "76bbdc41badabcbc84ee794acc9b1db976a0ca7c2f61d4b5614a6fce1caffdbd",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/css-what_6.2.2/LICENSE",
+      "bytes": 1260,
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/css-what_6.2.2/package.json",
+      "bytes": 163,
+      "sha256": "4ee2570db39990a4a2585f59fb932cc9a83662325d65f338ca7cc78a2beabf2d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/esm_unknown_unknown/package.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/iconv-lite_0.6.3/LICENSE",
+      "bytes": 1064,
+      "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/iconv-lite_0.6.3/package.json",
+      "bytes": 166,
+      "sha256": "2576ff2535245ae5577be3ab52981ce9a3a668d28a55fabbdf2d5a73c1159877",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5-htmlparser2-tree-adapter_7.1.0/LICENSE",
+      "bytes": 1109,
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5-htmlparser2-tree-adapter_7.1.0/package.json",
+      "bytes": 181,
+      "sha256": "3c2784a2a2fdf76dc1097ee087aec757072be5b151c8042cb0530d3a1201654d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5-parser-stream_7.1.2/LICENSE",
+      "bytes": 1109,
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5-parser-stream_7.1.2/package.json",
+      "bytes": 170,
+      "sha256": "21d956ce0053ad8fabdf06414cc227fbf8a24944474e42086dbc649b027b05d6",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5_7.3.0/LICENSE",
+      "bytes": 1109,
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/parse5_7.3.0/package.json",
+      "bytes": 156,
+      "sha256": "19d33e13bcaa7c0359a26f05edcb86e377fed25b57afa254ae75b8914360b99c",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/project-nomad-admin_0.0.0/package.json",
+      "bytes": 84,
+      "sha256": "1a229a8bba6df86ab86ff41cea5ff3b4e0a3195d170f75db594dec1799a12e52",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/project-nomad_893c8034cf9760e0cc477cff8019969359108315/PROJECT-NOMAD-APACHE-2.0.txt",
+      "bytes": 10779,
+      "sha256": "e4f125622d3c03c2ebd7caf0eb9f0e9a10029349f75b7e342699cb1a0c212aee",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/safer-buffer_2.1.2/LICENSE",
+      "bytes": 1094,
+      "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/safer-buffer_2.1.2/package.json",
+      "bytes": 173,
+      "sha256": "ff6e00d72eb8d9ddb571022d6f6bdfe212342d7f3f2b6e6669e97ddd2e4b4deb",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/undici_7.30.1/LICENSE",
+      "bytes": 1090,
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/undici_7.30.1/package.json",
+      "bytes": 161,
+      "sha256": "3ffead2156f298ebaf57b98f757705fea9ee8b187ae1b63865303d8f0315f43d",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/whatwg-encoding_3.1.1/LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/whatwg-encoding_3.1.1/package.json",
+      "bytes": 114,
+      "sha256": "becea5f77490b4768df550816f1fa32da3af91066bf828801849af83e678dd1e",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/whatwg-mimetype_4.0.0/LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/extractor/whatwg-mimetype_4.0.0/package.json",
+      "bytes": 114,
+      "sha256": "a17965a68dc5b216524be70082e3133991cde8e94e407cfd47ec0b408dbee619",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/go-toolchain/Go_1.27.5/LICENSE",
+      "bytes": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "third-party/go-toolchain/Go_1.27.5/PATENTS",
+      "bytes": 1303,
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+      "origin": "publication-overlay"
+    },
+    {
       "path": "third-party/go/github.com_gogo_protobuf_v1.3.2/LICENSE",
       "bytes": 1681,
       "sha256": "3f571768c0ba2f330e5fee90de89bfe5141f48c1939be8008fa61461c30ca07f",
@@ -4933,18 +4957,6 @@
     },
     {
       "path": "third-party/go/golang.org_x_time_v0.15.0/PATENTS",
-      "bytes": 1303,
-      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/go-toolchain/Go_1.27.5/LICENSE",
-      "bytes": 1453,
-      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
-      "origin": "publication-overlay"
-    },
-    {
-      "path": "third-party/go-toolchain/Go_1.27.5/PATENTS",
       "bytes": 1303,
       "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
       "origin": "publication-overlay"
@@ -5454,30 +5466,6 @@
       "origin": "source"
     },
     {
-      "path": "tools/ai/INTEL-GGUF.md",
-      "bytes": 2217,
-      "sha256": "093abfa782e1ce3ddfbc8c53d02e528e8c801147b0744edd88815c3c2f4779e1",
-      "origin": "source"
-    },
-    {
-      "path": "tools/ai/PORTABLE-AI.md",
-      "bytes": 2784,
-      "sha256": "9cf7865ca53f3df65e71b64cd6a9d8ab91763b6cd39fc558d013802b12525f24",
-      "origin": "source"
-    },
-    {
-      "path": "tools/ai/package-reranker.py",
-      "bytes": 1977,
-      "sha256": "e2f8e5c08dbb423bb86f69e82e6712f7bc97896933270c22381076aeda473f27",
-      "origin": "source"
-    },
-    {
-      "path": "tools/ai/reranker-requirements.txt",
-      "bytes": 1506,
-      "sha256": "aa3e4c4f1601b5f9259b2234ad3c2f7779c1ff9685950e0e137a32c3daaa601c",
-      "origin": "source"
-    },
-    {
       "path": "tools/ai-index/PROVENANCE.json",
       "bytes": 1054,
       "sha256": "14dfe283fa655a6a1eef11944a7d7a25561040e0caa143ca2f3daa6e49e0395b",
@@ -5955,6 +5943,30 @@
       "path": "tools/ai-index/zim-runtime-smoke.py",
       "bytes": 10922,
       "sha256": "2bea1338f26190d7a9f859e5a5f98cb78509f8424103f4771fd8d502a26c9cb1",
+      "origin": "source"
+    },
+    {
+      "path": "tools/ai/INTEL-GGUF.md",
+      "bytes": 2217,
+      "sha256": "093abfa782e1ce3ddfbc8c53d02e528e8c801147b0744edd88815c3c2f4779e1",
+      "origin": "source"
+    },
+    {
+      "path": "tools/ai/PORTABLE-AI.md",
+      "bytes": 2784,
+      "sha256": "9cf7865ca53f3df65e71b64cd6a9d8ab91763b6cd39fc558d013802b12525f24",
+      "origin": "source"
+    },
+    {
+      "path": "tools/ai/package-reranker.py",
+      "bytes": 1977,
+      "sha256": "e2f8e5c08dbb423bb86f69e82e6712f7bc97896933270c22381076aeda473f27",
+      "origin": "source"
+    },
+    {
+      "path": "tools/ai/reranker-requirements.txt",
+      "bytes": 1506,
+      "sha256": "aa3e4c4f1601b5f9259b2234ad3c2f7779c1ff9685950e0e137a32c3daaa601c",
       "origin": "source"
     },
     {
@@ -6732,5 +6744,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate."
+  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate.",
+  "productionBuildCommit": "87e4a7fc4924c66fd933e6f80dfa189ecbfc8d66"
 }
