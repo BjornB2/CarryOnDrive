@@ -172,6 +172,74 @@ func TestExtractCorruptCheckpointRestarts(t *testing.T) {
 		t.Fatal("damaged checkpoint was trusted", requests)
 	}
 }
+
+func TestExtractRejectsStageReplacedDuringVerification(t *testing.T) {
+	p, _, header, payload := extractFixture(t)
+	l := open(t, fixture(t))
+	defer l.Close()
+	var requests []string
+	mockExtractSource(t, header, payload, nil, &requests)
+	replaced := false
+	err := l.installTracked(t.Context(), p, nil, func(n int64) {
+		if replaced || n != p.Size {
+			return
+		}
+		// Keep the verified descriptor open, but replace its pathname with an
+		// identical file. A digest alone cannot detect this substitution.
+		stage := filepath.Join(l.state.Path, filepath.FromSlash(p.stage()))
+		data, e := os.ReadFile(stage)
+		if e != nil {
+			t.Fatal(e)
+		}
+		renameOpenTestRoot(t, stage, stage+".original")
+		if e = os.WriteFile(stage, data, 0600); e != nil {
+			t.Fatal(e)
+		}
+		replaced = true
+	})
+	if !replaced || !errors.Is(err, fs.ErrPermission) {
+		t.Fatalf("replaced stage accepted: replaced=%v err=%v", replaced, err)
+	}
+	for _, name := range []string{p.Path(), p.receipt()} {
+		if _, e := l.root.Lstat(name); !errors.Is(e, fs.ErrNotExist) {
+			t.Fatalf("replacement produced installed content or receipt: %s: %v", name, e)
+		}
+	}
+}
+
+func TestExtractRejectsHardlinkedStageBeforeDownload(t *testing.T) {
+	p, _, header, payload := extractFixture(t)
+	l := open(t, fixture(t))
+	defer l.Close()
+	if e := l.safe(p.stage(), true); e != nil {
+		t.Fatal(e)
+	}
+	const sentinel = "unrelated file must stay unchanged"
+	original := filepath.Join(l.state.Path, "sentinel")
+	if e := os.WriteFile(original, []byte(sentinel), 0600); e != nil {
+		t.Fatal(e)
+	}
+	if e := os.Link(original, filepath.Join(l.state.Path, filepath.FromSlash(p.stage()))); e != nil {
+		t.Skipf("hardlinks unavailable on test filesystem: %v", e)
+	}
+	var requests []string
+	mockExtractSource(t, header, payload, nil, &requests)
+	if e := l.installTracked(t.Context(), p, nil, nil); !errors.Is(e, fs.ErrPermission) {
+		t.Fatalf("hardlinked stage accepted: %v", e)
+	}
+	if len(requests) != 0 {
+		t.Fatal("download started before hardlink rejection", requests)
+	}
+	if data, e := os.ReadFile(original); e != nil || string(data) != sentinel {
+		t.Fatal("linked original modified", e)
+	}
+	for _, name := range []string{p.Path(), p.receipt()} {
+		if _, e := l.root.Lstat(name); !errors.Is(e, fs.ErrNotExist) {
+			t.Fatalf("hardlink produced installed content or receipt: %s: %v", name, e)
+		}
+	}
+}
+
 func TestExtractSourcePinsFailClosed(t *testing.T) {
 	for _, kind := range []string{"etag", "range", "status", "size", "encoding", "header", "truncated", "extra"} {
 		t.Run(kind, func(t *testing.T) {

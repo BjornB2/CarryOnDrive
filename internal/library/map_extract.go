@@ -246,8 +246,12 @@ func (l *Library) installExtract(ctx context.Context, p Package, progress, check
 	if e = f.Sync(); e != nil {
 		return e
 	}
+	// exFAT may assign a new file ID when the initially empty file grows.
+	// Compare the current open descriptor with the current path, as for other
+	// resumable packages; a replaced path or extra hard link is still rejected.
+	completed, statErr := f.Stat()
 	current, e := l.root.Lstat(p.stage())
-	if e != nil || !os.SameFile(st, current) || !transfer.SingleLink(f) {
+	if statErr != nil || e != nil || !os.SameFile(completed, current) || !transfer.SingleLink(f) {
 		return fs.ErrPermission
 	}
 	if e = l.writer(); e != nil {

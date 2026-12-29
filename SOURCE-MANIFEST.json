@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "6558e26c355059988cb59bb25fc3093d56b0435e",
+  "sourceCommit": "0878f025a61e4a5a0e8f14736260d945e04e5160",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
   "published": true,
@@ -758,13 +758,13 @@
     {
       "path": "internal/library/app_release.go",
       "bytes": 4567,
-      "sha256": "69ed9bfdfc50a12eee2d61ff3b2169ea03e8906f6d756a0d60f003003c147457",
+      "sha256": "a401bb2597249bcbc801030436cfd91f421a8e0307719074e501fdb58c915fe6",
       "origin": "source"
     },
     {
       "path": "internal/library/app_release_test.go",
       "bytes": 8363,
-      "sha256": "399ed92e3eebf7f58d4cf7bdf406b6412ba49ab8ec20b3584a802b012aef6663",
+      "sha256": "9ad3db57ed62eb5261f7b4c2fcba7c5b0a5e1442bac9354b62cbe9d082a170e6",
       "origin": "source"
     },
     {
@@ -1069,8 +1069,8 @@
     },
     {
       "path": "internal/library/map_extract.go",
-      "bytes": 17850,
-      "sha256": "44fbd4925132f29edb8768c4ef6c467c5f17bb7034b879d6b6553c29893472ec",
+      "bytes": 18133,
+      "sha256": "d1793da732e48012458c3136129c43139f126bb2a2e0a46d6a54e2bd45037c19",
       "origin": "source"
     },
     {
@@ -1081,8 +1081,8 @@
     },
     {
       "path": "internal/library/map_extract_test.go",
-      "bytes": 10093,
-      "sha256": "7ac4eb45a530c20e6ad58098326c2155588471bf9d0522102288838b931ed804",
+      "bytes": 12431,
+      "sha256": "444e669d3ce5049f2f1fa9805192a3e68c551ca1d00b83e48a1868236809c974",
       "origin": "source"
     },
     {
@@ -6882,8 +6882,8 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "v1.0.4 minimal user-package layout; application binaries, version and original release assets unchanged; exact legal texts retained in README.txt.",
-  "productionBuildCommit": "6558e26c355059988cb59bb25fc3093d56b0435e",
-  "packagingOnlyRevision": true,
-  "applicationBinariesChanged": false
+  "releaseStatus": "v1.0.5 fixes exFAT map finalization; compact launcher packages",
+  "productionBuildCommit": "0878f025a61e4a5a0e8f14736260d945e04e5160",
+  "packagingOnlyRevision": false,
+  "applicationBinariesChanged": true
 }
