@@ -9,6 +9,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 import zipfile
 
 TARGETS = {
@@ -183,8 +184,9 @@ def source_commit(plan, artifacts):
     return None
 
 
-def zip_info(name, mode):
-    info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+def zip_info(name, mode, timestamp):
+    # Preserve the actual launcher build time; ZIP stores local time to two seconds.
+    info = zipfile.ZipInfo(name, date_time=time.localtime(timestamp)[:6])
     info.create_system = 3
     info.external_attr = (stat.S_IFREG | mode) << 16
     info.compress_type = zipfile.ZIP_DEFLATED
@@ -197,9 +199,9 @@ def package(output, files, readme, metadata, launchers):
         raise ValueError('Unexpected or duplicate archive input path')
     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path, name, mode in files:
-            with path.open('rb') as src, archive.open(zip_info(name, mode), 'w') as dst:
+            with path.open('rb') as src, archive.open(zip_info(name, mode, path.stat().st_mtime), 'w') as dst:
                 shutil.copyfileobj(src, dst)
-        archive.writestr(zip_info('README.txt', 0o644), readme)
+        archive.writestr(zip_info('README.txt', 0o644, time.time()), readme)
     with zipfile.ZipFile(output) as archive:
         if archive.testzip() is not None:
             raise ValueError('ZIP corruption')
