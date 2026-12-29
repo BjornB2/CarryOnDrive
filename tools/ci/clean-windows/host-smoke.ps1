@@ -18,7 +18,7 @@ try {
  Invoke-WebRequest -UseBasicParsing -Uri 'https://download.kiwix.org/release/kiwix-tools/kiwix-tools_win-x86_64-3.8.1.zip' -OutFile $zip -TimeoutSec 120 -MaximumRedirection 5
  Require-Hash $zip 'fcd01ed2b93e9a68632c7863c83b9f66bf64406a66357be1df7b8b75596f3e45'
  $redist=Join-Path $stage 'vc_redist.x64.exe'; Invoke-WebRequest -UseBasicParsing -Uri $redistURL -OutFile $redist -TimeoutSec 120 -MaximumRedirection 0; Require-Hash $redist $redistSHA
- if ($ReaderProbe) { $env:COD_TEST_VCREDIST_PATH=$redist; & $ReaderProbe -test.run '^TestOfficialVCRedistSignature$' -test.v; if ($LASTEXITCODE -ne 0) { throw 'app-signature-check-failed' }; Remove-Item Env:COD_TEST_VCREDIST_PATH }
+ if ($ReaderProbe) { $env:COD_TEST_VCREDIST_PATH=$redist; & $ReaderProbe '-test.run=^TestOfficialVCRedistSignature$' '-test.v'; if ($LASTEXITCODE -ne 0) { throw 'app-signature-check-failed' }; Remove-Item Env:COD_TEST_VCREDIST_PATH }
  $s=Get-AuthenticodeSignature -LiteralPath $redist; if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw 'redist-signature-invalid' }
  if ((Get-Item -LiteralPath $redist).Length -ne 18863152) { throw 'redist-size-mismatch' }
  Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'container-smoke.ps1') -Destination (Join-Path $stage 'container-smoke.ps1')

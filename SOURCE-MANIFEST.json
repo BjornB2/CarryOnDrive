@@ -6091,8 +6091,8 @@
     },
     {
       "path": "tools/ci/clean-windows/container-smoke.ps1",
-      "bytes": 6317,
-      "sha256": "ead024bb3eb8fc9806c79cba284a7c0f9b0aa2698d28d02a4c64c980004789fd",
+      "bytes": 6321,
+      "sha256": "0c711d860888bde4003c0c14577f31e48f82c71b87781e3f93d33f8b9aad0d93",
       "origin": "publication-overlay"
     },
     {
@@ -6103,8 +6103,8 @@
     },
     {
       "path": "tools/ci/clean-windows/host-smoke.ps1",
-      "bytes": 4103,
-      "sha256": "19fdb19615a855771d69c6eaf8c723cd1b5a5067849301251e878be971d67a58",
+      "bytes": 4105,
+      "sha256": "47d9361455bcb25efc4d6f01f6685f6fa8a1c6a1242bfa18e491255aa56b92a1",
       "origin": "publication-overlay"
     },
     {

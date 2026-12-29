@@ -21,7 +21,7 @@ try {
  $signatureReceipt=Get-Content -Raw -LiteralPath (Join-Path $inputDir 'signature-verification.json') | ConvertFrom-Json
  if ($signatureReceipt.signatureStatus -ne 'Valid' -or $signatureReceipt.signer -notmatch 'O=Microsoft Corporation' -or $signatureReceipt.redistSHA256 -ne '7aca0477c32519e54d888102ecf02495c8c05f83d61858a73bf75958ddc29835') { throw 'redist-signature-invalid' }
  $probe=Join-Path $inputDir 'reader-probe.exe'
- if (Test-Path -LiteralPath $probe) { $env:COD_TEST_EXPECT_VCREDIST='missing'; & $probe -test.run '^TestWindowsPrerequisiteProbe$' -test.v; if ($LASTEXITCODE -ne 0) { throw 'app-preflight-did-not-detect-missing' }; $report['appDetectedMissing']=$true }
+ if (Test-Path -LiteralPath $probe) { $env:COD_TEST_EXPECT_VCREDIST='missing'; & $probe '-test.run=^TestWindowsPrerequisiteProbe$' '-test.v'; if ($LASTEXITCODE -ne 0) { throw 'app-preflight-did-not-detect-missing' }; $report['appDetectedMissing']=$true }
  $reader=Join-Path $work 'reader'; Expand-Archive -LiteralPath $zip -DestinationPath $reader
  foreach ($name in $required) { if (Test-Path -LiteralPath (Join-Path $reader $name)) { throw 'unexpected-msvc-in-unpatched-archive' } }
  $exe=Join-Path $reader 'kiwix-serve.exe'; $before=Run-Bounded $exe @('--version') 20; $report['beforeExit']=$before.Hex
@@ -29,7 +29,7 @@ try {
  # Explicit CI-only acceptance of official installer terms; user launcher stays interactive.
  $installed=Run-Bounded $redist @('/install','/quiet','/norestart','/log',('"'+(Join-Path $work 'redist.log')+'"')) 180
  $report.installerExit=$installed.Exit; if ($installed.Exit -notin @(0,3010)) { throw 'redist-install-failed' }
- if (Test-Path -LiteralPath $probe) { $env:COD_TEST_EXPECT_VCREDIST='ready'; & $probe -test.run '^TestWindowsPrerequisiteProbe$' -test.v; if ($LASTEXITCODE -ne 0) { throw 'app-preflight-not-ready-after-install' }; $report['appDetectedReadyAfterInstall']=$true }
+ if (Test-Path -LiteralPath $probe) { $env:COD_TEST_EXPECT_VCREDIST='ready'; & $probe '-test.run=^TestWindowsPrerequisiteProbe$' '-test.v'; if ($LASTEXITCODE -ne 0) { throw 'app-preflight-not-ready-after-install' }; $report['appDetectedReadyAfterInstall']=$true }
  $after=Run-Bounded $exe @('--version') 20; if ($after.Exit -ne 0 -or $after.Out -notmatch '3\.8\.1') { throw 'kiwix-version-failed-after-redist' }; $report.versionAfter=$true
  $port=48763; $stdout=Join-Path $work 'kiwix.stdout'; $stderr=Join-Path $work 'kiwix.stderr'
  $p=Start-Process -FilePath $exe -ArgumentList @('--address=127.0.0.1',"--port=$port",'--urlRootLocation=/cod-smoke','--blockexternal','--nolibrarybutton',('"'+$fixture+'"')) -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
