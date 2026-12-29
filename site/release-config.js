@@ -3,7 +3,7 @@ window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
   repositoryPublished: true,
   published: true,
-  tag: "v1.0.4",
+  tag: "v1.0.5",
   assets: {
     all: "CarryOnDrive-all-platforms-minimal.zip",
     macos: "CarryOnDrive-macos-universal-minimal.zip",

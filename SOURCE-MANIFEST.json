@@ -68,7 +68,7 @@
     {
       "path": "README.md",
       "bytes": 8928,
-      "sha256": "17bb9d77a6f45c4b44084767fa5c093deb696bedcad247ff3233e6d669939c50",
+      "sha256": "d3f9aff82be4723fb4c811dbbdfb1df59d787b7161b246e7469d6acd3fa309d0",
       "origin": "publication-overlay"
     },
     {
@@ -4016,7 +4016,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 502,
-      "sha256": "78cf2a796e31b5965eb1b55f52fcff000a2c5fc770f8fa75708337c02433dd12",
+      "sha256": "097a37da632bbda1203e659b8a50b8bc0fea1ca406c4edcf3585c0cf811b20b3",
       "origin": "publication-overlay"
     },
     {
