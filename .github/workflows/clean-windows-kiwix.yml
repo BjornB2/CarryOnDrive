@@ -1,0 +1,35 @@
+name: Clean Windows Kiwix prerequisite smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-windows-container:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Parse PowerShell scripts before running
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          foreach ($script in @('host-smoke.ps1','container-smoke.ps1')) {
+            $tokens=$null; $errors=$null
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $env:GITHUB_WORKSPACE "tools/ci/clean-windows/$script"),[ref]$tokens,[ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { throw 'PowerShell syntax validation failed' }
+          }
+      - name: Clean container baseline, official prerequisite, actual article
+        shell: pwsh
+        run: |
+          # Explicit CI-only acceptance of the official runtime EULA in the disposable container.
+          ./tools/ci/clean-windows/host-smoke.ps1 -FixtureZim "$env:GITHUB_WORKSPACE/tools/ci/clean-windows/fixture.zim" -FixtureSHA256 '709efd2c4947ebe67c8da745f21d6ca2e9d7078a648c92e73281b5eb6ebc843c' -OutputDirectory "$env:RUNNER_TEMP/cod-clean-windows-results"
+      - name: Preserve bounded test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-windows-kiwix-result
+          path: ${{ runner.temp }}/cod-clean-windows-results/*.json
+          if-no-files-found: warn
+          retention-days: 7

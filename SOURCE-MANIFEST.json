@@ -24,6 +24,12 @@
       "origin": "publication-overlay"
     },
     {
+      "path": ".github/workflows/clean-windows-kiwix.yml",
+      "bytes": 1642,
+      "sha256": "af2e6d38f6d008a758eafcc045b0bd3d696508cc53ee0651a75adbbb57182f2e",
+      "origin": "publication-overlay"
+    },
+    {
       "path": ".github/workflows/pages.yml",
       "bytes": 2518,
       "sha256": "479992cf5a6d850f4b63ffeb1da2feb07508a3fe5d5f9fe24f5451e00ff6c551",
@@ -6021,6 +6027,30 @@
       "path": "tools/check-site.mjs",
       "bytes": 3457,
       "sha256": "80bb0e50ebdecda30bbc60986fc65984728240e75f293c1d63d71d07475804e0",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "tools/ci/clean-windows/README.md",
+      "bytes": 729,
+      "sha256": "d7094af46bce38b69d19212c36db2d62a5cd318c39cc49e20edc1dfdec4752e8",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "tools/ci/clean-windows/container-smoke.ps1",
+      "bytes": 5755,
+      "sha256": "521b5041897198ec152a747b55d8f090c3f1777d529ff5280b4dbdfaaa35c408",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "tools/ci/clean-windows/fixture.zim",
+      "bytes": 35344,
+      "sha256": "709efd2c4947ebe67c8da745f21d6ca2e9d7078a648c92e73281b5eb6ebc843c",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "tools/ci/clean-windows/host-smoke.ps1",
+      "bytes": 3740,
+      "sha256": "e202f25063bb06e763c773d873457f87e0ce2e160c755bb4227d1d6547a41d93",
       "origin": "publication-overlay"
     },
     {
