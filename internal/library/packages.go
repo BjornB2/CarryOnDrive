@@ -184,6 +184,14 @@ func (l *Library) packages() ([]Package, error) {
 	// Immutable setup definitions and portable model formats cannot be replaced
 	// by a refreshed catalog's legacy single-file metadata.
 	for i, p := range out {
+		if p.Kind == "map" {
+			for _, old := range legacyMapPackages {
+				if p.documentID() == old.documentID() {
+					out[i].LegacyMap = true
+					break
+				}
+			}
+		}
 		if fixed, ok := aiSetupPackage(p.ID); ok {
 			out[i] = fixed
 		}
@@ -349,6 +357,12 @@ func (l *Library) packageStates() ([]PackageState, error) {
 		} else {
 			_, receiptErr := l.root.Lstat(p.receipt())
 			row.Broken = !errors.Is(err, fs.ErrNotExist) || receiptErr == nil
+		}
+		if p.LegacyMap {
+			if !row.Ready {
+				continue
+			}
+			row.Archived = true
 		}
 		rows = append(rows, row)
 	}

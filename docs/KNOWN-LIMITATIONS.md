@@ -1,6 +1,6 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.0`, prepared from source snapshot `286d23bdd9e329075cbd8182ed5b87ae4c8fe524`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers the existing native baseline and application release `v1.0.1`, prepared from source snapshot `0d99b95257b4f99ac3499c3b9e954f82f908c819`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
@@ -79,3 +79,7 @@ Downloaded installers, radio tools and firmware have their own requirements and 
 ## Later work
 
 LAN guest sharing/hotspot, selective content transfer from another library, an encrypted personal vault, automatic routes and broader ENC/S57/OpenSeaMap integration are not current feature promises. A private signed-definition test also does not establish a public update service.
+
+## Map source snapshots
+
+Map choices use retained Protomaps patch4.15.1 (11August2026), replacing the expired22December daily build. This deliberately older snapshot is not a live map feed. Existing installed editions remain accessible. External provider availability is not guaranteed permanently. See [map source details](MAP-DOWNLOADS.md).

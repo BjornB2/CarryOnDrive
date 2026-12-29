@@ -41,7 +41,7 @@ export function MapPicker({
       books
         .filter((b) => b.Format === "PMTILES")
         .sort((a, b) => a.Date.localeCompare(b.Date))
-        .map((b) => [b.Name, b]),
+        .map((b) => [b.LegacyMap ? "legacy:" + b.ID : "current:" + b.Name, b]),
     ).values(),
   ].sort((a,b) => ["compact", "standard", "full", "world"].indexOf(a.Purpose || "") - ["compact", "standard", "full", "world"].indexOf(b.Purpose || ""));
   const maps = allMaps.filter(b => !b.LegacyMap);

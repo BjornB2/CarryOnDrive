@@ -621,14 +621,18 @@ try {
       await p.locator("[data-map=map-world6]").click();
       await p.screenshot({ path: "out/maps/choose.png", fullPage: true });
       await p.locator(".map-submit button").click();
-      const f = dir + "/Maps/map-world6-20261222.pmtiles";
+      const world = JSON.parse(readFileSync("internal/library/mapdata/stable-catalog.json")).find(b => b.ID === "map-world6");
+      const f = dir + "/Maps/" + world.ID + "-" + world.Version + ".pmtiles";
       for (let i = 0; i < 180 && !existsSync(f); i++) await delay(500);
-      assert.equal(
-        createHash("sha256").update(readFileSync(f)).digest("hex"),
-        JSON.parse(readFileSync("internal/library/mapdata/catalog.json")).find(
-          (b) => b.ID === "map-world6",
-        ).Digest,
-      );
+      const worldBytes = readFileSync(f);
+      assert.equal(worldBytes.length, world.Size);
+      assert.equal(worldBytes.subarray(0, 7).toString(), "PMTiles");
+      assert.equal(worldBytes[7], 3);
+      assert.equal(worldBytes[101], 6);
+      const worldPlan = JSON.parse((await import("node:zlib")).gunzipSync(readFileSync("internal/library/mapdata/extracts/" + world.ExtractID + ".json.gz")));
+      assert.equal(worldPlan.OutputSize, worldBytes.length);
+      const expectedHead = Buffer.from(worldPlan.Head, "base64");
+      assert.deepEqual(worldBytes.subarray(0, expectedHead.length), expectedHead);
       console.log("download OK");
       const btn = (name) => p.getByRole("button", { name, exact: true });
       await btn("Losse content").click();

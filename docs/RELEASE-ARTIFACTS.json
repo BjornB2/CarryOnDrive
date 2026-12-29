@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "status": "Official 1.0.0 release: all seven public assets streamed and hash-verified; same four launchers installed on CarryOn",
+  "status": "Four 1.0.1 launchers built from reviewed source; provider acceptance and offline regressions passed; remote publication pending",
   "emptyPayload": true,
   "userDataCopied": false,
   "runtimePayloadCopied": false,
-  "published": true,
+  "published": false,
   "artifacts": [
     {
       "target": "macos-universal",
       "launcher": "Start macOS",
-      "sha256": "820e5482c6a087e388f503225dba74fc045332f16bd008bd903e2d13a4fefeda",
-      "bytes": 179619376,
+      "sha256": "69972586c165cc2ebc7fe770168057c7327e0c342c7db297cce2fe90210a401f",
+      "bytes": 288483504,
       "architectures": [
         "x86_64",
         "arm64"
       ],
-      "sourceProvenance": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
+      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-macos-universal.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -23,12 +23,12 @@
     {
       "target": "windows-x64",
       "launcher": "Start Windows.exe",
-      "sha256": "43bbc764cdb530091887881f57a53ac23e7c9c7cc99b6e7152d81df91117643a",
-      "bytes": 90014720,
+      "sha256": "0f1210a94c1c158b5a84c230318bdc05b8524605af8a44ee1f25962bb3d3d632",
+      "bytes": 144180736,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
+      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-windows-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -36,12 +36,12 @@
     {
       "target": "linux-x64",
       "launcher": "Start Linux x64",
-      "sha256": "0acc32b04a360a0339cca084c20ceba8f844d662e86a5be2aee2340f9813aa43",
-      "bytes": 89500589,
+      "sha256": "33f22c4d0054307bf438195174a40d9cdf9d71db72023885c0e524a50fd1eb55",
+      "bytes": 143670661,
       "architectures": [
         "x86_64"
       ],
-      "sourceProvenance": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
+      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-x64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
@@ -49,32 +49,31 @@
     {
       "target": "linux-arm64",
       "launcher": "Start Linux ARM64",
-      "sha256": "cebfa8f3dd32ff28095355468c57d12443715154baf12b5203b6dce81e0d4d52",
-      "bytes": 87708413,
+      "sha256": "e4780a4fdb5d677167a23c767ce812b945a57fa07acee610863c643772250e60",
+      "bytes": 141905069,
       "architectures": [
         "aarch64"
       ],
-      "sourceProvenance": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
+      "sourceProvenance": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
       "buildMethod": "native-host Go crosscompile; Mac Universal2 lipo/ad-hoc signature",
       "plannedAsset": "CarryOnDrive-linux-arm64.zip",
       "acceptance": "Built from frozen reviewed source. Architecture/hash verified; no claim of new physical Windows/Linux/Intel hardware acceptance."
     }
   ],
-  "remainingGates": [],
+  "remainingGates": [
+    "Root exact Mac binary smoke and authorized safe CarryOn placement",
+    "Root reviewed application source/artifact publication"
+  ],
   "releaseBlockers": [],
   "licenseDecision": "GPL-3.0-only approved by owner; runtime pins/notices unchanged",
   "completedChecks": [
     "Four launchers built from clean reviewed commit; binary architecture/hash and Mac ad-hoc signature verified",
-    "Full offline Go tests and vet; frontend and ETA helper/browser fixtures passed",
-    "Exact final Mac Universal2 empty startup on Apple Silicon and Rosetta; real browser reopen/session boundaries passed",
-    "Installed hashes, unchanged protected content, exact Mac inspect and exactly one complete verified fallback passed",
-    "Full local fourteen-suite browser CI equivalent and embedding-runner/worker protocol passed",
-    "Hosted Go/TypeScript checks passed on Windows, Linux and macOS; hosted browser job pending runner",
-    "All seven public HTTPS release assets streamed and SHA-256 verified"
+    "FullGo/vet and frontendbuild passed",
+    "127source-specific plans validated; installed legacy retention and separate staging tested",
+    "Actual Andorra3variants +world download/install/receipt/read; Extended pause/resume passed"
   ],
-  "sourceCommit": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
-  "applicationReleaseTag": "v1.0.0",
+  "sourceCommit": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
+  "applicationReleaseTag": "v1.0.1",
   "runtimeReleaseTag": "v1.0.0-rc.1",
-  "runtimeMetadataPublished": true,
-  "deployedToCarryOn": true
+  "runtimeMetadataPublished": true
 }

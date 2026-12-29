@@ -16,7 +16,7 @@ import (
 
 //go:embed mapdata
 var mapData embed.FS
-var mapPackages = func() []Package {
+var legacyMapPackages = func() []Package {
 	b, e := mapData.ReadFile("mapdata/catalog.json")
 	if e != nil {
 		panic(e)
@@ -43,6 +43,22 @@ var mapPackages = func() []Package {
 		panic(e)
 	}
 	return append(items, extracts...)
+}()
+
+var mapPackages = func() []Package {
+	raw, err := mapData.ReadFile("mapdata/stable-catalog.json")
+	if err != nil {
+		panic(err)
+	}
+	var current []Package
+	if err = json.Unmarshal(raw, &current); err != nil {
+		panic(err)
+	}
+	for _, p := range legacyMapPackages {
+		p.LegacyMap = true
+		current = append(current, p)
+	}
+	return current
 }()
 
 func (p Package) resumable() bool { return p.Kind == "map" || p.Kind == "software" }
@@ -128,6 +144,9 @@ func (p Package) mapSpans(ctx context.Context, c *http.Client, f *os.File, progr
 		}
 		e = func() error {
 			defer res.Body.Close()
+			if res.StatusCode == 404 || res.StatusCode == 410 {
+				return fmt.Errorf("map source is no longer available (HTTP %d); update CarryOnDrive to obtain current map download choices", res.StatusCode)
+			}
 			prefix := fmt.Sprintf("bytes %d-%d/", start, end-1)
 			raw, ok := strings.CutPrefix(res.Header.Get("Content-Range"), prefix)
 			total, parseErr := strconv.ParseInt(raw, 10, 64)

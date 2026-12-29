@@ -1,15 +1,15 @@
 # Platform test record
 
-Application release `v1.0.0` is prepared from canonical source snapshot `286d23bdd9e329075cbd8182ed5b87ae4c8fe524`. Runtime component assets and pinned model/index identities remain unchanged at `v1.0.0-rc.1`.
+Application release `v1.0.1` is prepared from canonical source snapshot `0d99b95257b4f99ac3499c3b9e954f82f908c819`. Runtime component assets and pinned model/index identities remain unchanged at `v1.0.0-rc.1`.
 
 ## Application build status
 
 | Target | SHA-256 |
 |---|---|
-| macos-universal | `820e5482c6a087e388f503225dba74fc045332f16bd008bd903e2d13a4fefeda` |
-| windows-x64 | `43bbc764cdb530091887881f57a53ac23e7c9c7cc99b6e7152d81df91117643a` |
-| linux-x64 | `0acc32b04a360a0339cca084c20ceba8f844d662e86a5be2aee2340f9813aa43` |
-| linux-arm64 | `cebfa8f3dd32ff28095355468c57d12443715154baf12b5203b6dce81e0d4d52` |
+| macos-universal | `69972586c165cc2ebc7fe770168057c7327e0c342c7db297cce2fe90210a401f` |
+| windows-x64 | `0f1210a94c1c158b5a84c230318bdc05b8524605af8a44ee1f25962bb3d3d632` |
+| linux-x64 | `33f22c4d0054307bf438195174a40d9cdf9d71db72023885c0e524a50fd1eb55` |
+| linux-arm64 | `e4780a4fdb5d677167a23c767ce812b945a57fa07acee610863c643772250e60` |
 
 All four files passed architecture/hash checks. The exact final Mac Universal2 passed strict ad-hoc signing, empty startup/setup/shutdown on Apple Silicon and through Rosetta, and authenticated browser reopening on Apple Silicon. See [APP-BUILD.json](APP-BUILD.json).
 

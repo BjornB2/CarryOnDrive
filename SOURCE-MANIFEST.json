@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "sourceCommit": "286d23bdd9e329075cbd8182ed5b87ae4c8fe524",
+  "sourceCommit": "0d99b95257b4f99ac3499c3b9e954f82f908c819",
   "license": "GPL-3.0-only",
   "gitHistoryIncluded": false,
-  "published": true,
+  "published": false,
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -19,8 +19,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 4895,
-      "sha256": "34caa7ad38b1cd094dac7bc3b9813c6430d1e214083acbd5089bacb741a569e3",
+      "bytes": 4129,
+      "sha256": "c4aeef423f7630b4f49de974723440e81224215396816b8cfb637702fa1a0f80",
       "origin": "publication-overlay"
     },
     {
@@ -61,8 +61,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8750,
-      "sha256": "f497378dd8bc5d420d2c2f0f56e2adb1aff6ed7e8f1274453e52b06f8f05cf08",
+      "bytes": 8867,
+      "sha256": "15daa8fa092423b69b2c08d34fb70a51aa64105b3895cdeef83847b89cd254f8",
       "origin": "publication-overlay"
     },
     {
@@ -361,38 +361,44 @@
     },
     {
       "path": "docs/APP-BUILD.json",
-      "bytes": 13625,
-      "sha256": "54993f3555ee24c59f703c42ebac4d1669ac4e53773243e0ea340b2f8b222299",
+      "bytes": 13627,
+      "sha256": "b60079cd8d2bbbb291438f31ec67a2c9b49600a5eac480ebcccf009a58b13169",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/INSTALL.md",
       "bytes": 8961,
-      "sha256": "9f68931133cac8abcfc9e91004c6db8bd0a9282f74a2f79a31ef3da5704d2920",
+      "sha256": "fe8f07cc695d2d0436aa7dc783303c3eaa70666238836e62db4c1f3446fefb57",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/KNOWN-LIMITATIONS.md",
-      "bytes": 9484,
-      "sha256": "2e25a253621a5d0340b9ed3acb152517571bb71fd0d14b409558716e8e03177f",
+      "bytes": 9828,
+      "sha256": "d6331475e7d6a705e858c004b35766bda061432095847b3c95ec987fb175298e",
+      "origin": "publication-overlay"
+    },
+    {
+      "path": "docs/MAP-DOWNLOADS.md",
+      "bytes": 3472,
+      "sha256": "675b6aa294c3b7234fed24e0a369f3b7badc38d6bce7ce7cfed779b7a24a416e",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/PLATFORM-STATUS.md",
       "bytes": 3665,
-      "sha256": "5bc748c72b7864fd24ed57b3198f2f6618405724e80e1c19b645d1691ffac35c",
+      "sha256": "34774dfc11ca523cc5d0ed244b72f0caf467fc20f63e5d7bca3a0390ca3c32e6",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
-      "bytes": 3821,
-      "sha256": "656439f349fed00b8e7b37505cbb1919aa15abf80364fef596236cdd700bdbf9",
+      "bytes": 3571,
+      "sha256": "fefdcd8db9758eeefb0fc4a2c93ea63f4309901c7668901ade07e1564f060a44",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 5079,
-      "sha256": "56c8070f4a7343fba94ca6375423c3ae9816cc15b6be74bd502314a2c8e0ad28",
+      "bytes": 2221,
+      "sha256": "6a105f89ddbf22255e0c9f65b9e764b6e1f1fbcdc42f38516061a26837be4fd3",
       "origin": "publication-overlay"
     },
     {
@@ -1015,8 +1021,8 @@
     },
     {
       "path": "internal/library/map_extract.go",
-      "bytes": 17028,
-      "sha256": "ed4beb5739fb272eff1763ba12bd834b508350da7ef7f5e69b26d0b306ddb5ff",
+      "bytes": 17850,
+      "sha256": "44fbd4925132f29edb8768c4ef6c467c5f17bb7034b879d6b6553c29893472ec",
       "origin": "source"
     },
     {
@@ -1035,6 +1041,18 @@
       "path": "internal/library/map_manual_only_test.go",
       "bytes": 2087,
       "sha256": "76452ed282258719fb6aa07c1e579fb79e06e0c662b0709197ad5762b874a85c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/map_retained_live_test.go",
+      "bytes": 2935,
+      "sha256": "7813ef1490ec23dd2cfebb845cd2a277cf6a5210900b2bd8effebe6e36ef1d9c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/map_source_migration_test.go",
+      "bytes": 5778,
+      "sha256": "ae274a8ae44319c64eadd03edbcebeb5d896f46d1a7ebddc35a8890dfdbfe675",
       "origin": "source"
     },
     {
@@ -1164,6 +1182,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/009699c610fb8f6316e8416beff7b8c4b3c4ee59db69142a27d2dc861479101d.json.gz",
+      "bytes": 4486,
+      "sha256": "27766f716a504d16dc86b0504b0ddf71cd6a3b13f39495a1f66b5e20cf1c62df",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/01f1ca407f8c448168d93bc27280d49c10b348b686212cda9f7915aff2844617.json.gz",
       "bytes": 88190,
       "sha256": "fa00bb91aac8c3e0ecd822dadc6559e689d81c052ef3935cafd32b1ff4d2772f",
@@ -1179,6 +1203,18 @@
       "path": "internal/library/mapdata/extracts/03c5be94b8a92a16c2800519e32315017c3bf2b472e1588071338e2119dd4a38.json.gz",
       "bytes": 6985,
       "sha256": "cd8651d80f589a679581823b34ebe6df37ad5a7f2208a6e299a9056a495688e8",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/03ea608df637217d23a0f643daa26d5aff78ce2c63c5ba6fb665643fdc2f5ab0.json.gz",
+      "bytes": 6559,
+      "sha256": "815058f91ed85085bb58b7dd81ecada95ff6a90171e9593154f5ba09786ae94d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/048bfc666b6ee958561b56b592ef09755f4de9072735014c7ff60fd09987ed5a.json.gz",
+      "bytes": 369197,
+      "sha256": "27afeaafe608766acb74f686363565262e85f240329bc9704cd07d90288b2323",
       "origin": "source"
     },
     {
@@ -1200,9 +1236,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/073b8013773817083b4c8c1bae5baafa176744afcbe6f322b82c84c3f1248b9c.json.gz",
+      "bytes": 14322,
+      "sha256": "c7408804e3a17117ad3b96eb60a1ca43d37b3e5c78ad1d1df038beaa38887927",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/08a1946be55e9d6176c363f1f486e1d73436cbeff7840b4af8ea0db5ed9f87ec.json.gz",
       "bytes": 14329,
       "sha256": "121bfafb1a7b9f2587625e3f42b28eb237454fa0622111b4ee15791decb0de9b",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/090a41825d566e2b1fb13787586c269d101edff26454fa9e30762adba4b5f604.json.gz",
+      "bytes": 8077,
+      "sha256": "0cb44e3edc67c93af66fbea2a4708ff67cdca9274645bcfa9b30b43a9dd621d6",
       "origin": "source"
     },
     {
@@ -1236,6 +1284,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/0f9857cb7d9cc748123e92a4e817a0de6a04c558f41838bb3b258fb401852c96.json.gz",
+      "bytes": 88190,
+      "sha256": "6c0637629bd764957bd361b2d0c3d2e63a8098681737927b65593b4364a94441",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/117373fb51278fa9ad50062a946b51ef592ac38733f8095d512f2e7cec0238f4.json.gz",
       "bytes": 29137,
       "sha256": "c9ed484914a6a7cc7a3d99455301bc6e581fef4202a72feb273b027010961244",
@@ -1248,15 +1302,69 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/137ab22379688410792be03c150a0d330b9789cd77a17a7ddebe33560cd4f571.json.gz",
+      "bytes": 8161,
+      "sha256": "b3f795d16a96fd2821d94ed2a3abf6546af2eda854c71b02812dee351e041107",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/1432028d337033bc947b44285af35e9b22e6fefb4a63c9552ef433ca2b8e088a.json.gz",
+      "bytes": 4025196,
+      "sha256": "209dce5d2300fd3f5de986de7f999f7dd74b15fee3e9e3efdd535965fc334a0d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/17094e86c9ed8b43be76a0c1f97c29e14460142367d12209481cbe0ea1efd24c.json.gz",
+      "bytes": 362708,
+      "sha256": "76cd4855fc9565ede1a270fea18510dedf3a572394c57a39556d697528e54fc8",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/170e26fe8c9575d4a00145d70f3816421e068a1d239a2ce89c119ca1f8e11de0.json.gz",
       "bytes": 44093,
       "sha256": "164ca0fb1e4510b899d235476b23489720c5dac819cf18fa2eb70ef01dfcf40b",
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/17d0f8c2e9551794686aa9dce870ee3be03be2b9865df50b72ffd4d08744a3e5.json.gz",
+      "bytes": 2594,
+      "sha256": "476a0caf4e97d24b8b22b9c4cb668c47c32820a043a949792c02d0208d7ccffa",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/1850a48c28ad2cf7e8b88b7867676060bf46afdfb396d97eefc62e793faad292.json.gz",
       "bytes": 2601,
       "sha256": "9af6eddfa6934247a5f47b614f4c602fba8d7ec750561b9c3a5d52ce1fbeb867",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/190cec228b800ce13751a82e2e2b664a47ac9d7f0061a0855439d2eb18f30804.json.gz",
+      "bytes": 302660,
+      "sha256": "743eb78ca7911929cc8d2a572764ce98a3960a0c3b9a4aa0b038102689d74f6d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/1946432bf2b0a3641d5023c79a23860eb3960f9965445ab6bf5fc930c5046952.json.gz",
+      "bytes": 19097,
+      "sha256": "0567ca3907a55481bdf0126ef251ff6f646d779574ac53162d057827cfd8816b",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/19c107710d7aabd92051167d3798c99494c34d6c8f6ce10dbcc6e30159351339.json.gz",
+      "bytes": 5122,
+      "sha256": "59ef806554a448870187c8d76bad57640891ebaa8e2ba42de1eae47847c2591c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/1a2dd9a4f8dd713a93f32311188b3672ae7ddec822a88aa372c1ff9cb34d7014.json.gz",
+      "bytes": 104566,
+      "sha256": "1873fd49e421fd2f9604553819ab587dd50937dcbc8c5fab0bf83bab8e56c3bb",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/1ab9d9dc5c9395ef665bb694187072eefe6f1ad72446e1408760ff4bf2464804.json.gz",
+      "bytes": 3155073,
+      "sha256": "c11cd788e0c9f23e92eda8e2e2ea5bff85c3586d0890a18322e4548efa443b53",
       "origin": "source"
     },
     {
@@ -1272,9 +1380,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/1e0e89c8b1cd9866d717de11d8d531e676fa1ecee7d62ee6b36a7760b3d919e7.json.gz",
+      "bytes": 10154,
+      "sha256": "05e7e6d1329c27248207415b7917d568283cc4a17561ad21be056cebd632e4c9",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/1e2b586d458d6672c0c603c6f73bf5be80bad668376530e06e588a7379798c8e.json.gz",
+      "bytes": 32987,
+      "sha256": "ded93746677dfb463e5dcc5a6197b1ac726d70058618c1efd94e41e575004721",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/212f2c1ba3bbbc6a195520b219545d3f02696b36b59d2696de274ca4885b9ff5.json.gz",
       "bytes": 848950,
       "sha256": "676e516e708edff7444edcb82b0a00236765c00338e3fc866fd4858de1872fae",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/220c99b4664cc8732278c82a8c64775638cbb27213942a4ecade5f1cb1dd6c4c.json.gz",
+      "bytes": 26204,
+      "sha256": "5d4a9c84c07d7183c312b40bee914251be5558ea32f00e05fffdafad45ae16fc",
       "origin": "source"
     },
     {
@@ -1296,9 +1422,45 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/23b05ce6a68019e8bf6921685a4f9242039bf9b7e5f6de015939343e71bde9bf.json.gz",
+      "bytes": 66900,
+      "sha256": "7792e741c5d829d736f0ecfd6045cefc2e8bfc1fef88ddfd40caca1bbcf33e92",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/23e85be5350c0703aa3750ad133fbc6734fef65c6fef613c0f2481e2eee7646f.json.gz",
+      "bytes": 54318,
+      "sha256": "ff0801ebc33a6bcd843ce80685ddb5ded24a4c1fc2ca45369149bb84fba49e82",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/24a8bce1da3cf4f087b111c22d906c8af8fd2206bf5359697a7bf690639eeff5.json.gz",
+      "bytes": 11181,
+      "sha256": "7b0b161711a1e9809d153ba08976819b3d80951e8a09ab7293aebef33ff746f5",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/2676c1de254b1739103bd8356109098f27bb529b2991c019e2618b7bf99f8e9f.json.gz",
       "bytes": 32829,
       "sha256": "b51df7042e898d508cc1296672e9bd7a544d7d72cd5cb0c3c9293233584f6f5a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/2d9cf62c23e092ab8a9a4aab34c185809c15c740c72083bfef5fe7cc44fc4a86.json.gz",
+      "bytes": 280484,
+      "sha256": "951b4c7e5005544119974e8504273f7a1b05dac9a071c294ce25392770f56086",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/2f203d63604b68c74ac99ac36e469a2c04f05693668b61f0b48cfeb74c052149.json.gz",
+      "bytes": 215854,
+      "sha256": "8eb6c00e86b9a4428d2cc0b6df10c0601bb582da5f882fb764c78c543b9dd304",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/2fd40c3611e4ef4f84a03e2785115ab2712779ef619038b2f5e5429b605b4051.json.gz",
+      "bytes": 29684,
+      "sha256": "2c1dd2f5bbd010ccb34f38ece0a53d4129fc33744ff4596ee38b88f9ba3e54df",
       "origin": "source"
     },
     {
@@ -1332,9 +1494,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/3380638607014dc7582bddb8049279c5bcf79832cc140cbaf5bd22bc8c033fa5.json.gz",
+      "bytes": 2100382,
+      "sha256": "8a25ae3d369dfa95e22d143917433799735a6a7ef4c6ce0ac499dbcbfb5e4dd8",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/33dd05454e502a7c444bf8b091b7b784d38e0923d174c201aa6a7ee6606af55e.json.gz",
+      "bytes": 4942,
+      "sha256": "62f5d89c42f729d99002d391b40ff549b8a01ab27c373880b4725870fb51e4b7",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/3478874d2761bd13e7514eb5400ff6f752712f8140b6e0f9ec09cdabd5d1f554.json.gz",
       "bytes": 240384,
       "sha256": "60d41de8f2a0938936e7c49cccd112b08aa7f7686309531d3b250b07b0ee01ff",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/36b3cd68ff7c1706f63f7aebe051d661d959c9a302518976d2bb4691805720d0.json.gz",
+      "bytes": 9459,
+      "sha256": "09f0372634da5d89022f3b3f16af4380bdbc69d35bd0d9691d6d3c3cff277e42",
       "origin": "source"
     },
     {
@@ -1374,6 +1554,24 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/3f0d15059950287e053cc4a1875fb85c54627ea6d1e6da61ce78864cdff65bb4.json.gz",
+      "bytes": 34886,
+      "sha256": "592c677d2545958e0fb1daca0a1650a12e9685caff28eb681afeaeac7f337632",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/4263c101a9d45645852d0188a6939fb7bfd733e0372bdcbf557d92cf6a43222c.json.gz",
+      "bytes": 268726,
+      "sha256": "1f409e094fb23b084e95cd4cbb5cac4d1ff9faeae115dcb223e42a37abf591e3",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/426d663f7eae6d0fcd8a4abf620976180bacddf8024fa2bcec29832cebbc7ab6.json.gz",
+      "bytes": 831468,
+      "sha256": "779abe6211b84027031cf6b60d1e9ee699bb7c61bd54ec04d8f5f7e3c280e9d9",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/42caff5af16333a40de97d73b64cac53eb249224cb8e1fa189862bb9b5e158c0.json.gz",
       "bytes": 5132,
       "sha256": "0e3d849d877a9436f822e3cd000b8d1f0f22bdadd65b5a4a94dec8798b7e31df",
@@ -1398,15 +1596,75 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/45beefb73b1a589c3f5489208e8c52ff9f26ca9dc25529f471a4bc8eedb17969.json.gz",
+      "bytes": 2763,
+      "sha256": "c11c04cd524a6b94a74efe8004d6c3005a313c4bf7e26cf3ff7d730a7cc6b3b2",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/45f845c4953192ea4f50c6575d2781f3b42648243b08b1ca79502c4264f84e88.json.gz",
+      "bytes": 1470754,
+      "sha256": "c5094ca4a0e6ad547dd3e0df2896362a3eb35a9a100abf10e1e013a72e688ae5",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/478dc2cecf750771ace3ac8f9c5803adc69f397bb51cb78179d63b2598330246.json.gz",
+      "bytes": 468107,
+      "sha256": "e5fd110df520679a1cb6b57f26bd896fe1577486152fb84602d9ec9c7bbbc178",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/48811aa68f2f34e7fbecc8add5e9a33e26fa6c17a3869fb324f212d2a90d7e39.json.gz",
+      "bytes": 88403,
+      "sha256": "81b5cdcd1804477e314ab71a5bfacede8dfaacd52e4d9889a7f49dcd64aac32f",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/48bc18b2348d84a03b6cc21850c1dc7fdf35212e51876520b53bc50aa4f19a72.json.gz",
+      "bytes": 73231,
+      "sha256": "8399df502931cfded9fa44f9d47b68282e0d4a23cf43c8949780fbace7364db1",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/49ecae6232cb8a3e849e9d033f45df4eddebeebc28d26efb9925f71dc977cf41.json.gz",
+      "bytes": 850848,
+      "sha256": "f54c6e9444a8aedb944c72e8a3e4d5021e8d5ae67b9d13687f9c9d598d6e5d18",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/4d8b327f9d847278ab9f9aebacd4d672cc368779987d81114dabeb2578a3f6f7.json.gz",
       "bytes": 4499,
       "sha256": "f6bd59a68ec7e223aadec81874d3e77568e190b1fcc812cc124b67d5843082d5",
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/4e7e7ed9140b1e2e1c70cf92b9b13b19e9c6ca743e44c105ed6ae87baa0b3f22.json.gz",
+      "bytes": 168051,
+      "sha256": "4b811e5efd7dfab2a8fd629bff0a082cd760c50f3e70e68aca4b125d1195eec7",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/4fd8025a6eeffac90872c83d3952f0f6d3b36e0aeb2f0e00ebbf61ec454a0bce.json.gz",
+      "bytes": 4918,
+      "sha256": "0820042a59b6f38509f6fc0e4cac3cd4c63308befea1475dfaef9aa4917efa59",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/51caab1f2e00c64b7b98314d8a2eb8f1954148f8c78b4cb797f807d3ac184740.json.gz",
       "bytes": 967994,
       "sha256": "ada7820525ebfb5ce22ec6073d33402a9375a34cc8fa10fd712563c970079df0",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/52f94bc06198c01da817e8935c69c02bcbf79952af1c309c61858ce09350b4fb.json.gz",
+      "bytes": 936659,
+      "sha256": "fd5fa30a4ce0ec24fd33853206e4171f356eb9b276d28f644bdb228fad381e6c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/535a32d6ef4233cee865af558e31f5501c83c10fcc8fab0b74503a7d3c6a362a.json.gz",
+      "bytes": 20893,
+      "sha256": "2c32efc6efcf48f7c89e6b117001cb661f618b542071026613dcae8d1d917e40",
       "origin": "source"
     },
     {
@@ -1422,9 +1680,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/5715363325c6fb7f9a8af0670cf117c2aa73e41f861c171605c01ecdf5267b41.json.gz",
+      "bytes": 3409,
+      "sha256": "99ae7825219cf9e1d91977c4362cf545ac7f834c6b45d8a6d084362cd377c9d1",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/57b4eb66a5c697621e0cd76c6104016736679e47231083bce297664046d2b17f.json.gz",
       "bytes": 20897,
       "sha256": "82840f5838ce63184cd05a76035ee424cff0a5430e5db71d55fd600bf5fe01aa",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/5808874438c28ddecb7b6fe4d94da297c60516bc3973043617696f67bc5e7b33.json.gz",
+      "bytes": 420547,
+      "sha256": "37b607e9b86f8743374fa42d4845bc6fb2bf5a2efcbdc5964043179f92bd68e2",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/585a65a01d3bed5edad42247f8b170fa3a89d6f89598c45b7fe3b055bbebf943.json.gz",
+      "bytes": 141834,
+      "sha256": "2ad8070b019331b5fe18760866995896318a8110895d65ff2a926b79ad549e2b",
       "origin": "source"
     },
     {
@@ -1434,9 +1710,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/5e4ab24bd60a86d86e5378d5bcbfa04d2acc728e6eede3286ceb41e891ffa5de.json.gz",
+      "bytes": 194585,
+      "sha256": "031fdc93758d189dd707de480c6721c985729dd569ed43a4960dfed8a4444759",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/5eafbdbcb357bd5d658ab52ce44489cf00c83b597487624622baad8afb918fa3.json.gz",
       "bytes": 224530,
       "sha256": "8fe354f32d32d091466184f2ec89ffce8a185cd14b9f6ab3ce02125db9cb766e",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/60e121b45be44d38b64db2bcb51eb508f9bc10b4dcd3c2076b1e627490b6e378.json.gz",
+      "bytes": 87244,
+      "sha256": "8e0222a82d4ff360abe6b2deb91a16bd9dc7a2f465c94786ba953290d0820578",
       "origin": "source"
     },
     {
@@ -1446,9 +1734,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/61e395cb30f9d030d7f678b5f55f0386d3b3cf3d10caa8df55d0163208ca7999.json.gz",
+      "bytes": 362312,
+      "sha256": "8d9b882a18b41433c1c614901feeb43d841e7ef9de011cd4c7ddb93afcb76fe5",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/62f1d08dae3d4171f808947ccc45cf1c27cc5119bdcd008de8ec3f87161c8b06.json.gz",
       "bytes": 54307,
       "sha256": "ae7982ea4c13ca2a0ac27a0a74b2d3848dacd6af428306c3b0aa4bd29749b758",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/6452661646b050d51732989d4edba8410b9a6b84fd1ba88c6e2670e4e99f19c3.json.gz",
+      "bytes": 1706073,
+      "sha256": "da6de3441d0ce5dad26478f8baf1ecce4e3c79929da27e996f26cb19bfefe6e0",
       "origin": "source"
     },
     {
@@ -1458,9 +1758,39 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/662e77582001109eaea22c841b9a1f72bc2ed3ac56244615b41b656b01e775bf.json.gz",
+      "bytes": 1366935,
+      "sha256": "1f6a50f2e3b3797b5d0fb4acc6099910f74f5c3dc791104d92e2a70588be362e",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/67ca70eacce79fa58952563e1611cdb55fa942f0579db09e89fd6c3f4a776957.json.gz",
+      "bytes": 575266,
+      "sha256": "887cb429f107c292a3f3564ac68d68d6bc49ab0044efabb144de088b03465e58",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/67d4805edb4bfd8adfd600f85eae0636ce427ffaccb622054396f835d81705a4.json.gz",
+      "bytes": 2089,
+      "sha256": "01e93023bfd7b1dea38fe97b50461a9d8bc4aca2f2d82310f1b275d461082c94",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/6a87db774e8a70fb350ec50a5a0dcace8211cb8c33bb3c258b5b2bd5ff578f9f.json.gz",
+      "bytes": 232917,
+      "sha256": "2f15c3f720ff38d19caf9bdabd33008bab2dd53be2eeabae742eac3057f3579e",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/6bf4c56cbe893e33a4224b7d6f993f813bc74bbedd94610e90a565df179651c5.json.gz",
       "bytes": 34868,
       "sha256": "31eecf40705876988befa899ce3ff35ca0cd3cea8fc3ae922b6c32fc46067c16",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/6dce9bc09551c62a70d272e6d23cd9526f7220fd7c67e4570b14c72aa000b377.json.gz",
+      "bytes": 11150,
+      "sha256": "4ad3dc91707ec9ad73916c8157e4e098e83dc907e6ab2797f8a189956c09493f",
       "origin": "source"
     },
     {
@@ -1476,6 +1806,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/71bc07a78b6ae98d9f049babce24ff5afef51d99529e2e33e42499f2a674ea25.json.gz",
+      "bytes": 38081,
+      "sha256": "2e6370124f5ceadd79fba0bcfda523cf32a22d0801f5068269832cdcde7f40ed",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/7365cbce56a38887851d3e8b1e22757cd52be4be61dcca6eed2a6085236ca561.json.gz",
       "bytes": 301796,
       "sha256": "a8b7e0cdcfeefa40d1fab2d2cab84182a52c72f03db84ebfc8b9ae0956a0e3e2",
@@ -1488,9 +1824,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/74fd259a9b665f6257ea7b2c52e863a5365ad64f02a6855f3c91ccd2cd09a927.json.gz",
+      "bytes": 2400557,
+      "sha256": "fc3d09e8c9ed862a4281b8809b764eb3d4167d61e60a362e5914844b63d3cc7c",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/750b644e7da720ea4f9776a8ab79d1fcd7325365cbb06934e0ff14f3126d7662.json.gz",
       "bytes": 2387451,
       "sha256": "b2191c9472e39c99b67bb6e8d889c025dda3809e0ab2766f5ef45e1ac2124d5a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/759e777d6709b5d35e6053ae20cb2ec9685f59209e46ac11dbac2dfe62a7d7aa.json.gz",
+      "bytes": 3962,
+      "sha256": "9fc0c0586c7f3600aec0d7122edf2517bfe7dcb82dab8e302ab9bb9b55db0a39",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/770ef67ef46900528ffbee72b928cedce6bf800714022f6f70d0cb21129eeddc.json.gz",
+      "bytes": 224496,
+      "sha256": "d94406a185017aaaeb6522fcee64e4e3342a43449b82c4ace1b2b35cb651023a",
       "origin": "source"
     },
     {
@@ -1500,9 +1854,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/78800ee1ab09a0883cccbf62d5459c5e01bdc9d08ea8eb31625e015746f53122.json.gz",
+      "bytes": 128628,
+      "sha256": "a4a3dd0738b27a628a07d2c3faf78d5f1dd0a28dfc6e8d4873445279ffff0918",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/792c916c04293a5912bef48a56b252e17394726379e896a5a5d9bdad0bc700b8.json.gz",
       "bytes": 141194,
       "sha256": "4dab900c84306302e3fb3e0454c709744aa2498188d06c56e3e2a8a5e10dd17a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/79dcaed9525c9d9f167e0e2ab3664e4f6beb169d2df643d01c851d7ee1d69f58.json.gz",
+      "bytes": 106373,
+      "sha256": "8af3defd30c278e998e42f9cda234a331b19e51fee28d5aa7679793e4aa017f4",
       "origin": "source"
     },
     {
@@ -1518,9 +1884,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/7a8da9a3509b95e477a7480d1b0c3e2238be258a77054f6b99b76da38015ee46.json.gz",
+      "bytes": 103212,
+      "sha256": "7a86e574352273442c1e279e9d27c98eaad27e7161c56c835107e64c2bd2f0fb",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/7ae0d91cbc62c22be1cf1b41a9428af5babfd53529d110c586f27044b4ed9595.json.gz",
       "bytes": 26079,
       "sha256": "95fcd7a74ba6b1d821cfeb6e4c9d8e603fbca6bf721c99aba367f6eb21e621ec",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/7e58fd99cfa663454f87b59e8fdd69a123c5d3a39b48ee76c164f4b2bd85c934.json.gz",
+      "bytes": 11252,
+      "sha256": "8ce8754d0c87378db0db737e18e93f0b6bd93ab99901d0ef4e59996b2ec629c2",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/7e69bc744af7bf5e920bae4e7605b2253a373e56a1fe93be721298294a1a3801.json.gz",
+      "bytes": 186555,
+      "sha256": "8798c2986ae61fe70f9483dd862e0cfeea7940aa96f1d3fcff70ac5481994fc7",
       "origin": "source"
     },
     {
@@ -1530,9 +1914,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/7ea740ae138ef1094fcaa4f66c1491775d2afc525bbeb1c9556971965dd25df0.json.gz",
+      "bytes": 2763,
+      "sha256": "dbe4064401f5e35416ff6ec32f419a109116fb165cb282a72fd9e56b16a0441f",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/8006df89f76182c7bdff3b14e34a8f621b04f5a7091a89e9ce1aac229e71cdc2.json.gz",
       "bytes": 401738,
       "sha256": "eb1b8a67bef5d5b1568ddcc8e9c853efe91df711e8efd4af1633bbe229ed9446",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/815624782a0bca93f5dfeb7bad67d03f5ca86ad93ced5b0919be5f4439f06798.json.gz",
+      "bytes": 363621,
+      "sha256": "a3293d270e1a5558ad5b0ab94a7c81d3eca7e61ed87ba37b779b68911772656a",
       "origin": "source"
     },
     {
@@ -1548,9 +1944,51 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/8238d5419835da3777c68b292288a5af9b139e03e04f174b503b1579aa8e367b.json.gz",
+      "bytes": 401306,
+      "sha256": "340783af1682db092445ed9dd7173e4b59e3ff64b1710a4f1c3a4a1db219047c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/825529476aeb4e874c016e113c06ba1009d2f24c2285b60a2314124b72cf3806.json.gz",
+      "bytes": 10657,
+      "sha256": "faa6d0bdd499c900effa78f6ea2d2304e6dee77559afe00c36b200a93fa0c48c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/83402bb251ca9b1f88ba6ed15f62677b7843aa7b528736cf201e71ab7d729d8a.json.gz",
+      "bytes": 40056,
+      "sha256": "9086a42e5a804a114b76eeffe5a4171e0104054f97689b64e56c24dbaa6bdd21",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/836ac50ead257c65562f2ae85b54cf4fc67eaa08b4e8154271b78331ad59cba3.json.gz",
       "bytes": 186564,
       "sha256": "474bd83068251f0141b7fb01d4fd6606c69754b86e0e4018885a151e5811f08c",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8382c1b15e7b2fc46a35c899aea60bd96378a0eddead7d80c76b54cd0aca9139.json.gz",
+      "bytes": 468177,
+      "sha256": "3a8abad7248a996d2786efc3478652b366736c8d8b3522dbc118e64de33fec0d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8398527b87c68bf131a72d1284c24d0f8f6e8a02b6d071ecac28d8baf4195178.json.gz",
+      "bytes": 2149,
+      "sha256": "3e04e493ef7e4e4fdb0b88ff3422251a6c7fcdff91f1138005f64e58c15d64b2",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/845b65ac98bfedf82cfbed4ce6e5e1b520902b8252629d2188f861a3099848a3.json.gz",
+      "bytes": 102992,
+      "sha256": "87f01e0b6edb86604b2807b46c85c254000b980bd5e390c8ff3529be1941d634",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8495017a8c8c40c06f31bd59f74abc503e59c60cdf32619ed486aa916d39054f.json.gz",
+      "bytes": 55031,
+      "sha256": "55c6825188d12184149915ae94066f3b2b5d7fb5cf550e2a76b984ef07c042f6",
       "origin": "source"
     },
     {
@@ -1572,6 +2010,30 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/88a3f1aa2a5d2225fff820d9a2a323c54626d2f8d2e0f2bd00df20362109b850.json.gz",
+      "bytes": 385258,
+      "sha256": "13e2f6c66234709a427ac76f54290fc5e2368d3987b816321c15b4f7edb2bc1f",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8a2b929d6ea40f56a95351e59ccf9b2204364094e30453871a51bd39e5090585.json.gz",
+      "bytes": 104876,
+      "sha256": "a151ec5689a1c646de9aebf4b82799b5744ff22084e52752bcdadc293385e53d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8b081e0ff9e02887a00f2aa9d2df2e4d16e65a05b3fbb9eda37c3c4ddd8434c0.json.gz",
+      "bytes": 80003,
+      "sha256": "ed0062f2d4f845a1f8a324c92ee835959d62eb4c41bdb3795b098ab24975c1f2",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/8b8e90bc5f071d407e7cb107c716401ac8a7e412c55de7811d3bdea828e6b8d8.json.gz",
+      "bytes": 36329,
+      "sha256": "cf4a577ee56f0b23c67a0927bbc1aac31793e862ac20d188c511ecedaef85016",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/8baece8c8508e8779a28770ffdd4257ef9b28727bcf0980fcac1644577354602.json.gz",
       "bytes": 3962,
       "sha256": "655c81156310e7ea2291cc02df426551a694e91a1be4d32b707b222e64a00bd0",
@@ -1590,9 +2052,63 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/8f88a5d5f5855876a88f2f947f9616dacbc15e3a07ca358eb22f413671002ad0.json.gz",
+      "bytes": 101628,
+      "sha256": "92206b607bd4a9dbe8de2092bd7ec6c1c6b31b68762983d3ac409f9bf32d4830",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/906cf5ad807dd3f7f6ae27fc3547a45eac4885c2e7af54769b63243c3d541c7c.json.gz",
+      "bytes": 387880,
+      "sha256": "fe4e15d3c94579e4eaea4239214e0cc830035450504e970784969d9e8a61871b",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/91b959b61dd91a7502e8db731a5b5e04fd5173c2db2911dc7a3e25208846dd8c.json.gz",
+      "bytes": 7401,
+      "sha256": "372b613edda58003ff977daa7af75c04bc506c5c5546ec4bb299d31813cffe17",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/922dc1e412eba32f25fc4672d637850ce7f5ec72e2ce80d5fc8c9865fff688ae.json.gz",
       "bytes": 11103,
       "sha256": "95a57bd40e5fe73de64ccb41f6e2f76eb145cd88c99de1b3aba2cfe5433af1ec",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/93d497121d6e93ce56b7b9a9f03fb15bb5a51f831ae8216ee95a7f0905603d01.json.gz",
+      "bytes": 56480,
+      "sha256": "027beb5b98f0cc8a01ae5a1ded21321da92264c1c758c0fcd38a667e0fd22717",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/94b7b678fb1201d73442564cc26ed9e461192c1807ebe98ba275ee37ba2cab4e.json.gz",
+      "bytes": 297706,
+      "sha256": "30a1a12d348ef29287c659801d6814a35cb6cd98f29861de74d4a88e022a3065",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/972e197fceb313e7a8275f9daf3759f201a3e7dc54caaa84d86e2cf57801ed65.json.gz",
+      "bytes": 49609,
+      "sha256": "28ceca92d42c25bec19573daef0d52b2c3bd9338e86dad211fdf6690fce47b4d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/9873d806ea5a0bd6f5a1551df382e3d8098093f3df622b6c0c97a161dfa7e9f5.json.gz",
+      "bytes": 17948,
+      "sha256": "35959adad83005e5e510382f256e0040d99f963b0b2856a2f17affb54a4b6dd0",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/988944dfc3ff2148cf8f74c9fb47e210ae9619b7f19bf72c9f76f677d6038797.json.gz",
+      "bytes": 11395,
+      "sha256": "c7818792425700eafbe634ea3bd9b2f56c35cf6fe89ed7da5697bb6536ff0a4a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/98ce785e34ec28af1076d3ef15f38c991802b0c514a475d005205027e6a7d021.json.gz",
+      "bytes": 100049,
+      "sha256": "e0c5ae1b41503536a47af1c10e581fee4b6bb60b57e786be2d9d14296fb3aea5",
       "origin": "source"
     },
     {
@@ -1614,6 +2130,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/9fa1d6e033f8ec4ce3f30534b34b489fb78fc4207d708996793c937a8aea5a60.json.gz",
+      "bytes": 307920,
+      "sha256": "2849c451596bb85f63dab578056ffa1def1447f22fb03e74595d6dcfcac8fe1e",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/a0cfa6a1408b2a8d0693bc6c15403e5bc77344215d11b316cbb529dc89910bd0.json.gz",
       "bytes": 3024,
       "sha256": "b25eef67243161ae70c32d1df2a456a2130871584082a7f032cf598dad1719e0",
@@ -1623,6 +2145,12 @@
       "path": "internal/library/mapdata/extracts/a2b365aa5db9f5f6dc46f9f20629d5551299d97b7524c332d746ee51e152f63e.json.gz",
       "bytes": 19093,
       "sha256": "6a9a96301b42f35e0650688882c53717b4cbe179e2f4f702c08876023a8fca21",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/a36afa1da64f65ed85b3c8fda2a6865afd61db0b8e21275bb9744f4c361b6e2f.json.gz",
+      "bytes": 78419,
+      "sha256": "e4dc4be369b8a05b58fe7e7c5bf26330524f5732356b9d706405c01a5b90f507",
       "origin": "source"
     },
     {
@@ -1638,9 +2166,33 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/a641ede96e267479be869d9a952468112c0b915faa5637a21d7a3f085161b497.json.gz",
+      "bytes": 4851,
+      "sha256": "9478a34719803c12b8a0f1d37c006482d93ef0ec2846fcce71891dbe00178cb6",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/a646b73a6f1b399cb9d0fc37509a5c3556a5737b04b10119b5265452350067c4.json.gz",
       "bytes": 361728,
       "sha256": "98e689088cdf98bb240baf1941f83498a6e013f17f5ae1ddbfaa354f84fba8bf",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/a9248eb258cb220078d4d41e96aaa73dd8a24c9f90b463660e3014c329080cb7.json.gz",
+      "bytes": 11099,
+      "sha256": "4467a5485a94b477452cd66021927b1f54ca03ed10ac91f3ea977dac5f08ed95",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/a9f7377aad70855e85d48c1bc66a6c2d435bda856f1f453d902d35c5d4d40a59.json.gz",
+      "bytes": 97836,
+      "sha256": "e78ec04aef71473d2a90b7fe2cccd15cdd235196c1c34cd9ed5a34014c7c9a83",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/aba5341951a52662d3d614be2495ed6114792bfd989c6223f0b4eff42b3e894e.json.gz",
+      "bytes": 1084112,
+      "sha256": "2c62ef41b8c20b2358700be54f1c6d32843a647b46a02fafc054a02f4cfb2099",
       "origin": "source"
     },
     {
@@ -1656,6 +2208,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/afca7f54f48f2a3acbf5ae3d3063e68c821ce4584b4fd93c0f8b626600d80c32.json.gz",
+      "bytes": 4224,
+      "sha256": "e1a2620a097ce6b8d943139ef494caacf6623870132ce91ddf13b63fd2dbe7c5",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/b000bb5807b624ba7a80c6011153b7ac6464ec6b475fc5e2c0b461069bcb75f4.json.gz",
       "bytes": 87104,
       "sha256": "96f8dfba2572c0ebfed3f0c90fa5f22de05eff22af33c30a07bf17bb21f7e664",
@@ -1668,9 +2226,39 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/b08746c9e80379f19630131c656c965148c6518877a37c278dd574402c1b8597.json.gz",
+      "bytes": 29285,
+      "sha256": "17df502db6b24f3baee7e6903e30ca6b489da1286596b2e6bd7c7b76b320aece",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/b125f41ce0143d999809a410361b358a680fd1d2c6421d7407b62fe633229456.json.gz",
+      "bytes": 291258,
+      "sha256": "33ffc49a4d604e287cb890d82660d9338d083d31c16310e94d63b984676e90bd",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/b24e667cf9a6efb851780b95492cdcae3f9bf37cfc6a7473920872fd884f8576.json.gz",
       "bytes": 367144,
       "sha256": "02f18de225bcd6a85b65f471a4eab24af4b3cc45edd08958edd92679c4bced44",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/b2f5a124607ce71c4a6bac604b200d8efca2f643918f65e0b9d1c3778a659ca9.json.gz",
+      "bytes": 3525771,
+      "sha256": "9ff1c54fb83045f102f76111018756e4c8399ac831fadae9467d86181a9bc83e",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/b391fcabf8c9ea566bd12df5efb67dac79ade41217bf0c3920b39826286b8f04.json.gz",
+      "bytes": 49185,
+      "sha256": "be217993c09a82d7ff308c28a6e242f1dd56781a68287efcccf4abea8773527d",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/b486e2532e5e971e9317150fcf9930aaff8bb15a16360895ccbf7ca1776f1040.json.gz",
+      "bytes": 6976,
+      "sha256": "863abab9cc02402a094aed59a155bd60c62b397aae28d18e12c20450d676861c",
       "origin": "source"
     },
     {
@@ -1686,6 +2274,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/b755f62ece479c0c6089105af530e077fee3a27a0de2afa32c66b32a0e394946.json.gz",
+      "bytes": 10716,
+      "sha256": "6b255eedf3139f578e36d0bdc4a0a89b4c08e648049257069b64014df1a57c02",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/b77d7b51ae12431a3d369821a161b2f91a9d11c444d0df782506dfdacdd0fa18.json.gz",
       "bytes": 10603,
       "sha256": "fedfaec63465872ed77bcf9d81587040279ba030de4a9ce53cce4128ee7338e7",
@@ -1698,9 +2292,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/b9c01a97424546bb6fd33186588270cea3aff2a33b7de201bac8eee0b74a590e.json.gz",
+      "bytes": 11693,
+      "sha256": "2b041f9341e6d355a4ea591a03f1420eb84cb12983cb3ba963837046d9575454",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/ba11ea02f7fa54b775bef58367038cfeb9876073020e87ffb085864a9780b690.json.gz",
       "bytes": 29622,
       "sha256": "927895ca7ceae80ee32172f5892f59c78e6712d63f67886916b7ffc82bbee57a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/bbc989506fc9ea3fe92e170bb234d1b13abfc4221913d5eb61c571535a3a4027.json.gz",
+      "bytes": 30546,
+      "sha256": "62004be5d534a786c7916d09232744e688c03adec5bab14eb240a5370319b18c",
       "origin": "source"
     },
     {
@@ -1716,9 +2322,39 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/c186c97d18ad5899b7a2fe5aaef0ee4afbad5843ef54ad2de22b5a790c76d7bd.json.gz",
+      "bytes": 1206584,
+      "sha256": "e812d4be1304c3dbabae60756c754049498bcf1aacf7a57eccc8f7e77c1cb151",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/c41e3b9611335c6f61946e39ee06cad26b2cac12a54f1acc7840096ebff30b5a.json.gz",
       "bytes": 363779,
       "sha256": "407a913d00ee8da3337411aaed377287f28833ec9d594c836802df20807a2885",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/c4725d9d6b989a3e3276a3731c457ff788eeafdab935ac9e903132763e5f80a4.json.gz",
+      "bytes": 88521,
+      "sha256": "c3e49eb1253f29249d4b532ac2c3c8779672a81bdec10d0eebe198b5ad370d5b",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/c6fc26dcefa854b6054302289ebfe69ca94b28a55723eafa486b21ed353911ea.json.gz",
+      "bytes": 3034,
+      "sha256": "3bd9a350d7355c1aa6f19f1648e3972becbc1c8a5f2758167489992bdd897173",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/c7a278d7c69fa9cb0eff044dc4a72457fb774ea6c8695c1c854f9dd7ea3cef7d.json.gz",
+      "bytes": 96274,
+      "sha256": "8cdbdfd9af880ab08d152ff0dd9e8e2a846fdd522c327e8fca43918715983811",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/c7daf2ff447edeae94c967b983be50a089d2d52d255f5daf81294e8710a4789a.json.gz",
+      "bytes": 63489,
+      "sha256": "9c865586058cd9762f6868716a9b57f2e71e9bbbd29e1ca9117f2e93e780b1e3",
       "origin": "source"
     },
     {
@@ -1731,6 +2367,12 @@
       "path": "internal/library/mapdata/extracts/c91f1b8dd8f0d0f69ff8a0badbfa8f3fd68854a2d6307b299079c0727806a51a.json.gz",
       "bytes": 10112,
       "sha256": "bcc0ac0c299b158227295923073a81112744a8f83efb439b7e08a197c482e8cf",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/c99de67ee4abae2560eae6ab4d910604660f4c159d77ea6a3ecca4ff0b9dc7c1.json.gz",
+      "bytes": 44212,
+      "sha256": "1d2243f0e06d3efbcea4dd5c1707831e3cf562836e41b6d871458c8ba89f346d",
       "origin": "source"
     },
     {
@@ -1752,9 +2394,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/cee44d86bbfd0ed3f1ab110dc9f01d322700f11404448227b0cc3f420e4100e0.json.gz",
+      "bytes": 11748,
+      "sha256": "3fe86a9ec32fb89c29c77ed138b3931cf00179f79d4675f7ce6b90072bc5d5bc",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/cf39f5ad006246144a7139571ead2200e66b5aab3f074f41a0d475615788379c.json.gz",
       "bytes": 38079,
       "sha256": "0a92ec57eba4e160148919cca6fa4dac99f801ef8199f7d83af31822addf90f5",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/d52b615689dc081c360aaa5d53023a6115e51c05101157ca5105e66fa795883b.json.gz",
+      "bytes": 16932,
+      "sha256": "1981e5453d92a82c2ec1e1e098bbcb53e297e72451b36b06f057128840e625ab",
       "origin": "source"
     },
     {
@@ -1782,15 +2436,39 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/da8fd080e00fb6bef0c4eb0db619bf702d975559eedb572cba0342fe8a5e770c.json.gz",
+      "bytes": 11337312,
+      "sha256": "cffaff4a5bfb64133ecc6bb070e14a44eb31ca466c1cb0bc204e6dbda9069d3a",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/ddeff2e92bb788b8b0c2c2c3a962852f2ae796cb8d9b357757e4c2ea99326ea0.json.gz",
       "bytes": 3406,
       "sha256": "2ce56c4e431d9ba727d435854c2fe0ccf00948463a7310cfe1767ae40d58ea4d",
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/de819b1f8be179b6050f0db6073dd65fed74910b0e1a06a2d2894f4713783657.json.gz",
+      "bytes": 3160,
+      "sha256": "0b08e1b70028848e14260796e4ef1ae78f3ff115e5bfbafd69802ac0c9652105",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/ded1571ac5ed732aac1286012090c8b6041a52e4cce1430a2fccb867b669e58e.json.gz",
       "bytes": 290332,
       "sha256": "8949674859c3e2c43e3bbcef6d66946819eae32412173b70de4f6f3f113f0609",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e0969cb9cdf08d02a211e56cb9822ede9d871f0e1673905ae976103110d1f22b.json.gz",
+      "bytes": 7462,
+      "sha256": "23fd841e716d1f6c873103d1e227224668d27d3c236a21f0f3be2922fe00926b",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e0cbb2be92e153ca0227fa6c08e51c6d1e9de01f605b8c5738a69c5042a3ccd5.json.gz",
+      "bytes": 973246,
+      "sha256": "82b11a96d595a72ee6b2de5f01dc6537c4524793d66e6f4a392a48ba380dca73",
       "origin": "source"
     },
     {
@@ -1812,9 +2490,69 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/e39c992be203740c4031b88b7a455c9f70ab5cd32b5eb6945b94f0daffb30e1b.json.gz",
+      "bytes": 3697,
+      "sha256": "4032423113dace9e2587cbc543b9ada4adf9eb5f4a08fe83a63c36f710f684ae",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e53553ed2fb3a54391d715db04f8484ff98cb86d392ebeff10650480aa5c98d7.json.gz",
+      "bytes": 640162,
+      "sha256": "a172aa017e066ca2ba3f47c71b3d9f27c2bada1eb3c61e3473701910daad0f77",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/e6371f59fa1ffe0fe4625bfa30c4399982e5e65983d2e1bd90f4a09e0bb83622.json.gz",
       "bytes": 4141420,
       "sha256": "71d552d0c9b78943e7cd8d12fce75926cae1620a2cda0918d0458386d45ed094",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e6b8562216966434edb1ba6220ddc049f36c132d3fb0420079bf9f6cd7207be6.json.gz",
+      "bytes": 3056515,
+      "sha256": "7d0ffb22338e32f83a7604c80308638803b449b21f3f82d1a2874fbe6ab997dc",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e730dffa263cbda16aadf4560e996cf9099b42fd4eb67b0b4f3a48c1677bcc72.json.gz",
+      "bytes": 11532,
+      "sha256": "1d0835811e1af6cbaf09be62a7e83a0010d229e614a287240c7e3448d0b96960",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/e86ce3d26c6a537e345dd236bf2060bdbd3152fd3abc30035684745eac6b6df3.json.gz",
+      "bytes": 29291,
+      "sha256": "feeed0f20404b6f02ec9b2b4b151d47944f1ed727be2b579ca7ab2aab239dff7",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/ec4f014d79f9e8e96424b3b6cd718899150a5b06110a4848b31172824da8d3a8.json.gz",
+      "bytes": 367506,
+      "sha256": "c1985cabaeb772c8623d324963d8e3f48ce3dee1c325e65b4af638f21a551559",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/ecc97da8327f27d7ac310aaa78566a65150e37f53c20e2b93420110debc9ef88.json.gz",
+      "bytes": 9660,
+      "sha256": "74a5619367eedf7cb54bd0bf8f8fbd33ad666443e5a471a3a0a1dc9cdf28159e",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/eda8f5f40bc520e60aa206b96ffa531ba6d9399265cd5706327e8ad7fd2523ef.json.gz",
+      "bytes": 55629,
+      "sha256": "03e6aaec294a1dd4040bcaad5602093f618aa1fb45ad123d5e7d59b548668ce5",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/ee14ab83885810cb7cb76d635d821ee0edc1888b514222b0afc98dc3d6219937.json.gz",
+      "bytes": 241032,
+      "sha256": "2f4515d381a89627d9cfd9c72815c0db382428fe4a5900d2e9663adfdc1e9a3a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/ee3a4fd698a8a66c2b5f662917bc7e273aaa61de923eaa9582e0ddfa9731fdfc.json.gz",
+      "bytes": 382085,
+      "sha256": "d7490d86bc7515650af55534e61231e9cd2c1ac6dd3efa4ec0a370a2d04952c2",
       "origin": "source"
     },
     {
@@ -1836,6 +2574,18 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/f52ec93538c24024a873461feb954286bde3c476ded49de67007ac6afa481710.json.gz",
+      "bytes": 23741,
+      "sha256": "6f8ae9be640083dfc014fa7de541433f418a24c298c3cb4ef2abf02142d71f75",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/f5c9d2f6b13f8259f1e22f823857fe3b956a5ef89f0f293a7dd0e9fadcf9f668.json.gz",
+      "bytes": 1988,
+      "sha256": "dbbc1831274a2e71230649ad7b89c2a7f2540fae2b5f903adfd55ba10ddb32b2",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/f5ce4b708e222f9614a28d8010e9b49e90ad375b5bff1ef5a92cd6860439fb18.json.gz",
       "bytes": 361584,
       "sha256": "3389960b40b95e89d0762cb9fd8fb19ea998134cbbea17cccaada28671ad6c33",
@@ -1848,9 +2598,27 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/f84e26611de7887908a4734abc589c86cc13da04a3ae1f3e96cf77122e1f4b24.json.gz",
+      "bytes": 1513598,
+      "sha256": "eee96c398ef959c7ceffe3b2f47bcc4d4d4510df4c359f296161b838152b66d9",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/f90afebdb5d64fa6a75aff6a0af60ce97966c4a3b0c64579e1305fccc0a41a0f.json.gz",
       "bytes": 66375,
       "sha256": "5f837f8335e42480689f6428b026457918e09f7938795808c822434444603c2a",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/fa9aa823b236c225ad0c07156b948eb668a0e735743afbe841e79adc60e38f0e.json.gz",
+      "bytes": 105464,
+      "sha256": "23e1843ee1d9ad814b17879a8f0e423a6ef18de400351982c64ae5a854b1a1ba",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/fad251c2f6104e74415264409b578aad2285b7b9835a48d0a8b8a7a8c368b820.json.gz",
+      "bytes": 226282,
+      "sha256": "744093c2105c6bc6b1c77a5c7f57a9d0c577c71fc2ec7d8394e0b3263145e215",
       "origin": "source"
     },
     {
@@ -1860,9 +2628,21 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/extracts/fdfdeee6b4513c1be32c8a522a8287d2ac194e8f3826674d84240bb8abaf7977.json.gz",
+      "bytes": 66225,
+      "sha256": "380c6eeddbdd62f262184c56ba679d52ea9f30cc1f5b6a91f3eb264d640c1209",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/extracts/ff8055b90af83fc82127b3de2262fe225e004baa628751297a41d6fd6070fc1e.json.gz",
       "bytes": 10676,
       "sha256": "0c45aa355a9e23b6499df80dadd827dfabc61afb1284297768bbe5636ad6dfa4",
+      "origin": "source"
+    },
+    {
+      "path": "internal/library/mapdata/extracts/ff91b2a47c3ae4ed2de67a4ca3887b54d6d8cffe8a7383d04363276d0a4f036a.json.gz",
+      "bytes": 11052,
+      "sha256": "5e27c1138da2863617ca0418ec7cfbfc3ad82d2a8a1ef498ea534d29ae841a2b",
       "origin": "source"
     },
     {
@@ -1902,6 +2682,12 @@
       "origin": "source"
     },
     {
+      "path": "internal/library/mapdata/stable-catalog.json",
+      "bytes": 74355,
+      "sha256": "291f7680cd647df31cd30f230263c1e53e1ddd6fc079b528b4c1ac1a98c7e426",
+      "origin": "source"
+    },
+    {
       "path": "internal/library/mapdata/world6.head",
       "bytes": 10694,
       "sha256": "a454e1b2dd05bf8b82b6a3f7c8fa0ccedb424108e67a95c333154e0d8cacc61b",
@@ -1915,8 +2701,8 @@
     },
     {
       "path": "internal/library/maps.go",
-      "bytes": 5634,
-      "sha256": "56bd731c6ff1a62619ec1253d30d0943598cf8208c52ce6029be44899999e2e3",
+      "bytes": 6184,
+      "sha256": "2e1eef76b40a4f255ba35c3dc8abc9434a585c0baf4e4eb455360569c6aa8dba",
       "origin": "source"
     },
     {
@@ -2149,8 +2935,8 @@
     },
     {
       "path": "internal/library/packages.go",
-      "bytes": 21147,
-      "sha256": "dea2e8ac0e4017688c0d49e6662a4f096fda85759a188ec860108e4935e6dffb",
+      "bytes": 21395,
+      "sha256": "67ebd3780bb1b03458f19f4e6456bdc1544a9d4632d4bcb38e8855e0a67317ad",
       "origin": "source"
     },
     {
@@ -3241,8 +4027,8 @@
     },
     {
       "path": "tests/europe-catalog.mjs",
-      "bytes": 9619,
-      "sha256": "82b46397c828cad42e392813ff145b425f6d6d4f1c18204ddb80906582fb1102",
+      "bytes": 10071,
+      "sha256": "a0829d3d0d533e1655d9607d484cf3d3ccdf2c5a25fb1994dc124f88d4160aab",
       "origin": "source"
     },
     {
@@ -3277,8 +4063,8 @@
     },
     {
       "path": "tests/guides.mjs",
-      "bytes": 44267,
-      "sha256": "9c264bfdae0976b2466c32baa7f2e8dba63abc31541749c7cbb35c57e0c2c208",
+      "bytes": 44787,
+      "sha256": "ae0f877d7f158f7025275a5d7c51d80b6689b007381b7d3a87a75c01108979d4",
       "origin": "source"
     },
     {
@@ -3367,8 +4153,8 @@
     },
     {
       "path": "tests/map-installed.mjs",
-      "bytes": 9478,
-      "sha256": "5b6853138c26a652962f0fdb89ac3d730ca670bd5c492a9a4781d28c69784b17",
+      "bytes": 10223,
+      "sha256": "1eb6de771bd9b5286205192a4232a60e67e0a163519dadfe813a92bcc8b7f008",
       "origin": "source"
     },
     {
@@ -3379,8 +4165,8 @@
     },
     {
       "path": "tests/map-variants.mjs",
-      "bytes": 5774,
-      "sha256": "897bd5aa05bf6706aa0aab6d177e8617400fd35fa336bb8b5341a75178d8cbd3",
+      "bytes": 5940,
+      "sha256": "43e96822ba282443cb77c7f0a6f974be969ae737fafff43d5c8c29adb259fada",
       "origin": "source"
     },
     {
@@ -3499,8 +4285,8 @@
     },
     {
       "path": "tests/water-catalog.mjs",
-      "bytes": 8963,
-      "sha256": "8943b1d82c8609ea0b9d7df6dcc809b141d2f584ac6f461b5be8a5cb14a553c6",
+      "bytes": 8921,
+      "sha256": "2d83c20f054d0d9a6eb97117b4a568bc8acb0a36426e72add3a16380a72ae07f",
       "origin": "source"
     },
     {
@@ -5215,8 +6001,8 @@
     },
     {
       "path": "tools/maps/extracts/README.md",
-      "bytes": 1138,
-      "sha256": "c26cc119fe6d8db34168aa6f4b5b5a7f710b7c4de51d59ee8fcfc55d4f277337",
+      "bytes": 1989,
+      "sha256": "bc9af6474e449889f1f931178367fa0eb067ecb8f2f02abb9b1e6edea4ffb954",
       "origin": "source"
     },
     {
@@ -5233,8 +6019,8 @@
     },
     {
       "path": "tools/maps/extracts/generate.py",
-      "bytes": 9689,
-      "sha256": "0b8e63fe86abaf5cd8fae830a2d4b91aa7383b0653d03f1f9ad361aa4662b716",
+      "bytes": 10082,
+      "sha256": "6fa18386adf9d22ad999711ba87489e8d5ebb3494daf76368ecc168a106f4936",
       "origin": "source"
     },
     {
@@ -5707,8 +6493,8 @@
     },
     {
       "path": "web/maps.tsx",
-      "bytes": 19977,
-      "sha256": "9dce3b7791a103c5bef18b861643e8ef20c209fa3e6144dc0030d703b9a70a96",
+      "bytes": 20023,
+      "sha256": "ccace5029915f2849bc138b0732760f78913349239847647064d55f90679d5ff",
       "origin": "source"
     },
     {
@@ -5946,5 +6732,5 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "Official application 1.0.0 published; exact release artifacts and managed-drive deployment verified. Runtime component release stays pinned."
+  "releaseStatus": "Source candidate; runtime provisioning and binary release gates are separate."
 }

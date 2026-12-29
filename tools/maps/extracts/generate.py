@@ -8,20 +8,20 @@ from shapely.ops import transform
 from shapely.prepared import prep
 SOURCE=Path(__file__).resolve().parent
 BASE=SOURCE.parents[2]
-WORK=Path(os.environ.get('COD_EXTRACT_WORK','/private/tmp/cod-map-extracts'))
+WORK=Path(os.environ.get('COD_EXTRACT_WORK','/private/tmp/cod-map-stable-20260811'))
 WORK.mkdir(parents=True,exist_ok=True)
 CACHE=WORK/'cache'; CACHE.mkdir(exist_ok=True)
-URL='https://build.protomaps.com/20261222.pmtiles'
-ETAG='"3759c5661649c0bdda7c12d267f607df-524"'
-SIZE=140521408980
+URL='https://build.protomaps.com/20260811.pmtiles'
+ETAG='"e4343a15fa4bf60f81112ba7784a3f73-512"'
+SIZE=137295889397
 FETCHED=0
 
 def fetch(a,n):
  global FETCHED
- # Hard prohibition: actual tile bytes occupy [16384,140166545322).
- assert n>0 and n<16*1024*1024 and (a+n<=16384 or a>=140166545322),(a,n)
+ # Hard prohibition: actual tile bytes occupy [16384,136944963595).
+ assert n>0 and n<16*1024*1024 and (a+n<=16384 or a>=136944963595),(a,n)
  key=f'dir{a}-{a+n-1}'
- for folder in (CACHE,BASE/'out/maps/parts'):
+ for folder in (CACHE,):
   p=folder/key
   if p.exists() and p.stat().st_size==n:return p.read_bytes()
  p=CACHE/key; hdr=CACHE/(key+'.headers');tmp=CACHE/(key+'.tmp')
@@ -155,6 +155,7 @@ def build(country,geom,z,source):
 
 def countries():
  codes=json.loads((SOURCE/'country-codes.json').read_text());assert len(codes)==39 and len(set(codes))==39
+ codes += ['NLD','BEL','DEU']
  features=json.loads((SOURCE/'countries.geojson').read_text())['features'];out={}
  for code in codes:
   f=next((x for x in features if x['properties']['ADM0_A3']==('KOS' if code=='XKX' else code)),None)
@@ -172,26 +173,27 @@ def countries():
   assert not geom.is_empty,code
   geom=geom.buffer(.02).intersection(box(-180,-85,180,85))
   out[code]=(geom,f['properties'])
+ out['WLD']=(box(-180,-85,180,85),dict(NAME_NL='Wereld',NAME_EN='World'))
  return out
 
 def main():
+ # This retained superseded patch is explicit: never silently switch to rolling daily builds.
+ assert URL=='https://build.protomaps.com/20260811.pmtiles' and SIZE==137295889397
+ assert '20260811' in str(WORK), 'Use a source-isolated metadata cache'
  ap=argparse.ArgumentParser();ap.add_argument('--country',action='append');ap.add_argument('--output',type=Path,default=WORK/'mapdata');args=ap.parse_args()
- h=fetch(0,127);assert h[:8]==b'PMTiles\x03';fields=struct.unpack_from('<11Q',h,8);assert fields[6]==16384
+ h=fetch(0,127);assert h[:8]==b'PMTiles\x03';fields=struct.unpack_from('<11Q',h,8);assert fields[6]==16384 and fields[6]+fields[7]==136944963595
  source=(h,fields,decode(fetch(fields[0],fields[1])),fetch(fields[2],fields[3]));out=args.output; (out/'extracts').mkdir(parents=True,exist_ok=True)
  records=[]
- if args.country and (out/'extract-catalog.json').exists():records=[r for r in json.loads((out/'extract-catalog.json').read_text()) if r['Country'] not in args.country]
+ if args.country and (out/'stable-catalog.json').exists():records=[r for r in json.loads((out/'stable-catalog.json').read_text()) if r['Country'] not in args.country]
  for country,(geom,props) in countries().items():
   if args.country and country not in args.country:continue
-  for z,purpose in ((12,'compact'),(14,'standard'),(15,'full')):
+  for z,purpose in (((6,'world'),) if country=='WLD' else ((12,'compact'),(14,'standard'),(15,'full'))):
    identity,raw,plan=build(country,geom,z,source);(out/'extracts'/f'{identity}.json.gz').write_bytes(gzip.compress(raw,mtime=0))
-   row=dict(ID=f'map-eu-{country.lower()}-extract-{z}',Kind='map',Category='maps',Publisher='Protomaps',Version='20261222',Language='mul',License='OpenStreetMap · ODbL 1.0',URL=URL,NL=props['NAME_NL'],EN=props['NAME_EN'],Country=country,Size=plan['OutputSize'],Digest='',ExtractID=identity,Purpose=purpose,DescriptionNL=f'Offline kaart tot zoom {z}',DescriptionEN=f'Offline map to zoom {z}')
+   row=dict(ID=('map-world6' if country=='WLD' else f'map-{country.lower()}{z}' if country in ('NLD','BEL','DEU') else f'map-eu-{country.lower()}-extract-{z}'),Kind='map',Category='maps',Publisher='Protomaps',Version='20260811',Language='mul',License='OpenStreetMap · ODbL 1.0',URL=URL,NL=props['NAME_NL'],EN=props['NAME_EN'],Country=country,Size=plan['OutputSize'],Digest='',ExtractID=identity,Purpose=purpose,DescriptionNL=f'Offline kaart tot zoom {z}',DescriptionEN=f'Offline map to zoom {z}')
    if country=='RUS':row['NL']='Europees Rusland · centraal en noordwest';row['EN']='European Russia · central and northwest'
    if country=='TUR':row['NL']='Turkije · Europees deel';row['EN']='Turkey · European part'
    records.append(row);print(country,z,plan['OutputSize'],len(plan['Ranges']),identity,flush=True)
-  records.sort(key=lambda r:(r['Country'],['compact','standard','full'].index(r['Purpose'])))
-  (out/'extract-catalog.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
- valid={r['ExtractID']+'.json.gz' for r in records}
- for p in (out/'extracts').glob('*.json.gz'):
-  if p.name not in valid:p.unlink()
+  records.sort(key=lambda r:(r['Country'],['compact','standard','full','world'].index(r['Purpose'])))
+  (out/'stable-catalog.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n')
  (WORK/'generation-status.json').write_text(json.dumps(dict(plans=len(records),source_header_sha256=hashlib.sha256(h).hexdigest(),network_metadata_bytes=FETCHED),indent=2))
 if __name__=='__main__':main()

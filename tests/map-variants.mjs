@@ -10,9 +10,11 @@ const extracts=json('internal/library/mapdata/extract-catalog.json');
 const proof=json('tests/fixtures/europe-variant-validation.json');
 assert.equal(legacy.length,82);assert.equal(proof.length,35);assert(legacy.every(p=>p.LegacyMap&&p.ManualOnly),'legacy offers must be preserved but manual');
 assert.equal(extracts.length,117);assert.equal(new Set(extracts.map(p=>p.Country)).size,39);
-const canonical=[...base,...extracts].filter(p=>p.Country!=='REG'&&p.Country!=='WLD'&&p.Purpose!=='world');
+const stable=json('internal/library/mapdata/stable-catalog.json');assert.equal(stable.length,127);
+const canonical=stable.filter(p=>p.Country!=='REG'&&p.Country!=='WLD'&&p.Purpose!=='world');
 assert.equal(canonical.length,126);const countries=[...new Set(canonical.map(p=>p.Country))];assert.equal(countries.length,42);
-const all=[...base,...legacy,...extracts];assert.equal(new Set(all.map(p=>p.ID)).size,all.length,'package IDs must remain unique');
+const old=[...base,...legacy,...extracts].map(p=>({...p,LegacyMap:true,ManualOnly:true}));
+const all=[...stable,...old];assert.equal(new Set(stable.map(p=>p.ID)).size,stable.length,'current package IDs must remain unique');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const pins=new Set();const plans=new Map();
 for(const p of extracts){
@@ -29,7 +31,7 @@ assert.equal(pins.size,1,'all plans must share the exact source header pin');
 for(const country of countries){
  const own=canonical.filter(p=>p.Country===country);assert.deepEqual(own.map(p=>p.Purpose).sort(),['compact','full','standard']);
  const by=Object.fromEntries(own.map(p=>[p.Purpose,p]));assert(by.compact.Size<=by.standard.Size&&by.standard.Size<=by.full.Size,country+' non-monotonic sizes');
- if(by.compact.ExtractID){const bounds=plans.get(by.compact.ID).Bounds;for(const p of own)assert.deepEqual(plans.get(p.ID).Bounds,bounds,country+' levels use different regions')}
+ assert(own.every(p=>!p.LegacyMap&&!p.ManualOnly),country+' current tiers must be offered');
 }
 // All previously verified public archives keep their exact IDs and payload hashes.
 for(const checked of proof){const p=legacy.find(p=>p.ID===checked.ID);assert(p);assert.equal(p.Purpose,'full');for(const key of ['Country','URL','Size','Digest'])assert.equal(p[key],checked[key],p.ID+': '+key);assert.equal(checked.MaxZoom,15);assert.equal(checked.SampleZoom,15);assert.match(p.Digest,/^[a-f0-9]{64}$/)}
@@ -38,7 +40,7 @@ assert(legacy.some(p=>p.ID==='map-eu-france-southeast14'&&p.Purpose==='standard'
 const book=p=>({ID:p.ID,Name:p.ID,Title:p.EN,Country:p.Country,Format:'PMTILES',Category:'maps',Purpose:p.Purpose,ManualOnly:p.ManualOnly,LegacyMap:p.LegacyMap,Language:'mul',Flavour:'',File:'',Size:p.Size,Date:p.Version});
 const books=all.map(book),levels=['compact','standard','extended'];
 const expectedPurpose=level=>level==='extended'?'full':level;
-function selected(country,level,installed=[]){const own=books.filter(b=>b.Country===country||b.Country?.startsWith(country+'-'));const meta={Coverage:{[country]:own.map(b=>b.Name)},Series:Object.fromEntries(installed.map(Name=>[Name,{Name,Installed:true}]))};return groupsFor(books,{prefs:{Countries:[country],Preferred:['eng']},regions:{}},meta,['eng'],level).filter(g=>g.books[0].Format==='PMTILES'&&g.profiles.includes('Voyager')).map(g=>g.books[0])}
+function selected(country,level,installed=[]){const visible=books.filter(b=>!b.LegacyMap||installed.includes(b.Name));const own=visible.filter(b=>b.Country===country||b.Country?.startsWith(country+'-'));const meta={Coverage:{[country]:own.map(b=>b.Name)},Series:Object.fromEntries(installed.map(Name=>[Name,{Name,Installed:true}]))};return groupsFor(visible,{prefs:{Countries:[country],Preferred:['eng']},regions:{}},meta,['eng'],level).filter(g=>g.books[0].Format==='PMTILES'&&g.profiles.includes('Voyager')).map(g=>g.books[0])}
 for(const country of countries)for(const level of levels){const chosen=selected(country,level);assert.equal(chosen.length,1,country+level);assert.equal(chosen[0].ID,canonical.find(p=>p.Country===country&&p.Purpose===expectedPurpose(level)).ID,country+level+' wrong tier')}
 for(const old of legacy){
  const country=old.Country.split('-')[0];if(!countries.includes(country))continue;

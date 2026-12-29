@@ -28,6 +28,16 @@ const extractTileStart int64 = 16384
 const extractTileEnd int64 = 140166545322
 const extractPlanLimit = 32 << 20
 
+func (x *ExtractPlan) sourceBounds() (int64, int64, bool) {
+	if x.SourceURL == extractSource && x.SourceETag == extractETag && x.SourceSize == extractSourceSize {
+		return extractTileStart, extractTileEnd, true
+	}
+	if x.SourceURL == "https://build.protomaps.com/20260811.pmtiles" && x.SourceETag == `"e4343a15fa4bf60f81112ba7784a3f73-512"` && x.SourceSize == 137295889397 && x.SourceHeaderSHA256 == "0ad3d5e1b680c0101399e9ada02355c859039149265ea3d500f93ac45baeed00" {
+		return 16384, 136944963595, true
+	}
+	return 0, 0, false
+}
+
 type ExtractPlan struct {
 	Schema                int
 	SourceURL, SourceETag string
@@ -95,13 +105,14 @@ func (p Package) extractPlan() (*ExtractPlan, error) {
 		}
 		extractPlans.Store(p.ExtractID, plan)
 	}
-	if p.Size != plan.OutputSize || p.Country != plan.Country || p.URL != plan.SourceURL || map[string]int{"compact": 12, "standard": 14, "full": 15}[p.Purpose] != plan.MaxZoom {
+	if p.Size != plan.OutputSize || p.Country != plan.Country || p.URL != plan.SourceURL || map[string]int{"compact": 12, "standard": 14, "full": 15, "world": 6}[p.Purpose] != plan.MaxZoom {
 		return nil, fs.ErrInvalid
 	}
 	return plan, nil
 }
 func (x *ExtractPlan) validate() error {
-	if x.Schema != 1 || x.SourceURL != extractSource || x.SourceETag != extractETag || x.SourceSize != extractSourceSize || !validSHA(x.SourceHeaderSHA256) || x.Country == "" || (x.MaxZoom != 12 && x.MaxZoom != 14 && x.MaxZoom != 15) || len(x.Head) < 127 || len(x.Head) > 16<<20 || len(x.Ranges) == 0 || len(x.Ranges) > 1000000 {
+	tileStart, tileEnd, sourceOK := x.sourceBounds()
+	if x.Schema != 1 || !sourceOK || !validSHA(x.SourceHeaderSHA256) || x.Country == "" || (x.MaxZoom != 12 && x.MaxZoom != 14 && x.MaxZoom != 15 && !(x.MaxZoom == 6 && x.Country == "WLD")) || len(x.Head) < 127 || len(x.Head) > 16<<20 || len(x.Ranges) == 0 || len(x.Ranges) > 1000000 {
 		return fs.ErrInvalid
 	}
 	if e := extractStructure(x.Head, x.OutputSize, x.MaxZoom); e != nil {
@@ -109,7 +120,7 @@ func (x *ExtractPlan) validate() error {
 	}
 	n := int64(len(x.Head))
 	for _, r := range x.Ranges {
-		if r[0] < extractTileStart || r[1] <= 0 || r[0] > extractTileEnd-r[1] || n > x.OutputSize-r[1] {
+		if r[0] < tileStart || r[1] <= 0 || r[0] > tileEnd-r[1] || n > x.OutputSize-r[1] {
 			return fs.ErrInvalid
 		}
 		n += r[1]
@@ -287,6 +298,10 @@ func extractRange(ctx context.Context, c *http.Client, plan *ExtractPlan, start,
 	if e != nil {
 		return nil, e
 	}
+	if res.StatusCode == 404 || res.StatusCode == 410 {
+		res.Body.Close()
+		return nil, fmt.Errorf("map source is no longer available (HTTP %d); update CarryOnDrive to obtain current map download choices", res.StatusCode)
+	}
 	expected := fmt.Sprintf("bytes %d-%d/%d", start, end-1, plan.SourceSize)
 	if res.StatusCode != 206 || res.Header.Get("Content-Range") != expected || res.Header.Get("ETag") != plan.SourceETag || (res.ContentLength >= 0 && res.ContentLength != end-start) || res.Header.Get("Content-Encoding") != "" {
 		res.Body.Close()
@@ -304,7 +319,8 @@ func (l *Library) downloadExtract(ctx context.Context, c *http.Client, p Package
 	if e != nil {
 		return e
 	}
-	if len(header) != 127 || digestBytes(header) != plan.SourceHeaderSHA256 || string(header[:7]) != "PMTiles" || header[7] != 3 || binary.LittleEndian.Uint64(header[56:64]) != uint64(extractTileStart) || binary.LittleEndian.Uint64(header[64:72]) != uint64(extractTileEnd-extractTileStart) {
+	tileStart, tileEnd, sourceOK := plan.sourceBounds()
+	if !sourceOK || len(header) != 127 || digestBytes(header) != plan.SourceHeaderSHA256 || string(header[:7]) != "PMTiles" || header[7] != 3 || binary.LittleEndian.Uint64(header[56:64]) != uint64(tileStart) || binary.LittleEndian.Uint64(header[64:72]) != uint64(tileEnd-tileStart) {
 		return fs.ErrInvalid
 	}
 	// Only checkpointed, rehashed bytes are resumed. Uncommitted suffixes are discarded.
@@ -527,6 +543,7 @@ func (l *Library) archivedExtracts(current []Package) []PackageState {
 		if e = l.extractStatus(p); e != nil {
 			continue
 		}
+		p.LegacyMap = true
 		out = append(out, PackageState{Package: p, Ready: true, Archived: true})
 	}
 	return out

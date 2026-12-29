@@ -90,29 +90,12 @@ jobs:
       - name: Compile the native launcher
         run: go build -trimpath -buildvcs=false ./cmd/launcher
 
-  browser:
-    name: Local browser fixtures (macOS)
-    needs: checks
-    # Existing screenshot fixtures use /private/tmp; keep them on macOS.
-    runs-on: macos-15-intel
-    timeout-minutes: 25
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '26.7.0'
-          cache: npm
-          cache-dependency-path: package-lock.json
-          package-manager-cache: false
-      - name: Install locked frontend dependencies
-        run: npm ci
+      # Reuse the allocated Mac runner instead of requesting a second runner.
       - name: Install the Chrome channel used by the existing tests
+        if: runner.os == 'macOS'
         run: npx --no-install playwright-core install --with-deps chrome
       - name: Run isolated browser fixtures sequentially
+        if: runner.os == 'macOS'
         shell: bash
         run: |
           set -euo pipefail
@@ -120,10 +103,8 @@ jobs:
             node "tests/$test.mjs"
           done
       - name: Check isolated embedding runner and worker protocol
+        if: runner.os == 'macOS'
         run: |
           node --test tools/ai-index/embedding-runner.test.mjs
           node tools/ai-index/worker-protocol.test.mjs
-# These are source/protocol/browser checks, not a native Windows embedding or
-# physical Linux acceptance test. Native-runtime integration remains separate.
-# Live publisher downloads, real drive tests and release publication are opt-in
-# outside this workflow. No COD_* live-review/volume flags are enabled here.
+# These are source/protocol/browser checks, not physical hardware acceptance.

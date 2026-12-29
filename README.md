@@ -4,7 +4,7 @@
 
 CarryOnDrive helps you prepare a portable library of reference material, maps, practical guides, useful software and optional local AI. Download what you need while connected, then use the saved material offline.
 
-> Application release `v1.0.0` includes clearer indexing-time estimates and a browser reopening link in the launcher. Runtime components remain at the already published and verified `v1.0.0-rc.1` release. See the release notes for exact artifact status and checksums.
+> Application release `v1.0.1` fixes expired Protomaps map downloads while preserving installed editions. Map choices use the officially retained patch4.15.1 snapshot dated11August2026. See [map source details](docs/MAP-DOWNLOADS.md). Runtime components remain at the already published and verified `v1.0.1-rc.1` release. See the release notes for exact artifact status and checksums.
 
 ## Choose what you carry
 
@@ -21,7 +21,7 @@ The library, preferences and compatible indexes stay together in `CarryOnData`. 
 
 ## Getting started
 
-**[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.0)
+**[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.1/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.1)
 
 1. For a USB drive shared between Mac, Windows and Linux, use **exFAT**. Formatting erases existing files: back up anything you want to keep first. A folder on your internal storage needs no reformatting.
 2. Extract the ZIP and copy **all four launchers and the accompanying files** to the root of a fast USB drive*, or into one folder on your internal storage. Keep every launcher beside the same `CarryOnData` folder, which the app creates on first start.
@@ -35,10 +35,10 @@ If you only need one platform, individual packages are also available:
 
 | Target | Download |
 |---|---|
-| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0/CarryOnDrive-macos-universal.zip) |
-| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0/CarryOnDrive-windows-x64.zip) |
-| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0/CarryOnDrive-linux-x64.zip) |
-| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0/CarryOnDrive-linux-arm64.zip) |
+| macOS, Apple Silicon and Intel | [Mac Universal](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.1/CarryOnDrive-macos-universal.zip) |
+| Windows x64 | [Windows x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.1/CarryOnDrive-windows-x64.zip) |
+| Linux x64 | [Linux x64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.1/CarryOnDrive-linux-x64.zip) |
+| Linux ARM64 | [Linux ARM64](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.1/CarryOnDrive-linux-arm64.zip) |
 
 If you accidentally close the browser tab, the running launcher shows the local address to open again. Use the same browser profile. The address works only while that launcher is still running; a new launcher start supplies a new address. See [browser reopening](docs/INSTALL.md#reopen-the-browser) for details.
 

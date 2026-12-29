@@ -3,7 +3,9 @@ import {createServer} from 'vite';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const base=process.cwd();
-const packages=['catalog','europe','extract-catalog'].flatMap(n=>JSON.parse(readFileSync(`${base}/internal/library/mapdata/${n}.json`)));
+const current=JSON.parse(readFileSync(`${base}/internal/library/mapdata/stable-catalog.json`));
+const retired=['catalog','europe','extract-catalog'].flatMap(n=>JSON.parse(readFileSync(`${base}/internal/library/mapdata/${n}.json`))).map(p=>({...p,LegacyMap:true,ManualOnly:true}));
+const packages=[...current,...retired.filter(p=>p.Country?.startsWith('FRA-')&&p.Purpose==='standard').slice(0,1)];
 const guides=JSON.parse(readFileSync(`${base}/internal/library/guides.json`));
 const book=p=>({ID:p.ID+'@'+p.Version,Name:p.ID,Title:p.NL,Country:p.Country,Category:p.Category||'emergency-plans',ManualOnly:p.ManualOnly,LegacyMap:p.LegacyMap,Purpose:p.Purpose||'',Format:p.Kind==='map'?'PMTILES':'PDF',Publisher:p.Publisher,Language:p.Language,Flavour:'',File:'',Size:p.Size,Date:p.Version,Profiles:p.Profiles||''});
 const books=[...packages,...guides].map(book);
@@ -11,7 +13,7 @@ const french=books.filter(b=>b.Country==='FRA'&&!b.LegacyMap);
 assert.equal(french.length,3);const frStandard=french.find(b=>b.Purpose==='standard');
 const frLegacy=books.find(b=>b.LegacyMap&&b.Country?.startsWith('FRA-')&&b.Purpose==='standard');assert(frLegacy);
 const spain=books.find(b=>b.Country==='ESP'&&!b.LegacyMap&&b.Purpose==='standard');
-const world=books.find(b=>b.Name==='map-world6');assert.equal(world.Size,45207649);
+const world=books.find(b=>b.Name==='map-world6');assert.equal(world.Size,current.find(p=>p.ID==='map-world6').Size);
 const nl=books.filter(b=>b.Country==='NLD');
 const harness=`/** @jsxImportSource preact */
 import {h,render} from 'preact';import {useState} from 'preact/hooks';import {MapPicker} from '/maps.tsx';import {CountrySources} from '/country-sources.tsx';import {groupsFor} from '/composition.ts';import {setUILocale} from '/i18n.ts';import '/style.css';import '/wiki.css';
@@ -30,10 +32,10 @@ try{
  const countryRows=p.locator('.map-region').filter({hasNot:p.locator('[data-map^="map-border"]')});assert.equal(await countryRows.count(),42);assert.equal(await countryRows.locator('.map-edition-choice').count(),126,'exactly three visible choices per country, excluding the existing border region');
  assert.equal(await p.locator('.map-legacy-regions').count(),1,'installed old French region remains available separately');
  for(const legacy of books.filter(b=>b.LegacyMap))assert.equal(await p.locator(`[data-map="${legacy.Name}"]`).count(),0,'legacy offers must not be re-offered');
- const worldButton=p.locator('[data-map="map-world6"]');assert.equal(await worldButton.getAttribute('aria-pressed'),'false');assert.match(await worldButton.innerText(),/45,21 MB/);assert.match(await worldButton.innerText(),/Zoom 6/);
+ const worldButton=p.locator('[data-map="map-world6"]');assert.equal(await worldButton.getAttribute('aria-pressed'),'false');assert((await worldButton.innerText()).includes(new Intl.NumberFormat('nl',{maximumFractionDigits:2}).format(world.Size/1e6)+' MB'));assert.match(await worldButton.innerText(),/Zoom 6/);
  const worldRect=await worldButton.boundingBox(),searchRect=await p.getByRole('searchbox',{name:'Kaartgebied'}).boundingBox();assert(worldRect.y<searchRect.y,'world option must remain above search');
  assert(await p.getByRole('button',{name:'Downloaden (0)',exact:true}).isDisabled(),'world must not be automatically selected');
- await worldButton.click();await p.getByRole('button',{name:'Downloaden (1)',exact:true}).waitFor();assert.match(await p.locator('.map-submit').innerText(),/45,21 MB/);
+ await worldButton.click();await p.getByRole('button',{name:'Downloaden (1)',exact:true}).waitFor();assert((await p.locator('.map-submit').innerText()).includes(new Intl.NumberFormat('nl',{maximumFractionDigits:2}).format(world.Size/1e6)+' MB'));
  await france.focus();await p.keyboard.press('Enter');await p.waitForFunction(name=>document.querySelector(`button[data-map="${name}"]`)?.getAttribute('aria-pressed')==='true',frStandard.Name);
  for(const b of french)assert.equal(await p.locator(`[data-map="${b.Name}"]`).getAttribute('aria-pressed'),String(b.ID===frStandard.ID));
  const total=frStandard.Size+world.Size-1e6;
@@ -49,5 +51,5 @@ try{
  await sources.getByLabel('Land',{exact:true}).selectOption('');assert.equal(await sources.locator('[data-country-source]').count(),27);assert.equal(await sources.locator('select option').count(),28);assert.equal(await sources.locator('[data-country-source="MT"] button').count(),0);assert.match(await sources.locator('[data-country-source="MT"]').innerText(),/nog geen gecontroleerd offline document/);
  for(const width of [1280,390]){await p.setViewportSize({width,height:1000});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:screenshotPath('cod-europe-map-'+width+'.png'),fullPage:false});await sources.getByRole('combobox').selectOption('FR');await sources.scrollIntoViewIfNeeded();await p.screenshot({path:screenshotPath('cod-europe-sources-'+width+'.png'),fullPage:false});await sources.getByRole('combobox').selectOption('')}
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- console.log('PASS EU catalogue: 42 country triplets, one whole-France choice by keyboard, legacy region retained separately, world opt-in/45.21 MB, totals/partial bytes, filter persistence, one correct detail per profile, 27 official country sources, verified downloads only, no external requests, 390/1280px');
+ console.log('PASS EU catalogue: 42 country triplets, one whole-France choice by keyboard, legacy region retained separately, world opt-in/current size, totals/partial bytes, filter persistence, one correct detail per profile, 27 official country sources, verified downloads only, no external requests, 390/1280px');
 }finally{await browser.close();await server.close()}
