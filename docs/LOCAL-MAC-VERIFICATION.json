@@ -1,7 +1,7 @@
 {
   "result": "PASS",
-  "applicationProductionSnapshot": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4",
-  "testedSourceSnapshot": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4",
+  "applicationProductionSnapshot": "6558e26c355059988cb59bb25fc3093d56b0435e",
+  "testedSourceSnapshot": "6558e26c355059988cb59bb25fc3093d56b0435e",
   "fullGo": "PASS",
   "goVet": "PASS",
   "browserFixtures": [
@@ -21,5 +21,7 @@
   "actualKiwixVersionAndOriginalArticleRead": "PASS",
   "physicalWindowsDesktopUACTested": false,
   "physicalWindowsLinuxRetested": false,
-  "linuxARM64": "Cross-compiled only"
+  "linuxARM64": "Cross-compiled only",
+  "macLinuxRebuild": "Exact bytes unchanged from previous tested v1.0.4 build; only Windows changed",
+  "windowsSignatureVerification": "Native Windows Authenticode API with pinned official payload; no PowerShell bridge"
 }

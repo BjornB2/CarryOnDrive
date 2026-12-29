@@ -367,8 +367,8 @@
     },
     {
       "path": "docs/APP-BUILD.json",
-      "bytes": 13627,
-      "sha256": "1796a31368aa7f4fa8950475aab6d1277ecdc302bc7c67867d3af84cc100da05",
+      "bytes": 13634,
+      "sha256": "65fc60213dca4056bdd973aca9b9ba24c71bbc4b950ff69958a31c7af6a5dc64",
       "origin": "publication-overlay"
     },
     {
@@ -380,13 +380,13 @@
     {
       "path": "docs/KNOWN-LIMITATIONS.md",
       "bytes": 10469,
-      "sha256": "be1cdac1f615b86903b7005db293dadd1e9e8f36cda0267ea89f781ae14f65a6",
+      "sha256": "5b9265f551ab26d26fb9ce4dcb5e173a140b76436bb9a480ecdcfd84145838d9",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/LOCAL-MAC-VERIFICATION.json",
-      "bytes": 905,
-      "sha256": "65cbd8246a12b689662a1f5511c6a76e9b922e48788f5ca1137863bb7819972b",
+      "bytes": 1127,
+      "sha256": "15ed837f18300a5e41f0117b99de232734ec3d345424a3fb8576972cf0c2ab3e",
       "origin": "publication-overlay"
     },
     {
@@ -398,13 +398,13 @@
     {
       "path": "docs/PLATFORM-STATUS.md",
       "bytes": 3245,
-      "sha256": "633cde6ae586802185e864b95ce2f86ac314bb3b3f0228f56eb16ccb5f6f375d",
+      "sha256": "50f282f926a8153622873355544e9b8e20ab7c6c7b99b3c88a1171d4c991fcca",
       "origin": "publication-overlay"
     },
     {
       "path": "docs/RELEASE-ARTIFACTS.json",
       "bytes": 3272,
-      "sha256": "8ae2532044507ead86a905a191b94a00ce05109b9b7306a9642bf0352280274b",
+      "sha256": "726517dd10e16539413a29d5db68fe26f7220b944a72b928d109dc38654f90fb",
       "origin": "publication-overlay"
     },
     {
@@ -415,8 +415,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.json",
-      "bytes": 3144,
-      "sha256": "113aefd9e1a5e3713642b203c6f1a794af1f7828d82ae88929e6ac3e5eb5d65c",
+      "bytes": 11049,
+      "sha256": "99e8476f8bc2b280cccaf256f6dfc7a86c6c09e135304971721c0fcb391f4c9b",
       "origin": "publication-overlay"
     },
     {
@@ -4016,7 +4016,7 @@
     {
       "path": "site/release-config.js",
       "bytes": 462,
-      "sha256": "0531e722a90026b83537521ad268f147c154dd6f5ed3b488f3e318de01672783",
+      "sha256": "f5c5d0a79671f90940234d35ef4c0c67144889482c1421c410a6be9d774511fc",
       "origin": "publication-overlay"
     },
     {
@@ -6882,6 +6882,6 @@
       "origin": "source"
     }
   ],
-  "releaseStatus": "v1.0.4 pending native Authenticode hook verification; release draft, not activated",
-  "productionBuildCommit": "255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4"
+  "releaseStatus": "v1.0.4 draft: native Authenticode verification, exact official installer pin, source/browser and clean Windows dependency/reader evidence; final native hook gate checked separately before activation.",
+  "productionBuildCommit": "6558e26c355059988cb59bb25fc3093d56b0435e"
 }

@@ -1,11 +1,11 @@
 # Platform test record
 
-Application release `v1.0.4` built from canonical source `255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4`. AI runtime components remain at `v1.0.0-rc.1`.
+Application release `v1.0.4` built from canonical source `6558e26c355059988cb59bb25fc3093d56b0435e`. AI runtime components remain at `v1.0.0-rc.1`.
 
 | Target | SHA-256 |
 |---|---|
 | macos-universal | `f1812d644727d539dc8f826555de091f02e7765073eb2bf5543868aa42572d10` |
-| windows-x64 | `b0fdcf147ad6a35dfd56cd5dfbabcd830f84bcb6ce743e2887922b61dd61be4c` |
+| windows-x64 | `90d6a449d014aecca90119dc6329bf8b993344b8fc91550cae58c5aa49fcd7c1` |
 | linux-x64 | `b3d96f2f6e0bc40a2464adf7a275d9e70b983bde7c7c1a5f1539f99e99fe4124` |
 | linux-arm64 | `5611f61fd03f91152bbc59affa10b675050060ed8117989dc49ce9c1d955526a` |
 

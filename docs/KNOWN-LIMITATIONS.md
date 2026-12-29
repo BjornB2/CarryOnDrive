@@ -1,6 +1,6 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.4`, prepared from source snapshot `255a4babc19d597a8fb7f23a01dcd6a20bb6aaa4`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers the existing native baseline and application release `v1.0.4`, prepared from source snapshot `6558e26c355059988cb59bb25fc3093d56b0435e`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
