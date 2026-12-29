@@ -136,7 +136,7 @@ class PackageTests(unittest.TestCase):
                 for name in expected:
                     self.assertEqual(stat.S_IMODE(archive.getinfo(name).external_attr >> 16), 0o755)
                     self.assertEqual(archive.read(name), (self.build / name).read_bytes())
-        checksum_lines = (out / 'SHA256SUMS-minimal').read_text().splitlines()
+        checksum_lines = (out / 'SHA256SUMS').read_text().splitlines()
         self.assertEqual(len(checksum_lines), 5)
         for line in checksum_lines:
             digest, name = line.split('  ')
@@ -156,8 +156,8 @@ class PackageTests(unittest.TestCase):
         (self.build / 'Apps/runtime.bin').write_bytes(b'not included')
         out = self.root / 'output with spaces'
         self.invoke(out)
-        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms-minimal.zip') as bundle, \
-                zipfile.ZipFile(out / 'CarryOnDrive-windows-x64-minimal.zip') as single:
+        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms.zip') as bundle, \
+                zipfile.ZipFile(out / 'CarryOnDrive-windows-x64.zip') as single:
             self.assertEqual(set(bundle.namelist()), set(m.TARGETS.values()) | {'README.txt'})
             self.assertEqual(set(single.namelist()), {'Start Windows.exe', 'README.txt'})
             self.assertEqual(bundle.read('README.txt'), single.read('README.txt'))

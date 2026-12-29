@@ -271,15 +271,15 @@ def main():
                     'runtimeIncluded': False, 'modelsIncluded': False, 'thirdPartyInventory': inventory}
         files = [(args.build / TARGETS[target], TARGETS[target], 0o755) for target in selected]
         try:
-            records.append(package(args.out / ('CarryOnDrive-' + package_target + '-minimal.zip'),
+            records.append(package(args.out / ('CarryOnDrive-' + package_target + '.zip'),
                                    files, readme, metadata, launchers))
         except ValueError as exc:
             raise SystemExit(str(exc))
-    (args.out / 'SHA256SUMS-minimal').write_text(''.join(f"{item['sha256']}  {item['filename']}\n" for item in records))
+    (args.out / 'SHA256SUMS').write_text(''.join(f"{item['sha256']}  {item['filename']}\n" for item in records))
     report = {'published': False, 'candidate': args.candidate, 'releaseBlockers': blockers,
               'sourceCommit': plan.get('sourceCommit'), 'archiveIntegrity': 'PASS',
               'launcherHashes': 'PASS', 'executableModes': 'PASS', 'emptyPayload': 'PASS',
-              'allPlatformBundle': 'CarryOnDrive-all-platforms-minimal.zip',
+              'allPlatformBundle': 'CarryOnDrive-all-platforms.zip',
               'readmeBytes': len(readme), 'noticeCollection': notice_summary,
               'SPDXLicenseIdentifier': 'GPL-3.0-only', 'thirdPartyLicenses': 'README.txt',
               'runtimeIncluded': False, 'modelsIncluded': False,

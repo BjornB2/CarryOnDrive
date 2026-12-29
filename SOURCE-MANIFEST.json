@@ -67,8 +67,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8928,
-      "sha256": "d3f9aff82be4723fb4c811dbbdfb1df59d787b7161b246e7469d6acd3fa309d0",
+      "bytes": 8888,
+      "sha256": "69e3e2ec59d0711e24e7fa1bd25d9334fe3722c17c7fbef5349ee7566fafc521",
       "origin": "publication-overlay"
     },
     {
@@ -373,8 +373,8 @@
     },
     {
       "path": "docs/INSTALL.md",
-      "bytes": 10581,
-      "sha256": "f76b242ecd586c1fe7427c1ffd0fe7805e4c55fc4e4bfe6237b542bf75765d2e",
+      "bytes": 10533,
+      "sha256": "15f4ee2e14d538867e045b96e090e7af12928ef853049182d07be12d1a95d6b4",
       "origin": "publication-overlay"
     },
     {
@@ -409,8 +409,8 @@
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 7922,
-      "sha256": "bcbe507bcf0de2f9c4bb19684b9af248c02d8d89ae81501f0097df31c1ed5789",
+      "bytes": 810,
+      "sha256": "754b1feb0868fab3ab5a44e5f4030f0044f100e3889feda635cd84c67af6b032",
       "origin": "publication-overlay"
     },
     {
@@ -3842,7 +3842,7 @@
     {
       "path": "site/index.html",
       "bytes": 40286,
-      "sha256": "b39283792dbb9d629b6989a70cf84a371458a3c973220ee6eeb22d8031c8de28",
+      "sha256": "ef5f3606d049db00dc8e9b1a8623e9392608821e3a8287b66baf38d9a414b185",
       "origin": "publication-overlay"
     },
     {
@@ -4015,8 +4015,8 @@
     },
     {
       "path": "site/release-config.js",
-      "bytes": 502,
-      "sha256": "097a37da632bbda1203e659b8a50b8bc0fea1ca406c4edcf3585c0cf811b20b3",
+      "bytes": 462,
+      "sha256": "a37656d0a4e4dad4be52759035dfba7eac1f23cb70350435aa4f772f46fb7057",
       "origin": "publication-overlay"
     },
     {
@@ -6175,8 +6175,8 @@
     },
     {
       "path": "tools/package-release.py",
-      "bytes": 15369,
-      "sha256": "ba99d7293fd72ab49d772328e67207c45ad90746c7bc3291736fb390c0ec535d",
+      "bytes": 15345,
+      "sha256": "ac419125e899e3464e5c75b6287b6cae8ca607ac2d64149b395761e4fd7bc11c",
       "origin": "publication-overlay"
     },
     {
@@ -6223,8 +6223,8 @@
     },
     {
       "path": "tools/test_package_release.py",
-      "bytes": 10695,
-      "sha256": "14348013de321644fd64830e9b3586ce690b4c656e6e201994aa8efa2c0e81d1",
+      "bytes": 10671,
+      "sha256": "850d2fea2e82d9d8c31775b812148bc5cf6130d3e192070fa56c76ea6e4836ea",
       "origin": "publication-overlay"
     },
     {
