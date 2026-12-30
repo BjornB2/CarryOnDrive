@@ -3383,7 +3383,7 @@
     {
       "path": "site/index.html",
       "bytes": 40459,
-      "sha256": "bcd4795f0da38a2e42a59f4cd1ca844bbb37e192fef2f40166309105b86623d3"
+      "sha256": "65654065d60ae2ea02469e0fca7bd0eec6d837520d3708ccc33825fa62a246a6"
     },
     {
       "path": "site/locales/bg.json",
@@ -3527,8 +3527,8 @@
     },
     {
       "path": "site/release-config.js",
-      "bytes": 479,
-      "sha256": "81610e06a6543ad640ed0f63e8446abcce67d021baf6e80ab0b50fe5687834f1"
+      "bytes": 443,
+      "sha256": "b568cce4a974356b6a6dce549f28fe634fa560c097ba34a88727b980651bc12d"
     },
     {
       "path": "site/site.js",
