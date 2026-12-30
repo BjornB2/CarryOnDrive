@@ -164,6 +164,7 @@ func (l *Library) packages() ([]Package, error) {
 	if d := l.definitions.Load(); d != nil {
 		out = append(append([]Package{}, d.Packages...), out...)
 	}
+	out = append(out, l.releaseOfferPackages()...)
 	c, e := l.Catalog()
 	if e == nil {
 		for _, x := range c.Items {

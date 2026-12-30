@@ -1,0 +1,2 @@
+# Retain the exact immutable upstream license bytes on every platform.
+tools/ai-index/E5-MODEL-LICENSE.txt -text whitespace=cr-at-eol

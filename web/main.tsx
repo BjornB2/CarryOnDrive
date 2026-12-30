@@ -620,7 +620,7 @@ function App({
                   )}
                 </div>
               )}
-              {!selecting && showIndexIntro && <IndexExplanation locale={locale} open={openIndex}/>}
+              {!selecting && showIndexIntro && <IndexExplanation locale={locale} open={openIndex} dismissed={ix?.ExplanationDismissed} dismiss={indexUI.dismissExplanation} writable={ix?.Writable} busy={indexUI.busy}/>}
               {selecting === "tools" ? (
                 <div class="wiki">
                   <div class="wk-title">

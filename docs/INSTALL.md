@@ -1,6 +1,6 @@
 # Installation and first start
 
-Use the `v1.0.4` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.6` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 
 The combined user ZIP contains exactly four launchers and README.txt. Each individual ZIP contains its launcher and README.txt. Setup instructions appear first in README.txt; complete offline licence notices follow in the same file. Full technical/source documentation remains in the source archive. Verify compact downloads with SHA256SUMS.
@@ -61,13 +61,26 @@ For semantic library indexing, open **AI index** and explicitly download the req
 
 - Indexing/Ollama runtimes for macOS ARM64, macOS x64, Linux x64, Linux ARM64 and Windows x64. On Apple Silicon this runtime also serves the Ollama MLX chat path.
 - The separate Intel Mac GGUF/llama.cpp engine. Other GGUF engines keep their existing platform choices.
-- **Nomic Embed Text v1.5**, one shared embedding-model choice reused across supported computers. It is separate from the language model that answers questions.
+- **Multilingual E5-small INT8**, the shared embedding model for new sources, plus the E5 CPU runtime add-on for each computer you use. This model builds the search index; it is separate from the chat model that answers questions.
+- **Nomic Embed Text v1.5** remains available for existing Nomic indexes and partial jobs. Updating the app does not force those indexes to switch models.
 
 Review compressed download sizes and the additional working space needed for extraction. Shared requirements count once. Downloads can be paused/resumed; hashes and the exact runtime file manifest are checked before activation. Incomplete files are not treated as installed. Permanently cancelling Nomic removes its unfinished private partials while retaining verified shared files; a normal pause keeps resumable data.
 
-Nothing in this setup downloads a model during a question, model warmup or index start. Missing components leave setup reachable and index start unavailable. Wait for verification to finish, then choose the sources to index. On a read-only drive, downloading or changing the index is disabled.
+Nothing in this setup downloads a model during a question, model warmup or index start. Missing components leave their setup choices reachable. Existing Nomic partial jobs can still resume when their original dependencies are available; missing E5 components do not reset those jobs. Wait for verification to finish, then choose the sources to index. On a read-only drive, downloading or changing the index is disabled.
 
-The runtime and embedding choices are not bundled into the empty base installer. Their component assets and corresponding-source archive are published in `v1.0.0-rc.1`; all seven public downloads were verified before activating this application's runtime definitions.
+The runtime and embedding choices are not bundled into the empty base installer. Legacy base runtimes and their corresponding-source archive keep their existing pinned component release. The five E5 runtime add-ons and shared E5 model are separate v1.0.6 assets; their matching source and notices are described in [E5 provenance](../tools/ai-index/E5-SOURCES.md).
+
+## Keep existing indexes or rebuild selected sources
+
+New sources use E5-small by default. Existing Nomic indexes remain searchable, and existing Nomic partial jobs resume with their original model and checkpoints. There is no automatic full reindex after updating.
+
+To rebuild existing sources with E5-small, open **AI index → Reindex existing sources**. The language filter starts with non-English sources; changing it does not clear choices you made in another language. Select individual sources or explicitly select one language, confirm the choices, then start/resume indexing. English indexes can be left alone if search already works well. The comparison mainly tested Dutch; equal retrieval quality across all content languages has not been established.
+
+Already queued E5 rebuilds appear checked with their status and cannot be submitted twice. Ordinary Nomic queue entries remain distinguishable; failed rebuilds can be retried. The normal queue retains unrelated selections.
+
+A rebuild uses a separate E5 index. The old index remains usable while its replacement is incomplete; the source documents do not need downloading again. Keep extra disk space available for both indexes. E5-small targets computers with 8 GB total RAM, but the complete app, browser and chosen chat model must also fit. See the [memory and platform limits](KNOWN-LIMITATIONS.md).
+
+The E5 notice and the “Why index?” explanation can each be dismissed permanently for this library. Dismissing an explanation does not remove the indexing queue or the reindex controls.
 
 ## Reading indexing-time estimates
 
@@ -91,6 +104,6 @@ After replacement, verify the release checksums and test startup with the existi
 
 From v1.0.4, the app checks official release metadata once per launch in the background after confirming an internet connection. Disable **Automatically check for app updates** in Settings to opt out. Always offline prevents the request. The notification links to the official release; updating is manual and keeps CarryOnData. Older launchers need this one manual update before they can show future notifications. No chats, documents, catalogue or personal settings are sent by this metadata request.
 
-## Windows Kiwix prerequisite
+## Windows Kiwix and E5 prerequisite
 
-The Windows x64 Kiwix reader needs the Microsoft Visual C++ v14 x64 runtime. If it is missing, CarryOnDrive offers **Install Microsoft Visual C++** beside the reader. Connect to the internet, click the button and complete Microsoft's normal licence/Windows permission prompts. The app downloads directly from Microsoft and checks the exact file and signature. It does not silently install the runtime or include it in our release packages. After installation it checks again; restart Windows if requested. No library download or reindex is needed. See [Microsoft's documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/).
+The Windows x64 Kiwix reader and E5 CPU runtime need Microsoft Visual C++ v14 x64. If it is missing, CarryOnDrive offers **Install Microsoft Visual C++** beside the reader or in the AI-index setup. Connect to the internet, click the button and complete Microsoft's normal licence/Windows permission prompts. The app downloads directly from Microsoft and checks the exact file and signature. It does not silently install the runtime or include it in our release packages. After installation it checks again; restart Windows if requested. No library download or reindex is needed. See [Microsoft's documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/).

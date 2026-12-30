@@ -35,6 +35,24 @@ The Go executable statically compiles SQLite (mattn/go-sqlite3 v1.14.32) and unm
 - SQLite header: exact `sqlite3-binding.h` from pinned mattn/go-sqlite3 v1.14.32, renamed sqlite3.h for C inclusion. SQLite is public domain; Go driver license included separately.
 - Source SHA-256 values in SHA256SUMS. Go module integrity in go.sum. Runtime test explicitly asserts `vec_version() == v0.1.9`.
 
+## Exact SQLite driver source
+
+The E5 helper uses **github.com/mattn/go-sqlite3 v1.14.32**, as pinned in
+`go.mod` and `go.sum`. The driver source is not vendored in this directory.
+Its exact original Go proxy `.info`, `.mod` and `.zip` files are retained in the
+published [runtime corresponding-source archive](https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz)
+(526,199,190 bytes; SHA-256
+`50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667`).
+
+Paths under that bundle are
+`go-proxy/github.com/mattn/go-sqlite3/@v/v1.14.32.{info,mod,zip}`.
+The source ZIP itself is 2,748,068 bytes, SHA-256
+`c70101000256656bc0b7286807cf177852c753a001a3aa3c55d5373575fb81aa`.
+`DEPENDENCY-SOURCES.json` records the exact immutable proxy URLs, all three
+file sizes/hashes and the retained distribution reference. This source reference
+is part of the E5 source release and is additional to the bundled driver license;
+it does not claim that the module source is vendored in the launcher ZIP.
+
 ## macOS exFAT compatibility
 
 On Apple's exFAT FSKit volume the default POSIX VFS returned extended error **1032 / SQLITE_READONLY_DBMOVED** after the schema grew, despite a writable volume. SQLite's inode-change safety check is the trigger. Darwin builds now detect the filesystem using statfs and choose SQLite's built-in `unix-dotfile` VFS for exFAT only; every connection uses the same choice. This retains real locking, DELETE rollback journals and FULL synchronous commits. It never uses `nolock` or journal OFF. Other filesystems/platforms retain their standard VFS. The standard dotfile VFS can leave a stale `.lock` directory after a process crash; recovery must establish that no process owns the database before removing a stale lock, never automatically delete live locks. Do not mix other tools using POSIX locks with an open dotfile-VFS database.

@@ -128,9 +128,20 @@ GET STARTED
    The initial installation contains no downloaded material or AI models.
 
 UPDATING: close the app and replace the launcher files. KEEP CarryOnData.
-Do not overwrite or delete CarryOnData: it holds your content and settings.
+Do not overwrite or delete CarryOnData: it holds your content, models, indexes
+and settings. Keep all four launchers together when switching computers.
+
+AI INDEXES: new sources use multilingual E5-small. Existing Nomic indexes and
+partial jobs remain usable; updating does not reset them or start a full rebuild.
+To rebuild selected existing sources, open AI index > Reindex existing sources.
+Choose sources or languages, confirm, then start/resume indexing when you want.
+The old index remains usable while its E5 replacement is incomplete. Keep extra
+space for both indexes. Required AI components are separate download choices.
+E5-small is designed for an 8 GB total-RAM baseline; browser/chat needs also count.
+
 The Mac launcher is not Apple-notarized. Windows may offer Microsoft's official
-Visual C++ installer when Kiwix needs it; installation requires your approval.
+Visual C++ installer when Kiwix or E5-small needs it. It is not bundled or silently
+installed; complete Microsoft's normal approval prompts if you choose to use it.
 
 Website: https://bjornb2.github.io/CarryOnDrive/
 Release and checksums: {release}

@@ -112,3 +112,50 @@ func TestAIIndexCrossFormatForecastRefreshesWhenFormatMeasured(t *testing.T) {
 		t.Fatal("own-source measurement did not establish calibrated forecast", row)
 	}
 }
+
+func TestAIIndexProvisionalForecastRefreshesAfterWarmupWithoutCountdownForWaitingSources(t *testing.T) {
+	c := calibrationTestControl("host")
+	c.sourceID = "different-active-source"
+	c.learnIndexRateForSource("ZIM", "sample", 160, 80, 10, 10)
+	t0 := time.Unix(1000, 0)
+	read := func(sec int) AIIndexSourceStatus {
+		now := t0.Add(time.Duration(sec) * time.Second)
+		c.forecast.tick(now, true)
+		row := AIIndexSourceStatus{State: "pending"}
+		c.displayEstimate(&row, aiIndexSource{ID: "waiting", Format: "ZIM", Fingerprint: "edition"}, aiIndexRecord{}, aiIndexEstimate{EstimatedChunks: 1600}, now, true)
+		return row
+	}
+	if row := read(0); row.EstimateSeconds != 100 || row.Calibrated {
+		t.Fatal(row)
+	}
+	if row := read(61); row.EstimateSeconds != 100 {
+		t.Fatal(row)
+	}
+	c.learnIndexRateForSource("ZIM", "sample", 320, 160, 10, 10)
+	if row := read(65); row.EstimateSeconds != 100 {
+		t.Fatal("waiting source falsely counted down or rough cadence lost", row)
+	}
+	if row := read(71); row.EstimateSeconds < 66 || row.EstimateSeconds > 67 {
+		t.Fatal("provisional forecast waited ten minutes instead of ten seconds", row)
+	}
+}
+
+func TestAIIndexForecastCacheInvalidatesAcrossEmbeddingModels(t *testing.T) {
+	c := calibrationTestControl("host")
+	now := time.Unix(1000, 0)
+	c.learnIndexRateForSource("ZIM", "sample", 160, 80, 10, 10)
+	c.setIndexCalibrationBackend("e5-small", now)
+	c.learnIndexRateForSource("ZIM", "sample", 320, 160, 10, 10)
+	c.forecast.tick(now, true)
+	source := aiIndexSource{ID: "source", Format: "ZIM", Fingerprint: "edition"}
+	for _, item := range []struct {
+		model string
+		want  float64
+	}{{aiE5IndexModel, 50}, {aiIndexModel, 100}, {aiE5IndexModel, 50}} {
+		row := AIIndexSourceStatus{Model: item.model, State: "pending"}
+		c.displayEstimate(&row, source, aiIndexRecord{}, aiIndexEstimate{EstimatedChunks: 1600}, now, true)
+		if row.EstimateSeconds != item.want {
+			t.Fatal("model reused other model's cached speed", item, row)
+		}
+	}
+}

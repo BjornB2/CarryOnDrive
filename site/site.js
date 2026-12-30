@@ -243,6 +243,12 @@
       if(link.dataset.futureHref)link.title=available?t('Download ZIP ↗')+' · '+asset:t('Download file: {asset}',{asset});
       link.querySelector('.download-state').textContent=available?t('Download ZIP ↗'):t('Unavailable')+' ↗';
     }
+    for(const link of document.querySelectorAll('[data-release-notes]')){
+      if(repository&&releaseTag)link.dataset.futureHref=`${repository}/releases/tag/${encodeURIComponent(releaseTag)}`;
+      link.href=published?link.dataset.futureHref:'#release-status';
+      link.setAttribute('aria-disabled',String(!published));
+      if(published){link.target='_blank';link.rel='noopener noreferrer';}else{link.removeAttribute('target');link.removeAttribute('rel');}
+    }
     $('release-status').querySelector('strong').textContent=published?t('Public release {tag}',{tag:release.tag}):t('Downloads are temporarily unavailable.');
     $('release-status').querySelector('p').textContent=published?t('Download your launcher below. Content, maps and models are selected separately in the app.'):t('Open the project on GitHub to find the current release and source code.');
     $('publication-status').textContent=published?t('Independent project · Bjornb2/CarryOnDrive'):t('Independent project · BjornB2/CarryOnDrive');

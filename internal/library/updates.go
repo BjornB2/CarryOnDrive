@@ -168,6 +168,13 @@ func (w *Kiwix) checkUpdates(ctx context.Context, background bool) error {
 		return errors.New("Updatecontrole niet beschikbaar.")
 	}
 	if background && !w.state.Policy.Due(last, now) {
+		if w.state.Policy.Days > 0 && w.state.Log.ReleaseOfferSchema < releaseOfferSchema {
+			notices := append([]ReleaseNotice{}, w.state.Log.Releases...)
+			w.state.Checking = true
+			w.state.Background = true
+			w.mu.Unlock()
+			return w.backfillLegacyReleaseOffers(ctx, notices)
+		}
 		w.mu.Unlock()
 		return nil
 	}
@@ -195,6 +202,9 @@ func (w *Kiwix) checkUpdates(ctx context.Context, background bool) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	w.state.Log.Releases = notices
+	if e == nil && ctx.Err() == nil {
+		w.state.Log.ReleaseOfferSchema = releaseOfferSchema
+	}
 	w.state.Checking = false
 	w.state.Background = false
 	if err != nil {
@@ -232,6 +242,9 @@ func (w *Kiwix) autoQueue(list []Update, now time.Time) {
 		budget = min(budget, p.LimitGB*1e9-h.Used)
 	}
 	for _, u := range list {
+		if u.New.ManualOnly {
+			continue
+		}
 		i := map[string]int{"documents": 0, "maps": 1, "software": 2, "radio": 3}[module(u.New)]
 		if p.Modes[i] != "auto" && !(i == 0 && p.Modes[i] == "" && p.Automatic) {
 			continue

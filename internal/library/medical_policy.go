@@ -296,53 +296,33 @@ func searchTermsQuery(q SearchTermsRequest) Question {
 	return query
 }
 
-// searchTermsTranslationQuery performs a separate, source-independent language
-// step on canonical bounded keywords only. The original question and context
-// cannot distract this task or cause medical answer generation.
-func searchTermsTranslationQuery(sourceLanguage, targetLanguage string, terms []string) Question {
-	tag, _ := language.Parse(targetLanguage)
-	target := display.English.Tags().Name(tag)
-	system := "You are a translation engine. Detect the source language and translate into " + target + ". Output only the translation."
-	instruction := "Translate these search keywords into " + target + ":\n"
-	if sourceLanguage != "" {
-		sourceTag, _ := language.Parse(sourceLanguage)
-		source := display.English.Tags().Name(sourceTag)
-		system = "You are a translation engine. Translate from " + source + " to " + target + ". Output only the translation."
-		instruction = "Translate these " + source + " search keywords into " + target + ":\n"
-	}
-	if len(terms) == 0 {
-		system += " If no keywords are supplied, output NONE."
-	}
-	return Question{Mode: "chat", Question: "Translate search terms", internalPrompt: metadataPrompt(system, instruction+strings.Join(terms, " "))}
+// SearchTerms performs one private, bounded metadata inference. The explicit
+// target prompt already generates keywords in that language, so translating
+// those target-language keywords again is both redundant and error-prone.
+func (w *Kiwix) SearchTerms(ctx context.Context, q SearchTermsRequest) (SearchTermsResult, error) {
+	return generateSearchTerms(ctx, q, func(ctx context.Context, query Question) (string, error) {
+		return w.askStream(ctx, query, nil)
+	})
 }
 
-func (w *Kiwix) SearchTerms(ctx context.Context, q SearchTermsRequest) (SearchTermsResult, error) {
+func generateSearchTerms(ctx context.Context, q SearchTermsRequest, infer func(context.Context, Question) (string, error)) (SearchTermsResult, error) {
 	result := SearchTermsResult{Terms: []string{}}
 	if !validPolicyRequest(AnswerPolicyRequest{Question: q.Question, Previous: q.Previous}) || !validSearchLanguage(q.Language) || !validSearchLanguage(q.TargetLanguage) {
 		return result, fs.ErrInvalid
 	}
-	// Both legacy translation and explicit-target rewriting are private
+	if err := ctx.Err(); err != nil {
+		return result, err
+	}
+	// Both legacy translation and explicit-target rewriting remain private
 	// search metadata. Public medical keywords remain policy-guarded.
-	query := searchTermsQuery(q)
-	answer, err := w.askStream(ctx, query, nil)
+	answer, err := infer(ctx, searchTermsQuery(q))
+	if stop := metadataCancellation(ctx, err); stop != nil {
+		return result, stop
+	}
 	if err != nil {
-		if stop := metadataCancellation(ctx, err); stop != nil {
-			return result, stop
-		}
 		return result, nil
 	}
 	result.Terms = searchTermTokens(answer)
-	if q.TargetLanguage != "" {
-		translated, translationErr := w.askStream(ctx, searchTermsTranslationQuery(q.Language, q.TargetLanguage, result.Terms), nil)
-		if translationErr != nil {
-			result.Terms = []string{}
-			if stop := metadataCancellation(ctx, translationErr); stop != nil {
-				return result, stop
-			}
-			return result, nil
-		}
-		result.Terms = searchTermTokens(translated)
-	}
 	return result, nil
 }
 

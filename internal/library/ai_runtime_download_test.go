@@ -457,14 +457,19 @@ func TestAISetupQueuedStateAndEnglishTitles(t *testing.T) {
 	w := NewKiwix(l)
 	defer w.Close()
 	nomic := nomicDownloadPackage()
-	if e := w.saveQueue([]wiki.Book{(PackageState{Package: p}).entry("en"), (PackageState{Package: nomic}).entry("en")}); e != nil {
+	queue := []wiki.Book{(PackageState{Package: p}).entry("en")}
+	for _, id := range []string{e5HostRuntimeID(), aiE5ModelPackageID} {
+		ep, _ := aiSetupPackage(id)
+		queue = append(queue, (PackageState{Package: ep}).entry("en"))
+	}
+	if e := w.saveQueue(queue); e != nil {
 		t.Fatal(e)
 	}
 	status := w.AIIndexStatus()
 	if !status.HardwareSupported || status.Supported || status.RuntimeReady || status.ModelReady || !status.SetupRequired {
 		t.Fatal("empty installation claimed readiness", status)
 	}
-	if len(status.SetupPackages) != 2 {
+	if len(status.SetupPackages) != 3 {
 		t.Fatal(status.SetupPackages)
 	}
 	for _, p := range status.SetupPackages {

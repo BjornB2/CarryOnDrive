@@ -1,22 +1,29 @@
 import {intlLocales} from "./intl.ts";
-import {translatePair as uiPair, formatLocale} from "./i18n.ts";
+import {translatePair as uiPair, formatLocale, normalizeLocale} from "./i18n.ts";
 import {summarizeIndex, indexTimeSummary, indexFinishTime, timeLeft} from "./index-time";
 import {prepareIndexPDF} from "./document-search";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { groupsFor, type Book, type Catalog } from "./composition";
 import type { Overview } from "./overview";
 import {AISetup, type AISetupFile} from "./ai-setup";
+import {IndexUpgrade} from "./index-upgrade";
+import {IndexQueue,type IndexQueueItem} from "./index-queue";
+import {ReaderPrerequisite, type ReaderPrerequisiteState} from "./reader-prerequisite";
 
 type SourceStatus = {
   ID: string; Title: string; Format?:string; Selected: boolean; State: string; Language?: string; IndexLanguage?: string;
+  Model?:string; LegacyAvailable?:boolean; Queryable?:boolean;
   Indexed: number; Chunks: number; Total: number; EstimateSeconds?: number;
   WorkChunks?:number; ElapsedSeconds?:number; Rate?:number; Calibrated?:boolean;
   EstimateLowSeconds?: number; EstimateHighSeconds?: number; Scope?: string; Error?: string;
 };
 type IndexStatus = {
+ UpgradeNoticeDismissed?:boolean; ExplanationDismissed?:boolean; Queue?:IndexQueueItem[];
   Mode: "manual" | "auto"; Writable: boolean; Supported: boolean;
   HardwareSupported?: boolean; RuntimeReady?: boolean; ModelReady?: boolean;
   SetupRequired?: boolean; SetupPackages?: AISetupFile[];
+  Model?: string; UpgradeAvailable?: boolean; UpgradeReady?: boolean; UpgradeSetupPackages?: AISetupFile[];
+  ReaderPrerequisite?: ReaderPrerequisiteState;
   Running: boolean; Stage: string; SourceID?: string; Read: number;
   Total: number; Chunks: number; Error?: string; QueryLanguage?: string; Sources: SourceStatus[];
 };
@@ -37,11 +44,11 @@ export async function queryAIIndex(session: string, Question: string, Previous: 
   const status = await indexCall<IndexStatus>(session, "status", {}, signal);
   if (!status.Supported || !(status.Sources || []).some(source =>
     (!IDs.length || IDs.includes(source.ID)) &&
-    (source.Indexed > 0 || source.State === "complete" || source.State === "partial")
+    (source.Queryable || source.Indexed > 0 || source.State === "complete" || source.State === "partial")
   )) return { Hits: [], Covered: [], Partial: true };
   const response = await fetch("/api/search-terms", {
     method: "POST", headers: { "X-Session": session }, signal,
-    body: JSON.stringify({ Question, Previous, Language, TargetLanguage: status.QueryLanguage || "en" }),
+    body: JSON.stringify({ Question, Previous, Language, TargetLanguage: status.QueryLanguage === "multilingual" ? Language : status.QueryLanguage || "en" }),
   });
   if (!response.ok) throw Error("Search terms unavailable");
   const metadata = await response.json() as { Terms: string[] };
@@ -63,9 +70,11 @@ export async function queryAIIndex(session: string, Question: string, Previous: 
   return { Hits: candidates.filter((_, i) => selected.has(i)), Covered, Partial };
 }
 
-export function IndexExplanation({locale,open}:{locale:string;open?:()=>void}) {
+export function IndexExplanation({locale,open,dismissed,dismiss,writable=true,busy=false}:{locale:string;open?:()=>void;dismissed?:boolean;dismiss?:()=>Promise<void>;writable?:boolean;busy?:boolean}) {
+ if(dismissed)return null;
   const nl=locale==="nl";
   return <aside class="index-explanation">
+ {dismiss && <button class="index-explanation-dismiss" type="button" disabled={!writable||busy} aria-label={uiPair(locale,"Uitleg over indexeren niet meer tonen","Hide the indexing explanation permanently")} title={uiPair(locale,"Uitleg over indexeren niet meer tonen","Hide the indexing explanation permanently")} onClick={()=>void dismiss()}>×</button>}
     <div><strong>{uiPair(nl, "Waarom indexeren?", "Why index your sources?")}</strong>
       <p>{uiPair(nl, "Met de index kan de AI op betekenis zoeken en passende passages uit je bibliotheek gebruiken in het antwoord. Je kunt je vraag dus in je eigen woorden stellen.", "The index lets AI search by meaning and use relevant passages from your library in its answer. You can ask questions in your own words.")}</p>
     </div>
@@ -100,14 +109,14 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   const [preparing,showPDF]=useState("");
   const preparation=useRef<AbortController|null>(null);
   useEffect(()=>()=>preparation.current?.abort(),[]);
-  async function action(route:string, body:{IDs?:string[];Selected?:string[];Mode?:string}) {
-    if (route === "start" && (!status?.Supported || status.SetupRequired)) return;
+  async function action(route:string, body:{IDs?:string[];Selected?:string[];Mode?:string;Confirm?:boolean;Dismissed?:boolean;Notice?:string}) {
+    if (route === "start" && !status?.Supported) return;
     wait(true); fail(""); revision.current++;
     const abort=new AbortController();
     preparation.current=abort;
     const skipped:string[]=[];
     try {
-      const ids=body.IDs || (status?.Running ? body.Selected?.filter(id=>!selected.includes(id)) : []) || [];
+      const ids=(route === "upgrade" || route==="notice-dismiss") ? [] : body.IDs || (status?.Running ? body.Selected?.filter(id=>!selected.includes(id)) : []) || [];
       for(const source of sources) {
         if(!ids.includes(source.ID)||source.Format!=="PDF"||source.State==="complete")continue;
         showPDF(source.Title);
@@ -131,7 +140,7 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   const [theme,setTheme] = useState("");
   const sources = status?.Sources || [];
   const selected = sources.filter(s => s.Selected).map(s => s.ID);
-  const mutable = Boolean(status?.Writable && status?.Supported && !status.SetupRequired && !busy);
+  const mutable = Boolean(status?.Writable && status?.Supported && !busy);
   const current = sources.find(s => s.ID === status?.SourceID);
   const nl=locale==="nl";
   const selection=sources.filter(s=>s.Selected);
@@ -173,6 +182,18 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
     } catch { fail(t("Actie mislukt. Controleer de schijf en de wachtrij.", "Action failed. Check the drive and queue.")); }
     finally { revision.current++; wait(false); }
   }
+  async function installPrerequisite(offline: boolean) {
+    if (busy || offline || !status?.Writable) return;
+    wait(true); fail(""); revision.current++;
+    try {
+      const response = await fetch("/api/wiki/reader-prerequisite", {
+        method: "POST", headers: {"X-Session": session},
+      });
+      if (!response.ok) throw Error("Prerequisite installation unavailable");
+      await response.json();
+      set(await indexCall<IndexStatus>(session, "status", {}));
+    } finally { revision.current++; wait(false); }
+  }
   const panel=(installed: Book[], catalog: Pick<Catalog, "Books">, offline = false) => {
     // Use the same package membership rules as the existing content composer.
     // All available languages/countries and tiers expose membership, not a new plan.
@@ -192,8 +213,11 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
     const visible = sources.filter(source => (!theme || memberships.get(source.ID)?.has(theme)) && source.Title.toLocaleLowerCase().includes(filter.trim().toLocaleLowerCase()));
     return <section class="index-panel">
       <h2>{t("AI-index", "AI index")}</h2>
+      <ReaderPrerequisite state={status?.ReaderPrerequisite} product="E5-small" locale={normalizeLocale(locale)} offline={offline} writable={!!status?.Writable} busy={busy} install={() => installPrerequisite(offline)}/>
       {status && !(status.HardwareSupported ?? status.Supported) && <p role="status">{t("Indexeren wordt op deze computer nog niet ondersteund.", "Indexing is not yet supported on this computer.")}</p>}
       {status?.SetupRequired && <AISetup files={status.SetupPackages || []} locale={locale} writable={status.Writable} offline={offline} busy={busy} download={downloadSetup}/>}
+      <IndexUpgrade locale={locale} available={!!status?.UpgradeAvailable} ready={!!status?.UpgradeReady} writable={!!status?.Writable} running={!!status?.Running} busy={busy} sources={sources.filter(source=>source.LegacyAvailable).map(source=>{const queued=status?.Queue?.find(item=>item.ID===source.ID);return {...source,QueueState:queued?.State,QueueModel:queued?.Model,ReindexState:queued?.Model?.startsWith("multilingual-e5-small")?queued.State:undefined}})} upgrade={IDs => action("upgrade", {Confirm:true,IDs})} noticeDismissed={!!status?.UpgradeNoticeDismissed} dismiss={()=>action("notice-dismiss",{Dismissed:true})}/>
+      {status?.UpgradeAvailable && !status.UpgradeReady && <AISetup files={status.UpgradeSetupPackages || []} locale={locale} writable={status.Writable} offline={offline} busy={busy} download={downloadSetup}/>}
       {status && !status.Writable && <p role="status">{t("De schijf is alleen-lezen. Instellingen en index kunnen niet worden gewijzigd.", "The drive is read-only. Settings and index cannot be changed.")}</p>}
       <div class="index-summary">
         <div><span>{t("Wachtrij","Queue")} · {queue.complete} / {selected.length} {t("gereed","complete")}</span><strong>{selected.length?queue.percentage+"%":"—"}</strong>
@@ -213,7 +237,8 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
       </div>
       {preparing && <div role="status">{t("Pdf-tekst voorbereiden","Preparing PDF text")} · {preparing} <button type="button" onClick={()=>preparation.current?.abort()}>{t("Voorbereiding annuleren","Cancel preparation")}</button></div>}
       {(error || status?.Error) && <p role="alert">{error || status?.Error}</p>}
-      <IndexExplanation locale={locale}/>
+      {status && <IndexExplanation locale={locale} dismissed={status.ExplanationDismissed} dismiss={()=>action("notice-dismiss",{Dismissed:true,Notice:"explanation"})} writable={status.Writable} busy={busy}/>}
+ <IndexQueue locale={locale} items={status?.Queue||[]} running={!!status?.Running} sourceID={status?.SourceID}/>
       <div class="index-filter index-filter-top">
         <label><span>{t("Themapakket", "Theme pack")}</span><select value={theme} onChange={e => setTheme(e.currentTarget.value)}><option value="">{t("Alle themapakketten", "All theme packs")}</option>{themes.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
         <label><span>{t("Bron zoeken", "Find source")}</span><input type="search" aria-label={t("Bronnen zoeken", "Search sources")} placeholder={t("Zoek op bronnaam…", "Search source names…")} value={filter} onInput={e => setFilter(e.currentTarget.value)} /></label>
@@ -234,5 +259,6 @@ export function useAIIndex({ session, locale }: { session: string; locale: strin
   };
   const pending=sources.filter(s=>s.Selected && s.State!=="complete").map(s=>s.ID);
   return {status,panel,busy,preparing,error,pending,queue,remaining,end,
+    dismissExplanation:()=>action("notice-dismiss",{Dismissed:true,Notice:"explanation"}),
     pause:()=>action("stop",{}),start:()=>action("start",{IDs:pending})};
 }

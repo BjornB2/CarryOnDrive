@@ -67,10 +67,14 @@ type packs struct {
 	dir                 string
 	clients             [2]*radioServers
 	sync.Mutex
-	servers [2]*http.Server
-	states  [2]packState
-	defs    []firmwarePack
-	web     *zip.Reader
+	servers      [2]*http.Server
+	states       [2]packState
+	defs         []firmwarePack
+	web          *zip.Reader
+	offers       map[string]generation
+	offerManual  map[string]bool
+	offerRecords []radioOfferRecord
+	saveOffers   func([]byte) error
 }
 
 func newPacks() *packs { return packsFrom(nil) }
@@ -165,8 +169,9 @@ func (p *packs) api(l *library.Library, w http.ResponseWriter, r *http.Request, 
 		}
 		op = ""
 	}
+	books := p.radioBooksSnapshot()
 	if op == "install" || op == "update" {
-		if e := manager.StartBatch([]string{p.book(index).ID}); e != nil {
+		if e := manager.StartBatch([]string{books[index].ID}); e != nil {
 			http.Error(w, e.Error(), 409)
 			return
 		}
@@ -176,7 +181,7 @@ func (p *packs) api(l *library.Library, w http.ResponseWriter, r *http.Request, 
 	queued := [2]bool{}
 	for _, b := range manager.State().Queue {
 		for j := range queued {
-			if b.ID == p.book(j).ID {
+			if b.ID == books[j].ID {
 				queued[j] = true
 			}
 		}
@@ -363,11 +368,18 @@ func (p *packs) prepare(i int, dir string, install bool, ping func()) error {
 	return p.prepareContext(context.Background(), i, dir, install, ping)
 }
 func (p *packs) prepareContext(ctx context.Context, i int, dir string, install bool, ping func()) error {
+	p.Lock()
 	g := p.selected(i, dir)
 	if install {
 		g = p.target(i, dir)
 	}
+	p.Unlock()
 	return p.prepareWith(ctx, i, g, install, ping)
+}
+func (p *packs) radioBooksSnapshot() [2]wiki.Book {
+	p.Lock()
+	defer p.Unlock()
+	return [2]wiki.Book{p.book(0), p.book(1)}
 }
 func (p *packs) prepareGeneration(i int, g generation, install bool, ping func()) error {
 	return p.prepareWith(context.Background(), i, g, install, ping)
@@ -400,8 +412,7 @@ func (p *packs) prepareWith(ctx context.Context, i int, g generation, install bo
 	if clientErr == nil && !install {
 		progress(d.Client.Size)
 	}
-	apk, apkErr := root.Stat(d.Android.name())
-	hasAPK := apkErr == nil && apk.Mode().IsRegular() && apk.Size() == d.Android.Size
+	hasAPK := verifiedRadioAsset(root, d.Android)
 	if hasAPK && !install {
 		progress(d.Android.Size)
 	}
@@ -447,6 +458,13 @@ func (p *packs) prepareWith(ctx context.Context, i int, g generation, install bo
 	if webErr != nil {
 		return webErr
 	}
+	metadataPath := "localapi/github/firmware/list"
+	if i == 1 {
+		metadataPath = "releases"
+	}
+	if _, _, err := p.radioReleaseOverlay(i, g, metadataPath); err != nil {
+		return err
+	}
 	p.Lock()
 	defer p.Unlock()
 	if p.states[i].URL != "" && p.states[i].Action != "update" && p.states[i].Action != "switch" {
@@ -462,14 +480,23 @@ func (p *packs) prepareWith(ctx context.Context, i int, g generation, install bo
 		ln.Close()
 		return err
 	}
-	if p.states[i].Action == "switch" {
+	if p.states[i].Action == "switch" || p.states[i].Action == "update" {
+		if p.states[i].Action == "update" {
+			if err := root.WriteFile(webPath(i)+".revision", []byte(d.Revision), 0600); err != nil {
+				c.server.Close()
+				ln.Close()
+				return err
+			}
+		}
 		if err := p.saveChoice(i, g); err != nil {
 			c.server.Close()
 			ln.Close()
 			return err
 		}
-		p.other[i] = p.live[i]
-		p.setLive(i, g)
+		if p.states[i].Action == "switch" {
+			p.other[i] = p.live[i]
+			p.setLive(i, g)
+		}
 	}
 	p.stop(i)
 	p.clients[i] = c
@@ -492,6 +519,18 @@ func (p *packs) prepareWith(ctx context.Context, i int, g generation, install bo
 		name := strings.TrimPrefix(r.URL.Path, "/")
 		if name == "" {
 			name = "index.html"
+		}
+		// Firmware archives may themselves contain upstream manifests. Reviewed,
+		// generation-bound indexes always take precedence over raw ZIP members.
+		if overlay, ok, err := p.radioReleaseOverlay(i, g, name); err != nil {
+			http.Error(w, "Radio release metadata unavailable", http.StatusConflict)
+			return
+		} else if ok {
+			if path.Ext(name) == "" {
+				w.Header().Set("Content-Type", "application/json")
+			}
+			http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(overlay))
+			return
 		}
 		if m, ok := files[name]; ok {
 			root, e := os.OpenRoot(dir)
@@ -626,15 +665,23 @@ func (p *packs) apk(w http.ResponseWriter, r *http.Request, dir string) {
 }
 
 func (p *packs) book(i int) wiki.Book {
-	d := p.defs[i]
-	name := []string{"Meshtastic", "MeshCore"}[i]
-	return wiki.Book{ID: "radio:" + name + ":" + d.Revision, Title: name, Publisher: "GitHub", Purpose: "radio", Category: "radio", Format: "PACK", Size: d.Bytes, Date: d.Revision, Description: d.Client.Name + " · " + d.Android.Name}
+	id := radioBook(i, p.defs[i], false).ID
+	return radioBook(i, p.defs[i], p.offerManual[id])
 }
 func (p *packs) Resolve(id string) (wiki.Book, bool) {
+	p.Lock()
+	defer p.Unlock()
 	for i := range p.defs {
 		if b := p.book(i); b.ID == id {
 			return b, true
 		}
+	}
+	if g, ok := p.offers[id]; ok {
+		i := 0
+		if strings.HasPrefix(id, "radio:MeshCore:") {
+			i = 1
+		}
+		return radioBook(i, g.def, p.offerManual[id]), true
 	}
 	return wiki.Book{}, false
 }
@@ -672,21 +719,26 @@ func (p *packs) Updates(free int64) []library.Update {
 	return out
 }
 func (p *packs) Install(ctx context.Context, id string, report func(int64)) error {
+	p.Lock()
 	i := 0
-	if id == p.book(1).ID {
+	if strings.HasPrefix(id, "radio:MeshCore:") {
 		i = 1
 	}
+	g := p.target(i, p.dir)
 	if id != p.book(i).ID {
-		return fs.ErrInvalid
+		var ok bool
+		g, ok = p.offers[id]
+		if !ok {
+			p.Unlock()
+			return fs.ErrInvalid
+		}
 	}
-	p.Lock()
 	s := &p.states[i]
 	if s.Busy || (p.window != nil && p.window.index == i) {
 		p.Unlock()
 		return fs.ErrInvalid
 	}
 	s.Busy = true
-	g := p.target(i, p.dir)
 	old := p.selected(i, p.dir)
 	s.Action = "update"
 	s.Done = 0
@@ -700,15 +752,7 @@ func (p *packs) Install(ctx context.Context, id string, report func(int64)) erro
 		base.Close()
 	}
 	if err == nil {
-		err = p.prepareContext(ctx, i, p.dir, true, func() { p.Lock(); n := s.Done; p.Unlock(); report(n) })
-	}
-	if err == nil {
-		root, e := os.OpenRoot(g.dir)
-		if e == nil {
-			e = root.WriteFile(webPath(i)+".revision", []byte(p.defs[i].Revision), 0600)
-			root.Close()
-		}
-		err = e
+		err = p.prepareWith(ctx, i, g, true, func() { p.Lock(); n := s.Done; p.Unlock(); report(n) })
 	}
 	p.Lock()
 	if err == nil && g.dir != old.dir {
@@ -716,7 +760,6 @@ func (p *packs) Install(ctx context.Context, id string, report func(int64)) erro
 			p.other[i] = old
 		}
 		p.setLive(i, g)
-		err = p.saveChoice(i, g)
 	}
 	s.Busy = false
 	s.Action = ""

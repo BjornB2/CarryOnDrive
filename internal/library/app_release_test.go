@@ -13,32 +13,32 @@ import (
 
 func TestAppReleaseMetadata(t *testing.T) {
 	for _, tc := range []struct{ body, want string }{
-		{`{"tag_name":"v1.0.6","html_url":"https://invalid.example/ignored"}`, "1.0.6"},
+		{`{"tag_name":"v1.0.7","html_url":"https://invalid.example/ignored"}`, "1.0.7"},
 		{`{"tag_name":"v1.0.3"}`, "1.0.3"},
 		{`{"tag_name":"v1.0.2"}`, "1.0.2"},
-		{`{"tag_name":"v1.0.6","draft":true}`, ""},
-		{`{"tag_name":"v1.0.6","prerelease":true}`, ""},
-		{`{"tag_name":"v1.0.6-rc.1"}`, ""},
-		{`{"tag_name":"v01.0.6"}`, ""},
-		{`{"tag_name":"1.0.6"}`, ""},
-		{`{"tag_name":"v1.0.6/../../outside"}`, ""},
+		{`{"tag_name":"v1.0.7","draft":true}`, ""},
+		{`{"tag_name":"v1.0.7","prerelease":true}`, ""},
+		{`{"tag_name":"v1.0.7-rc.1"}`, ""},
+		{`{"tag_name":"v01.0.7"}`, ""},
+		{`{"tag_name":"1.0.7"}`, ""},
+		{`{"tag_name":"v1.0.7/../../outside"}`, ""},
 		{`{"tag_name":"v99999999999999999.0.4"}`, ""},
-		{`{"tag_name":"v1.0.6"} garbage`, ""},
+		{`{"tag_name":"v1.0.7"} garbage`, ""},
 		{`{`, ""},
-		{`{"tag_name":"v1.0.6","body":"` + strings.Repeat("x", appReleaseLimit) + `"}`, ""},
+		{`{"tag_name":"v1.0.7","body":"` + strings.Repeat("x", appReleaseLimit) + `"}`, ""},
 	} {
 		got, err := decodeAppRelease(strings.NewReader(tc.body))
 		if got != tc.want || (err != nil) != (tc.want == "") {
 			t.Fatalf("got %q err %v want %q", got, err, tc.want)
 		}
 	}
-	for _, v := range []string{"", "1.0.2", AppVersion, "1.0.6-rc.1", "01.0.6", "1.0.6/other"} {
+	for _, v := range []string{"", "1.0.2", AppVersion, "1.0.7-rc.1", "01.0.7", "1.0.7/other"} {
 		if n := appNotice(v); n.Latest != "" || n.URL != "" || n.Current != AppVersion {
 			t.Fatal(n)
 		}
 	}
-	n := appNotice("1.0.6")
-	if n.Latest != "1.0.6" || n.URL != "https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.6" {
+	n := appNotice("1.0.7")
+	if n.Latest != "1.0.7" || n.URL != "https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.7" {
 		t.Fatal(n)
 	}
 }
@@ -69,7 +69,7 @@ func TestAppUpdateOncePerLaunchAndNonblocking(t *testing.T) {
 		close(entered)
 		select {
 		case <-release:
-			return "1.0.6", nil
+			return "1.0.7", nil
 		case <-ctx.Done():
 			return "", ctx.Err()
 		}
@@ -94,20 +94,20 @@ func TestAppUpdateOncePerLaunchAndNonblocking(t *testing.T) {
 	close(release)
 	w.wg.Wait()
 	n = w.Connection(false).AppUpdate
-	if n == nil || n.Checking || n.Failed || n.Latest != "1.0.6" || calls.Load() != 1 {
+	if n == nil || n.Checking || n.Failed || n.Latest != "1.0.7" || calls.Load() != 1 {
 		t.Fatal(n, calls.Load())
 	}
 	if state := w.LibraryState(); state.Notifications != 1 || len(state.Queue) != 0 {
 		t.Fatal("notification must not enqueue", state.Notifications)
 	}
 	data, err := l.read(appReleaseCache)
-	if err != nil || !strings.Contains(string(data), "1.0.6") {
+	if err != nil || !strings.Contains(string(data), "1.0.7") {
 		t.Fatal(string(data), err)
 	}
 	restarted := NewKiwix(l)
 	defer restarted.Close()
 	restarted.network.view.State = "online"
-	restarted.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.6", nil }
+	restarted.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
 	startAppCheck(restarted)
 	restarted.wg.Wait()
 	if calls.Load() != 2 {
@@ -121,7 +121,7 @@ func TestAppUpdateConnectionAndOptOutGates(t *testing.T) {
 			_, w := appUpdateFixture(t)
 			w.network.view.State = state
 			var calls atomic.Int32
-			w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.6", nil }
+			w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
 			startAppCheck(w)
 			w.wg.Wait()
 			if calls.Load() != 0 || w.appUpdateStarted {
@@ -137,7 +137,7 @@ func TestAppUpdateConnectionAndOptOutGates(t *testing.T) {
 			t.Fatal(err)
 		}
 		var calls atomic.Int32
-		w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.6", nil }
+		w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
 		startAppCheck(w)
 		w.wg.Wait()
 		if calls.Load() != 0 || w.appUpdateStarted {
@@ -182,7 +182,7 @@ func TestAppUpdateCancellationDoesNotCache(t *testing.T) {
 				close(entered)
 				<-ctx.Done()
 				close(cancelled)
-				return "1.0.6", nil
+				return "1.0.7", nil
 			}
 			startAppCheck(w)
 			select {
@@ -222,7 +222,7 @@ func TestAppUpdateCancellationDoesNotCache(t *testing.T) {
 }
 
 func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
-	for _, version := range []string{"1.0.6", "1.0.2", AppVersion, "1.0.6-rc.1", "../evil"} {
+	for _, version := range []string{"1.0.7", "1.0.2", AppVersion, "1.0.7-rc.1", "../evil"} {
 		t.Run(version, func(t *testing.T) {
 			l := open(t, fixture(t))
 			defer l.Close()
@@ -233,13 +233,13 @@ func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
 			w := NewKiwix(l)
 			defer w.Close()
 			n := w.Snapshot().AppUpdate
-			if (n.Latest != "") != (version == "1.0.6") {
+			if (n.Latest != "") != (version == "1.0.7") {
 				t.Fatal(n)
 			}
 		})
 	}
 	l, w := appUpdateFixture(t)
-	original := []byte(`{"Version":"1.0.6"}`)
+	original := []byte(`{"Version":"1.0.7"}`)
 	if err := l.save(appReleaseCache, original); err != nil {
 		t.Fatal(err)
 	}
@@ -248,7 +248,7 @@ func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
 	startAppCheck(w)
 	w.wg.Wait()
 	n := w.Snapshot().AppUpdate
-	if !n.Failed || n.Latest != "1.0.6" || n.URL != appReleasePage+"1.0.6" {
+	if !n.Failed || n.Latest != "1.0.7" || n.URL != appReleasePage+"1.0.7" {
 		t.Fatal(n)
 	}
 	data, err := l.read(appReleaseCache)

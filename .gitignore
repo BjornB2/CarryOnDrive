@@ -32,9 +32,9 @@ START-HERE.html
 __pycache__/
 *.pyc
 
-# Preserve upstream legal texts even when their original directory is named dist.
+# Preserve upstream legal texts in their original dist directory.
 !third-party/**/dist/
 !third-party/**/dist/**
 
-# Pages-only artifact includes deployment configuration, never commit it.
+# Pages-only artifact may contain deployment configuration; never commit it.
 /_pages_site/

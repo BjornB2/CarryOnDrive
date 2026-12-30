@@ -12,7 +12,7 @@ func calibrationTestControl(host string) *aiIndexControl {
 	return &aiIndexControl{calibrationHost: host, calibration: map[string]aiIndexHostCalibration{}, records: map[string]aiIndexRecord{}}
 }
 func observeCalibrationTest(c *aiIndexControl, s aiIndexSource, m aiIndexWorkerMessage, now time.Time) aiIndexRecord {
-	r := c.records[s.ID]
+	r := c.activeRecords()[s.ID]
 	if r.Fingerprint != s.Fingerprint {
 		r = aiIndexRecord{Fingerprint: s.Fingerprint}
 	}
@@ -22,7 +22,7 @@ func observeCalibrationTest(c *aiIndexControl, s aiIndexSource, m aiIndexWorkerM
 	r.Cursor = m.Cursor
 	r.Total = m.Total
 	r.Complete = m.Complete
-	c.records[s.ID] = r
+	c.activeRecords()[s.ID] = r
 	return r
 }
 func TestAIIndexCalibrationHostIsolationAndOpaquePersistence(t *testing.T) {
@@ -201,8 +201,8 @@ func TestAIIndexETAConfidenceNeedsWorkDurationAndSpread(t *testing.T) {
 		c.learnIndexRateForSource("ZIM", "difficult", 4, 1, 17, 17)
 	}
 	row := estimate("difficult")
-	if row.Rate <= 0 || row.Calibrated || row.EstimateSeconds != 0 {
-		t.Fatal("five sparse reports falsely established ETA", row)
+	if row.Rate <= 0 || row.Calibrated || row.EstimateSeconds <= 0 {
+		t.Fatal("small real sample should give a rough ETA without claiming confidence", row)
 	}
 	c.learnIndexRateForSource("ZIM", "difficult", 128, 32, 120, 120)
 	row = estimate("difficult")
@@ -368,12 +368,138 @@ func TestAIIndexETACrossFormatRejectsSparseWarmupAndKeepsLongEstimate(t *testing
 	row := AIIndexSourceStatus{State: "pending"}
 	s := aiIndexSource{ID: "unseen", Format: "PDF", Total: 1000000}
 	c.applyIndexEstimate(&row, s, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
-	if row.Calibrated || row.EstimateSeconds != 0 {
-		t.Fatal("early sparse progress created a cross-format ETA", row)
+	if row.Calibrated || row.EstimateSeconds <= 0 {
+		t.Fatal("a measured slow sample should allow a rough cross-format ETA", row)
 	}
 	c.learnIndexRateForSource("ZIM", "slow", 128, 32, 800, 800)
 	c.applyIndexEstimate(&row, s, aiIndexRecord{}, aiIndexEstimate{}, time.Unix(1000, 0))
 	if row.Calibrated || row.EstimateSeconds <= 365*86400 || row.EstimateLowSeconds <= 0 || !validIndexRate(row.EstimateSeconds/86400) {
 		t.Fatal("adequately measured slow forecast was capped or invalid", row)
+	}
+}
+
+func TestAIIndexEarlyRoughETAAfterResumeUsesOnlyFreshDeltas(t *testing.T) {
+	for _, model := range []string{aiIndexModel, aiE5IndexModel} {
+		t.Run(model, func(t *testing.T) {
+			host := strings.Repeat("a", 64)
+			c := calibrationTestControl(host)
+			c.activeModel = model
+			if model == aiE5IndexModel {
+				c.setIndexCalibrationBackend("e5-small", time.Unix(1000, 0))
+			}
+			s := aiIndexSource{ID: "resumed", Fingerprint: "edition", Format: "ZIM", Total: 290039}
+			c.activeRecords()[s.ID] = aiIndexRecord{Fingerprint: s.Fingerprint, Indexed: 106000, Chunks: 144000, Cursor: 106000, Total: s.Total}
+			now := time.Unix(1000, 0)
+			r := observeCalibrationTest(c, s, aiIndexWorkerMessage{Read: 106000, Chunks: 144000, Cursor: 106000, Total: s.Total}, now)
+			row := AIIndexSourceStatus{Model: model, State: "running", Scope: "full"}
+			c.applyIndexEstimate(&row, s, r, aiIndexEstimate{}, now)
+			if row.EstimateSeconds != 0 {
+				t.Fatal("historical counters treated as fresh throughput", row)
+			}
+			r = observeCalibrationTest(c, s, aiIndexWorkerMessage{Read: 106090, Chunks: 144130, Cursor: 106090, Total: s.Total}, now.Add(6*time.Second))
+			c.applyIndexEstimate(&row, s, r, aiIndexEstimate{}, now.Add(6*time.Second))
+			if row.Calibrated || row.EstimateSeconds < 3600 || row.EstimateSeconds > 8*3600 || row.ElapsedSeconds != 0 || r.ElapsedKnown {
+				t.Fatal("rough resumed ETA missing or elapsed fabricated", row, r)
+			}
+			basis := c.learnedIndexRate("ZIM").Evidence[s.ID]
+			if basis.Seconds != 6 || basis.Chunks != 130 || basis.Articles != 90 {
+				t.Fatal("historical work counted as fresh sample", basis)
+			}
+		})
+	}
+}
+
+func TestAIIndexEarlyRoughETAColdWarmupAndLegacyRollingRates(t *testing.T) {
+	c := calibrationTestControl("host")
+	s := aiIndexSource{ID: "source", Fingerprint: "edition", Format: "ZIM", Total: 1000000}
+	now := time.Unix(1000, 0)
+	observeCalibrationTest(c, s, aiIndexWorkerMessage{}, now)
+	r := observeCalibrationTest(c, s, aiIndexWorkerMessage{Read: 4, Chunks: 32, Cursor: 4}, now.Add(2*time.Second))
+	row := AIIndexSourceStatus{State: "running"}
+	c.applyIndexEstimate(&row, s, r, aiIndexEstimate{}, now.Add(2*time.Second))
+	if row.EstimateSeconds != 0 {
+		t.Fatal("cold two-second burst became ETA", row)
+	}
+	r = observeCalibrationTest(c, s, aiIndexWorkerMessage{Read: 16, Chunks: 128, Cursor: 16}, now.Add(6*time.Second))
+	c.applyIndexEstimate(&row, s, r, aiIndexEstimate{}, now.Add(6*time.Second))
+	if row.EstimateSeconds <= 0 || row.Calibrated {
+		t.Fatal("real six-second sample did not allow rough ETA", row)
+	}
+	legacy := calibrationTestControl("host")
+	legacy.calibration["host"] = aiIndexHostCalibration{Formats: map[string]aiIndexLearnedRate{"ZIM": {Rate: 21.75, ArticleRate: 15, Samples: 10000, Seconds: 20}}}
+	legacy.applyIndexEstimate(&row, s, aiIndexRecord{}, aiIndexEstimate{}, now)
+	if row.EstimateSeconds <= 0 || row.Calibrated {
+		t.Fatal("older measured rolling rates not retained provisionally", row)
+	}
+	// Older states with only chunk speed can use the current source's actual
+	// large checkpoint density. They must not block a live 21.75 passages/s run.
+	entry := legacy.calibration["host"]
+	entry.Formats["ZIM"] = aiIndexLearnedRate{Rate: 21.75, Samples: 10000, Seconds: 20}
+	legacy.calibration["host"] = entry
+	record := aiIndexRecord{Fingerprint: s.Fingerprint, RateHost: "host", Indexed: 106000, Chunks: 144000, Total: s.Total}
+	legacy.applyIndexEstimate(&row, s, record, aiIndexEstimate{}, now)
+	if row.EstimateSeconds <= 0 || row.Calibrated || math.IsNaN(row.EstimateSeconds) || math.IsInf(row.EstimateSeconds, 0) {
+		t.Fatal("legacy density fallback missing or invalid", row)
+	}
+	record.RateHost = "other-host"
+	legacy.applyIndexEstimate(&row, s, record, aiIndexEstimate{}, now)
+	if row.EstimateSeconds != 0 {
+		t.Fatal("foreign checkpoint rate used", row)
+	}
+}
+
+func TestAIIndexForecastSeparatesSourceModelsAndRetainsLegacyBackend(t *testing.T) {
+	c := calibrationTestControl(strings.Repeat("a", 64))
+	now := time.Unix(1000, 0)
+	c.setIndexCalibrationBackend("llama-cpu", now)
+	c.learnIndexRateForSource("ZIM", "source", 160, 80, 10, 10)
+	c.setIndexCalibrationBackend("e5-small", now)
+	c.learnIndexRateForSource("ZIM", "source", 320, 160, 10, 10)
+	for _, model := range []string{aiIndexModel, aiE5IndexModel} {
+		row := AIIndexSourceStatus{Model: model, State: "pending"}
+		c.applyIndexEstimate(&row, aiIndexSource{ID: "source", Format: "ZIM", Total: 1000}, aiIndexRecord{}, aiIndexEstimate{}, now)
+		want := 16.0
+		if model == aiE5IndexModel {
+			want = 32
+		}
+		if row.Rate != want || row.EstimateSeconds <= 0 || row.Calibrated {
+			t.Fatal("source inherited wrong embedding backend speed", model, row)
+		}
+	}
+	raw, e := json.Marshal(c.calibration)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var saved map[string]aiIndexHostCalibration
+	if e = json.Unmarshal(raw, &saved); e != nil {
+		t.Fatal(e)
+	}
+	restored := calibrationTestControl(strings.Repeat("a", 64))
+	restored.loadIndexCalibration(saved)
+	if restored.forecastIndexRatesForModel("ZIM", "source", aiIndexModel).Chunks != 16 || restored.forecastIndexRatesForModel("ZIM", "source", aiE5IndexModel).Chunks != 32 {
+		t.Fatal("model/backend rates lost on round-trip")
+	}
+	restored.calibrationHost = "unknown"
+	if restored.forecastIndexRatesForModel("ZIM", "source", aiE5IndexModel).Basis != "" {
+		t.Fatal("unrelated host gained a rate")
+	}
+}
+
+func TestAIIndexEarlyRoughETACombinesShortCompletedSources(t *testing.T) {
+	c := calibrationTestControl("host")
+	now := time.Unix(1000, 0)
+	estimate := func() AIIndexSourceStatus {
+		row := AIIndexSourceStatus{State: "pending"}
+		c.applyIndexEstimate(&row, aiIndexSource{ID: "unseen", Format: "ZIM", Total: 1000}, aiIndexRecord{}, aiIndexEstimate{}, now)
+		return row
+	}
+	c.learnIndexRateForSource("ZIM", "short-one", 8, 2, 2, 2)
+	if row := estimate(); row.EstimateSeconds != 0 {
+		t.Fatal("single short burst became forecast", row)
+	}
+	c.learnIndexRateForSource("ZIM", "short-two", 8, 2, 2, 2)
+	c.learnIndexRateForSource("ZIM", "short-three", 8, 2, 2, 2)
+	if row := estimate(); row.EstimateSeconds <= 0 || row.Calibrated {
+		t.Fatal("several short real samples never produced rough forecast", row)
 	}
 }

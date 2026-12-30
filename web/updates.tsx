@@ -15,6 +15,8 @@ type Book = {
   Description?: string;
   Flavour: string;
   File: string;
+  SourceURL?: string;
+  ManualOnly?: boolean;
 };
 type EditionUpdate = {
   Old: Book;
@@ -54,6 +56,14 @@ type Props = {
   busy: string;
   free: number;
 };
+function githubReleaseRepo(book: Book): string {
+  try {
+    const url = new URL(book.SourceURL || "");
+    if (url.origin !== "https://github.com" || url.username || url.password) return "";
+    return url.pathname.match(/^\/([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)\/releases\/download\//)?.[1] || "";
+  } catch { return ""; }
+}
+const releaseVersionKey = (value: string) => value.trim().replace(/^v(?=\d)/, "");
 export function Updates({
   offline,
   tasks,
@@ -84,9 +94,32 @@ export function Updates({
     ext.Shortage <= (ext.NeedDelete && !ext.OldRemoved ? ext.Old.Size : 0);
   const canStage = (path: string) =>
     /^(?:\/|[A-Za-z]:[\\/]|\\\\)/.test(path.trim());
-  const entries: EditionUpdate[] = state.Updates || [];
+  const completed = new Set((state.Installed || []).filter((book: any) => !book.Broken).map((book: Book) => book.ID));
+  const seenUpdates = new Set<string>();
+  const rawEntries: EditionUpdate[] = state.Updates || [];
+  const entries: EditionUpdate[] = rawEntries.filter((item: EditionUpdate) => {
+    if (completed.has(item.New.ID) || seenUpdates.has(item.New.ID)) return false;
+    seenUpdates.add(item.New.ID);
+    return true;
+  });
+  // Matched downloadable offers use the normal queue action below. Failed,
+  // newer and unmatched upstream checks remain separate advisory notices.
+  const releaseNotices = (log.Releases || []).filter((notice: any) => notice.Failed || !rawEntries.some(item =>
+    githubReleaseRepo(item.New).toLowerCase() === String(notice.Repo || "").toLowerCase() &&
+    releaseVersionKey(item.New.Date) === releaseVersionKey(String(notice.Latest || ""))
+  ));
   const queued = new Set((state.Queue || []).map((b: Book) => b.ID));
   const pending = entries.filter((item) => !queued.has(item.New.ID));
+  const wadaGroups = new Map<string, EditionUpdate[]>();
+  for (const item of entries) {
+    if (githubReleaseRepo(item.New).toLowerCase() !== "allfather-bv/wadamesh") continue;
+    wadaGroups.set(item.New.Date, [...(wadaGroups.get(item.New.Date) || []), item]);
+  }
+  const wadaIDs = new Set([...wadaGroups.values()].flatMap(items => items.map(item => item.New.ID)));
+  const wadaPackages = [...wadaGroups].map(([target, items]) => ({target, items, pending:items.filter(item => !queued.has(item.New.ID) && item.New.ID !== ext?.New.ID)}));
+  const individualPending = pending.filter(item => !wadaIDs.has(item.New.ID));
+  const availableCount = individualPending.length + wadaPackages.filter(group => group.pending.length).length;
+  const updateCount = entries.filter(item => !wadaIDs.has(item.New.ID)).length + wadaPackages.length;
   const blocked =
     offline ||
     checking ||
@@ -119,6 +152,7 @@ export function Updates({
     (u) => ids.includes(u.New.ID) && !u.Shortage && u.New.ID !== ext?.New.ID,
   );
   const remaining = chosen.reduce((n, u) => n + u.Remaining, 0);
+  const selectedWork = Math.max(2097152, ...chosen.map(item => item.Work));
   const version = (b: Book) =>
     b.ID.startsWith("document:") || b.ID.startsWith("radio:") || !b.ID
       ? b.Date
@@ -139,7 +173,7 @@ export function Updates({
       <AppUpdate notice={state.AppUpdate} locale={locale} />
       <div class="wk-title">
         <div>
-          <h2 id="edition-title">{" "}{uiText("Updates")}{" "}{entries.length > 0 && " (" + fmt.format(entries.length) + ")"}
+          <h2 id="edition-title">{" "}{uiText("Updates")}{" "}{updateCount > 0 && " (" + fmt.format(updateCount) + ")"}
           </h2>
           <small>
             {t("Laatste geslaagde controle", "Last successful check")} ·{" "}
@@ -176,7 +210,7 @@ export function Updates({
       )}
       <nav class="wk-tabs">
         {[
-          t("Beschikbaar", "Available") + " (" + pending.length + ")",
+          t("Beschikbaar", "Available") + " (" + availableCount + ")",
           t("Wachtrij", "Queue") + " (" + queued.size + ")",
           t("Geschiedenis", "History"),
         ].map((name, i) => (
@@ -278,18 +312,21 @@ export function Updates({
         </>
       ) : (
         <>
-          <p>
-            {t(
-              "Een ZIM-update downloadt de volledige editie. Kiwix wordt online gecontroleerd. GitHub-releases zijn informatief. Overige downloads gebruiken gecontroleerde pakketdefinities.",
-              "ZIM updates download the entire edition. Kiwix is checked online. GitHub releases are advisory. Other downloads use verified package definitions.",
+          <details class="edition-update-info">
+            <summary>{t("Details", "Details")}</summary>
+            <p>
+              {t(
+                "Een ZIM-update downloadt de volledige editie. Kiwix wordt online gecontroleerd. Beschikbare downloads staan hieronder; overige releases van de bron zijn alleen meldingen.",
+                "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.",
+              )}
+            </p>
+            {!!state.DefinitionsRevision && (
+              <small>
+                {t("Pakketdefinities", "Package definitions")} ·{" "}
+                {state.DefinitionsRevision}
+              </small>
             )}
-          </p>
-          {!!state.DefinitionsRevision && (
-            <small>
-              {t("Pakketdefinities", "Package definitions")} ·{" "}
-              {state.DefinitionsRevision}
-            </small>
-          )}
+          </details>
           {state.RadioRestart && (
             <p role="status">
               {t(
@@ -518,26 +555,26 @@ export function Updates({
               )}
             </p>
           )}
-          {log.Releases?.map((n: any) => (
-            <p role={n.Failed ? "alert" : "status"}>
-              <strong>{n.Repo}</strong> ·{" "}
-              {n.Failed
-                ? t("Releasecontrole niet gelukt", "Could not check releases")
-                : n.Version +
-                  " → " +
-                  n.Latest +
-                  " · " +
-                  t(
-                    "Nieuwe uitgave gemeld door de bron",
-                    "New release reported by the source",
-                  )}
-            </p>
-          ))}
+          {!!releaseNotices.length && <div class="edition-release-notices">
+            {releaseNotices.map((n: any) => (
+              <div key={n.Repo} class="edition-release-note" role={n.Failed ? "alert" : "status"}>
+                <div class="edition-release-source">
+                  <span class="edition-release-repo">{n.Repo}</span>
+                  {!n.Failed && <span class="edition-release-versions">{n.Version} <span aria-hidden="true">→</span> {n.Latest}</span>}
+                </div>
+                <span class="edition-release-state" data-state={n.Failed ? "failed" : "available"}>
+                  {n.Failed
+                    ? t("Releasecontrole niet gelukt", "Could not check releases")
+                    : t("Alleen een melding, geen downloadpakket", "Notice only; no download package")}
+                </span>
+              </div>
+            ))}
+          </div>}
           {!pending.length &&
             !checking &&
             !state.CheckError &&
             !failed &&
-            !log.Releases?.length && (
+            !releaseNotices.length && (
               <p>
                 {t(
                   "Geen updates beschikbaar in deze catalogus.",
@@ -569,7 +606,7 @@ export function Updates({
                 </label>
                 <button
                   disabled={
-                    blocked || !chosen.length || remaining + 2097152 > free
+                    blocked || !chosen.length || remaining + selectedWork > free || free < 0
                   }
                   onClick={() =>
                     run("batch", undefined, {
@@ -590,7 +627,7 @@ export function Updates({
                     value={remaining}
                   />
                   <small>
-                    {remaining + 2097152 > free
+                    {remaining + selectedWork > free
                       ? t("Te weinig ruimte", "Not enough space")
                       : size(free - remaining, true) +
                         " " +
@@ -598,7 +635,38 @@ export function Updates({
                   </small>
                 </>
               )}
-              {pending.map(({ Old, New, Remaining, Shortage, Work }) => {
+              {wadaPackages.filter(group => group.pending.length).map(group => {
+                const memberIDs = group.pending.map(item => item.New.ID);
+                const allIDs = new Set(group.items.map(item => item.New.ID));
+                const selectedMembers = memberIDs.filter(id => ids.includes(id)).length;
+                const download = group.pending.reduce((sum, item) => sum + item.Remaining, 0);
+                const work = Math.max(0, ...group.pending.map(item => item.Work));
+                const shortage = Math.max(0, ...group.pending.map(item => item.Shortage), free >= 0 ? download + work - free : 0);
+                const queuedMembers = group.items.filter(item => queued.has(item.New.ID)).length;
+                const currentVersions = [...new Set(group.items.map(item => version(item.Old)))];
+                return <section class="edition-row wada-update-package" key={group.target} data-version={group.target} aria-label={"WadaMesh · "+group.target}>
+                  <div>
+                    <label><input type="checkbox" checked={selectedMembers === memberIDs.length} disabled={shortage > 0 || free < 0}
+                      ref={input => {if(input)input.indeterminate=selectedMembers>0 && selectedMembers<memberIDs.length}}
+                      onChange={event => select(event.currentTarget.checked ? [...new Set([...ids,...memberIDs])] : ids.filter(id => !allIDs.has(id)))}/>{" "}<b>WadaMesh</b></label>
+                    <small>{fmt.format(group.items.length)} {t("bestanden", "files")}{queuedMembers>0 && " · "+fmt.format(queuedMembers)+" "+t("in wachtrij", "queued")}</small>
+                  </div>
+                  <div class="edition-versions">
+                    <div><small>{t("Huidig", "Current")}</small>{currentVersions.join(" · ")}</div>
+                    <div><small>{t("Nieuw", "New")}</small>{group.target} · {size(group.items.reduce((sum,item)=>sum+item.New.Size,0))}</div>
+                  </div>
+                  <div class="wk-title"><small>
+                    {t("Resterende download", "Remaining download")} · <span class="wada-update-remaining">{size(download)}</span><br/>
+                    {t("Tijdelijke werkruimte", "Temporary working space")} · <span class="wada-update-work">{size(work)}</span><br/>
+                    {t("Inclusief werkruimte", "Including working space")} · <span class="wada-update-total">{size(download+work)}</span>
+                  </small><button type="button" disabled={blocked || shortage > 0 || free < 0} onClick={()=>run("batch",undefined,{ids:memberIDs})}>{t("Pakket bijwerken", "Update package")}</button></div>
+                  {shortage>0 && <p role="status">{size(shortage)} {t("tekort", "short")}</p>}
+                  <details class="wada-update-components"><summary>{t("Onderdelen", "Components")} · {fmt.format(group.items.length)}</summary>
+                    <ul>{group.items.map(item=><li key={item.New.ID}><b>{item.New.Title}</b><small>{item.New.File}</small><span>{version(item.Old)} → {version(item.New)} · {size(item.New.Size)}{queued.has(item.New.ID) && " · "+t("In wachtrij", "Queued")}</span></li>)}</ul>
+                  </details>
+                </section>;
+              })}
+              {individualPending.map(({ Old, New, Remaining, Shortage, Work }) => {
                 if (ext?.New.ID === New.ID) return null;
                 const waiting = queued.has(New.ID);
                 const path = paths[New.ID] || "";
@@ -673,7 +741,7 @@ export function Updates({
                       >
                         {waiting
                           ? t("In wachtrij", "Queued")
-                          : t("Bijwerken", "Update")}
+                          : New.ManualOnly && githubReleaseRepo(New) ? t("Downloaden", "Download") : t("Bijwerken", "Update")}
                       </button>
                     </div>
                     {shortage > 0 && /^(document|radio):/.test(New.ID) && (

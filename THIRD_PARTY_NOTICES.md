@@ -2,7 +2,7 @@
 
 CarryOnDrive's own code is licensed under GNU GPL version 3 only; see [LICENSE](LICENSE). That choice does not replace the licenses of external code, fonts, data or downloaded material.
 
-This notice set accompanies the source export and the launcher-only release packages under preparation. It preserves actual license/copyright texts rather than treating SPDX labels alone as notices. Exact versions, collected-file hashes, lockfile identities, unresolved texts and source provenance are recorded in [third-party/inventory.json](third-party/inventory.json).
+This notice set accompanies the source export and launcher-only release packages. It preserves actual license/copyright texts rather than treating SPDX labels alone as notices. Exact versions, collected-file hashes, lockfile identities, unresolved texts and source provenance are recorded in [third-party/inventory.json](third-party/inventory.json).
 
 ## Included notice sets
 
@@ -36,7 +36,7 @@ Catalog references do not relicense publications, maps, Kiwix collections, model
 
 Website screenshots, example documents and fonts have separate provenance in `site/assets/PROVENANCE.md` in the source tree. Do not silently include personal documents or downloaded publications as examples.
 
-## Prepared runtime corresponding source
+## Runtime corresponding source
 
 The five manifest-pinned indexing/Ollama runtime ZIPs and separate Intel Mac
 GGUF engine are technical download choices, not preinstalled content. Each
@@ -65,4 +65,36 @@ Runtime `SourceCodeURL` links expose the matching dossier through technical
 source details. All six runtime assets and the common source archive are
 published in component release `v1.0.0-rc.1`. The publication verifier checked
 all seven public HTTPS downloads before `Published:true` definitions were
-used to build application release candidate `v1.0.0-rc.2`.
+used to build original application build `v1.0.0-rc.2`.
+
+## E5-small download choices
+
+Application release 1.0.6 adds six separately selected E5 downloads: one shared
+model package and five platform CPU-runtime add-ons. None is preinstalled in the
+launcher packages. Existing Nomic model bytes, compatible indexes and published
+legacy runtime pins remain unchanged.
+
+The shared model is the upstream `intfloat/multilingual-e5-small` quantized ONNX
+model at revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`.
+Its original model card declares MIT and is retained without relabeling the
+publisher's model. Distribution notices include the MIT permission text. Model
+weights, tokenizer/configuration and pooling files retain their upstream terms;
+the CarryOnDrive GPL does not replace them.
+
+The platform add-ons use ONNX Runtime under Microsoft's MIT license, retaining
+its original license and complete version-specific third-party notices. Four
+targets use 1.31.1; Intel Mac uses 1.23.2 because the official 1.31.1 npm package
+does not contain that target's native binary. The retained pure JavaScript
+`@huggingface/tokenizers` 0.3.0 distribution includes its Apache-2.0 license.
+The original CarryOnDrive SQLite helper is GPL-3.0-only; SQLite is public domain,
+and the retained `go-sqlite3` driver and sqlite-vec code retain their MIT notices.
+Microsoft Visual C++ prerequisites are separate explicit installation choices,
+not redistributed DLLs in these ZIPs.
+
+Exact package contents, upstream identities and immutable hashes, source links,
+helper build recipes and corresponding-source details are recorded in
+[tools/ai-index/E5-SOURCES.md](tools/ai-index/E5-SOURCES.md) and its referenced
+`e5-upstream-pins.json`. The helper source and retained C code are in
+`tools/ai-index/sqlite-rag`; its documentation identifies the exact pinned
+SQLite Go dependency source. These records do not promise a bit-identical
+rebuild or add physical-platform acceptance claims.

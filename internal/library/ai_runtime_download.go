@@ -115,7 +115,8 @@ func aiSetupDownloadPackages() []Package {
 	for _, id := range ids {
 		out = append(out, runtimeDownloadPackage(aiRuntimePackages[id]))
 	}
-	return append(out, nomicDownloadPackage())
+	out = append(out, nomicDownloadPackage())
+	return append(out, e5DownloadPackages()...)
 }
 func aiSetupPackage(id string) (Package, bool) {
 	if id == aiNomicPackageID {
@@ -125,11 +126,17 @@ func aiSetupPackage(id string) (Package, bool) {
 	if ok {
 		return runtimeDownloadPackage(d), true
 	}
-	return Package{}, false
+	return e5SetupPackage(id)
 }
 func (p Package) aiSetupPackage() bool  { _, ok := aiSetupPackage(p.ID); return ok }
 func (p Package) downloadAllowed() bool { return p.DownloadAvailable == nil || *p.DownloadAvailable }
 func (p Package) runtimeDirectory() string {
+	if d, ok := e5Downloads[p.ID]; ok {
+		if p.ID == aiE5ModelPackageID {
+			return e5ModelDirectory
+		}
+		return "Apps/AI/e5-runtime-" + d.Target
+	}
 	d, ok := aiRuntimePackages[p.ID]
 	if !ok {
 		return ""
@@ -140,7 +147,7 @@ func (l *Library) aiSetupStatus(p Package) error {
 	if p.ID == aiNomicPackageID {
 		return l.nomicStatus(context.Background())
 	}
-	d, ok := aiRuntimePackages[p.ID]
+	d, ok := aiRuntimeDescriptor(p.ID)
 	if !ok {
 		return fs.ErrInvalid
 	}
@@ -417,7 +424,17 @@ func runtimeManifestEntries(raw []byte, d aiRuntimeDownload) (map[string]aiIndex
 		total += f.Size
 	}
 	node, helper := runtimeFileNames(d.Target)
-	if out[node].Path == "" || out[helper].Path == "" || out["worker.mjs"].Path == "" {
+	if strings.HasPrefix(d.ID, "ai-e5-") {
+		required := []string{"package.json", helper}
+		if d.ID == aiE5ModelPackageID {
+			required = []string{"onnx/model_qint8_avx512_vnni.onnx", "tokenizer.json", "tokenizer_config.json", "config.json"}
+		}
+		for _, name := range required {
+			if out[name].Path == "" {
+				return nil, fs.ErrInvalid
+			}
+		}
+	} else if out[node].Path == "" || out[helper].Path == "" || out["worker.mjs"].Path == "" {
 		return nil, fs.ErrInvalid
 	}
 	out["runtime-manifest.json"] = aiIndexRuntimeFile{Path: "runtime-manifest.json", Size: int64(len(raw)), SHA256: d.ManifestSHA256}
@@ -585,7 +602,7 @@ func (l *Library) extractRuntime(ctx context.Context, archive *os.File, stage st
 	return l.verifyRuntimeTree(ctx, stage, d, true, true)
 }
 func (l *Library) installRuntimePackage(ctx context.Context, p Package, progress, checked func(int64)) error {
-	d, ok := aiRuntimePackages[p.ID]
+	d, ok := aiRuntimeDescriptor(p.ID)
 	if !ok || p.Digest != d.SHA256 || p.Size != d.Size {
 		return fs.ErrInvalid
 	}
@@ -656,7 +673,7 @@ func (l *Library) installRuntimePackage(ctx context.Context, p Package, progress
 	if err = l.writer(); err != nil {
 		return err
 	}
-	if d.Target == runtime.GOOS+"-"+runtime.GOARCH && (l.indexControl.running || l.ai.stop != nil || l.ai.ollama != nil || l.ai.resident != nil) {
+	if (d.Target == runtime.GOOS+"-"+runtime.GOARCH || p.ID == aiE5ModelPackageID) && (l.indexControl.running || l.ai.stop != nil || l.ai.ollama != nil || l.ai.resident != nil) {
 		return errors.New("Stop lokale AI en indexeren voordat je de runtime installeert")
 	}
 	target := p.runtimeDirectory()
@@ -739,4 +756,12 @@ func (l *Library) aiSetupFiles(ids []string) []AIFile {
 		result = append(result, f)
 	}
 	return result
+}
+
+func aiRuntimeDescriptor(id string) (aiRuntimeDownload, bool) {
+	if d, ok := aiRuntimePackages[id]; ok {
+		return d, true
+	}
+	d, ok := e5Downloads[id]
+	return d, ok
 }

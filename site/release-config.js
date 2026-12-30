@@ -1,9 +1,9 @@
-// Activated after all five application assets were verified through public HTTPS.
+// Locally prepared for v1.0.6. Activate only after release assets pass public HTTPS verification.
 window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
   repositoryPublished: true,
-  published: true,
-  tag: "v1.0.5",
+  published: false,
+  tag: "v1.0.6",
   assets: {
     all: "CarryOnDrive-all-platforms.zip",
     macos: "CarryOnDrive-macos-universal.zip",

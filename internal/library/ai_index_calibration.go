@@ -12,11 +12,12 @@ import (
 	"time"
 )
 
-// Calibration is model-profile-bound by aiIndexDiskState and isolated per host.
+// Calibration rates are isolated by embedding backend and host.
 // Only the opaque digest is persisted, never hostname or interface addresses.
 type aiIndexHostCalibration struct {
-	Formats map[string]aiIndexLearnedRate
-	Backend string
+	Formats       map[string]aiIndexLearnedRate
+	Backend       string
+	LegacyBackend string `json:",omitempty"`
 }
 type aiIndexLearnedRate struct {
 	Rate, ArticleRate float64
@@ -27,7 +28,28 @@ type aiIndexLearnedRate struct {
 type aiIndexRateEvidence struct{ Seconds, Chunks, Articles float64 }
 
 func (e aiIndexRateEvidence) ready() bool {
-	return e.Seconds >= 120 && e.Chunks >= 128 && e.Articles >= 32
+	return e.valid() && e.Seconds >= 120 && e.Chunks >= 128 && e.Articles >= 32
+}
+
+// A rough ETA needs a small real sample, not the much stricter confidence
+// threshold. Keep those separate so a fast run does not say measuring for minutes.
+func (e aiIndexRateEvidence) valid() bool {
+	return e.Seconds > 0 && !math.IsNaN(e.Seconds) && !math.IsInf(e.Seconds, 0) && e.Chunks >= 0 && !math.IsNaN(e.Chunks) && !math.IsInf(e.Chunks, 0) && e.Articles >= 0 && !math.IsNaN(e.Articles) && !math.IsInf(e.Articles, 0)
+}
+func (e aiIndexRateEvidence) provisionalReady() bool {
+	return e.valid() && e.Seconds >= 5 && e.Chunks >= 16 && e.Articles >= 4
+}
+
+// Older versions saved a measured rolling rate without per-source evidence.
+// Retain it as a rough baseline; it can never certify a calibrated forecast.
+func (r aiIndexLearnedRate) legacyChunkRateReady() bool {
+	return len(r.Evidence) == 0 && r.Samples >= 2 && r.Seconds >= 5 && validIndexRate(r.Seconds) && validIndexRate(r.Rate)
+}
+func (r aiIndexLearnedRate) legacyForecastBasis() (aiIndexRateEvidence, bool) {
+	if !r.legacyChunkRateReady() || !validIndexRate(r.ArticleRate) {
+		return aiIndexRateEvidence{}, false
+	}
+	return aiIndexRateEvidence{Seconds: r.Seconds, Chunks: r.Rate * r.Seconds, Articles: r.ArticleRate * r.Seconds}, true
 }
 func (r aiIndexLearnedRate) estimateBasis(id string) (aiIndexRateEvidence, bool) {
 	if e := r.Evidence[id]; e.ready() {
@@ -36,12 +58,14 @@ func (r aiIndexLearnedRate) estimateBasis(id string) (aiIndexRateEvidence, bool)
 	var all aiIndexRateEvidence
 	sources := 0
 	for _, e := range r.Evidence {
-		if e.Seconds >= 60 && e.Chunks >= 32 && e.Articles >= 16 {
+		if e.valid() && e.Seconds >= 60 && e.Chunks >= 32 && e.Articles >= 16 {
 			sources++
 		}
-		all.Seconds += e.Seconds
-		all.Chunks += e.Chunks
-		all.Articles += e.Articles
+		if e.valid() {
+			all.Seconds += e.Seconds
+			all.Chunks += e.Chunks
+			all.Articles += e.Articles
+		}
 	}
 	return all, sources >= 3 && all.Seconds >= 300 && all.Chunks >= 256 && all.Articles >= 128
 }
@@ -49,23 +73,29 @@ func (r aiIndexLearnedRate) estimateBasis(id string) (aiIndexRateEvidence, bool)
 // A single adequately measured source can support a provisional forecast for
 // another source of this format. It does not establish a calibrated library
 // rate: article density and extraction cost can differ greatly between sources.
-// Keep sparse/warm-up evidence out of this transfer until it meets the same
-// minimum work and duration as an individual source measurement.
+// A small measured sample supports this rough forecast; the stricter confidence
+// threshold remains independent and still controls the Calibrated flag.
 func (r aiIndexLearnedRate) forecastBasis(id string) (basis aiIndexRateEvidence, calibrated, measured bool) {
 	basis, calibrated = r.estimateBasis(id)
 	if calibrated {
 		measured = validIndexRate(basis.Chunks/basis.Seconds) && validIndexRate(basis.Articles/basis.Seconds)
 		return basis, measured, measured
 	}
+	if e := r.Evidence[id]; e.provisionalReady() {
+		return e, false, validIndexRate(e.Chunks/e.Seconds) && validIndexRate(e.Articles/e.Seconds)
+	}
 	basis = aiIndexRateEvidence{}
 	for _, e := range r.Evidence {
-		if e.ready() {
+		if e.valid() && e.Seconds >= 2 && e.Chunks >= 8 && e.Articles >= 1 {
 			basis.Seconds += e.Seconds
 			basis.Chunks += e.Chunks
 			basis.Articles += e.Articles
 		}
 	}
-	measured = basis.ready() && validIndexRate(basis.Chunks/basis.Seconds) && validIndexRate(basis.Articles/basis.Seconds)
+	measured = basis.provisionalReady() && validIndexRate(basis.Chunks/basis.Seconds) && validIndexRate(basis.Articles/basis.Seconds)
+	if !measured {
+		basis, measured = r.legacyForecastBasis()
+	}
 	return basis, false, measured
 }
 
@@ -81,23 +111,26 @@ type aiIndexForecastRates struct {
 }
 
 func (c *aiIndexControl) forecastIndexRates(format, id string) aiIndexForecastRates {
-	basis, calibrated, measured := c.learnedIndexRate(format).forecastBasis(id)
+	return c.forecastIndexRatesForModel(format, id, "")
+}
+func (c *aiIndexControl) forecastIndexRatesForModel(format, id, model string) aiIndexForecastRates {
+	backend := c.indexCalibrationBackendForModel(model)
+	basis, calibrated, measured := c.learnedIndexRateForModel(format, model).forecastBasis(id)
 	if measured {
 		return aiIndexForecastRates{basis.Chunks / basis.Seconds, basis.Articles / basis.Seconds, calibrated, "format"}
 	}
 	var shared aiIndexRateEvidence
 	for key, rate := range c.calibration[c.calibrationHost].Formats {
 		base := strings.SplitN(key, "@", 2)[0]
-		if key != c.indexCalibrationFormat(base) {
+		if key != indexCalibrationFormatForBackend(base, backend) {
 			continue
 		}
-		for _, evidence := range rate.Evidence {
-			if !evidence.ready() || !validIndexRate(evidence.Chunks/evidence.Seconds) || !validIndexRate(evidence.Articles/evidence.Seconds) {
-				continue
-			}
-			shared.Seconds += evidence.Seconds
-			shared.Chunks += evidence.Chunks
+		evidence, _, ok := rate.forecastBasis("")
+		if !ok {
+			continue
 		}
+		shared.Seconds += evidence.Seconds
+		shared.Chunks += evidence.Chunks
 	}
 	chunkRate := shared.Chunks / shared.Seconds
 	priorChunks, priorArticles := fallbackIndexRates(format)
@@ -160,10 +193,14 @@ func (c *aiIndexControl) loadIndexCalibration(saved map[string]aiIndexHostCalibr
 			}
 		}
 		backend := entry.Backend
-		if backend != "llama-cpu" {
+		if backend != "llama-cpu" && backend != "e5-small" {
 			backend = "ollama"
 		}
-		c.calibration[host] = aiIndexHostCalibration{Formats: valid, Backend: backend}
+		legacy := entry.LegacyBackend
+		if legacy != "ollama" && legacy != "llama-cpu" {
+			legacy = ""
+		}
+		c.calibration[host] = aiIndexHostCalibration{Formats: valid, Backend: backend, LegacyBackend: legacy}
 	}
 }
 func normalizedIndexFormat(format string) string {
@@ -176,7 +213,7 @@ func normalizedIndexFormat(format string) string {
 
 // Caller holds the index-control lock. Identify the actual backend explicitly.
 func (c *aiIndexControl) setIndexCalibrationBackend(backend string, now time.Time) {
-	if backend != "ollama" && backend != "llama-cpu" {
+	if backend != "ollama" && backend != "llama-cpu" && backend != "e5-small" {
 		return
 	}
 	entry := c.calibration[c.calibrationHost]
@@ -189,22 +226,50 @@ func (c *aiIndexControl) setIndexCalibrationBackend(backend string, now time.Tim
 	}
 	if a := c.activeTiming; a != nil {
 		c.stopIndexTiming(now)
-		r := c.records[a.ID]
+		r := c.activeRecords()[a.ID]
 		c.activeTiming = &aiIndexActiveTiming{ID: a.ID, Format: a.Format, LastAt: now, LastLearn: now, StartElapsed: r.ElapsedSeconds, StartRead: r.Indexed, StartChunks: r.Chunks}
 	}
 	if c.calibration == nil {
 		c.calibration = map[string]aiIndexHostCalibration{}
+	}
+	if backend != "e5-small" {
+		entry.LegacyBackend = backend
+	} else if previous != "e5-small" {
+		entry.LegacyBackend = previous
 	}
 	entry.Backend = backend
 	c.calibration[c.calibrationHost] = entry
 	c.forecast = indexForecast{}
 }
 func (c *aiIndexControl) indexCalibrationFormat(format string) string {
+	return indexCalibrationFormatForBackend(format, c.calibration[c.calibrationHost].Backend)
+}
+func indexCalibrationFormatForBackend(format, backend string) string {
 	key := normalizedIndexFormat(format)
-	if c.calibration[c.calibrationHost].Backend == "llama-cpu" {
+	if backend == "llama-cpu" {
 		key += "@llama-cpu-v1"
 	}
+	if backend == "e5-small" {
+		key += "@e5-small-v1"
+	}
 	return key
+}
+func (c *aiIndexControl) indexCalibrationBackendForModel(model string) string {
+	entry := c.calibration[c.calibrationHost]
+	if model == aiE5IndexModel {
+		return "e5-small"
+	}
+	if model == aiIndexModel && entry.Backend == "e5-small" {
+		if entry.LegacyBackend == "llama-cpu" {
+			return "llama-cpu"
+		}
+		return "ollama"
+	}
+	return entry.Backend
+}
+func (c *aiIndexControl) learnedIndexRateForModel(format, model string) aiIndexLearnedRate {
+	key := indexCalibrationFormatForBackend(format, c.indexCalibrationBackendForModel(model))
+	return c.calibration[c.calibrationHost].Formats[key]
 }
 func (c *aiIndexControl) learnedIndexRate(format string) aiIndexLearnedRate {
 	return c.calibration[c.calibrationHost].Formats[c.indexCalibrationFormat(format)]
@@ -329,12 +394,12 @@ func (c *aiIndexControl) observeIndexProgress(source aiIndexSource, r aiIndexRec
 }
 func (c *aiIndexControl) stopIndexTiming(now time.Time) {
 	if a := c.activeTiming; a != nil {
-		r := c.records[a.ID]
+		r := c.activeRecords()[a.ID]
 		dt := now.Sub(a.LastAt).Seconds()
 		if dt >= 0 && dt < 86400 {
 			r.ElapsedSeconds += dt
 		}
-		c.records[a.ID] = r
+		c.activeRecords()[a.ID] = r
 		c.activeTiming = nil
 	}
 }
@@ -385,23 +450,40 @@ func (c *aiIndexControl) applyIndexEstimate(row *AIIndexSourceStatus, source aiI
 	if r.ElapsedKnown {
 		row.ElapsedSeconds = elapsed
 	}
-	learned := c.learnedIndexRate(source.Format)
-	row.Rate = learned.Rate
-	rates := c.forecastIndexRates(source.Format, source.ID)
+	learned := c.learnedIndexRateForModel(source.Format, row.Model)
+	if validIndexRate(learned.Rate) {
+		row.Rate = learned.Rate
+	} else {
+		row.Rate = 0
+	}
+	rates := c.forecastIndexRatesForModel(source.Format, source.ID, row.Model)
 	measured := rates.Basis != ""
 	row.Calibrated = rates.Calibrated
 	chunkRate, articleRate := fallbackIndexRates(source.Format)
-	if learned.Rate > 0 {
+	if validIndexRate(learned.Rate) {
 		chunkRate = learned.Rate
 	}
-	if r.ArticleRate > 0 && r.RateHost == c.calibrationHost {
+	if validIndexRate(r.ArticleRate) && r.RateHost == c.calibrationHost {
 		articleRate = r.ArticleRate
-	} else if learned.ArticleRate > 0 {
+	} else if validIndexRate(learned.ArticleRate) {
 		articleRate = learned.ArticleRate
 	}
 	if measured {
 		chunkRate = rates.Chunks
 		articleRate = rates.Articles
+	} else if r.RateHost == c.calibrationHost && r.Indexed >= 32 && r.Chunks >= 128 {
+		// Old states may have a measured chunk speed but no article-rate evidence.
+		// A substantial existing checkpoint supplies this source's real chunk/article
+		// density. Use it for a rough ETA without inventing historical elapsed time.
+		evidence := learned.Evidence[source.ID]
+		live := evidence.valid() && evidence.Seconds >= 5 && evidence.Chunks >= 16
+		if learned.legacyChunkRateReady() || live {
+			if live {
+				chunkRate = evidence.Chunks / evidence.Seconds
+			}
+			articleRate = chunkRate * float64(r.Indexed) / float64(r.Chunks)
+			measured = validIndexRate(chunkRate) && validIndexRate(articleRate)
+		}
 	}
 	totalArticles := float64(source.Total)
 	if r.Total > 0 {

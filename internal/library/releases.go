@@ -11,8 +11,8 @@ import (
 	"time"
 )
 
-// Release metadata is advisory. Never let a tag, redirect or asset from this
-// endpoint authorize a download or execution of software.
+// Notices remain advisory unless an independently validated standalone asset
+// is added to the explicit, checksum-pinned download catalogue. Never execute it.
 type ReleaseNotice struct {
 	Repo, Version, Latest string
 	Failed                bool
@@ -29,11 +29,14 @@ func releaseVersion(tag string) string {
 	return m[2]
 }
 func (w *Kiwix) releases(parent context.Context) []ReleaseNotice {
+	return w.releasesForRepos(parent, nil)
+}
+func (w *Kiwix) releasesForRepos(parent context.Context, only map[string]bool) []ReleaseNotice {
 	rows, _ := w.l.packageStates()
 	repos := map[string]string{}
 	known := map[string]string{}
 	for _, r := range rows {
-		if r.Archived || r.Kind != "software" || (r.Purpose == "radio" && !strings.HasPrefix(r.Series, "wadamesh-")) {
+		if r.Archived || r.Kind != "software" || r.Purpose == "ai" || (r.Purpose == "radio" && !strings.HasPrefix(r.Series, "wadamesh-")) {
 			continue
 		}
 		m := githubSource.FindStringSubmatch(r.URL)
@@ -58,6 +61,20 @@ func (w *Kiwix) releases(parent context.Context) []ReleaseNotice {
 			repos[repo] = []string{"2.7.26", "1.19.0"}[i]
 		}
 	}
+	if radio, ok := w.l.Radio.(interface{ RadioReleaseSources() map[string]string }); ok {
+		for repo, version := range radio.RadioReleaseSources() {
+			if radioReleaseRepo(repo) && version != "" {
+				repos[repo] = version
+			}
+		}
+	}
+	if only != nil {
+		for repo := range repos {
+			if !only[repo] {
+				delete(repos, repo)
+			}
+		}
+	}
 	if len(repos) == 0 {
 		return nil
 	}
@@ -80,20 +97,24 @@ func (w *Kiwix) releases(parent context.Context) []ReleaseNotice {
 				}
 				return
 			}
+			if radio, ok := w.l.Radio.(RadioReleaseCatalog); ok && radioReleaseRepo(repo) {
+				n = w.radioReleases(ctx, &client, repo, v, radio)
+				return
+			}
 			req, err := http.NewRequestWithContext(ctx, "GET", "https://api.github.com/repos/"+repo+"/releases/latest", nil)
 			if err != nil {
 				return
 			}
+			req.Header.Set("Accept", "application/vnd.github+json")
+			req.Header.Set("User-Agent", "CarryOnDrive/"+AppVersion)
 			res, err := client.Do(req)
 			if err != nil {
 				return
 			}
 			defer res.Body.Close()
-			var item struct {
-				Tag               string `json:"tag_name"`
-				Draft, Prerelease bool
-			}
-			if res.StatusCode != 200 || json.NewDecoder(io.LimitReader(res.Body, 4<<20)).Decode(&item) != nil || item.Draft || item.Prerelease {
+			var item githubReleaseMetadata
+			raw, readErr := io.ReadAll(io.LimitReader(res.Body, releaseOffersLimit+1))
+			if res.StatusCode != 200 || readErr != nil || len(raw) > releaseOffersLimit || json.Unmarshal(raw, &item) != nil || item.Draft || item.Prerelease {
 				return
 			}
 			tag := strings.TrimSpace(item.Tag)
@@ -102,6 +123,19 @@ func (w *Kiwix) releases(parent context.Context) []ReleaseNotice {
 				n.Latest = tag
 			}
 			n.Failed = n.Latest == ""
+			if !n.Failed && (versionAfter(n.Latest, known[repo]) || n.Latest == known[repo]) {
+				baselines, baseErr := releaseBaselines()
+				if baseErr != nil {
+					n.Failed = true
+					return
+				}
+				if len(baselines[repo]) > 0 {
+					if offerErr := w.l.acceptReleaseOffers(repo, item); offerErr != nil {
+						n.Failed = true
+						return
+					}
+				}
+			}
 			if !versionAfter(n.Latest, v) || known[repo] != "" && !versionAfter(n.Latest, known[repo]) {
 				n.Latest = ""
 			}

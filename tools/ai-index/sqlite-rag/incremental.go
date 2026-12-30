@@ -10,6 +10,8 @@ import (
 	"regexp"
 )
 
+const e5IndexIdentity = "multilingual-e5-small:int8@dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88;tokenizer-0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39;tokenizers-js0.3.0;nomad893c8034;character3000-overlap300;token512-overlap32-maxwindow;doc-passage-query-query;mean-l2;384"
+
 // A successful transaction contains both vectors and its resume cursor.
 // This native platform adapter preserves import/query/bench behavior.
 func indexStatus(p, hashesFile string) (map[string]any, error) {
@@ -87,8 +89,11 @@ func indexStatus(p, hashesFile string) (map[string]any, error) {
 }
 
 func upsertRows(p, input, stateFile, model string, d int) (map[string]any, error) {
-	if d != 768 {
-		return nil, errors.New("incremental index requires 768 dimensions")
+	// Legacy Nomic databases retain their original 768-dimensional identity.
+	// The independently selected E5 index uses its own 384-dimensional table;
+	// never accept a bare dimension change for an arbitrary/legacy model.
+	if (model == e5IndexIdentity && d != 384) || (model != e5IndexIdentity && d != 768) {
+		return nil, errors.New("incremental index model/dimensions mismatch")
 	}
 	raw, err := os.ReadFile(stateFile)
 	if err != nil {

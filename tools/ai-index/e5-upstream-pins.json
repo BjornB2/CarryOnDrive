@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "Model": "intfloat/multilingual-e5-small",
+  "Revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "Dependencies": [
+    {
+      "Key": "onnxruntime-node.tgz",
+      "Package": "onnxruntime-node",
+      "Version": "1.31.1",
+      "URL": "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz",
+      "Size": 115391311,
+      "SHA256": "d7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22"
+    },
+    {
+      "Key": "onnxruntime-common.tgz",
+      "Package": "onnxruntime-common",
+      "Version": "1.31.1",
+      "URL": "https://registry.npmjs.org/onnxruntime-common/-/onnxruntime-common-1.31.1.tgz",
+      "Size": 72322,
+      "SHA256": "967acac0c2a22122461e526aeda07305da7289d94f276920d8a6919483f07bfc"
+    },
+    {
+      "Key": "onnxruntime-node-1.23.2.tgz",
+      "Package": "onnxruntime-node",
+      "Version": "1.23.2",
+      "URL": "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.23.2.tgz",
+      "Size": 97134627,
+      "SHA256": "fe70e8de46560c57c2dfb7170770da32dbb21684504a5c904346c44a56e154f2"
+    },
+    {
+      "Key": "onnxruntime-common-1.23.2.tgz",
+      "Package": "onnxruntime-common",
+      "Version": "1.23.2",
+      "URL": "https://registry.npmjs.org/onnxruntime-common/-/onnxruntime-common-1.23.2.tgz",
+      "Size": 65554,
+      "SHA256": "5e8c5c969c1695e33d1810cfa5f593de8343de3eb1b6f561b42dd3dcf048d9be"
+    },
+    {
+      "Key": "tokenizers.tgz",
+      "Package": "@huggingface/tokenizers",
+      "Version": "0.3.0",
+      "URL": "https://registry.npmjs.org/@huggingface/tokenizers/-/tokenizers-0.3.0.tgz",
+      "Size": 127299,
+      "SHA256": "08fde32ed64ff57513db74dfd7e16ee251b6b10f6ee5de0bccee7138c3221cca"
+    },
+    {
+      "Key": "onnxruntime-1.31.1-LICENSE",
+      "URL": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE",
+      "Size": 1073,
+      "SHA256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "Key": "onnxruntime-1.31.1-ThirdPartyNotices.txt",
+      "URL": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt",
+      "Size": 338088,
+      "SHA256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+    },
+    {
+      "Key": "onnxruntime-1.23.2-LICENSE",
+      "URL": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/LICENSE",
+      "Size": 1073,
+      "SHA256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+    },
+    {
+      "Key": "onnxruntime-1.23.2-ThirdPartyNotices.txt",
+      "URL": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/ThirdPartyNotices.txt",
+      "Size": 326866,
+      "SHA256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc"
+    }
+  ],
+  "ModelFiles": [
+    {
+      "Key": "model/config.json",
+      "Path": "config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config.json",
+      "Size": 655,
+      "SHA256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"
+    },
+    {
+      "Key": "model/tokenizer_config.json",
+      "Path": "tokenizer_config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json",
+      "Size": 443,
+      "SHA256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+    },
+    {
+      "Key": "model/tokenizer.json",
+      "Path": "tokenizer.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+      "Size": 17082730,
+      "SHA256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    {
+      "Key": "model/1_Pooling/config.json",
+      "Path": "1_Pooling/config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/1_Pooling/config.json",
+      "Size": 200,
+      "SHA256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+    },
+    {
+      "Key": "model/README.md",
+      "Path": "README.md",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+      "Size": 497538,
+      "SHA256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c"
+    },
+    {
+      "Key": "model/onnx/model_qint8_avx512_vnni.onnx",
+      "Path": "onnx/model_qint8_avx512_vnni.onnx",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/model_qint8_avx512_vnni.onnx",
+      "Size": 118346824,
+      "SHA256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+    }
+  ],
+  "ModelLicense": {
+    "Key": "E5-MODEL-LICENSE.txt",
+    "URL": "https://raw.githubusercontent.com/microsoft/unilm/0e31c7c09737df491e7ff74ded19614b884c52b4/LICENSE",
+    "Size": 1104,
+    "SHA256": "904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe",
+    "Relationship": "MIT license from the upstream E5 project repository linked by the unchanged model card; original copyright line retained."
+  }
+}

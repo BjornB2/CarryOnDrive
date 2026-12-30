@@ -107,6 +107,7 @@ type Event struct {
 	Updated                    bool
 }
 type UpdateLog struct {
+	ReleaseOfferSchema        int `json:",omitempty"`
 	Releases                  []ReleaseNotice
 	LastUpdate                string
 	Attempt, Success, Failure string

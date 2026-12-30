@@ -20,7 +20,7 @@ func platformPrerequisite() PrerequisiteStatus {
 		s.Ready = false
 		return s
 	}
-	for _, name := range []string{"MSVCP140.dll", "VCRUNTIME140.dll", "VCRUNTIME140_1.dll"} {
+	for _, name := range []string{"MSVCP140.dll", "MSVCP140_1.dll", "MSVCP140_ATOMIC_WAIT.dll", "VCRUNTIME140.dll", "VCRUNTIME140_1.dll"} {
 		h, e := windows.LoadLibraryEx(filepath.Join(dir, name), 0, windows.LOAD_LIBRARY_SEARCH_SYSTEM32)
 		if e != nil {
 			s.Ready = false

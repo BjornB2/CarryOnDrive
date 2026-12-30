@@ -51,7 +51,13 @@ func (p *packs) setLive(i int, g generation) {
 func radioVersions(l *library.Library) *packs {
 	p := packsFrom(l.RadioIndex())
 	p.dir = l.Status().Path
+	p.saveOffers = l.SaveRadioReleaseOffers
 	base, prior := newPacks(), packsFrom(l.PreviousRadioIndex())
+	for i := range p.defs {
+		for _, x := range []*packs{base, prior, p} {
+			p.rememberRadio(i, x.defs[i], false)
+		}
+	}
 	for i := range p.defs {
 		makeGen := func(x *packs) generation {
 			dir := p.dir
@@ -79,6 +85,7 @@ func radioVersions(l *library.Library) *packs {
 			p.other[i] = old
 		}
 	}
+	p.loadRadioOffers()
 	return p
 }
 func (p *packs) saveChoice(i int, g generation) error {

@@ -1,14 +1,14 @@
 # Known limitations
 
-This record covers the existing native baseline and application release `v1.0.4`, prepared from source snapshot `6558e26c355059988cb59bb25fc3093d56b0435e`. Build checks, software fixtures and actual Mac binary checks are distinguished from earlier physical Windows/Linux acceptance.
+This record covers application release `v1.0.6` and the existing native baseline. Final artifact identities are recorded with the release. Build checks, software fixtures and actual Mac tests are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
-An empty library offers five indexing/Ollama runtime targets, the separate Intel Mac GGUF engine and one shared Nomic embedding model as explicit download choices. Language models remain separate. No runtime, model, document or map is preinstalled.
+An empty library offers platform runtimes and embedding models as explicit download choices. New sources use multilingual E5-small INT8 with a platform CPU add-on. Existing Nomic indexes keep their own model/provider and can remain in use. Chat models are separate. No runtime, model, document or map is preinstalled.
 
-The matching runtime source/build/notice archive and six runtime assets are published in component release `v1.0.0-rc.1`. All seven assets were checked through their public HTTPS URLs before the reviewed `Published:true` definitions were used in application builds. See [the release notes](RELEASE-NOTES-DRAFT.md) for the application artifact status.
+Legacy base runtimes and Nomic bytes keep their existing frozen identities. New E5 assets have separate manifests, retained licences and a matching source archive for this version; see [E5 provenance](../tools/ai-index/E5-SOURCES.md). Downloading an app update does not automatically download these components or trigger a full rebuild.
 
-The empty installer was exercised using real runtime/model bytes served over local HTTP: Apple Silicon with MLX/Nomic and x86_64 processes through Rosetta with GGUF/Nomic. Pause/resume, query and reopening checks passed. Those earlier inference/indexing rounds remain distinct from later launcher startup and browser reopening checks. Neither route is a physical Intel/Windows/Linux installer test.
+Earlier empty-install Nomic paths were exercised using real runtime/model bytes over local HTTP on Apple Silicon and with x86_64 processes through Rosetta. The E5 worker, new empty index/query/restart path and byte-preserving legacy compatibility were exercised on Apple Silicon. Intel Mac process checks used Rosetta. These routes do not establish physical Intel/Windows/Linux installer acceptance for this build.
 
 ## Platforms
 
@@ -33,7 +33,7 @@ Indexing summaries show one rounded, approximate duration. Minutes, hours and da
 
 A sufficiently measured source can provide provisional estimates for other sources on the same host/backend. Same-format evidence is preferred. Stable measured passage throughput can also support another format using that format’s own work-size estimate; article throughput is not transferred between formats. This remains provisional rather than full calibration.
 
-Sparse startup evidence and another host/backend do not provide a reliable rate. The app can show “Measuring speed…” while gathering evidence. Work size varies with source metadata, article length, extraction and images, so estimates can change. Legitimately long durations are not capped. Runtime/model identities and existing index/checkpoint formats are unchanged.
+Sparse startup evidence and another host/model/backend do not provide a reliable rate. The app can show “Measuring speed…” while gathering evidence. Work size varies with source metadata, article length, extraction and images, so estimates can change. Legitimately long durations are not capped. Existing Nomic model identities and checkpoints remain unchanged. E5 has a different identity and a separate index namespace; its rates are kept distinct from Nomic.
 
 ## Content and languages
 
@@ -48,6 +48,10 @@ Search depends on source indexes and available text. There is no general OCR for
 ## Local AI and privacy
 
 Model quality, speed, memory use and vision support vary. RAM recommendations are estimates. The catalog recommendation uses total system RAM; actual execution may also consider currently available memory.
+
+E5-small is designed for an 8 GB total-system-RAM baseline, using one CPU worker, two threads and a bounded JavaScript heap. Isolated worker measurements on a 24 GB Mac are not a physical 8 GB full-application certification. Native inference buffers, the app, browser, other programs and the selected chat model also consume memory. The app releases its retained chat model before indexing; that does not make every chat model practical on an 8 GB machine.
+
+The expanded retrieval comparison used 66 Dutch questions against 190 candidate passages. It supports the choice for those tests, not equal retrieval quality in every interface/content language or proof of complete answer accuracy. E5 replacements do not reuse Nomic vectors. Source-by-source rebuilding is optional and needs additional storage while old indexes are retained.
 
 AI can invent details, miss sources or choose the wrong calculation. Citations are there to inspect, not a guarantee of correctness. Multilingual interface support does not establish equal AI quality in all those languages.
 
@@ -74,6 +78,8 @@ Not every format resumes the same way. A changed live source can fail an existin
 
 New map extract plans have plan identities. Their output hash is calculated after download; it is not a prepublished publisher checksum. Existing content-hash-based download paths retain their original checks.
 
+Eligible upstream firmware updates are created only for supported repositories and matching asset variants with validated metadata. Other release notices do not authorize a download. WadaMesh updates group only the available offers for the files already installed; they do not invent missing device variants or create a synthetic firmware archive. The action queues the underlying files normally, skips queued/completed members and budgets serial workspace once. Cached notifications do not replace the real update-offer check.
+
 Downloaded installers, radio tools and firmware have their own requirements and licenses. CarryOnDrive does not automatically install programs, format a drive or flash a radio merely because a package is downloaded.
 
 ## Later work
@@ -84,6 +90,6 @@ LAN guest sharing/hotspot, selective content transfer from another library, an e
 
 Map choices use retained Protomaps patch 4.15.1 (11 August 2026), replacing the expired 22 December daily build. This deliberately older snapshot is not a live map feed. Existing installed editions remain accessible. External provider availability is not guaranteed permanently. See [map source details](MAP-DOWNLOADS.md).
 
-## Windows Kiwix system dependency
+## Windows Kiwix and E5 system dependency
 
-The pinned reader depends on the Microsoft Visual C++ v14 x64 runtime. From v1.0.4, a System32 loader check and explicit official-installer action handle an absent runtime. A native Windows Server Core container with the three DLLs absent reproduced the failure; official runtime installation made the real reader/version/article test pass. Interactive EULA/UAC and restart screens were not exercised on a clean Windows desktop. Existing system policy can still deny installation; the app reports failure without silently changing that policy. No Microsoft installer/DLL is distributed in our ZIPs.
+The pinned reader and E5 ONNX runtime depend on Microsoft Visual C++ v14 x64. The app checks the required loader DLLs and offers the same explicit verified installer action from reader and AI-index setup. From v1.0.4, a System32 loader check and explicit official-installer action handle an absent runtime. A native Windows Server Core container with the three DLLs absent reproduced the failure; official runtime installation made the real reader/version/article test pass. Interactive EULA/UAC and restart screens were not exercised on a clean Windows desktop. Existing system policy can still deny installation; the app reports failure without silently changing that policy. No Microsoft installer/DLL is distributed in our ZIPs. The earlier clean-container Kiwix proof is not a new clean-Windows E5 inference or physical desktop acceptance result.

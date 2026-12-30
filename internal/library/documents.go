@@ -50,6 +50,7 @@ func (r PackageState) entry(locale string) wiki.Book {
 // Keep ZIM-specific checks, updates and receipts isolated from the combined view.
 func (w *Kiwix) LibraryState() WikiState {
 	state := w.Snapshot()
+	state.Log.Releases = standaloneReleaseNotices(state.Log.Releases)
 	w.mu.Lock()
 	state.ReaderPrerequisite = w.readerPrerequisiteStatus()
 	w.mu.Unlock()
@@ -131,6 +132,12 @@ type RadioCatalog interface {
 	Resolve(string) (wiki.Book, bool)
 	Install(context.Context, string, func(int64)) error
 	Updates(int64) []Update
+}
+
+// Optional radio support validates complete firmware recipes independently of
+// signed catalogue definitions. Metadata never starts a download or a flash.
+type RadioReleaseCatalog interface {
+	AcceptRadioRelease(string, []byte) (bool, error)
 }
 
 func (l *Library) queuedBook(b wiki.Book) (wiki.Book, bool) {

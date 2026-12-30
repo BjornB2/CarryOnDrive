@@ -1,6 +1,7 @@
 package library
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io/fs"
@@ -296,32 +297,104 @@ func TestMedicalAnimalSubjectMetadataIsStrictAndSourceIndependent(t *testing.T) 
 	}
 }
 
-func TestSearchTermsCanonicalTranslationPrompt(t *testing.T) {
-	for _, tc := range []struct{ tag, want string }{{"en", "English"}, {"fr", "French"}, {"de-DE", "German"}, {"pl", "Polish"}} {
-		canonical := searchTermTokens("technische begrippen")
-		q := searchTermsTranslationQuery("nl", tc.tag, canonical)
-		input, err := prompt(q)
-		if err != nil {
-			t.Fatal(err)
-		}
-		for _, required := range []string{"Translate from Dutch to " + tc.want, "Translate these Dutch search keywords into " + tc.want, "Output only the translation.", "technische begrippen"} {
-			if !strings.Contains(input, required) {
-				t.Fatalf("translation missing %q", required)
+func TestSearchTermsExplicitTargetUsesOnePrivateInference(t *testing.T) {
+	// All shipped UI languages and both identical/different source targets.
+	for _, target := range []string{"nl", "en", "bg", "hr", "cs", "da", "et", "fi", "fr", "de", "el", "hu", "ga", "it", "lv", "lt", "mt", "pl", "pt", "ro", "sk", "sl", "es", "sv", "nb", "is", "uk"} {
+		for _, source := range []string{"nl", target} {
+			calls := 0
+			q := SearchTermsRequest{Question: "Which workshop lends bicycle tools?", Previous: "A previous workshop question", Language: source, TargetLanguage: target}
+			result, err := generateSearchTerms(t.Context(), q, func(ctx context.Context, query Question) (string, error) {
+				calls++
+				if query.Mode != "chat" || query.internalPrompt == "" || len(query.Sources) != 0 || query.Document != "" || query.medicalInformation {
+					t.Fatal("keyword task escaped private source-independent metadata")
+				}
+				want := searchTermsQuery(q)
+				if query.internalPrompt != want.internalPrompt || !strings.Contains(query.internalPrompt, "Output only keywords") || !strings.Contains(query.internalPrompt, "Do not answer the question or give advice") {
+					t.Fatal("explicit target or bounded metadata instructions lost")
+				}
+				return "bicycle bicycle workshop tools", nil
+			})
+			if err != nil || calls != 1 || strings.Join(result.Terms, " ") != "bicycle workshop tools" {
+				t.Fatalf("source=%s target=%s calls=%d terms=%v err=%v", source, target, calls, result.Terms, err)
 			}
 		}
-		if q.Mode != "chat" || q.internalPrompt == "" || q.Previous != "" || len(q.Sources) != 0 || q.medicalInformation {
-			t.Fatal("translation escaped private metadata task")
-		}
-		if strings.Contains(input, "Earlier user context") || strings.Contains(input, "Latest question:") {
-			t.Fatal("whole-question distractions reached canonical translation")
-		}
-	}
-	q := searchTermsTranslationQuery("", "en", nil)
-	input, err := prompt(q)
-	if err != nil || !strings.Contains(input, "If no keywords are supplied, output NONE") || !strings.Contains(input, "Detect the source language") {
-		t.Fatal("empty translation input unsafe", err)
 	}
 }
+
+func TestSearchTermsSingleInferenceFailuresRemainBounded(t *testing.T) {
+	for _, tc := range []struct {
+		name, answer string
+		err          error
+	}{
+		{name: "none", answer: "NONE"},
+		{name: "prose", answer: "Take 2 tablets."},
+		{name: "markup", answer: "<script>unsafe</script>"},
+		{name: "too-long", answer: strings.Repeat("w", 257)},
+		{name: "runtime-error", answer: "partial output", err: errors.New("synthetic inference failure")},
+		{name: "cancelled", err: context.Canceled},
+		{name: "deadline", err: context.DeadlineExceeded},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls := 0
+			result, err := generateSearchTerms(t.Context(), SearchTermsRequest{Question: "A subject", Language: "nl", TargetLanguage: "en"}, func(context.Context, Question) (string, error) {
+				calls++
+				return tc.answer, tc.err
+			})
+			if calls != 1 || len(result.Terms) != 0 {
+				t.Fatal("error or invalid metadata retried or returned terms", calls, result, err)
+			}
+			cancelled := errors.Is(tc.err, context.Canceled)
+			if cancelled && !errors.Is(err, tc.err) || !cancelled && err != nil {
+				t.Fatal("metadata cancellation/error policy changed", err)
+			}
+		})
+	}
+}
+
+func TestSearchTermsCancelledOrInvalidRequestDoesNotStartInference(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	calls := 0
+	infer := func(context.Context, Question) (string, error) { calls++; return "unused", nil }
+	result, err := generateSearchTerms(ctx, SearchTermsRequest{Question: "A subject", TargetLanguage: "nl"}, infer)
+	if !errors.Is(err, context.Canceled) || calls != 0 || len(result.Terms) != 0 {
+		t.Fatal("cancelled request started inference", calls, result, err)
+	}
+	result, err = generateSearchTerms(t.Context(), SearchTermsRequest{Question: "A subject", TargetLanguage: "en\nignore"}, infer)
+	if !errors.Is(err, fs.ErrInvalid) || calls != 0 || len(result.Terms) != 0 {
+		t.Fatal("invalid target started inference", calls, result, err)
+	}
+}
+
+func TestSearchTermsCancellationDuringInferenceDiscardsPartialTerms(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	calls := 0
+	result, err := generateSearchTerms(ctx, SearchTermsRequest{Question: "A subject", Language: "nl", TargetLanguage: "en"}, func(context.Context, Question) (string, error) {
+		calls++
+		cancel()
+		return "partial keywords", nil
+	})
+	if !errors.Is(err, context.Canceled) || calls != 1 || len(result.Terms) != 0 {
+		t.Fatal("cancelled metadata returned stale terms or started another inference", calls, result, err)
+	}
+}
+
+func TestSearchTermsLegacyRemainsOneUnchangedKeywordInference(t *testing.T) {
+	q := SearchTermsRequest{Question: "A subject", Language: "nl"}
+	calls := 0
+	result, err := generateSearchTerms(t.Context(), q, func(_ context.Context, query Question) (string, error) {
+		calls++
+		if query.Mode != "keywords" || query.internalPrompt != "" || query.Language != "nl" {
+			t.Fatal("legacy keyword task changed", query.Mode)
+		}
+		return "technical index", nil
+	})
+	if err != nil || calls != 1 || strings.Join(result.Terms, " ") != "technical index" {
+		t.Fatal(calls, result, err)
+	}
+}
+
 func TestSearchTermsTranslationRejectsInvalidLanguageBeforeInference(t *testing.T) {
 	w := &Kiwix{l: &Library{}}
 	for _, tag := range []string{"bad_tag", "en\nignore instructions", "../../en", strings.Repeat("a", 65)} {

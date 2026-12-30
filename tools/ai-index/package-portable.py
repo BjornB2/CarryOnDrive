@@ -20,7 +20,7 @@ for platform in ('darwin-amd64','linux-amd64','linux-arm64','windows-amd64'):
   shutil.copytree(src/item,root/item,dirs_exist_ok=True)
  for name,item in [('sqlite-driver','sqlite-rag/SQLITE-DRIVER-LICENSE'),('sqlite-vec','sqlite-rag/vec/LICENSE-MIT')]:
   shutil.copyfile(src/item,root/'licenses'/(name+'.txt'))
- for item in ['worker.mjs','embedding-diagnostics.mjs','embedding-runner.mjs','embedding-performance.mjs','extractor.mjs']:
+ for item in ['worker.mjs','index-batch.mjs','embedding-diagnostics.mjs','embedding-runner.mjs','embedding-performance.mjs','extractor.mjs']:
   source=(src/item).read_text().replace('@openzim/libzim','@leonsilicon/napi-libzim')
   if item=='worker.mjs': source=source.replace('entry.item.data.data','Buffer.from(entry.item.data)')
   (root/item).write_text(source)

@@ -11,7 +11,7 @@ type indexForecast struct {
 }
 type indexForecastRow struct {
 	fingerprint, profile         string
-	at                           time.Time
+	at, updated                  time.Time
 	remaining, low, high, weight float64
 	calibrated                   bool
 }
@@ -34,13 +34,13 @@ func (f *indexForecast) tick(now time.Time, running bool) {
 func (c *aiIndexControl) displayEstimate(row *AIIndexSourceStatus, s aiIndexSource, r aiIndexRecord, e aiIndexEstimate, now time.Time, running bool) {
 	f := &c.forecast
 	cached, ok := f.rows[s.ID]
-	rates := c.forecastIndexRates(s.Format, s.ID)
+	rates := c.forecastIndexRatesForModel(s.Format, s.ID, row.Model)
 	reliable, measured := rates.Calibrated, rates.Basis != ""
-	profile := c.calibrationHost + "\x00" + c.indexCalibrationFormat(s.Format) + "\x00" + rates.Basis
-	if !running || row.State == "complete" || !ok || cached.fingerprint != s.Fingerprint || cached.profile != profile || !measured || cached.remaining <= 0 || cached.calibrated != reliable {
+	profile := c.calibrationHost + "\x00" + indexCalibrationFormatForBackend(s.Format, c.indexCalibrationBackendForModel(row.Model)) + "\x00" + rates.Basis
+	if !running || row.State == "complete" || !ok || cached.fingerprint != s.Fingerprint || cached.profile != profile || !measured || cached.remaining <= 0 || cached.calibrated != reliable || (!cached.calibrated && now.Sub(cached.updated) >= 10*time.Second) {
 		c.applyIndexEstimate(row, s, r, e, now)
 		if running && row.State != "complete" {
-			f.rows[s.ID] = indexForecastRow{fingerprint: s.Fingerprint, profile: profile, at: now, remaining: row.EstimateSeconds, low: row.EstimateLowSeconds, high: row.EstimateHighSeconds, weight: row.WorkChunks, calibrated: row.Calibrated}
+			f.rows[s.ID] = indexForecastRow{fingerprint: s.Fingerprint, profile: profile, at: now, updated: now, remaining: row.EstimateSeconds, low: row.EstimateLowSeconds, high: row.EstimateHighSeconds, weight: row.WorkChunks, calibrated: row.Calibrated}
 		}
 		return
 	}
@@ -53,7 +53,7 @@ func (c *aiIndexControl) displayEstimate(row *AIIndexSourceStatus, s aiIndexSour
 	row.EstimateLowSeconds = max(1, cached.low-elapsed)
 	row.EstimateHighSeconds = max(1, cached.high-elapsed)
 	row.WorkChunks = cached.weight
-	speed := c.learnedIndexRate(s.Format)
+	speed := c.learnedIndexRateForModel(s.Format, row.Model)
 	row.Rate = speed.Rate
 	row.Calibrated = cached.calibrated
 }

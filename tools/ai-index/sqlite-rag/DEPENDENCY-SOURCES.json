@@ -1,0 +1,34 @@
+{
+  "Version": 1,
+  "Module": "github.com/mattn/go-sqlite3",
+  "VersionPin": "v1.14.32",
+  "SourceBundledHere": false,
+  "RetainedPublishedSourceBundle": {
+    "Filename": "CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+    "URL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+    "Size": 526199190,
+    "SHA256": "50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667",
+    "Files": 344
+  },
+  "FilesInRetainedSourceBundle": [
+    {
+      "Path": "go-proxy/github.com/mattn/go-sqlite3/@v/v1.14.32.info",
+      "URL": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.32.info",
+      "Size": 196,
+      "SHA256": "59740c3f4d9faad222245b915c355779f662b5b20c81f53f5b5f3dd1c30e25d6"
+    },
+    {
+      "Path": "go-proxy/github.com/mattn/go-sqlite3/@v/v1.14.32.mod",
+      "URL": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.32.mod",
+      "Size": 146,
+      "SHA256": "bc9235ee6e4e60243f1e7dcacf0caa4d480afcdf06ed78e481fd127e9e3119df"
+    },
+    {
+      "Path": "go-proxy/github.com/mattn/go-sqlite3/@v/v1.14.32.zip",
+      "URL": "https://proxy.golang.org/github.com/mattn/go-sqlite3/@v/v1.14.32.zip",
+      "Size": 2748068,
+      "SHA256": "c70101000256656bc0b7286807cf177852c753a001a3aa3c55d5373575fb81aa"
+    }
+  ],
+  "Integrity": "Byte sizes/SHA-256 copied from the retained SOURCE-FILES.json and SOURCE-DOWNLOADS.json; go.sum also pins module integrity."
+}

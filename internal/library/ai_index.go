@@ -2,6 +2,7 @@ package library
 
 import (
 	"bufio"
+	"carryondrive/internal/reader"
 	"context"
 	"crypto/sha256"
 	"encoding/binary"
@@ -54,14 +55,21 @@ type AIIndexSearchResult struct {
 type AIIndexSourceStatus struct {
 	ID, Title, Language, IndexLanguage, State, Scope, Error, Format string
 	Selected                                                        bool
+	Model                                                           string
+	Queryable, LegacyAvailable                                      bool
 	Indexed, Total, Chunks                                          int64
 	EstimateSeconds, EstimateLowSeconds, EstimateHighSeconds        float64
 	WorkChunks, ElapsedSeconds, Rate                                float64
 	Calibrated                                                      bool
 }
 type AIIndexStatus struct {
+	UpgradeNoticeDismissed, ExplanationDismissed               bool
+	Queue                                                      []AIIndexQueueItem
 	HardwareSupported, RuntimeReady, ModelReady, SetupRequired bool
 	SetupPackages                                              []AIFile
+	UpgradeAvailable, UpgradeReady                             bool
+	UpgradeSetupPackages                                       []AIFile
+	ReaderPrerequisite                                         reader.PrerequisiteStatus
 	Mode, Stage, SourceID, Error, QueryLanguage, Model         string
 	Dimensions                                                 int
 	Writable, Supported, Running                               bool
@@ -78,16 +86,26 @@ type aiIndexRecord struct {
 	RateHost                       string
 }
 type aiIndexDiskState struct {
-	LastError                  string `json:",omitempty"`
-	Version                    int
-	Mode, Model, QueryLanguage string
-	Dimensions                 int
-	Selected                   []string
-	Records                    map[string]aiIndexRecord
-	Calibration                map[string]aiIndexHostCalibration
+	E5NoticeDismissed, ExplanationDismissed bool     `json:",omitempty"`
+	Rebuild                                 []string `json:",omitempty"`
+	LastError                               string   `json:",omitempty"`
+	Version                                 int
+	Mode, Model, QueryLanguage              string
+	Dimensions                              int
+	Selected                                []string
+	Records                                 map[string]aiIndexRecord
+	Calibration                             map[string]aiIndexHostCalibration
+	LegacyRecords                           map[string]aiIndexRecord `json:",omitempty"`
 }
 type aiIndexControl struct {
-	forecast indexForecast
+	stateErr                                     error
+	upgradeNoticeDismissed, explanationDismissed bool
+	plan                                         []string
+	rebuild                                      map[string]bool
+	activeModel                                  string
+	forecast                                     indexForecast
+	model                                        string
+	legacyRecords                                map[string]aiIndexRecord
 	sync.Mutex
 	runtimeMu                                   sync.Mutex
 	runtimeStamp                                string
@@ -115,6 +133,7 @@ type aiIndexSource struct {
 type aiIndexWorkerRequest struct {
 	Operation, Root, Query, DBDir, Helper, ModelRoot, SeedManifest, QueryLanguage, Model string
 	EmbeddingRunner                                                                      string `json:",omitempty"`
+	E5RuntimeRoot, E5ModelRoot                                                           string `json:",omitempty"`
 	Dimensions                                                                           int
 	Sources                                                                              []aiIndexSource
 }
@@ -147,19 +166,41 @@ func (c *aiIndexControl) load(l *Library) {
 		return
 	}
 	c.loaded = true
+	c.stateErr = nil
 	c.mode = "manual"
 	c.records = map[string]aiIndexRecord{}
+	c.model = aiE5IndexModel
+	c.legacyRecords = map[string]aiIndexRecord{}
+	c.rebuild = map[string]bool{}
 	c.initIndexCalibration(l)
-	if l.root == nil || l.safe(aiIndexStatePath, false) != nil {
+	if l.root == nil {
+		c.stateErr = fs.ErrClosed
+		return
+	}
+	if e := l.safe(aiIndexStatePath, false); e != nil {
+		if !errors.Is(e, fs.ErrNotExist) {
+			c.stateErr = e
+		}
 		return
 	}
 	f, e := l.root.Open(aiIndexStatePath)
 	if e != nil {
+		if !errors.Is(e, fs.ErrNotExist) {
+			c.stateErr = e
+		}
 		return
 	}
 	defer f.Close()
+	if info, e := f.Stat(); e != nil || !info.Mode().IsRegular() || info.Size() > 2<<20 {
+		c.stateErr = fs.ErrInvalid
+		c.lastError = "Indexstatus kan niet worden gelezen; bestaande indexbestanden blijven bewaard."
+		return
+	}
 	var v aiIndexDiskState
-	if json.NewDecoder(io.LimitReader(f, 2<<20)).Decode(&v) != nil || v.Version != 1 || len(v.Selected) > 1024 || len(v.Records) > 4096 {
+	decoder := json.NewDecoder(io.LimitReader(f, (2<<20)+1))
+	if decoder.Decode(&v) != nil || decoder.Decode(new(any)) != io.EOF || v.Version != 1 || len(v.Selected) > 1024 || len(v.Records) > 4096 || len(v.LegacyRecords) > 4096 || len(v.Rebuild) > 4096 || v.Records == nil || !validIndexProfile(v.Model, v.Dimensions, v.QueryLanguage) {
+		c.stateErr = fs.ErrInvalid
+		c.lastError = "Indexstatus kan niet worden gelezen; bestaande indexbestanden blijven bewaard."
 		return
 	}
 	// Automatic indexing is disabled by user choice. Never revive a persisted
@@ -167,22 +208,37 @@ func (c *aiIndexControl) load(l *Library) {
 	c.mode = "manual"
 	c.lastError = boundedIndexText(v.LastError, 512)
 	c.selected = append([]string{}, v.Selected...)
-	if v.Records != nil && v.Model == aiIndexModel && v.Dimensions == aiIndexDimensions && v.QueryLanguage == aiIndexQueryLanguage {
-		c.records = v.Records
+	c.upgradeNoticeDismissed = v.E5NoticeDismissed
+	c.explanationDismissed = v.ExplanationDismissed
+	if v.Records != nil && validIndexProfile(v.Model, v.Dimensions, v.QueryLanguage) {
+		if v.Model == aiIndexModel {
+			c.legacyRecords = v.Records
+		} else {
+			c.legacyRecords = v.LegacyRecords
+			c.records = v.Records
+			for _, id := range v.Rebuild {
+				c.rebuild[id] = true
+			}
+		}
 		c.loadIndexCalibration(v.Calibration)
+		if c.legacyRecords == nil {
+			c.legacyRecords = map[string]aiIndexRecord{}
+		}
 	}
-	for id, r := range c.records {
-		if r.State == "running" {
-			r.State = "paused"
-			c.records[id] = r
+	for _, records := range []map[string]aiIndexRecord{c.records, c.legacyRecords} {
+		for id, r := range records {
+			if r.State == "running" {
+				r.State = "paused"
+				records[id] = r
+			}
 		}
 	}
 }
 func (c *aiIndexControl) persist(l *Library) {
-	if l.root == nil || l.writer() != nil {
+	if c.stateErr != nil || l.root == nil || l.writer() != nil {
 		return
 	}
-	b, e := json.Marshal(aiIndexDiskState{LastError: boundedIndexText(c.lastError, 512), Version: 1, Mode: c.mode, Model: aiIndexModel, Dimensions: aiIndexDimensions, QueryLanguage: aiIndexQueryLanguage, Selected: c.selected, Records: c.records, Calibration: c.calibration})
+	b, e := json.Marshal(c.diskState())
 	if e == nil && len(b) <= 2<<20 {
 		_ = l.save(aiIndexStatePath, b)
 	}
@@ -253,9 +309,6 @@ func (w *Kiwix) indexRuntime() (node, worker, helper, models string, ok bool) {
 		return "", "", "", "", false
 	}
 	modelRelative := "Indexes/NOMAD/ollama-models"
-	if w.l.safe(modelRelative+"/probe", false) != nil {
-		return
-	}
 	models = filepath.Join(w.l.state.Path, filepath.FromSlash(modelRelative))
 	ok = true
 	return
@@ -318,11 +371,24 @@ func (w *Kiwix) topicIndexes(sources map[string]aiIndexSource) []aiIndexTopic {
 }
 func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 	sources := w.indexSources()
+	topics := w.topicIndexes(sources)
 	_, _, _, _, runtimeReady := w.indexRuntime()
-	modelReady := w.l.nomicStatus(context.Background()) == nil
-	supported := runtimeReady && modelReady
+	c := &w.l.indexControl
+	c.Lock()
+	c.load(w.l)
+	profile := c.profile()
+	legacy := len(c.legacyRecords) > 0 || len(topics) > 0
+	c.Unlock()
+	modelReady := w.l.indexModelStatus(context.Background(), profile.Model) == nil
+	upgradeReady := w.l.e5Status(context.Background()) == nil
+	prerequisite := w.indexPrerequisiteStatus()
+	prerequisiteReady := prerequisite.Ready && !prerequisite.Running && !prerequisite.RestartRequired
+	legacyReady := legacy && w.l.nomicStatus(context.Background()) == nil
+	supported := runtimeReady && ((modelReady && prerequisiteReady) || legacyReady)
+	upgradeReady = upgradeReady && runtimeReady && prerequisiteReady
+	upgradePackages := w.l.aiSetupFiles(e5SetupIDs())
 	hardwareSupported := aiIndexManifestPins[runtime.GOOS+"-"+runtime.GOARCH] != ""
-	setupPackages := w.l.aiSetupFiles([]string{aiHostRuntimeID(), aiNomicPackageID})
+	setupPackages := w.l.aiSetupFiles(profile.SetupIDs())
 	queue := w.State().Queue
 	for i := range setupPackages {
 		for _, b := range queue {
@@ -331,12 +397,25 @@ func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 			}
 		}
 	}
-	topics := w.topicIndexes(sources)
 	estimates := w.indexEstimates()
-	c := &w.l.indexControl
 	c.Lock()
 	c.load(w.l)
-	result := AIIndexStatus{HardwareSupported: hardwareSupported, RuntimeReady: runtimeReady, ModelReady: modelReady, SetupRequired: hardwareSupported && !supported, SetupPackages: setupPackages, Mode: c.mode, Stage: c.stage, SourceID: c.sourceID, Error: c.lastError, QueryLanguage: aiIndexQueryLanguage, Model: aiIndexModel, Dimensions: aiIndexDimensions, Writable: w.l.writer() == nil, Supported: supported, Running: c.running && c.operation == "index", Read: c.read, Total: c.total, Chunks: c.chunks, Sources: []AIIndexSourceStatus{}}
+	if c.profile().Model != profile.Model {
+		c.Unlock()
+		return w.AIIndexStatus()
+	}
+	result := AIIndexStatus{UpgradeNoticeDismissed: c.upgradeNoticeDismissed, ExplanationDismissed: c.explanationDismissed, HardwareSupported: hardwareSupported, RuntimeReady: runtimeReady, ModelReady: modelReady, SetupRequired: hardwareSupported && !(modelReady && runtimeReady && prerequisiteReady), SetupPackages: setupPackages, Mode: c.mode, Stage: c.stage, SourceID: c.sourceID, Error: c.lastError, QueryLanguage: profile.QueryLanguage, Model: profile.Model, Dimensions: profile.Dimensions, UpgradeAvailable: false, UpgradeReady: upgradeReady, UpgradeSetupPackages: upgradePackages, ReaderPrerequisite: prerequisite, Writable: w.l.writer() == nil, Supported: supported, Running: c.running && c.operation == "index", Read: c.read, Total: c.total, Chunks: c.chunks, Sources: []AIIndexSourceStatus{}}
+	if c.stateErr != nil {
+		result.Supported = false
+		result.SetupRequired = false
+		result.UpgradeReady = false
+		if result.Error == "" {
+			result.Error = "Indexstatus kan niet worden gelezen; bestaande indexbestanden blijven bewaard."
+		}
+	}
+	if c.usesLegacySources(w, sources, topics) {
+		result.QueryLanguage = "en"
+	}
 	selected := map[string]bool{}
 	for _, id := range c.selected {
 		selected[id] = true
@@ -346,7 +425,9 @@ func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 	c.forecast.tick(now, result.Running)
 	for id, s := range sources {
 		row := AIIndexSourceStatus{ID: id, Format: s.Format, Title: s.Title, Language: s.Language, IndexLanguage: "", Selected: selected[id], State: "pending", Scope: "full", Total: s.Total}
-		rec, ok := c.records[id]
+		sourceProfile := c.sourceProfile(s)
+		row.Model = sourceProfile.Model
+		rec, ok := c.recordsFor(sourceProfile.Model)[id]
 		if ok && rec.Fingerprint == s.Fingerprint {
 			row.Indexed = rec.Indexed
 			row.Chunks = rec.Chunks
@@ -356,7 +437,7 @@ func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 			row.State = rec.State
 			row.Error = rec.Error
 			if rec.Complete {
-				name := fmt.Sprintf("Indexes/AI/sources/%x.sqlite", sha256.Sum256([]byte(id)))
+				name := fmt.Sprintf("%s/%x.sqlite", sourceProfile.DBDir, sha256.Sum256([]byte(id)))
 				info, e := w.l.root.Lstat(name)
 				if w.l.safe(name, false) == nil && e == nil && info.Mode().IsRegular() && info.Size() >= 4096 {
 					row.State = "complete"
@@ -369,7 +450,7 @@ func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 		} else if ok {
 			row.State = "changed"
 		}
-		if row.State != "complete" && row.Indexed == 0 {
+		if (sourceProfile.Model == aiIndexModel || (!c.rebuild[id] && c.records[id].Fingerprint == "")) && row.State != "complete" && row.Indexed == 0 {
 			for _, topic := range topics {
 				for _, ts := range topic.Sources {
 					if ts.ID == id {
@@ -383,12 +464,30 @@ func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 				row.State = "partial"
 			}
 		}
+		old := c.legacyRecords[id]
+		row.LegacyAvailable = old.Fingerprint == s.Fingerprint && (old.Chunks > 0 || old.Indexed > 0) && w.indexDBExists(indexProfile(aiIndexModel), id)
+		for _, topic := range topics {
+			for _, ts := range topic.Sources {
+				if ts.ID == id {
+					row.LegacyAvailable = true
+				}
+			}
+		}
+		row.Queryable = (row.Indexed > 0 || row.Chunks > 0) || row.LegacyAvailable
+		if sourceProfile.Model == aiE5IndexModel && row.State == "complete" {
+			row.LegacyAvailable = false
+		}
+		if row.LegacyAvailable {
+			result.UpgradeAvailable = true
+		}
+
 		c.displayEstimate(&row, s, rec, estimates[id], now, result.Running)
 		result.Sources = append(result.Sources, row)
 		if selected[id] && (row.State == "pending" || row.State == "changed" || row.State == "partial" || row.State == "paused") {
 			pending = append(pending, id)
 		}
 	}
+	result.Queue = c.queueStatus(result.Sources)
 	sort.Slice(result.Sources, func(i, j int) bool { return result.Sources[i].Title < result.Sources[j].Title })
 	auto := c.mode == "auto" && !c.running && !c.closed && !c.paused && time.Now().After(c.cooldown) && supported && result.Writable && len(pending) > 0
 	c.Unlock()
@@ -435,6 +534,9 @@ func (w *Kiwix) SetAIIndexSettings(q AIIndexSettingsRequest) error {
 	c.Lock()
 	defer c.Unlock()
 	c.load(w.l)
+	if c.stateErr != nil {
+		return c.stateErr
+	}
 	if c.closed {
 		return fs.ErrClosed
 	}
@@ -461,13 +563,16 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 	if !ok {
 		return errors.New("Indexer-runtime ontbreekt op dit platform")
 	}
-	if w.l.nomicStatus(context.Background()) != nil {
-		return errors.New("Download eerst het Nomic-embeddingmodel")
-	}
+
 	sources := w.indexSources()
 	c := &w.l.indexControl
 	c.Lock()
 	c.load(w.l)
+	if c.stateErr != nil {
+		e := c.stateErr
+		c.Unlock()
+		return e
+	}
 	ids := q.IDs
 	if len(ids) == 0 {
 		ids = append([]string{}, c.selected...)
@@ -480,6 +585,20 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 	if len(selected) == 0 {
 		return fs.ErrInvalid
 	}
+	c.Lock()
+	models := map[string]bool{}
+	for _, source := range selected {
+		models[c.sourceProfile(source).Model] = true
+	}
+	c.Unlock()
+	for model := range models {
+		if model == aiE5IndexModel && !w.indexPrerequisiteReady() {
+			return errors.New("Installeer eerst Microsoft Visual C++")
+		}
+		if e := w.l.indexModelStatus(context.Background(), model); e != nil {
+			return errors.New("Download eerst het embeddingmodel en de bijbehorende runtime")
+		}
+	}
 	operation := "index"
 	if automatic {
 		operation = "auto-index"
@@ -488,6 +607,12 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 	if e != nil {
 		return e
 	}
+	c.Lock()
+	c.plan = c.orderedSourceIDs(selected)
+	if len(c.plan) > 0 {
+		c.sourceID = c.plan[0]
+	}
+	c.Unlock()
 	w.l.LogDiagnostic("index.started", fmt.Sprintf("sources=%d", len(selected)))
 	go func() {
 		defer cancel()
@@ -506,10 +631,11 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 				c.cooldown = time.Now().Add(time.Minute)
 			}
 			for _, s := range selected {
-				r := c.records[s.ID]
+				records := c.recordsFor(c.sourceProfile(s).Model)
+				r := records[s.ID]
 				if !r.Complete && r.State == "running" {
 					r.State = "paused"
-					c.records[s.ID] = r
+					records[s.ID] = r
 				}
 			}
 			c.persist(w.l)
@@ -519,10 +645,13 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 				return
 			}
 			selected = c.queue
+			c.plan = c.orderedSourceIDs(selected)
 			c.queue = nil
 			c.cmd = nil
 			c.stage = "prepare"
-			c.sourceID = selected[0].ID
+			if len(c.plan) > 0 {
+				c.sourceID = c.plan[0]
+			}
 			c.read, c.total, c.chunks = 0, 0, 0
 			c.Unlock()
 		}
@@ -534,6 +663,9 @@ func (w *Kiwix) reserveIndexWorker(operation string) (context.Context, context.C
 	c.Lock()
 	defer c.Unlock()
 	c.load(w.l)
+	if c.stateErr != nil {
+		return nil, nil, nil, c.stateErr
+	}
 	if c.closed {
 		return nil, nil, nil, fs.ErrClosed
 	}
@@ -590,6 +722,7 @@ func (c *aiIndexControl) finishLocked(done chan struct{}) {
 		c.forecast = indexForecast{}
 	}
 	c.queue = nil
+	c.plan = nil
 	c.cmd = nil
 	c.cancel = nil
 	c.operation = ""
@@ -681,7 +814,7 @@ func (w *Kiwix) SearchAIIndex(ctx context.Context, q AIIndexSearchRequest) (AIIn
 	if strings.TrimSpace(q.Query) == "" || len(q.Query) > 6000 || !utf8.ValidString(q.Query) || !validIndexLanguage(q.Language) || !validIndexLanguage(q.QueryLanguage) {
 		return result, fs.ErrInvalid
 	}
-	if q.QueryLanguage != "" && !strings.EqualFold(q.QueryLanguage, aiIndexQueryLanguage) {
+	if w.indexProfile().Model == aiIndexModel && q.QueryLanguage != "" && !strings.EqualFold(q.QueryLanguage, aiIndexQueryLanguage) {
 		return result, errors.New("De actieve index vereist Engelse zoektermen")
 	}
 	sources := w.indexSources()
@@ -699,7 +832,7 @@ func (w *Kiwix) SearchAIIndex(ctx context.Context, q AIIndexSearchRequest) (AIIn
 	// Only current partial/full indexes and validated topic coverage contribute.
 	indexed := map[string]bool{}
 	for _, row := range w.AIIndexStatus().Sources {
-		if row.Indexed > 0 || row.Chunks > 0 {
+		if row.Queryable || row.Indexed > 0 || row.Chunks > 0 {
 			indexed[row.ID] = true
 		}
 	}
@@ -720,7 +853,7 @@ func (w *Kiwix) SearchAIIndex(ctx context.Context, q AIIndexSearchRequest) (AIIn
 	defer timer.Stop()
 	stopContext := context.AfterFunc(ctx, cancel)
 	defer stopContext()
-	result, e = w.runIndexWorker(workerCtx, "query", selected, q.Query)
+	result, e = w.queryIndexProfiles(workerCtx, selected, q.Query)
 	if e != nil {
 		w.l.LogDiagnostic("index.query_error", e.Error())
 	}
@@ -736,7 +869,7 @@ func indexedAIQuerySources(sources []aiIndexSource, indexed map[string]bool) []a
 	return out
 }
 
-func (w *Kiwix) prepareIndexSources(ctx context.Context, sources []aiIndexSource, temp string, operation string) ([]aiIndexSource, error) {
+func (w *Kiwix) prepareIndexSources(ctx context.Context, sources []aiIndexSource, temp string, operation string, profile aiIndexProfile) ([]aiIndexSource, error) {
 	if operation == "query" {
 		return sources, nil
 	}
@@ -766,7 +899,7 @@ func (w *Kiwix) prepareIndexSources(ctx context.Context, sources []aiIndexSource
 			}
 			if e != nil || len(pages) == 0 {
 				c.Lock()
-				c.records[s.ID] = aiIndexRecord{Fingerprint: s.Fingerprint, State: "no-text", Error: "Geen leesbare documenttekst beschikbaar"}
+				c.recordsFor(profile.Model)[s.ID] = aiIndexRecord{Fingerprint: s.Fingerprint, State: "no-text", Error: "Geen leesbare documenttekst beschikbaar"}
 				c.persist(w.l)
 				c.Unlock()
 				continue
@@ -778,14 +911,14 @@ func (w *Kiwix) prepareIndexSources(ctx context.Context, sources []aiIndexSource
 			s.CacheFile = cache
 		}
 		c.Lock()
-		r := c.records[s.ID]
+		r := c.recordsFor(profile.Model)[s.ID]
 		if r.Fingerprint != s.Fingerprint {
 			r = aiIndexRecord{Fingerprint: s.Fingerprint}
 		}
 		r.State = "running"
 		r.Error = ""
 		r.Complete = false
-		c.records[s.ID] = r
+		c.recordsFor(profile.Model)[s.ID] = r
 		c.persist(w.l)
 		c.Unlock()
 		out = append(out, s)
@@ -793,6 +926,30 @@ func (w *Kiwix) prepareIndexSources(ctx context.Context, sources []aiIndexSource
 	return out, nil
 }
 func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []aiIndexSource, query string) (AIIndexSearchResult, error) {
+	if operation == "query" {
+		return w.queryIndexProfiles(ctx, sources, query)
+	}
+	c := &w.l.indexControl
+	c.Lock()
+	c.load(w.l)
+	groups := map[string][]aiIndexSource{}
+	for _, source := range sources {
+		model := c.sourceProfile(source).Model
+		groups[model] = append(groups[model], source)
+	}
+	c.Unlock()
+	result := AIIndexSearchResult{Hits: []AIIndexHit{}, Covered: []string{}}
+	for _, model := range []string{aiIndexModel, aiE5IndexModel} {
+		if len(groups[model]) == 0 {
+			continue
+		}
+		if _, e := w.runIndexWorkerProfile(ctx, operation, groups[model], query, indexProfile(model)); e != nil {
+			return result, e
+		}
+	}
+	return result, nil
+}
+func (w *Kiwix) runIndexWorkerProfile(ctx context.Context, operation string, sources []aiIndexSource, query string, profile aiIndexProfile) (AIIndexSearchResult, error) {
 	result := AIIndexSearchResult{Hits: []AIIndexHit{}, Covered: []string{}}
 	node, worker, helper, models, supported := w.indexRuntime()
 	if !supported {
@@ -819,7 +976,7 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 		return result, e
 	}
 	defer os.RemoveAll(temp)
-	prepared, e := w.prepareIndexSources(ctx, sources, temp, operation)
+	prepared, e := w.prepareIndexSources(ctx, sources, temp, operation, profile)
 	if e != nil {
 		return result, e
 	}
@@ -828,14 +985,14 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 	}
 	// Provider-generated model aliases are not portable across removable-drive
 	// filesystems. Keep verified Nomic bytes, but create native private metadata.
-	if runtime.GOOS == "linux" || runtime.GOOS == "windows" {
-		models, e = w.prepareIndexModelStore(ctx, temp)
+	if profile.Model == aiIndexModel && (runtime.GOOS == "linux" || runtime.GOOS == "windows") {
+		models, e = w.prepareCachedIndexModelStore(ctx)
 		if e != nil {
 			return result, e
 		}
 		w.l.LogDiagnostic("index.model_store_ready", "scope=private model=nomic")
 	}
-	dbRelative := "Indexes/AI/sources"
+	dbRelative := profile.DBDir
 	if operation == "index" {
 		if w.l.writer() != nil {
 			return result, fs.ErrPermission
@@ -866,7 +1023,13 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 	if e = os.WriteFile(seedFile, b, 0600); e != nil {
 		return result, e
 	}
-	embeddingRunner, runnerErr := w.prepareIndexEmbeddingRunner(ctx, temp)
+	var embeddingRunner string
+	var runnerErr error
+	if profile.Model == aiIndexModel {
+		embeddingRunner, runnerErr = w.prepareCachedIndexEmbeddingRunner(ctx)
+	} else if e = w.l.e5Status(ctx); e != nil {
+		return result, e
+	}
 	if runnerErr != nil {
 		if ctx.Err() != nil {
 			return result, ctx.Err()
@@ -874,18 +1037,28 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 		// Optional recovery never triggers downloads or blocks a working primary.
 		w.l.LogDiagnostic("index.embedding_fallback_unavailable", "")
 	}
-	request := aiIndexWorkerRequest{Operation: operation, Root: w.l.state.Path, Sources: prepared, Query: query, DBDir: dbDir, Helper: helper, ModelRoot: models, SeedManifest: seedFile, QueryLanguage: aiIndexQueryLanguage, Model: aiIndexModel, Dimensions: aiIndexDimensions, EmbeddingRunner: embeddingRunner}
+	request := aiIndexWorkerRequest{Operation: operation, Root: w.l.state.Path, Sources: prepared, Query: query, DBDir: dbDir, Helper: helper, ModelRoot: models, SeedManifest: seedFile, QueryLanguage: profile.QueryLanguage, Model: profile.Model, Dimensions: profile.Dimensions, EmbeddingRunner: embeddingRunner}
+	if profile.Model == aiE5IndexModel {
+		request.E5RuntimeRoot = filepath.Join(w.l.state.Path, filepath.FromSlash(e5RuntimeDirectory()))
+		request.E5ModelRoot = filepath.Join(w.l.state.Path, filepath.FromSlash(e5ModelDirectory))
+		request.ModelRoot = request.E5ModelRoot
+		request.Helper = filepath.Join(request.E5RuntimeRoot, filepath.Base(helper))
+	}
 	b, _ = json.Marshal(request)
 	requestFile := filepath.Join(temp, "request.json")
 	if e = os.WriteFile(requestFile, b, 0600); e != nil {
 		return result, e
 	}
-	cmd := exec.Command(node, worker, "--request", requestFile)
+	preload, e := w.prepareIndexWorkerOverlay(temp, worker)
+	if e != nil {
+		return result, e
+	}
+	cmd := exec.Command(node, "--max-old-space-size=512", "--import", indexWorkerPreloadURL(preload), worker, "--request", requestFile)
 	cmd.Dir = filepath.Dir(worker)
 	for _, entry := range os.Environ() {
 		key, _, _ := strings.Cut(entry, "=")
 		key = strings.ToUpper(key)
-		if strings.HasPrefix(key, "OLLAMA_") || strings.HasPrefix(key, "LD_") || strings.HasPrefix(key, "DYLD_") {
+		if strings.HasPrefix(key, "OLLAMA_") || strings.HasPrefix(key, "LD_") || strings.HasPrefix(key, "DYLD_") || strings.HasPrefix(key, "ORT_") {
 			continue
 		}
 		switch key {
@@ -897,7 +1070,7 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 	}
 	// Scope Ollama keys and caches to this operation and retain all shared USB
 	// model blobs. Never inherit remote host settings or library overrides.
-	cmd.Env = append(cmd.Env, "HOME="+temp, "USERPROFILE="+temp, "LOCALAPPDATA="+temp, "APPDATA="+temp, "XDG_CONFIG_HOME="+temp, "XDG_CACHE_HOME="+temp, "TMPDIR="+temp, "TMP="+temp, "TEMP="+temp, "OLLAMA_NOPRUNE=1")
+	cmd.Env = append(cmd.Env, "HOME="+temp, "USERPROFILE="+temp, "LOCALAPPDATA="+temp, "APPDATA="+temp, "XDG_CONFIG_HOME="+temp, "XDG_CACHE_HOME="+temp, "TMPDIR="+temp, "TMP="+temp, "TEMP="+temp, "OLLAMA_NOPRUNE=1", "ORT_DISABLE_TELEMETRY=1", "OMP_NUM_THREADS=2")
 	cmd.SysProcAttr = &syscall.SysProcAttr{}
 	group := reflect.ValueOf(cmd.SysProcAttr).Elem().FieldByName("Setpgid")
 	if group.IsValid() && group.CanSet() {
@@ -922,7 +1095,13 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 	c.Lock()
 	c.cmd = cmd
 	if operation == "index" {
-		c.setIndexCalibrationBackend("ollama", time.Now())
+		c.stopIndexTiming(time.Now())
+		c.activeModel = profile.Model
+		if profile.Model == aiE5IndexModel {
+			c.setIndexCalibrationBackend("e5-small", time.Now())
+		} else {
+			c.setIndexCalibrationBackend("ollama", time.Now())
+		}
 	}
 	c.Unlock()
 	processDone := make(chan struct{})
@@ -976,7 +1155,7 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 				break
 			}
 			c.Lock()
-			r := c.records[s.ID]
+			r := c.recordsFor(profile.Model)[s.ID]
 			if r.Fingerprint != s.Fingerprint {
 				r = aiIndexRecord{Fingerprint: s.Fingerprint}
 			}
@@ -997,7 +1176,7 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 				r.State = "complete"
 			}
 			r.Updated = time.Now().UTC().Format(time.RFC3339)
-			c.records[s.ID] = r
+			c.recordsFor(profile.Model)[s.ID] = r
 			c.sourceID = s.ID
 			c.read = msg.Read
 			c.total = msg.Total

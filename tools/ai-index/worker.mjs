@@ -12,11 +12,14 @@ import {Archive} from '@openzim/libzim';
 import {embeddingHTTPError,embeddingStderrDiagnostics,embeddingStartupError} from './embedding-diagnostics.mjs';
 import {embeddingPerformance} from './embedding-performance.mjs';
 import {LocalEmbeddingRunner,embeddingFallbackEligible,embeddingVectors} from './embedding-runner.mjs';
+import {IndexBatch} from './index-batch.mjs';
+import {E5Embedding,E5_MODEL,E5_IDENTITY,E5_DIMENSIONS} from './e5-embedding.mjs';
 import {ZIMExtractionService,extractStructuredContent,dedupeZimChunks,chunkTextHash,TokenChunker} from './extractor.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const model='nomic-embed-text:v1.5', digest='970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6';
-const identity=model+'@'+digest+';nomad893c8034;character3000-overlap300;doc-search_document-query-search_query;768';
+const nomicIdentity=model+'@'+digest+';nomad893c8034;character3000-overlap300;doc-search_document-query-search_query;768';
+let identity=nomicIdentity,dimensions=768,e5;
 const controller=new AbortController();let stopping=false,ollama,fallbackRunner,fallbackPerformance,workdir,request,host;
 const embeddingDiagnostics=embeddingStderrDiagnostics();
 function emit(value){process.stdout.write(JSON.stringify(value)+'\n')}
@@ -30,7 +33,7 @@ async function command(exe,args,{timeout=30000}={}){
 }
 async function temporary(name,value){const file=path.join(workdir,name);await fs.writeFile(file,typeof value==='string'?value:JSON.stringify(value),{mode:0o600});return file}
 async function status(db,hashes){let args=['-mode',request.Operation==='index'?'recover-status':'status','-db',db];if(hashes)args.push('-input',await temporary('hashes.json',hashes));return command(request.Helper,args)}
-async function commit(db,rows,state){check();const input=await temporary('batch.jsonl',rows.map(row=>JSON.stringify(row)).join('\n')+(rows.length?'\n':''));const checkpoint=await temporary('checkpoint.json',state);const started=performance.now();try{return await command(request.Helper,['-mode','upsert','-db',db,'-dims','768','-model',identity,'-input',input,'-state',checkpoint])}finally{fallbackPerformance?.commit(performance.now()-started)}}
+async function commit(db,rows,state){check();const input=await temporary('batch.jsonl',rows.map(({_e5Tokens,...row})=>JSON.stringify(row)).join('\n')+(rows.length?'\n':''));const checkpoint=await temporary('checkpoint.json',state);const started=performance.now();try{return await command(request.Helper,['-mode','upsert','-db',db,'-dims',String(dimensions),'-model',identity,'-input',input,'-state',checkpoint])}finally{fallbackPerformance?.commit(performance.now()-started)}}
 async function http(route,body){check();const response=await fetch(host+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.any([controller.signal,AbortSignal.timeout(120000)])});if(!response.ok){const error=await embeddingHTTPError(response,route,embeddingDiagnostics);if(route==='/api/embed')error.embeddingHTTPStatus=response.status;throw error;}return response.json()}
 async function startOllama(){
  if(ollama)return;
@@ -72,6 +75,7 @@ async function verifySource(source){
 function progress(source,state,complete=false){emit({Stage:'index',SourceID:source.ID,Read:state.read||0,Total:complete?state.read||0:state.total||0,Chunks:state.chunks||0,Cursor:state.cursor||0,Complete:complete})}
 async function indexSource(source){
  check();await verifySource(source);const db=path.join(request.DBDir,hash(source.ID)+'.sqlite');let saved=await status(db);
+ if(saved.exists&&saved.metadata.model!==identity&&e5)throw Error('Existing index uses a different embedding model');
  if(saved.exists&&(saved.metadata.model!==identity||saved.metadata.fingerprint!==source.Fingerprint)){
   // Retain prior index bytes for review; never mix a replaced source or model.
   await fs.rename(db,db+'.previous-'+Date.now()+'-'+randomBytes(3).toString('hex'));saved={exists:false};
@@ -83,6 +87,7 @@ async function indexSource(source){
  else if(source.Format&&String(source.Format).toUpperCase()!=='ZIM'){emit({Stage:'unsupported',SourceID:source.ID,Error:'No validated text cache available',Read:state.read,Total:0,Chunks:state.chunks,Cursor:state.cursor,Complete:false});return}
  else {const magic=await fs.open(source.File,'r');try{const bytes=Buffer.alloc(4);await magic.read(bytes,0,4,0);if(bytes.readUInt32LE(0)!==0x044d495a)throw Error('Invalid ZIM header')}finally{await magic.close()}archive=new Archive(source.File);try{const counter=archive.getMetadata('Counter');let count=0;for(const entry of counter.split(';')){const at=entry.lastIndexOf('=');const mime=entry.slice(0,at),n=Number(entry.slice(at+1));if((mime==='text/html'||mime==='application/xhtml+xml')&&Number.isInteger(n)&&n>=0)count+=n}if(count>0)state.total=count}catch{}const entries=archive.iterByPath();totalDirents=entries.size;if(state.cursor>totalDirents)throw Error('Source cursor is past archive end');range=state.cursor?entries.offset(state.cursor,entries.size):entries}
  progress(source,state);
+ const pending=new IndexBatch({embed:(texts,rows)=>e5?e5.embedDocuments(texts,rows):embed(texts,'search_document: '),commit:(rows,checkpoint)=>commit(db,rows,checkpoint),check,committed:checkpoint=>{state=checkpoint;saved.exists=true;progress(source,state,!!state.complete)}});
  for(const entry of range){
   check();const dirent=state.cursor;let sections=[],title,entryPath,isArticle=false;
   try{
@@ -94,24 +99,25 @@ async function indexSource(source){
     sections=(extractor.chooseChunkingStrategy(html)==='structured'?extractStructuredContent(html).sections.map(s=>({text:s.text,heading:s.heading})):[{text:extractor.extractTextFromHTML(html)||'',heading:title}]).filter(s=>s.text.trim());
    }
   }catch(error){state.skipped++;emit({Stage:'skip',SourceID:source.ID,Cursor:dirent,Error:error.message})}
-  if(!isArticle){state={...state,cursor:dirent+1,chunk_offset:0};if(state.cursor%128===0)await commit(db,[],state);await yieldNow();continue}
+  if(!isArticle){state={...state,cursor:dirent+1,chunk_offset:0};await pending.advance(state);await yieldNow();continue}
   const hashes=sections.map(section=>chunkTextHash(section.text));const seen=saved.exists?(await status(db,hashes)).seen_section_hashes:[];
-  const kept=dedupeZimChunks(sections,new Set(seen)).kept;let chunks=[];
-  for(const section of kept){check();const parts=await chunker.chunk(section.chunk.text);for(let i=0;i<parts.length;i++){const text=parts[i].text;if(!text.trim())continue;if(!text.isWellFormed()){state.skipped++;continue}chunks.push({id:hash(source.ID+'\0'+section.hash+'\0'+i),source_id:source.ID,path:entryPath,title:source.Title+' · '+title+(section.chunk.heading&&section.chunk.heading!==title?' · '+section.chunk.heading:''),text})}}
+  const kept=dedupeZimChunks(sections,new Set([...seen,...hashes.filter(hash=>pending.hasSection(hash))])).kept;let chunks=[];
+  for(const section of kept){check();const parts=await chunker.chunk(section.chunk.text);for(let i=0;i<parts.length;i++){const text=parts[i].text;if(!text.trim())continue;if(!text.isWellFormed()){state.skipped++;continue}const row={id:hash(source.ID+'\0'+section.hash+'\0'+i),source_id:source.ID,path:entryPath,title:source.Title+' · '+title+(section.chunk.heading&&section.chunk.heading!==title?' · '+section.chunk.heading:''),text};if(e5){const windows=await e5.documentWindows(text);for(let n=0;n<windows.length;n++)chunks.push({...row,id:hash(row.id+'\0e5-window-'+n),_e5Tokens:windows[n]})}else chunks.push(row)}}
   let offset=state.chunk_offset||0;if(offset>chunks.length)throw Error('Article checkpoint exceeds reconstructed chunks');
-  while(offset<chunks.length){check();const batch=chunks.slice(offset,offset+8),vectors=await embed(batch.map(row=>row.text),'search_document: ');check();const next=offset+batch.length,finished=next===chunks.length;const nextState={...state,cursor:finished?dirent+1:dirent,chunk_offset:finished?0:next,read:state.read+(finished?1:0),chunks:state.chunks+batch.length,section_hashes:finished?kept.map(section=>section.hash):[]};const result=await commit(db,batch.map((row,i)=>({...row,embedding:vectors[i]})),nextState);state=result.state;saved.exists=true;offset=next;progress(source,state);await yieldNow()}
-  if(!chunks.length){state={...state,cursor:dirent+1,chunk_offset:0,read:state.read+1};await commit(db,[],state);saved.exists=true;progress(source,state)}
+  while(offset<chunks.length){check();const next=offset+1,finished=next===chunks.length;state={...state,cursor:finished?dirent+1:dirent,chunk_offset:finished?0:next,read:state.read+(finished?1:0),chunks:state.chunks+1};await pending.add(chunks[offset],state,finished?kept.map(section=>section.hash):[],finished?1:0);offset=next;await yieldNow()}
+  if(!chunks.length){state={...state,cursor:dirent+1,chunk_offset:0,read:state.read+1};await pending.advance(state)}
   await yieldNow();
  }
- await verifySource(source);state={...state,cursor:totalDirents,chunk_offset:0,complete:true};await commit(db,[],state);progress(source,state,true);archive=null;
+ await verifySource(source);state={...state,cursor:totalDirents,chunk_offset:0,complete:true};await pending.flush(state);progress(source,state,true);archive=null;
 }
 async function querySources(){
  const sources=request.Sources||[],allowed=new Set(sources.map(source=>source.ID));const dbs=[],covered=[];
  for(const source of sources){check();await verifySource(source);const file=path.join(request.DBDir,hash(source.ID)+'.sqlite');if(!await exists(file))continue;const s=await status(file);if(s.metadata.model!==identity||s.metadata.fingerprint!==source.Fingerprint)continue;if(s.rows>0)dbs.push({File:file,SourceIDs:[source.ID],Model:identity});if(s.state?.complete)covered.push(source.ID)}
- if(request.SeedManifest){const manifest=JSON.parse(await fs.readFile(request.SeedManifest,'utf8'));for(const seed of manifest.Databases||[]){const ids=(seed.SourceIDs||[]).filter(id=>allowed.has(id));if(!ids.length)continue;const s=await status(seed.File);if(Number(s.metadata.dimensions)!==768||s.metadata.model!==seed.Model||!seed.Model.startsWith(model))continue;dbs.push({...seed,SourceIDs:ids})}}
+ if(request.SeedManifest){const manifest=JSON.parse(await fs.readFile(request.SeedManifest,'utf8'));for(const seed of manifest.Databases||[]){const ids=(seed.SourceIDs||[]).filter(id=>allowed.has(id));if(!ids.length)continue;const s=await status(seed.File);if(Number(s.metadata.dimensions)!==dimensions||s.metadata.model!==seed.Model||(e5?seed.Model!==identity:!seed.Model.startsWith(model)))continue;dbs.push({...seed,SourceIDs:ids})}}
  if(!dbs.length){emit({Stage:'query',Hits:[],CoveredIDs:covered,Complete:true});return}
- const vectors=await embed([request.Query],'search_query: ');const qfile=await temporary('query.json',vectors[0]);const hits=[];
- for(const db of dbs){check();const result=await command(request.Helper,['-mode','query','-db',db.File,'-query',qfile,'-k','6','-repeat','0']);for(const hit of result.hits||[]){if(db.SourceIDs.includes(hit.source_id)&&allowed.has(hit.source_id))hits.push({ID:hit.source_id,Path:hit.path,Title:hit.title,Text:hit.text,Score:1-hit.distance})}}
+ const vectors=e5?await e5.embedQuery(request.Query):await embed([request.Query],'search_query: ');let hits=[];
+ const retain=hit=>{hits.push(hit);hits.sort((a,b)=>b.Score-a.Score);const seen=new Set();hits=hits.filter(value=>{const key=value.ID+'\0'+value.Path+'\0'+hash(value.Text);if(seen.has(key))return false;seen.add(key);return true}).slice(0,6)};
+ for(let index=0;index<vectors.length;index++){const qfile=await temporary('query-'+index+'.json',vectors[index]);for(const db of dbs){check();const result=await command(request.Helper,['-mode','query','-db',db.File,'-query',qfile,'-k',e5?'96':'6','-repeat','0']);for(const hit of result.hits||[]){if(db.SourceIDs.includes(hit.source_id)&&allowed.has(hit.source_id))retain({ID:hit.source_id,Path:hit.path,Title:hit.title,Text:hit.text,Score:1-hit.distance})}}}
  hits.sort((a,b)=>b.Score-a.Score);const unique=new Set();const selected=hits.filter(hit=>{const key=hit.ID+'\0'+hit.Path+'\0'+hash(hit.Text);if(unique.has(key))return false;unique.add(key);return true}).slice(0,6);emit({Stage:'query',Hits:selected,CoveredIDs:covered,Complete:true});
 }
 async function main(){
@@ -119,7 +125,8 @@ async function main(){
  const file=process.argv[3];const st=await fs.stat(file);if(st.size>1024*1024)throw Error('Request too large');request=JSON.parse(await fs.readFile(file,'utf8'));
  if(request.EmbeddingRunner!==undefined&&(typeof request.EmbeddingRunner!=='string'||!path.isAbsolute(request.EmbeddingRunner)))throw Error('Invalid embedding fallback runner');
  if(!['index','query'].includes(request.Operation)||!Array.isArray(request.Sources)||request.Sources.length>2000||!path.isAbsolute(request.DBDir)||!path.isAbsolute(request.Helper)||!path.isAbsolute(request.ModelRoot))throw Error('Invalid worker request');if(request.Operation==='query'&&(typeof request.Query!=='string'||!request.Query.trim()||request.Query.length>4096))throw Error('Invalid query');
- workdir=await fs.mkdtemp(path.join(os.tmpdir(),'carryon-nomic-'));if(request.Operation==='index')await fs.mkdir(request.DBDir,{recursive:true});
+ if(request.Model===E5_MODEL){if(request.Dimensions!==E5_DIMENSIONS||!path.isAbsolute(request.E5ModelRoot||'')||!path.isAbsolute(request.E5RuntimeRoot||''))throw Error('Invalid E5 worker request');identity=E5_IDENTITY;dimensions=E5_DIMENSIONS;e5=new E5Embedding({modelRoot:request.E5ModelRoot,runtimeRoot:request.E5RuntimeRoot,signal:controller.signal})}else if(request.Model!==undefined&&request.Model!==''&&request.Model!==model||request.Dimensions!==undefined&&request.Dimensions!==0&&request.Dimensions!==768)throw Error('Invalid embedding model');
+ workdir=await fs.mkdtemp(path.join(os.tmpdir(),'carryon-embedding-'));if(request.Operation==='index')await fs.mkdir(request.DBDir,{recursive:true});
  if(request.Operation==='index'){for(const source of request.Sources)await indexSource(source);emit({Stage:'complete',Complete:true})}else await querySources();
 }
 // Windows has no POSIX interrupt signal. Wait for the launcher's job fence and
@@ -132,4 +139,4 @@ async function waitForJob(){
   process.stdin.once('data',()=>resolve());
  });
 }
-try{await waitForJob();await main()}catch(error){if(stopping||error.name==='AbortError'){emit({Stage:'stopped',Complete:false});process.exitCode=0}else{emit({Stage:'error',Error:String(error.message).slice(0,512),Complete:false});process.exitCode=1}}finally{if(process.platform==="win32")process.stdin.destroy();try{await stopOllama()}finally{try{if(fallbackRunner)await fallbackRunner.stop()}finally{fallbackPerformance?.finish();if(workdir)await fs.rm(workdir,{recursive:true,force:true})}}}
+try{await waitForJob();await main()}catch(error){if(stopping||error.name==='AbortError'){emit({Stage:'stopped',Complete:false});process.exitCode=0}else{emit({Stage:'error',Error:String(error.message).slice(0,512),Complete:false});process.exitCode=1}}finally{if(process.platform==="win32")process.stdin.destroy();try{await stopOllama()}finally{try{if(fallbackRunner)await fallbackRunner.stop();if(e5)await e5.close()}finally{fallbackPerformance?.finish();if(workdir)await fs.rm(workdir,{recursive:true,force:true})}}}

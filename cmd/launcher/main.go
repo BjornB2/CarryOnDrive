@@ -273,6 +273,28 @@ func routesWithReady(l *library.Library, wiki *library.Kiwix, host, secret strin
 				return
 			}
 			json.NewEncoder(w).Encode(wiki.AIIndexStatus())
+		case "/api/ai-index/notice-dismiss":
+			var q library.AIIndexNoticeDismissRequest
+			if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&q) != nil {
+				http.Error(w, "Invalid dismissal", http.StatusBadRequest)
+				return
+			}
+			if err := wiki.DismissAIIndexNotice(q); err != nil {
+				http.Error(w, err.Error(), http.StatusConflict)
+				return
+			}
+			json.NewEncoder(w).Encode(wiki.AIIndexStatus())
+		case "/api/ai-index/upgrade":
+			var q library.AIIndexUpgradeRequest
+			if json.NewDecoder(http.MaxBytesReader(w, r.Body, 40<<10)).Decode(&q) != nil {
+				http.Error(w, "Invalid upgrade request", http.StatusBadRequest)
+				return
+			}
+			if err := wiki.UpgradeAIIndex(q); err != nil {
+				http.Error(w, err.Error(), http.StatusConflict)
+				return
+			}
+			json.NewEncoder(w).Encode(wiki.AIIndexStatus())
 		case "/api/ai-index/start":
 			var q library.AIIndexStartRequest
 			if json.NewDecoder(http.MaxBytesReader(w, r.Body, 40<<10)).Decode(&q) != nil {

@@ -36,7 +36,7 @@ func indexTestFixture(t *testing.T) (*Library, *Kiwix, aiIndexSource) {
 }
 func TestAIIndexSettingsAndInventoryBoundary(t *testing.T) {
 	l, w, src := indexTestFixture(t)
-	if status := w.AIIndexStatus(); status.Mode != "manual" || status.Running || status.QueryLanguage != "en" {
+	if status := w.AIIndexStatus(); status.Mode != "manual" || status.Running || status.QueryLanguage != "multilingual" {
 		t.Fatal(status)
 	}
 	for _, q := range []AIIndexSettingsRequest{{Mode: "other"}, {Mode: "auto", Selected: []string{src.ID}}, {Mode: "auto", Selected: []string{"../../Personal/secret"}}, {Mode: "manual", Selected: []string{src.ID, src.ID}}} {
@@ -162,7 +162,7 @@ func TestAIIndexBoundedEstimatesAndSearchValidation(t *testing.T) {
 	if len(est) != 1 || est["fixture"].EstimateSeconds != 10 {
 		t.Fatal(est)
 	}
-	for _, q := range []AIIndexSearchRequest{{}, {Query: strings.Repeat("q", 6001)}, {Query: "x", IDs: []string{"outside"}}, {Query: "x", Language: "../../bad"}, {Query: "x", QueryLanguage: "fr"}} {
+	for _, q := range []AIIndexSearchRequest{{}, {Query: strings.Repeat("q", 6001)}, {Query: "x", IDs: []string{"outside"}}, {Query: "x", Language: "../../bad"}, {Query: "x", QueryLanguage: "../../bad"}} {
 		if _, e := w.SearchAIIndex(t.Context(), q); e == nil {
 			t.Fatalf("bad search accepted %+v", q)
 		}

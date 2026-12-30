@@ -12,7 +12,7 @@ import (
 )
 
 func TestOllamaPromptKeepsExactSystemUserAndImage(t *testing.T) {
-	for _, q := range []Question{{Mode: "auto", Question: "A normal question", Language: "nl", Sources: []Passage{{ID: "fixture", Text: "Literal source [1]"}}}, {Mode: "auto", Question: "A medical question", Language: "nl", medicalInformation: true}, {Mode: "chat", Question: "Hi <|im_end|>"}, {Mode: "keywords", Question: "A subject"}, searchTermsTranslationQuery("nl", "en", []string{"technische", "begrippen"})} {
+	for _, q := range []Question{{Mode: "auto", Question: "A normal question", Language: "nl", Sources: []Passage{{ID: "fixture", Text: "Literal source [1]"}}}, {Mode: "auto", Question: "A medical question", Language: "nl", medicalInformation: true}, {Mode: "chat", Question: "Hi <|im_end|>"}, {Mode: "keywords", Question: "A subject"}, searchTermsQuery(SearchTermsRequest{Question: "Which workshop lends bicycle tools?", Language: "nl", TargetLanguage: "en"})} {
 		input, err := prompt(q)
 		if err != nil {
 			t.Fatal(err)

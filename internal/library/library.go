@@ -29,29 +29,33 @@ type Status struct {
 	Total, Free    int64
 }
 type Library struct {
-	diagnosticMu sync.Mutex
-	indexControl aiIndexControl
-	ollamaChecks sync.Map
-	rank         rankControl
-	chatMu       sync.Mutex
-	semantic     semanticEngine
-	ai           AIControl
-	importMu     sync.Mutex
-	loose        atomic.Pointer[looseIndex]
-	radioAtStart string
-	definitions  atomic.Pointer[Definitions]
-	Radio        RadioCatalog
-	streetJobs   indexJobs
-	checks       sync.Map
-	settingsMu   sync.Mutex
-	packageMu    sync.Mutex
-	root         *os.Root
-	lock         *os.File
-	state        Status
+	diagnosticMu    sync.Mutex
+	indexControl    aiIndexControl
+	indexAssets     indexAssetCache
+	ollamaChecks    sync.Map
+	rank            rankControl
+	chatMu          sync.Mutex
+	semantic        semanticEngine
+	ai              AIControl
+	importMu        sync.Mutex
+	loose           atomic.Pointer[looseIndex]
+	radioAtStart    string
+	definitions     atomic.Pointer[Definitions]
+	releaseOffers   atomic.Pointer[releaseOfferSet]
+	releaseOffersMu sync.Mutex
+	Radio           RadioCatalog
+	streetJobs      indexJobs
+	checks          sync.Map
+	settingsMu      sync.Mutex
+	packageMu       sync.Mutex
+	root            *os.Root
+	lock            *os.File
+	state           Status
 }
 
 func (l *Library) Close() {
 	l.indexControl.close()
+	l.indexAssets.close()
 	l.rank.close()
 	l.ai.close()
 	l.semantic.close()
@@ -185,6 +189,7 @@ func Open(path string) (*Library, error) {
 		return l, nil
 	}
 	l.loadDefinitions()
+	l.loadReleaseOffers()
 	l.radioAtStart = string(l.RadioIndex())
 	l.state.Mode = "read"
 	if l.lock != nil {

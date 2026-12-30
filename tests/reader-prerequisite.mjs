@@ -14,6 +14,7 @@ try{
  await paint({state:{...missing,Running:true}});await page.evaluate(()=>window.release());await page.waitForTimeout(20);assert(await card.getByRole('button').isDisabled(),'backend Running keeps the action disabled after its request returns');
  await paint({state:{...missing,Ready:true}});assert.equal(await card.count(),0,'successful prerequisite check hides the prompt');
  await paint({state:{...missing,Ready:true,RestartRequired:true}});await page.getByText('Restart Windows, then try Kiwix again.',{exact:true}).waitFor();assert.equal(await card.getByRole('button').count(),0,'restart is not another installer action');
+ await paint({product:'E5-small',state:{...missing,Ready:true,RestartRequired:true}});await page.getByText('Restart Windows, then try E5-small again.',{exact:true}).waitFor();assert.equal(await page.getByText('Restart Windows, then try Kiwix again.',{exact:true}).count(),0,'E5 must not tell users to retry Kiwix');
  await paint({state:{...missing,Error:'cancelled'}});await page.getByText('Installation cancelled.',{exact:true}).waitFor();
  await paint({state:{...missing,Error:'private raw installer details'}});await page.getByText('Microsoft Visual C++ could not be installed. Try again.',{exact:true}).waitFor();assert(!(await page.locator('body').innerText()).includes('private raw installer details'));
  await paint({});await page.evaluate(()=>window.mode='reject');await card.getByRole('button').click();await page.getByText('Microsoft Visual C++ could not be installed. Try again.',{exact:true}).waitFor();
@@ -21,6 +22,7 @@ try{
  for(const code of Object.keys(JSON.parse(readFileSync('internal/uilocale/languages.json')))){
   await paint({state:missing,locale:code});const expected=code==='nl'?'Kiwix heeft Microsoft Visual C++ nodig.':code==='en'?'Kiwix needs Microsoft Visual C++.':JSON.parse(readFileSync('web/locales/'+code+'.json'))['Kiwix needs Microsoft Visual C++.'];assert.equal(await card.locator('strong').innerText(),expected);
   await page.setViewportSize({width:390,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code+' overflows at390px');
+  await paint({state:missing,locale:code,product:'E5-small'});const e5=code==='nl'?'E5-small heeft Microsoft Visual C++ nodig.':code==='en'?'E5-small needs Microsoft Visual C++.':JSON.parse(readFileSync('web/locales/'+code+'.json'))['E5-small needs Microsoft Visual C++.'];assert.equal(await card.locator('strong').innerText(),e5);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),code+' E5 overflows at390px');
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);console.log('PASS reader prerequisite UI: explicit action only, duplicate guard, running/offline/read-only/busy gates, cancelled/generic errors without raw details, restart/success states, all27languages and390px; no external requests.');
 }finally{await browser.close();await server.close()}
