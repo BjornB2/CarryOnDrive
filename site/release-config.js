@@ -1,8 +1,8 @@
-// Prepared v1.0.7; activate after public release assets are verified.
+// Published v1.0.7; release assets verified over public HTTPS.
 window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
   repositoryPublished: true,
-  published: false,
+  published: true,
   tag: "v1.0.7",
   assets: {
     all: "CarryOnDrive-all-platforms.zip",
