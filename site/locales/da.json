@@ -197,7 +197,7 @@
   "m196": "Hold startprogrammet og CarryOnData samlet. Luk CarryOnDrive, før du skubber drevet sikkert ud.",
   "m197": "Anbefalet: alle computere",
   "m198": "Hold alle fire startprogrammer samlet, selv om du kun forbereder drevet på én computer. Åbn det passende startprogram, når du skifter computer; den samme CarryOnData-mappe indeholder dit bibliotek.",
-  "m199": "Lokal AI kræver også et kompatibelt kørselsmiljø og en model til hver computer, du vil bruge.",
+  "m199": "Hver startfil indeholder E5-softwaren til indeksering. Appen henter den fælles model direkte fra ophavsmanden; klargør chatmodeller separat, før du går offline.",
   "m200": "Webstedsanalyse",
   "m201": "Dette præsentationswebsted bruger Umami til besøgsstatistik. CarryOnDrive-appen til offlinebrug sender ikke biblioteksdokumenter eller AI-samtaler til webstedets analyseværktøj.",
   "m202": "Alle computere",

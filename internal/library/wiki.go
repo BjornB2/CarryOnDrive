@@ -69,6 +69,7 @@ type WikiState struct {
 	Updated              string
 }
 type Kiwix struct {
+	readerPrerequisiteCancel  context.CancelFunc
 	readerPrerequisiteBusy    bool
 	readerPrerequisiteCheck   func() reader.PrerequisiteStatus
 	readerPrerequisiteInstall func(context.Context) (bool, error)
@@ -316,6 +317,9 @@ func (w *Kiwix) Pause() {
 func (w *Kiwix) Close() {
 	w.mu.Lock()
 	w.closing = true
+	if w.readerPrerequisiteCancel != nil {
+		w.readerPrerequisiteCancel()
+	}
 	if w.network.cancel != nil {
 		w.network.cancel()
 	}

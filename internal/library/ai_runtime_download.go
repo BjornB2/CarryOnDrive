@@ -116,9 +116,16 @@ func aiSetupDownloadPackages() []Package {
 		out = append(out, runtimeDownloadPackage(aiRuntimePackages[id]))
 	}
 	out = append(out, nomicDownloadPackage())
+	out = append(out, windowsPrerequisitePackage())
 	return append(out, e5DownloadPackages()...)
 }
 func aiSetupPackage(id string) (Package, bool) {
+	if d, ok := e5BaseDownloads[id]; ok {
+		return e5BasePackage(d), true
+	}
+	if id == aiWindowsPrerequisiteID {
+		return windowsPrerequisitePackage(), true
+	}
 	if id == aiNomicPackageID {
 		return nomicDownloadPackage(), true
 	}
@@ -131,6 +138,9 @@ func aiSetupPackage(id string) (Package, bool) {
 func (p Package) aiSetupPackage() bool  { _, ok := aiSetupPackage(p.ID); return ok }
 func (p Package) downloadAllowed() bool { return p.DownloadAvailable == nil || *p.DownloadAvailable }
 func (p Package) runtimeDirectory() string {
+	if d, ok := e5BaseDownloads[p.ID]; ok {
+		return e5BaseDirectory(d.Target)
+	}
 	if d, ok := e5Downloads[p.ID]; ok {
 		if p.ID == aiE5ModelPackageID {
 			return e5ModelDirectory
@@ -144,6 +154,9 @@ func (p Package) runtimeDirectory() string {
 	return "Apps/AI/indexer-" + d.Target
 }
 func (l *Library) aiSetupStatus(p Package) error {
+	if p.ID == aiWindowsPrerequisiteID {
+		return l.windowsPrerequisiteStatus(context.Background())
+	}
 	if p.ID == aiNomicPackageID {
 		return l.nomicStatus(context.Background())
 	}
@@ -424,7 +437,13 @@ func runtimeManifestEntries(raw []byte, d aiRuntimeDownload) (map[string]aiIndex
 		total += f.Size
 	}
 	node, helper := runtimeFileNames(d.Target)
-	if strings.HasPrefix(d.ID, "ai-e5-") {
+	if strings.HasPrefix(d.ID, "ai-e5-base-") {
+		for _, name := range []string{node, helper, "worker.mjs", "extractor.mjs"} {
+			if out[name].Path == "" {
+				return nil, fs.ErrInvalid
+			}
+		}
+	} else if strings.HasPrefix(d.ID, "ai-e5-") {
 		required := []string{"package.json", helper}
 		if d.ID == aiE5ModelPackageID {
 			required = []string{"onnx/model_qint8_avx512_vnni.onnx", "tokenizer.json", "tokenizer_config.json", "config.json"}
@@ -602,6 +621,9 @@ func (l *Library) extractRuntime(ctx context.Context, archive *os.File, stage st
 	return l.verifyRuntimeTree(ctx, stage, d, true, true)
 }
 func (l *Library) installRuntimePackage(ctx context.Context, p Package, progress, checked func(int64)) error {
+	if p.ID == aiE5ModelPackageID {
+		return l.installE5ModelDirect(ctx, p, progress, checked)
+	}
 	d, ok := aiRuntimeDescriptor(p.ID)
 	if !ok || p.Digest != d.SHA256 || p.Size != d.Size {
 		return fs.ErrInvalid
@@ -655,6 +677,15 @@ func (l *Library) installRuntimePackage(ctx context.Context, p Package, progress
 	if err != nil {
 		return err
 	}
+	if err = l.activateRuntimeTree(ctx, p, d, tree); err == nil {
+		_ = l.root.Remove(stage)
+	}
+	return err
+}
+
+// activateRuntimeTree atomically activates a fully verified staging tree.
+func (l *Library) activateRuntimeTree(ctx context.Context, p Package, d aiRuntimeDownload, tree string) error {
+	var err error
 	if err = l.writer(); err != nil {
 		return err
 	}
@@ -734,7 +765,6 @@ func (l *Library) installRuntimePackage(ctx context.Context, p Package, progress
 	l.indexControl.runtimeValid = false
 	l.indexControl.runtimeFiles = nil
 	l.indexControl.runtimeMu.Unlock()
-	_ = l.root.Remove(stage)
 	return nil
 }
 
@@ -759,6 +789,9 @@ func (l *Library) aiSetupFiles(ids []string) []AIFile {
 }
 
 func aiRuntimeDescriptor(id string) (aiRuntimeDownload, bool) {
+	if d, ok := e5BaseDownloads[id]; ok {
+		return d, true
+	}
 	if d, ok := aiRuntimePackages[id]; ok {
 		return d, true
 	}

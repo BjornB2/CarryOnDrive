@@ -17,3 +17,15 @@ test('performance counters throttle periodic events, include final counters and 
 test('final summary also appears after an immediately preceding periodic record',()=>{
  const messages=[];let now=0;const p=embeddingPerformance({emit:x=>messages.push(x),now:()=>now});now=60000;p.embedding(1,1);p.finish();assert.equal(messages.length,2);assert.deepEqual(messages[0],messages[1]);
 });
+
+test('E5 diagnostics expose bounded execution choices, separate timings, and no content',async()=>{
+ const {e5Performance}=await import('./embedding-performance.mjs');const events=[];let now=0;const p=e5Performance({emit:x=>events.push(x),now:()=>now});
+ p.resources({Threads:4,BatchRows:16,AvailableMB:7000,HeadroomMB:4000,CalibrationMS:400,Text:'secret',Path:'/private'});assert.equal(events.length,1);
+ p.resources({Threads:4,BatchRows:16,AvailableMB:7000,HeadroomMB:4000,CalibrationMS:400});assert.equal(events.length,1);
+ p.status(7);p.embedding(200,8);p.commit(10);assert.equal(events.length,1);now=60000;p.embedding(90,4);assert.equal(events.length,2);p.finish();assert.equal(events.length,3);
+ assert.deepEqual(events[2].Performance,{Engine:'e5-cpu',EmbeddingMS:290,StatusMS:7,CommitMS:10,Batches:2,Passages:12,Threads:4,BatchRows:16,AvailableMB:7000,HeadroomMB:4000,CalibrationMS:400});assert(!JSON.stringify(events).includes('secret'));assert(!JSON.stringify(events).includes('/private'));p.finish();assert.equal(events.length,3);
+});
+test('E5 rejects invalid resource numbers and caps aggregate timing without text',async()=>{
+ const {e5Performance}=await import('./embedding-performance.mjs');const events=[];const p=e5Performance({emit:x=>events.push(x)});p.resources({Threads:999,BatchRows:-1,AvailableMB:Infinity,CalibrationMS:NaN});assert.equal(events.length,0);
+ p.embedding(Infinity,99,false);p.status(-5);p.commit(2e13);p.finish();assert.equal(events.length,1);assert.equal(events[0].Performance.EmbeddingMS,0);assert.equal(events[0].Performance.CommitMS,1e12);assert.equal(events[0].Performance.Passages,0);
+});

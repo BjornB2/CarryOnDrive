@@ -197,7 +197,7 @@
   "m196": "Gardez le lanceur et CarryOnData ensemble. Fermez CarryOnDrive avant d’éjecter le support en toute sécurité.",
   "m197": "Recommandé : tous les ordinateurs",
   "m198": "Gardez les quatre lanceurs ensemble, même si vous préparez le support sur un seul ordinateur. Lorsque vous changez d’ordinateur, ouvrez le lanceur correspondant ; le même dossier CarryOnData contient votre bibliothèque.",
-  "m199": "L’IA locale nécessite aussi un environnement d’exécution et un modèle compatibles pour chaque ordinateur que vous comptez utiliser.",
+  "m199": "Chaque lanceur inclut le logiciel d’indexation E5. L’application télécharge le modèle partagé directement auprès de son créateur ; préparez séparément les modèles de discussion avant de passer hors ligne.",
   "m200": "Analyse du site web",
   "m201": "Ce site de présentation utilise Umami pour les statistiques de fréquentation. L’application CarryOnDrive utilisable hors ligne n’envoie ni documents de la bibliothèque ni conversations avec l’IA au service d’analyse du site.",
   "m202": "Tous les ordinateurs",

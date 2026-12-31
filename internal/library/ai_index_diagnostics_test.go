@@ -29,3 +29,20 @@ func TestIndexEmbeddingDiagnosticsAreBoundedAndPrivate(t *testing.T) {
 		t.Fatal("unsafe diagnostic emitted", string(after))
 	}
 }
+
+func TestE5DiagnosticsAreBoundedAndPrivate(t *testing.T) {
+	l, w, _ := indexTestFixture(t)
+	w.logIndexEmbeddingDiagnostic(aiIndexWorkerMessage{Diagnostic: "e5-performance", Performance: &indexEmbeddingPerformance{Engine: "e5-cpu", Threads: 4, BatchRows: 16, AvailableMB: 7000, HeadroomMB: 4000, CalibrationMS: 450, EmbeddingMS: 900, StatusMS: 18, CommitMS: 25, Batches: 2, Passages: 16}}, "index")
+	before, _ := l.read(diagnosticPath)
+	if !strings.Contains(string(before), "engine=e5-cpu threads=4 batch_rows=16 available_mb=7000 headroom_mb=4000 calibration_ms=450 embedding_ms=900 status_ms=18 commit_ms=25 batches=2 passages=16") {
+		t.Fatal(string(before))
+	}
+	for _, p := range []indexEmbeddingPerformance{{Engine: "/private/prompt"}, {Engine: "e5-cpu", Threads: 9}, {Engine: "e5-cpu", BatchRows: 33}, {Engine: "e5-cpu", AvailableMB: -1}, {Engine: "e5-cpu", HeadroomMB: 1e12}, {Engine: "e5-cpu", CalibrationMS: 120001}, {Engine: "e5-cpu", StatusMS: 1e13}} {
+		w.logIndexEmbeddingDiagnostic(aiIndexWorkerMessage{Diagnostic: "e5-performance", Performance: &p}, "index")
+	}
+	w.logIndexEmbeddingDiagnostic(aiIndexWorkerMessage{Diagnostic: "e5-performance", Performance: &indexEmbeddingPerformance{Engine: "e5-cpu"}}, "private prompt")
+	after, _ := l.read(diagnosticPath)
+	if string(after) != string(before) {
+		t.Fatal("unsafe E5 diagnostic emitted")
+	}
+}

@@ -1,2 +1,7 @@
 # Retain the exact immutable upstream license bytes on every platform.
 tools/ai-index/E5-MODEL-LICENSE.txt -text whitespace=cr-at-eol
+# Pinned model metadata and embedded runtime notices must retain exact bytes.
+internal/library/*-manifest.json -text whitespace=cr-at-eol
+internal/library/e5-model-notices.txt -text whitespace=cr-at-eol
+internal/library/e5-model-provenance.json -text whitespace=cr-at-eol
+third-party/bundled-ai/** -text -whitespace

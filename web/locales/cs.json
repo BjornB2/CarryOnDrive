@@ -1343,5 +1343,8 @@
   "already queued": "již ve frontě",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "Aktualizace ZIM stahují celé vydání. Kiwix se kontroluje online. Dostupné soubory ke stažení jsou uvedeny níže; ostatní vydání od zdroje jsou pouze oznámení.",
   "Notice only; no download package": "Pouze oznámení; balíček ke stažení není k dispozici",
-  "Update package": "Aktualizovat balíček"
+  "Update package": "Aktualizovat balíček",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Instalační program Microsoftu už je na tomto disku. Instalace funguje bez internetu; Windows požádá o povolení.",
+  "Skip this version": "Přeskočit tuto verzi",
+  "Could not skip this version. Please try again.": "Tuto verzi se nepodařilo přeskočit. Zkuste to znovu."
 }

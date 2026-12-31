@@ -1343,5 +1343,8 @@
   "already queued": "þegar í biðröð",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM-uppfærslur sækja alla útgáfuna. Kiwix er athugað á netinu. Tiltækt niðurhal er sýnt hér fyrir neðan; aðrar útgáfur frá upprunanum eru aðeins tilkynningar.",
   "Notice only; no download package": "Aðeins tilkynning; enginn niðurhalspakki",
-  "Update package": "Uppfæra pakka"
+  "Update package": "Uppfæra pakka",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Uppsetningarforrit Microsoft er þegar á þessu drifi. Uppsetning virkar án internets; Windows biður um leyfi.",
+  "Skip this version": "Sleppa þessari útgáfu",
+  "Could not skip this version. Please try again.": "Ekki tókst að sleppa þessari útgáfu. Reyndu aftur."
 }

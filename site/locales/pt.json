@@ -197,7 +197,7 @@
   "m196": "Mantenha o programa de arranque e CarryOnData juntos. Encerre o CarryOnDrive antes de ejetar a unidade em segurança.",
   "m197": "Recomendado: todos os computadores",
   "m198": "Mantenha os quatro programas de arranque juntos, mesmo que prepare a unidade num único computador. Depois de mudar de computador, abra o programa de arranque adequado; a mesma pasta CarryOnData guarda a sua biblioteca.",
-  "m199": "A IA local também precisa de um ambiente de execução e de um modelo compatíveis com cada computador que pretende utilizar.",
+  "m199": "Cada programa de arranque inclui o software de indexação E5. A aplicação descarrega o modelo partilhado diretamente do seu criador; prepare os modelos de conversação em separado antes de ficar offline.",
   "m200": "Análise de utilização do site",
   "m201": "Este site de apresentação utiliza Umami para obter estatísticas de visitantes. A aplicação offline CarryOnDrive não envia documentos da biblioteca nem conversas com a IA para o sistema de análise do site.",
   "m202": "Todos os computadores",

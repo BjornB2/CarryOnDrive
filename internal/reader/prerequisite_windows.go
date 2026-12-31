@@ -34,7 +34,22 @@ func platformPrerequisite() PrerequisiteStatus {
 // Verify the exact reviewed Microsoft installer using Windows' native
 // Authenticode trust provider. The hash pin binds the file to the independently
 // verified Microsoft payload; no PowerShell version or command parser is involved.
+func prerequisiteTrustPolicy(offline bool) (uint32, uint32) {
+	if offline {
+		// Only for the exact size/SHA256-pinned, previously prepared Microsoft
+		// installer. Validate Authenticode and the trusted certificate chain without
+		// contacting any service or requiring cached revocation responses.
+		return windows.WTD_REVOKE_NONE, windows.WTD_DISABLE_MD2_MD4 | windows.WTD_CACHE_ONLY_URL_RETRIEVAL | windows.WTD_REVOCATION_CHECK_NONE
+	}
+	return windows.WTD_REVOKE_WHOLECHAIN, windows.WTD_DISABLE_MD2_MD4
+}
 func verifyMicrosoftSignature(ctx context.Context, path string) error {
+	return verifyMicrosoftSignaturePolicy(ctx, path, false)
+}
+func verifyMicrosoftCachedSignature(ctx context.Context, path string) error {
+	return verifyMicrosoftSignaturePolicy(ctx, path, true)
+}
+func verifyMicrosoftSignaturePolicy(ctx context.Context, path string, offline bool) error {
 	if err := verifyPrerequisiteFile(path); err != nil {
 		return ErrPrerequisiteSignature
 	}
@@ -48,11 +63,12 @@ func verifyMicrosoftSignature(ctx context.Context, path string) error {
 			done <- ErrPrerequisiteSignature
 			return
 		}
+		revocation, flags := prerequisiteTrustPolicy(offline)
 		info := windows.WinTrustFileInfo{Size: uint32(unsafe.Sizeof(windows.WinTrustFileInfo{})), FilePath: file}
 		data := windows.WinTrustData{Size: uint32(unsafe.Sizeof(windows.WinTrustData{})), UIChoice: windows.WTD_UI_NONE,
-			RevocationChecks: windows.WTD_REVOKE_WHOLECHAIN, UnionChoice: windows.WTD_CHOICE_FILE,
+			RevocationChecks: revocation, UnionChoice: windows.WTD_CHOICE_FILE,
 			StateAction: windows.WTD_STATEACTION_VERIFY, UIContext: windows.WTD_UICONTEXT_INSTALL,
-			ProvFlags: windows.WTD_DISABLE_MD2_MD4, FileOrCatalogOrBlobOrSgnrOrCert: unsafe.Pointer(&info)}
+			ProvFlags: flags, FileOrCatalogOrBlobOrSgnrOrCert: unsafe.Pointer(&info)}
 		err = windows.WinVerifyTrustEx(windows.InvalidHWND, &windows.WINTRUST_ACTION_GENERIC_VERIFY_V2, &data)
 		data.StateAction = windows.WTD_STATEACTION_CLOSE
 		closeErr := windows.WinVerifyTrustEx(windows.InvalidHWND, &windows.WINTRUST_ACTION_GENERIC_VERIFY_V2, &data)
@@ -88,10 +104,16 @@ type shellExecuteInfo struct {
 var shellExecuteEx = windows.NewLazySystemDLL("shell32.dll").NewProc("ShellExecuteExW")
 
 func runPrerequisiteInstaller(ctx context.Context, path string, cleanup func()) (bool, error) {
+	return runPrerequisiteWithVerifier(ctx, path, cleanup, verifyMicrosoftSignature)
+}
+func runCachedPrerequisiteInstaller(ctx context.Context, path string, cleanup func()) (bool, error) {
+	return runPrerequisiteWithVerifier(ctx, path, cleanup, verifyMicrosoftCachedSignature)
+}
+func runPrerequisiteWithVerifier(ctx context.Context, path string, cleanup func(), verify func(context.Context, string) error) (bool, error) {
 	if e := verifyPrerequisiteFile(path); e != nil {
 		return false, e
 	}
-	if e := verifyMicrosoftSignature(ctx, path); e != nil {
+	if e := verify(ctx, path); e != nil {
 		return false, e
 	}
 	if ctx.Err() != nil {

@@ -167,6 +167,39 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(report['runtimeIncluded'])
         self.assertEqual(report['emptyPayload'], 'PASS')
 
+    def test_embedded_runtime_notices_required_and_reported(self):
+        data = json.loads(self.plan.read_text())
+        data['bundledAIRuntimes'] = True
+        self.plan.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'Missing nonempty regular file'):
+            self.validate()
+        dossier = self.project / 'third-party/bundled-ai'
+        entries = []
+        for target in ['darwin-arm64', 'darwin-amd64', 'windows-amd64', 'linux-amd64', 'linux-arm64']:
+            for family in ['indexer', 'e5']:
+                raw = ('Reviewed runtime notice ' + target + family).encode()
+                path = dossier / target / family / 'COD-DISTRIBUTION-NOTICES.txt'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                entries.append({'target': target, 'family': family, 'path': path.name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+        (dossier / 'inventory.json').write_text(json.dumps({'modelOrBinaryPayloadIncluded': False, 'files': entries}))
+        out = self.root / 'embedded-output'
+        self.invoke(out)
+        report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
+        self.assertTrue(report['runtimeIncluded'])
+        self.assertFalse(report['externalRuntimeFilesIncluded'])
+        self.assertFalse(report['modelsIncluded'])
+        with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms.zip') as archive:
+            readme = archive.read('README.txt')
+            self.assertIn(b'Each launcher includes its matching E5 indexing runtime', readme)
+            self.assertIn(b'one shared E5 model directly from its maker', readme)
+            self.assertIn(b'Skip this version', readme)
+            self.assertIn(b'Reviewed runtime notice darwin-arm64indexer', readme)
+        entries[0]['sha256'] = '0' * 64
+        (dossier / 'inventory.json').write_text(json.dumps({'modelOrBinaryPayloadIncluded': False, 'files': entries}))
+        with self.assertRaisesRegex(ValueError, 'notice identity differs'):
+            self.validate()
+
     def test_complete_notices_only_exact_duplicates_combined(self):
         identical = b'Copyright Synthetic Authors\nUnique preserved license text\r\n'
         distinct = identical.replace(b'\r\n', b'\n')

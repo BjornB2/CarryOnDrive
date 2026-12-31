@@ -197,7 +197,7 @@
   "m196": "Behalten Sie den Starter und CarryOnData zusammen. Beenden Sie CarryOnDrive, bevor Sie das Laufwerk sicher auswerfen.",
   "m197": "Empfohlen: alle Computer",
   "m198": "Behalten Sie alle vier Starter zusammen, auch wenn Sie das Laufwerk nur an einem Computer vorbereiten. Öffnen Sie nach einem Computerwechsel den passenden Starter; derselbe CarryOnData-Ordner enthält Ihre Bibliothek.",
-  "m199": "Lokale KI benötigt außerdem für jeden Computer, den Sie verwenden möchten, eine kompatible Laufzeitumgebung und ein kompatibles Modell.",
+  "m199": "Jeder Starter enthält die E5-Indexierungssoftware. Die App lädt das gemeinsame Modell direkt vom Entwickler herunter; bereite Chatmodelle separat vor, bevor du offline gehst.",
   "m200": "Website-Analyse",
   "m201": "Diese Projektwebsite verwendet Umami für Besucherstatistiken. Die offline nutzbare CarryOnDrive-App sendet keine Bibliotheksdokumente oder KI-Gespräche an den Analysedienst der Website.",
   "m202": "Alle Computer",

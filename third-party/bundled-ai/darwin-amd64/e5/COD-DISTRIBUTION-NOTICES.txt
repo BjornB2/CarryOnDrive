@@ -1,0 +1,8 @@
+CarryOnDrive E5-small CPU runtime add-on.
+
+ONNX Runtime 1.23.2: Microsoft Corporation, MIT; full license and third-party notices in licenses/.
+@huggingface/tokenizers 0.3.0: Hugging Face, Apache-2.0; license in licenses/.
+SQLite helper: CarryOnDrive GPL-3.0-only, SQLite public domain, retained driver and sqlite-vec MIT notices in licenses/.
+No model weights or library contents. No package install scripts run at build or application startup. CPU provider only.
+Intel Mac uses 1.23.2 because official 1.31.1 npm distribution omits its native binary.
+Official sources and immutable input hashes: tools/ai-index/E5-SOURCES.md and e5-upstream-pins.json in the source release.

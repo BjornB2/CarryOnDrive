@@ -54,7 +54,7 @@ func (w *Kiwix) LibraryState() WikiState {
 	w.mu.Lock()
 	state.ReaderPrerequisite = w.readerPrerequisiteStatus()
 	w.mu.Unlock()
-	if state.AppUpdate != nil && state.AppUpdate.Latest != "" {
+	if state.AppUpdate != nil && state.AppUpdate.Latest != "" && !state.AppUpdate.Skipped {
 		state.Notifications++
 	}
 	state.LocalApps = w.l.LocalApps()

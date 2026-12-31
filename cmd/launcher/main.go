@@ -86,6 +86,13 @@ func start() (startErr error) {
 	if len(os.Args) == 2 && os.Args[1] == "--inspect" {
 		return json.NewEncoder(os.Stdout).Encode(l.Status())
 	}
+	startup.update("Ingebouwde AI-runtime voorbereiden…")
+	if err := l.EnsureBundledIndexRuntime(context.Background()); err != nil {
+		return fmt.Errorf("ingebouwde AI-runtime voorbereiden: %w", err)
+	}
+	if len(os.Args) == 2 && os.Args[1] == "--prepare-ai-runtime" {
+		return json.NewEncoder(os.Stdout).Encode(l.Status())
+	}
 	l.LogHardware()
 	// Do not consume the one-time login or idle timeout while verifying
 	// and unpacking a runtime from removable media.
@@ -765,6 +772,19 @@ func routesWithReady(l *library.Library, wiki *library.Kiwix, host, secret strin
 			json.NewEncoder(w).Encode(wiki.Overview())
 		case "/api/connection", "/api/connection/check":
 			json.NewEncoder(w).Encode(wiki.Connection(r.URL.Path == "/api/connection/check"))
+		case "/api/app-update/skip":
+			var req struct{ Version string }
+			dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024))
+			dec.DisallowUnknownFields()
+			if dec.Decode(&req) != nil || dec.Decode(new(any)) != io.EOF {
+				w.WriteHeader(http.StatusBadRequest)
+				return
+			}
+			if err := wiki.SkipAppUpdate(req.Version); err != nil {
+				http.Error(w, "App update skip unavailable", http.StatusConflict)
+				return
+			}
+			json.NewEncoder(w).Encode(true)
 		case "/api/preferences":
 			if r.ContentLength != 0 {
 				var req library.Preferences

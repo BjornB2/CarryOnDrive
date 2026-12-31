@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "Packages": [
+    {
+      "ID": "ai-e5-base-darwin-arm64",
+      "Target": "darwin-arm64",
+      "Filename": "indexer.zip",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "Size": 44454191,
+      "SHA256": "61a06897c75670c91bf4ef3003d8cefe44c31df7cbaf20a1ad5245bd1839d7ec",
+      "ManifestSHA256": "06cbe979644560b94da2bd6651c37947b514034f740920ebd8fae04b604d9d70",
+      "UnpackedSize": 133627649,
+      "FileCount": 57,
+      "NoticeSize": 1328866,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82"
+    },
+    {
+      "ID": "ai-e5-base-darwin-amd64",
+      "Target": "darwin-amd64",
+      "Filename": "indexer.zip",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "Size": 57739673,
+      "SHA256": "8f8cd4eedb90f9c4b447da9f84d3963d3df32ccb45f6f5e71d292ff6a0c4479a",
+      "ManifestSHA256": "62b47e465af001e894cd7cc7b479951271af03851484d1260d610528b4cca3f8",
+      "UnpackedSize": 165897819,
+      "FileCount": 74,
+      "NoticeSize": 1328866,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82"
+    },
+    {
+      "ID": "ai-e5-base-windows-amd64",
+      "Target": "windows-amd64",
+      "Filename": "indexer.zip",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "Size": 52963733,
+      "SHA256": "45a1e490a07f4d86ad9e9a25b0ddf969080478b3ab2f8705c5891a1bbe7c991b",
+      "ManifestSHA256": "053dd25a667a9bacc8636f2f36698d92046f57cae93b0d9cea2c85e9a07073b8",
+      "UnpackedSize": 138533416,
+      "FileCount": 72,
+      "NoticeSize": 1328866,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82"
+    },
+    {
+      "ID": "ai-e5-base-linux-amd64",
+      "Target": "linux-amd64",
+      "Filename": "indexer.zip",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "Size": 66466061,
+      "SHA256": "6b80ce9d39dd569f470747832d0c09fb18429826f47e911711da1eef117deaaf",
+      "ManifestSHA256": "0154a88c2dc08793f45fca0631273e836f6ebe29c1e532102760118b11d3755b",
+      "UnpackedSize": 184873783,
+      "FileCount": 75,
+      "NoticeSize": 1328866,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82"
+    },
+    {
+      "ID": "ai-e5-base-linux-arm64",
+      "Target": "linux-arm64",
+      "Filename": "indexer.zip",
+      "SourceURL": "https://github.com/Bjornb2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz",
+      "Size": 65836790,
+      "SHA256": "5f0ae7200cf619b99d0264996870c40f67b8185a6741255214274d0b23d7ecc7",
+      "ManifestSHA256": "cb3987dad2820deee32b427c924e9aaeb9f041a8739ee1bb526427671cd82b0e",
+      "UnpackedSize": 181525908,
+      "FileCount": 75,
+      "NoticeSize": 1328866,
+      "NoticeSHA256": "848d0e139f099d9210837be6bf482c157b20f6c0807df60a074ec4efb39fcb82"
+    }
+  ]
+}

@@ -17,3 +17,18 @@ export function embeddingPerformance({emit,now=()=>performance.now(),interval=60
  function flush(final=false){if(finished||(!dirty&&!final)||(final&&!seen))return;if(!final&&now()-last<interval)return;emit({Stage:'prepare',Diagnostic:'embedding-performance',Performance:{...totals}});last=now();dirty=false;if(final)finished=true}
  return {embedding(ms,passages,successful=true){totals.EmbeddingMS=bounded(totals.EmbeddingMS+bounded(ms));if(successful){totals.Batches=bounded(totals.Batches+1);totals.Passages=bounded(totals.Passages+bounded(passages,2000))}dirty=true;seen=true;flush()},commit(ms){totals.CommitMS=bounded(totals.CommitMS+bounded(ms));dirty=true;seen=true;flush()},finish(){flush(true)}};
 }
+
+// E5 reports only fixed execution choices and aggregate timings. No text,
+// source identifiers, file paths or environment values enter this record.
+export function e5Performance({emit,now=()=>performance.now(),interval=60000}){
+ const totals={Engine:'e5-cpu',EmbeddingMS:0,StatusMS:0,CommitMS:0,Batches:0,Passages:0,Threads:0,BatchRows:0,AvailableMB:0,HeadroomMB:0,CalibrationMS:0};let last=now(),dirty=false,seen=false,finished=false;
+ const limits={Threads:8,BatchRows:32,AvailableMB:16*1024*1024,HeadroomMB:16*1024*1024,CalibrationMS:120000};
+ function flush(final=false,force=false){if(finished||(!dirty&&!final)||(final&&!seen))return;if(!final&&!force&&now()-last<interval)return;emit({Stage:'prepare',Diagnostic:'e5-performance',Performance:{...totals}});last=now();dirty=false;if(final)finished=true}
+ return {
+  resources(values={}){let changed=false,immediate=!seen;for(const [key,max]of Object.entries(limits)){const value=values[key];if(Number.isFinite(value)&&value>=0&&value<=max){const n=Math.round(value);if(totals[key]!==n){totals[key]=n;changed=true;if(['Threads','BatchRows','CalibrationMS'].includes(key))immediate=true}}}if(changed){dirty=true;seen=true;flush(false,immediate)}},
+  embedding(ms,passages,successful=true){totals.EmbeddingMS=bounded(totals.EmbeddingMS+bounded(ms));if(successful){totals.Batches=bounded(totals.Batches+1);totals.Passages=bounded(totals.Passages+bounded(passages,2000))}dirty=true;seen=true;flush()},
+  status(ms){totals.StatusMS=bounded(totals.StatusMS+bounded(ms));dirty=true;seen=true;flush()},
+  commit(ms){totals.CommitMS=bounded(totals.CommitMS+bounded(ms));dirty=true;seen=true;flush()},
+  finish(){flush(true)}
+ };
+}

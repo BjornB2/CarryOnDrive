@@ -372,11 +372,11 @@ func (w *Kiwix) topicIndexes(sources map[string]aiIndexSource) []aiIndexTopic {
 func (w *Kiwix) AIIndexStatus() AIIndexStatus {
 	sources := w.indexSources()
 	topics := w.topicIndexes(sources)
-	_, _, _, _, runtimeReady := w.indexRuntime()
 	c := &w.l.indexControl
 	c.Lock()
 	c.load(w.l)
 	profile := c.profile()
+	_, _, _, _, runtimeReady := w.indexRuntimeForModel(profile.Model)
 	legacy := len(c.legacyRecords) > 0 || len(topics) > 0
 	c.Unlock()
 	modelReady := w.l.indexModelStatus(context.Background(), profile.Model) == nil
@@ -559,11 +559,6 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 	if w.l.writer() != nil {
 		return fs.ErrPermission
 	}
-	_, _, _, _, ok := w.indexRuntime()
-	if !ok {
-		return errors.New("Indexer-runtime ontbreekt op dit platform")
-	}
-
 	sources := w.indexSources()
 	c := &w.l.indexControl
 	c.Lock()
@@ -592,6 +587,9 @@ func (w *Kiwix) startAIIndex(q AIIndexStartRequest, automatic bool) error {
 	}
 	c.Unlock()
 	for model := range models {
+		if _, _, _, _, ok := w.indexRuntimeForModel(model); !ok {
+			return errors.New("Indexer-runtime ontbreekt op dit platform")
+		}
 		if model == aiE5IndexModel && !w.indexPrerequisiteReady() {
 			return errors.New("Installeer eerst Microsoft Visual C++")
 		}
@@ -951,7 +949,7 @@ func (w *Kiwix) runIndexWorker(ctx context.Context, operation string, sources []
 }
 func (w *Kiwix) runIndexWorkerProfile(ctx context.Context, operation string, sources []aiIndexSource, query string, profile aiIndexProfile) (AIIndexSearchResult, error) {
 	result := AIIndexSearchResult{Hits: []AIIndexHit{}, Covered: []string{}}
-	node, worker, helper, models, supported := w.indexRuntime()
+	node, worker, helper, models, supported := w.indexRuntimeForModel(profile.Model)
 	if !supported {
 		return result, errors.New("Indexer-runtime ontbreekt")
 	}

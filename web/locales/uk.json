@@ -1343,5 +1343,8 @@
   "already queued": "вже в черзі",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "Оновлення ZIM завантажують ціле видання. Kiwix перевіряється онлайн. Доступні завантаження наведено нижче; інші випуски джерела є лише сповіщеннями.",
   "Notice only; no download package": "Лише сповіщення; пакета для завантаження немає",
-  "Update package": "Оновити пакет"
+  "Update package": "Оновити пакет",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Інсталятор Microsoft уже є на цьому диску. Інсталяція працює без інтернету; Windows запитує дозвіл.",
+  "Skip this version": "Пропустити цю версію",
+  "Could not skip this version. Please try again.": "Не вдалося пропустити цю версію. Спробуйте ще раз."
 }

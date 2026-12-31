@@ -65,6 +65,9 @@ type PackageState struct {
 }
 
 func (p Package) Path() string {
+	if p.ID == aiWindowsPrerequisiteID {
+		return windowsPrerequisitePath
+	}
 	if p.ID == aiNomicPackageID {
 		return indexModelStoreSource + "/" + indexModelStoreManifest
 	}
@@ -378,6 +381,9 @@ func (p Package) stage() string {
 	return "Updates/staging/packages/" + p.Digest + ".part"
 }
 func (l *Library) received(p Package) int64 {
+	if p.ID == aiE5ModelPackageID {
+		return l.e5ModelReceived()
+	}
 	if p.ID == aiNomicPackageID {
 		return l.nomicReceived()
 	}
@@ -455,7 +461,10 @@ func (l *Library) transferPackage(ctx context.Context, p Package, progress, chec
 	if !p.downloadAllowed() && l.statusCheck(p) != nil {
 		return errors.New("Deze runtime-download is nog niet gepubliceerd")
 	}
-	if p.aiSetupPackage() {
+	if p.ID == aiWindowsPrerequisiteID && !validWindowsPrerequisitePackage(p) {
+		return fs.ErrInvalid
+	}
+	if p.aiSetupPackage() && p.ID != aiWindowsPrerequisiteID {
 		if stageOnly {
 			return fs.ErrInvalid
 		}

@@ -38,3 +38,6 @@ __pycache__/
 
 # Pages-only artifact may contain deployment configuration; never commit it.
 /_pages_site/
+
+# Verified build inputs are embedded, never committed as binary source payloads.
+/internal/library/bundled-ai/

@@ -22,7 +22,9 @@ func TestE5EmptyInstallationNativeAcceptance(t *testing.T) {
 	if w.AIIndexStatus().Model != aiE5IndexModel {
 		t.Fatal("fresh install not E5")
 	}
-	for _, id := range e5SetupIDs() {
+	// Retain the opt-in legacy ZIP-layout fixture independently of the
+	// current embedded-runtime/direct-author setup offer.
+	for _, id := range []string{aiHostRuntimeID(), e5HostRuntimeID(), aiE5ModelPackageID} {
 		p, ok := aiSetupPackage(id)
 		if !ok {
 			t.Fatal(id)
@@ -39,7 +41,7 @@ func TestE5EmptyInstallationNativeAcceptance(t *testing.T) {
 		if e != nil {
 			t.Fatal(e)
 		}
-		if modelStoreHash(raw) != p.Digest {
+		if modelStoreHash(raw) != d.SHA256 {
 			t.Fatal("archive pin mismatch", id)
 		}
 		f, e := os.Open(name)

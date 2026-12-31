@@ -1343,5 +1343,8 @@
   "already queued": "redan i kön",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM-uppdateringar laddar ner hela utgåvan. Kiwix kontrolleras online. Tillgängliga nedladdningar visas nedan; andra utgåvor från källan är bara meddelanden.",
   "Notice only; no download package": "Endast ett meddelande; inget nedladdningspaket",
-  "Update package": "Uppdatera paket"
+  "Update package": "Uppdatera paket",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Microsofts installationsprogram finns redan på den här enheten. Installationen fungerar utan internet; Windows ber om tillåtelse.",
+  "Skip this version": "Hoppa över den här versionen",
+  "Could not skip this version. Please try again.": "Det gick inte att hoppa över den här versionen. Försök igen."
 }

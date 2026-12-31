@@ -1,8 +1,11 @@
 # E5-small runtime and model provenance
 
-E5 is a separately selected download. Neither the launcher ZIP nor a fresh
-installation contains model weights, an E5 add-on or library contents.
-Published legacy Node/libzim/Ollama runtimes and Nomic bytes remain unchanged.
+Release launchers embed their matching E5 CPU runtime and a minimal execution
+base. The universal Mac launcher contains both architecture slices. First use
+unpacks the matching verified payload locally without an HTTP request. Model
+weights and library contents are not embedded. One shared E5 model is an explicit
+download directly from its author. Published legacy Node/libzim/Ollama runtimes
+and Nomic bytes remain unchanged for existing users.
 
 ## Model
 
@@ -33,12 +36,12 @@ complete database identity also pins model/tokenizer hashes, tokenizer
 implementation, extractor and windowing configuration; see `e5-embedding.mjs`.
 Long text is represented by overlapping token windows without silent truncation.
 E5 and Nomic vectors are incompatible. Existing Nomic indexes retain their own
-identity/provider; a voluntary upgrade builds a separate replacement.
+identity/provider; an explicitly selected rebuild creates a separate replacement.
 
 ## ONNX execution
 
-The add-on reuses the already pinned Node executable and includes its own
-native CPU provider and SQLite helper. Only the target's binary files remain.
+The embedded E5 payload uses the pinned Node executable from its E5-only base
+and includes its own native CPU provider and SQLite helper. Only the target's binary files remain.
 Upstream npm install scripts, install-only dependencies, optional GPU files
 `DirectML.dll` and `dxcompiler.dll` are omitted. No npm scripts run at build or
 application startup. The CPU provider alone is requested.
@@ -64,8 +67,11 @@ notice URLs/hashes are in `e5-upstream-pins.json`.
 `ORT_DISABLE_TELEMETRY=1` is set before binding initialization. No model-hub
 lookup or external inference is needed. The Windows native binding depends on
 the Microsoft Visual C++ runtime, handled through COD's explicit prerequisite
-flow. Those DLLs are not silently installed or bundled in this add-on. Native
-clean-platform acceptance remains distinct from cross-compilation/Mac tests.
+flow. Portable setup can fetch the exact pinned installer directly from Microsoft
+on any OS, for a later explicit offline installation on Windows. The installer
+and those DLLs are not redistributed in launchers. Hash/signature/chain checks,
+Microsoft EULA and UAC remain in place. Native clean-platform acceptance remains
+distinct from cross-compilation/Mac tests.
 
 ## Tokenizer
 
@@ -89,9 +95,11 @@ in `sqlite-rag/SHA256SUMS`. The driver module itself is not vendored here;
 proxy source ZIP and metadata retained in the published legacy corresponding-
 source bundle, including immutable URLs, sizes and SHA-256 values.
 
-Build helpers using `build-native.sh` and `build-portable.sh`, Go 1.27.5, clang
+The helper binaries retain their independently pinned payloads; changing them
+requires updating the helper/source dossier together. Build helpers using
+`build-native.sh` and `build-portable.sh`, Go 1.27.5, clang
 on macOS and Zig 0.14.1 for other targets. Cross-building is not native hardware
-acceptance. Then run:
+acceptance. The retained v1.0.6 input add-ons can be reproduced with:
 
 ```
 python3 tools/ai-index/package-e5.py --cache /path/to/private/pinned-inputs \
@@ -106,6 +114,52 @@ manifests, separately pinned distribution notices, six ZIPs, SHA256SUMS and
 disabled download descriptors (`Published=false`). Real upstream/build file
 dates are preserved. Source pins/scripts remain in the corresponding source.
 
-The 8 GB baseline is total system RAM, not model file size. Use one CPU worker,
-two threads and a small batch; free chat before indexing. Full application
-memory/hardware acceptance is reported separately from isolated measurements.
+## Embedded E5 base and release build
+
+`stage-bundled-runtimes.py` verifies the immutable original runtime ZIPs and
+creates an E5-only subset with independent per-file/archive pins in
+`internal/library/e5-base-downloads.json`. It excludes `ollama/` and
+`lib/ollama/` binaries, retaining exact Node, libzim, extraction, helper and
+license bytes. It retains the full original distribution notice collection,
+even when that collection describes more components than the subset contains.
+Legacy manifests and installed directories are never modified. The reviewed
+subset is installed separately under `Apps/AI/e5-base-<target>`.
+
+The Node/libzim and retained support-library corresponding source stays available
+in the immutable legacy `CarryOnDrive-ai-runtime-corresponding-source.tar.gz`:
+<https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.0-rc.1/CarryOnDrive-ai-runtime-corresponding-source.tar.gz>.
+Size 526,199,190 bytes; SHA256
+`50d2175ed798ca660bfe412fe5c6e2f8b9eb594dea2abfab098c49e81900a667`.
+The subset copies retained binaries without modifying their bytes, so their
+existing source correspondence is preserved. The current source archive supplies
+the new GPL application orchestration, subset recipe and its independent pins.
+ONNX/tokenizer upstream source/license pins are documented above. Keep the
+legacy source bundle available when distributing release launchers.
+
+After obtaining the exact runtime inputs named in `ai-runtime-downloads.json`
+and `ai-e5-downloads.json`, stage and build each native slice:
+
+```
+python3 tools/ai-index/stage-bundled-runtimes.py \
+  --runtime-dir /path/to/legacy-runtime-zips --e5-dir /path/to/e5-runtime-zips
+go build -tags cod_bundled_ai -trimpath -buildvcs=false ./cmd/launcher
+```
+
+Stage files are ignored build inputs, not model/library content in the source
+archive. Ordinary staging verifies existing pins; `--pin` is reserved for an
+explicitly reviewed subset change. Combine separately built Mac slices with
+`lipo`, retaining both native payloads. An ordinary untagged `go build` remains
+an unbundled source-development build and must not be used for release launchers.
+
+## Resource adaptation
+
+The 8 GB baseline means total system RAM, not model size or a fixed upper cap.
+One worker chooses a bounded 1–8 ONNX thread budget and 8–32-row atomic commit
+buffer using CPU capacity and available/reclaimable memory with system headroom.
+Indexing briefly calibrates representative windows; model bytes, tokenization,
+dimensions and vector identity remain unchanged. The Darwin reader accounts for
+inactive/speculative pages because bundled Node22 otherwise reports only free
+pages. It uses bounded cached local commands and conservative pressure/failure
+fallbacks. No larger embedding model is selected automatically. Full hardware
+acceptance is reported separately from isolated measurements; Linux ARM64's
+retained native libzim binding requires glibc 2.39.

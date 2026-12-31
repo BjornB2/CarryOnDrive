@@ -1343,5 +1343,8 @@
   "already queued": "diġà fil-kju",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "L-aġġornamenti ZIM iniżżlu l-edizzjoni kollha. Kiwix jiġi ċċekkjat online. It-tniżżil disponibbli jidher hawn taħt; rilaxxi oħra mis-sors huma avviżi biss.",
   "Notice only; no download package": "Avviż biss; l-ebda pakkett għat-tniżżil",
-  "Update package": "Aġġorna l-pakkett"
+  "Update package": "Aġġorna l-pakkett",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Il-programm ta’ installazzjoni ta’ Microsoft diġà jinsab fuq din id-drajv. Tista’ tinstalla mingħajr internet; Windows jitlob permess.",
+  "Skip this version": "Aqbeż din il-verżjoni",
+  "Could not skip this version. Please try again.": "Ma setgħetx tinqabeż din il-verżjoni. Erġa’ pprova."
 }

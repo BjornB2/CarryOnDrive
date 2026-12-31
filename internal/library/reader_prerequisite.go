@@ -4,6 +4,7 @@ import (
 	"carryondrive/internal/reader"
 	"context"
 	"errors"
+	"io/fs"
 	"time"
 )
 
@@ -15,6 +16,7 @@ func (w *Kiwix) checkReaderPrerequisite() reader.PrerequisiteStatus {
 }
 func (w *Kiwix) readerPrerequisiteStatus() reader.PrerequisiteStatus {
 	current := w.checkReaderPrerequisite()
+	current.OfflineReady = current.OfflineReady || w.l.windowsPrerequisiteStatus(context.Background()) == nil
 	saved := w.state.ReaderPrerequisite
 	current.Running = current.Running || w.readerPrerequisiteBusy
 	current.RestartRequired = saved.RestartRequired
@@ -43,10 +45,16 @@ func (w *Kiwix) StartReaderPrerequisite() error {
 	if current.Running {
 		return reader.ErrPrerequisiteBusy
 	}
-	if !w.allowed("Microsoft") {
+	cached := current.OfflineReady
+	if !cached && !w.allowed("Microsoft") {
 		return errOffline
 	}
-	ctx, cancel := context.WithTimeout(w.network.ctx, 15*time.Minute)
+	parent := w.network.ctx
+	if cached {
+		parent = context.Background()
+	}
+	ctx, cancel := context.WithTimeout(parent, 15*time.Minute)
+	w.readerPrerequisiteCancel = cancel
 	current.Running = true
 	w.readerPrerequisiteBusy = true
 	current.Error = ""
@@ -54,7 +62,24 @@ func (w *Kiwix) StartReaderPrerequisite() error {
 	w.state.ReaderPrerequisite = current
 	install := w.readerPrerequisiteInstall
 	if install == nil {
-		install = reader.InstallPrerequisite
+		if cached {
+			install = func(ctx context.Context) (bool, error) {
+				if err := w.l.windowsPrerequisiteStatus(ctx); err != nil {
+					return false, reader.ErrPrerequisiteDownload
+				}
+				if err := w.l.safe(windowsPrerequisitePath, false); err != nil {
+					return false, fs.ErrPermission
+				}
+				f, err := w.l.root.Open(windowsPrerequisitePath)
+				if err != nil {
+					return false, reader.ErrPrerequisiteDownload
+				}
+				defer f.Close()
+				return reader.InstallPrerequisiteFrom(ctx, f)
+			}
+		} else {
+			install = reader.InstallPrerequisite
+		}
 	}
 	w.wg.Add(1)
 	go func() {
@@ -63,6 +88,7 @@ func (w *Kiwix) StartReaderPrerequisite() error {
 		restart, err := install(ctx)
 		w.mu.Lock()
 		defer w.mu.Unlock()
+		w.readerPrerequisiteCancel = nil
 		w.readerPrerequisiteBusy = false
 		next := w.checkReaderPrerequisite()
 		next.RestartRequired = restart

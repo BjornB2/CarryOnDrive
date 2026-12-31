@@ -197,7 +197,7 @@
   "m196": "Ponechte spouštěč a CarryOnData pohromadě. Před bezpečným vysunutím disku ukončete CarryOnDrive.",
   "m197": "Doporučeno: všechny počítače",
   "m198": "Ponechte všechny čtyři spouštěče pohromadě, i když disk připravujete jen na jednom počítači. Po přechodu na jiný počítač otevřete odpovídající spouštěč; vaše knihovna zůstává ve stejné složce CarryOnData.",
-  "m199": "Lokální AI také potřebuje kompatibilní běhové prostředí a model pro každý počítač, který hodláte používat.",
+  "m199": "Každý spouštěč obsahuje software E5 pro indexování. Aplikace stáhne společný model přímo od jeho autora; modely pro chat připravte zvlášť, než přejdete do režimu offline.",
   "m200": "Analytika webu",
   "m201": "Tento propagační web používá Umami pro statistiky návštěvnosti. Offline aplikace CarryOnDrive neposílá dokumenty z knihovny ani konverzace s AI do analytiky webu.",
   "m202": "Všechny počítače",

@@ -13,32 +13,32 @@ import (
 
 func TestAppReleaseMetadata(t *testing.T) {
 	for _, tc := range []struct{ body, want string }{
-		{`{"tag_name":"v1.0.7","html_url":"https://invalid.example/ignored"}`, "1.0.7"},
+		{`{"tag_name":"v1.0.8","html_url":"https://invalid.example/ignored"}`, "1.0.8"},
 		{`{"tag_name":"v1.0.3"}`, "1.0.3"},
 		{`{"tag_name":"v1.0.2"}`, "1.0.2"},
-		{`{"tag_name":"v1.0.7","draft":true}`, ""},
-		{`{"tag_name":"v1.0.7","prerelease":true}`, ""},
-		{`{"tag_name":"v1.0.7-rc.1"}`, ""},
-		{`{"tag_name":"v01.0.7"}`, ""},
-		{`{"tag_name":"1.0.7"}`, ""},
-		{`{"tag_name":"v1.0.7/../../outside"}`, ""},
+		{`{"tag_name":"v1.0.8","draft":true}`, ""},
+		{`{"tag_name":"v1.0.8","prerelease":true}`, ""},
+		{`{"tag_name":"v1.0.8-rc.1"}`, ""},
+		{`{"tag_name":"v01.0.8"}`, ""},
+		{`{"tag_name":"1.0.8"}`, ""},
+		{`{"tag_name":"v1.0.8/../../outside"}`, ""},
 		{`{"tag_name":"v99999999999999999.0.4"}`, ""},
-		{`{"tag_name":"v1.0.7"} garbage`, ""},
+		{`{"tag_name":"v1.0.8"} garbage`, ""},
 		{`{`, ""},
-		{`{"tag_name":"v1.0.7","body":"` + strings.Repeat("x", appReleaseLimit) + `"}`, ""},
+		{`{"tag_name":"v1.0.8","body":"` + strings.Repeat("x", appReleaseLimit) + `"}`, ""},
 	} {
 		got, err := decodeAppRelease(strings.NewReader(tc.body))
 		if got != tc.want || (err != nil) != (tc.want == "") {
 			t.Fatalf("got %q err %v want %q", got, err, tc.want)
 		}
 	}
-	for _, v := range []string{"", "1.0.2", AppVersion, "1.0.7-rc.1", "01.0.7", "1.0.7/other"} {
+	for _, v := range []string{"", "1.0.2", AppVersion, "1.0.8-rc.1", "01.0.8", "1.0.8/other"} {
 		if n := appNotice(v); n.Latest != "" || n.URL != "" || n.Current != AppVersion {
 			t.Fatal(n)
 		}
 	}
-	n := appNotice("1.0.7")
-	if n.Latest != "1.0.7" || n.URL != "https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.7" {
+	n := appNotice("1.0.8")
+	if n.Latest != "1.0.8" || n.URL != "https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.8" {
 		t.Fatal(n)
 	}
 }
@@ -69,7 +69,7 @@ func TestAppUpdateOncePerLaunchAndNonblocking(t *testing.T) {
 		close(entered)
 		select {
 		case <-release:
-			return "1.0.7", nil
+			return "1.0.8", nil
 		case <-ctx.Done():
 			return "", ctx.Err()
 		}
@@ -94,20 +94,20 @@ func TestAppUpdateOncePerLaunchAndNonblocking(t *testing.T) {
 	close(release)
 	w.wg.Wait()
 	n = w.Connection(false).AppUpdate
-	if n == nil || n.Checking || n.Failed || n.Latest != "1.0.7" || calls.Load() != 1 {
+	if n == nil || n.Checking || n.Failed || n.Latest != "1.0.8" || calls.Load() != 1 {
 		t.Fatal(n, calls.Load())
 	}
 	if state := w.LibraryState(); state.Notifications != 1 || len(state.Queue) != 0 {
 		t.Fatal("notification must not enqueue", state.Notifications)
 	}
 	data, err := l.read(appReleaseCache)
-	if err != nil || !strings.Contains(string(data), "1.0.7") {
+	if err != nil || !strings.Contains(string(data), "1.0.8") {
 		t.Fatal(string(data), err)
 	}
 	restarted := NewKiwix(l)
 	defer restarted.Close()
 	restarted.network.view.State = "online"
-	restarted.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
+	restarted.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.8", nil }
 	startAppCheck(restarted)
 	restarted.wg.Wait()
 	if calls.Load() != 2 {
@@ -121,7 +121,7 @@ func TestAppUpdateConnectionAndOptOutGates(t *testing.T) {
 			_, w := appUpdateFixture(t)
 			w.network.view.State = state
 			var calls atomic.Int32
-			w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
+			w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.8", nil }
 			startAppCheck(w)
 			w.wg.Wait()
 			if calls.Load() != 0 || w.appUpdateStarted {
@@ -137,7 +137,7 @@ func TestAppUpdateConnectionAndOptOutGates(t *testing.T) {
 			t.Fatal(err)
 		}
 		var calls atomic.Int32
-		w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.7", nil }
+		w.appReleaseFetch = func(context.Context) (string, error) { calls.Add(1); return "1.0.8", nil }
 		startAppCheck(w)
 		w.wg.Wait()
 		if calls.Load() != 0 || w.appUpdateStarted {
@@ -182,7 +182,7 @@ func TestAppUpdateCancellationDoesNotCache(t *testing.T) {
 				close(entered)
 				<-ctx.Done()
 				close(cancelled)
-				return "1.0.7", nil
+				return "1.0.8", nil
 			}
 			startAppCheck(w)
 			select {
@@ -222,7 +222,7 @@ func TestAppUpdateCancellationDoesNotCache(t *testing.T) {
 }
 
 func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
-	for _, version := range []string{"1.0.7", "1.0.2", AppVersion, "1.0.7-rc.1", "../evil"} {
+	for _, version := range []string{"1.0.8", "1.0.2", AppVersion, "1.0.8-rc.1", "../evil"} {
 		t.Run(version, func(t *testing.T) {
 			l := open(t, fixture(t))
 			defer l.Close()
@@ -233,13 +233,13 @@ func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
 			w := NewKiwix(l)
 			defer w.Close()
 			n := w.Snapshot().AppUpdate
-			if (n.Latest != "") != (version == "1.0.7") {
+			if (n.Latest != "") != (version == "1.0.8") {
 				t.Fatal(n)
 			}
 		})
 	}
 	l, w := appUpdateFixture(t)
-	original := []byte(`{"Version":"1.0.7"}`)
+	original := []byte(`{"Version":"1.0.8"}`)
 	if err := l.save(appReleaseCache, original); err != nil {
 		t.Fatal(err)
 	}
@@ -248,7 +248,7 @@ func TestAppUpdateCacheValidationAndFailure(t *testing.T) {
 	startAppCheck(w)
 	w.wg.Wait()
 	n := w.Snapshot().AppUpdate
-	if !n.Failed || n.Latest != "1.0.7" || n.URL != appReleasePage+"1.0.7" {
+	if !n.Failed || n.Latest != "1.0.8" || n.URL != appReleasePage+"1.0.8" {
 		t.Fatal(n)
 	}
 	data, err := l.read(appReleaseCache)
@@ -293,5 +293,170 @@ func TestAppUpdatePreferencePreservesSettings(t *testing.T) {
 	}
 	if _, err = reopened.read(appReleaseCache); !errors.Is(err, os.ErrNotExist) {
 		t.Fatal("preferences must not check remotely")
+	}
+}
+
+func TestSkipAppUpdatePersistsWithoutSuppressingFutureVersion(t *testing.T) {
+	l, w := appUpdateFixture(t)
+	if err := l.save(appReleaseCache, []byte(`{"Version":"1.0.8"}`)); err != nil {
+		t.Fatal(err)
+	}
+	w.loadAppRelease()
+	settings, err := l.preferences()
+	if err != nil {
+		t.Fatal(err)
+	}
+	settings["unrelatedSetting"] = json.RawMessage(`{"keep":42}`)
+	raw, _ := json.Marshal(settings)
+	if err = l.save(settingsPath, raw); err != nil {
+		t.Fatal(err)
+	}
+	before := l.Preferences()
+	w.appReleaseFetch = func(context.Context) (string, error) { t.Error("skip performed a network request"); return "", nil }
+	if err = w.SkipAppUpdate("1.0.8"); err != nil {
+		t.Fatal(err)
+	}
+	n := w.Connection(false).AppUpdate
+	if n == nil || !n.Skipped || n.Latest != "1.0.8" || n.URL != appReleasePage+"1.0.8" {
+		t.Fatal("manual update metadata lost", n)
+	}
+	saved, err := l.preferences()
+	if err != nil || string(saved["unrelatedSetting"]) != `{"keep":42}` || l.Preferences().DisableAppUpdateChecks != before.DisableAppUpdateChecks {
+		t.Fatal("unrelated preferences changed", err)
+	}
+	pref := l.Preferences()
+	pref.Language = "en"
+	if err = l.SavePreferences(pref); err != nil {
+		t.Fatal(err)
+	}
+	if l.skippedAppVersion() != "1.0.8" {
+		t.Fatal("normal preferences save lost skipped version")
+	}
+	restarted := NewKiwix(l)
+	defer restarted.Close()
+	if n := restarted.appUpdateNotice(); n == nil || !n.Skipped || n.Latest != "1.0.8" {
+		t.Fatal("restart lost skip", n)
+	}
+	restarted.state.AppUpdate = restarted.appNotice("1.0.9")
+	if n := restarted.appUpdateNotice(); n.Skipped || n.Latest != "1.0.9" {
+		t.Fatal("newer version suppressed", n)
+	}
+	if l.skippedAppVersion() != "1.0.8" {
+		t.Fatal("checking a newer version rewrote preference")
+	}
+}
+
+func TestSkipAppUpdateSameVersionFetchAndValidation(t *testing.T) {
+	l, w := appUpdateFixture(t)
+	w.state.AppUpdate = appNotice("1.0.8")
+	if err := w.SkipAppUpdate("1.0.8"); err != nil {
+		t.Fatal(err)
+	}
+	w.appReleaseFetch = func(context.Context) (string, error) { return "1.0.8", nil }
+	startAppCheck(w)
+	w.wg.Wait()
+	if n := w.appUpdateNotice(); !n.Skipped || n.Latest != "1.0.8" {
+		t.Fatal("check revived skipped notice", n)
+	}
+	original, err := l.read(settingsPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, version := range []string{"", AppVersion, "1.0.2", "1.0.9", "1.0.8-rc.1", "v1.0.8", "1.0.8/other", "01.0.8"} {
+		if err := w.SkipAppUpdate(version); err == nil {
+			t.Fatal("invalid/not-offered skip accepted", version)
+		}
+	}
+	after, err := l.read(settingsPath)
+	if err != nil || string(after) != string(original) {
+		t.Fatal("invalid skip changed settings", err)
+	}
+}
+
+func TestSkipAppUpdateReadOnlyAndSettingsBoundary(t *testing.T) {
+	for _, kind := range []string{"state-readonly", "writer-readonly", "settings-symlink", "closing"} {
+		t.Run(kind, func(t *testing.T) {
+			l, w := appUpdateFixture(t)
+			w.state.AppUpdate = appNotice("1.0.8")
+			original, err := l.read(settingsPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sentinel := ""
+			switch kind {
+			case "state-readonly":
+				w.state.Writable = false
+			case "writer-readonly":
+				l.state.Mode = "read"
+			case "closing":
+				w.closing = true
+			case "settings-symlink":
+				sentinel = t.TempDir() + "/settings.json"
+				if err = os.WriteFile(sentinel, original, 0600); err != nil {
+					t.Fatal(err)
+				}
+				if err = l.root.Remove(settingsPath); err != nil {
+					t.Fatal(err)
+				}
+				if err = os.Symlink(sentinel, l.state.Path+"/"+settingsPath); err != nil {
+					t.Skip("symlink unavailable")
+				}
+			}
+			if err = w.SkipAppUpdate("1.0.8"); err == nil {
+				t.Fatal("unsafe skip accepted")
+			}
+			if w.state.AppUpdate.Skipped {
+				t.Fatal("failed save hid update")
+			}
+			var after []byte
+			if sentinel != "" {
+				after, err = os.ReadFile(sentinel)
+			} else {
+				after, err = l.read(settingsPath)
+			}
+			if err != nil || string(after) != string(original) {
+				t.Fatal("failed save changed settings", err)
+			}
+		})
+	}
+}
+
+func TestSkipAppUpdatePortableRestart(t *testing.T) {
+	l, w := appUpdateFixture(t)
+	if err := l.save(appReleaseCache, []byte(`{"Version":"1.0.8"}`)); err != nil {
+		t.Fatal(err)
+	}
+	w.loadAppRelease()
+	if err := w.SkipAppUpdate("1.0.8"); err != nil {
+		t.Fatal(err)
+	}
+	root := l.state.Path
+	w.Close()
+	l.Close()
+	next := open(t, root)
+	defer next.Close()
+	restarted := NewKiwix(next)
+	defer restarted.Close()
+	if n := restarted.appUpdateNotice(); n == nil || !n.Skipped || n.Latest != "1.0.8" || n.URL == "" {
+		t.Fatal("skip missing after reopening portable library", n)
+	}
+}
+
+func TestSkipAppUpdateMalformedSavedPreferenceCannotSuppress(t *testing.T) {
+	l, w := appUpdateFixture(t)
+	w.state.AppUpdate = appNotice("1.0.8")
+	for _, raw := range []string{`"v1.0.8"`, `["1.0.8"]`, `"1.0.8/other"`, `"01.0.8"`, `null`, `"1.0.9"`} {
+		settings, err := l.preferences()
+		if err != nil {
+			t.Fatal(err)
+		}
+		settings[appSkippedVersionSetting] = json.RawMessage(raw)
+		data, _ := json.Marshal(settings)
+		if err = l.save(settingsPath, data); err != nil {
+			t.Fatal(err)
+		}
+		if n := w.appUpdateNotice(); n.Skipped || n.Latest != "1.0.8" {
+			t.Fatal("malformed/different preference suppressed offered version", raw, n)
+		}
 	}
 }

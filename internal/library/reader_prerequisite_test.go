@@ -171,3 +171,44 @@ func TestReaderPrerequisiteDetachedInstallerRemainsBusy(t *testing.T) {
 		t.Fatal("completed detached installation remained busy")
 	}
 }
+
+func TestReaderPrerequisitePreparedOfflineInstallAndClose(t *testing.T) {
+	for _, closing := range []bool{false, true} {
+		t.Run(map[bool]string{false: "offline-install", true: "close-cancels"}[closing], func(t *testing.T) {
+			l, w, ready := prerequisiteFixture(t)
+			w.readerPrerequisiteCheck = func() reader.PrerequisiteStatus {
+				return reader.PrerequisiteStatus{Required: true, Ready: ready.Load(), OfflineReady: true}
+			}
+			p := l.Preferences()
+			p.Connection = "offline"
+			if err := w.SaveSettings(p); err != nil {
+				t.Fatal(err)
+			}
+			entered := make(chan struct{})
+			w.readerPrerequisiteInstall = func(ctx context.Context) (bool, error) {
+				close(entered)
+				if err := ctx.Err(); err != nil {
+					t.Fatal("offline local context already cancelled")
+				}
+				if closing {
+					<-ctx.Done()
+					return false, ctx.Err()
+				}
+				ready.Store(true)
+				return false, nil
+			}
+			if err := w.StartReaderPrerequisite(); err != nil {
+				t.Fatal(err)
+			}
+			<-entered
+			if closing {
+				w.Close()
+			} else {
+				w.wg.Wait()
+				if !w.LibraryState().ReaderPrerequisite.Ready {
+					t.Fatal("offline install did not finish")
+				}
+			}
+		})
+	}
+}

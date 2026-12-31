@@ -57,6 +57,27 @@ def inputs(project, build, licenses, plan, candidate):
         raise ValueError('Empty third-party dossier rejected')
     regular(plan)
     metadata = json.loads(plan.read_text())
+    if metadata.get('bundledAIRuntimes'):
+        dossier = licenses / 'bundled-ai/inventory.json'
+        regular(dossier)
+        notices = json.loads(dossier.read_text())
+        if notices.get('modelOrBinaryPayloadIncluded') is not False or not notices.get('files'):
+            raise ValueError('Missing reviewed text-only embedded runtime notice dossier')
+        expected = {(target, family) for target in ['darwin-arm64', 'darwin-amd64', 'windows-amd64', 'linux-amd64', 'linux-arm64'] for family in ['indexer', 'e5']}
+        covered = set()
+        for entry in notices['files']:
+            relative = pathlib.PurePosixPath(entry['path'])
+            key = (entry['target'], entry['family'])
+            if key not in expected or relative.is_absolute() or '..' in relative.parts or '\\' in entry['path'] or ':' in entry['path']:
+                raise ValueError('Unsafe embedded runtime notice entry')
+            path = licenses / 'bundled-ai' / entry['target'] / entry['family'] / pathlib.Path(*relative.parts)
+            regular(path)
+            if path.stat().st_size != entry['bytes'] or sha(path) != entry['sha256']:
+                raise ValueError('Embedded runtime notice identity differs')
+            if entry['path'] == 'COD-DISTRIBUTION-NOTICES.txt':
+                covered.add(key)
+        if covered != expected:
+            raise ValueError('Incomplete embedded runtime notice coverage')
     records = metadata['artifacts']
     artifacts = {record['target']: record for record in records}
     if len(artifacts) != len(records) or set(artifacts) != set(TARGETS):
@@ -136,14 +157,23 @@ partial jobs remain usable; updating does not reset them or start a full rebuild
 To rebuild selected existing sources, open AI index > Reindex existing sources.
 Choose sources or languages, confirm, then start/resume indexing when you want.
 The old index remains usable while its E5 replacement is incomplete. Keep extra
-space for both indexes. Required AI components are separate download choices.
-Do not download the E5 runtime or model files from GitHub yourself.
-Choose local AI indexing in the app; CarryOnDrive downloads what it needs.
-E5-small is designed for an 8 GB total-RAM baseline; browser/chat needs also count.
+space for both indexes. Each launcher includes its matching E5 indexing runtime;
+the universal Mac launcher includes both Mac architectures. Choose indexing in
+the app to download one shared E5 model directly from its maker. That same model
+works on every supported OS. Do not download model files manually from GitHub.
+Indexing adapts bounded CPU threads and commit batches to available resources;
+8 GB total RAM is a baseline, not a fixed limit. Browser/chat needs also count.
+Existing Nomic jobs retain their original compatible model and runtime choices.
 
-The Mac launcher is not Apple-notarized. Windows may offer Microsoft's official
-Visual C++ installer when Kiwix or E5-small needs it. It is not bundled or silently
-installed; complete Microsoft's normal approval prompts if you choose to use it.
+Portable setup can prepare Microsoft's unchanged Visual C++ installer directly
+from Microsoft on any OS. Windows can use that prepared copy without internet,
+with normal signature/trust checks and explicit Microsoft EULA/UAC approval.
+Preparing its file does not install it or execute it on another computer.
+The installer is not redistributed inside these launchers. The Mac launcher is
+not Apple-notarized. Chat models/engines remain separate download choices.
+
+APP UPDATES: 'Skip this version' remembers the offered version after restart.
+A newer version can be shown again. The skipped download stays in Updates.
 
 Website: https://bjornb2.github.io/CarryOnDrive/
 Release and checksums: {release}
@@ -283,7 +313,7 @@ def main():
                     'packageTarget': package_target, 'sourceCommit': commit,
                     'artifact': artifact, 'artifacts': artifacts,
                     'thirdPartyLicenses': 'README.txt', 'emptyLibrary': True,
-                    'runtimeIncluded': False, 'modelsIncluded': False, 'thirdPartyInventory': inventory}
+                    'runtimeIncluded': bool(plan.get('bundledAIRuntimes')), 'externalRuntimeFilesIncluded': False, 'modelsIncluded': False, 'thirdPartyInventory': inventory}
         files = [(args.build / TARGETS[target], TARGETS[target], 0o755) for target in selected]
         try:
             records.append(package(args.out / ('CarryOnDrive-' + package_target + '.zip'),
@@ -297,7 +327,7 @@ def main():
               'allPlatformBundle': 'CarryOnDrive-all-platforms.zip',
               'readmeBytes': len(readme), 'noticeCollection': notice_summary,
               'SPDXLicenseIdentifier': 'GPL-3.0-only', 'thirdPartyLicenses': 'README.txt',
-              'runtimeIncluded': False, 'modelsIncluded': False,
+              'runtimeIncluded': bool(plan.get('bundledAIRuntimes')), 'externalRuntimeFilesIncluded': False, 'modelsIncluded': False,
               'thirdPartyInventory': inventory, 'artifacts': records}
     (args.out / 'PACKAGE-REPORT.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Five local candidate packages verified; no upload. Release blockers remain.' if blockers else

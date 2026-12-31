@@ -1343,5 +1343,8 @@
   "already queued": "juba järjekorras",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM-uuendused laadivad alla kogu väljaande. Kiwixit kontrollitakse võrgus. Saadaolevad allalaadimised on näidatud allpool; muud allika väljalasked on ainult teavitused.",
   "Notice only; no download package": "Ainult teavitus; allalaadimispaketti pole",
-  "Update package": "Uuenda paketti"
+  "Update package": "Uuenda paketti",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Microsofti paigaldusprogramm on juba sellel kettal. Paigaldamine toimib ilma internetita; Windows küsib luba.",
+  "Skip this version": "Jäta see versioon vahele",
+  "Could not skip this version. Please try again.": "Seda versiooni ei õnnestunud vahele jätta. Proovi uuesti."
 }

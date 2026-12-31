@@ -1343,5 +1343,8 @@
   "already queued": "már a várólistán",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "A ZIM-frissítések a teljes kiadást letöltik. A Kiwix ellenőrzése online történik. Az elérhető letöltések alább láthatók; a forrás egyéb kiadásai csak értesítések.",
   "Notice only; no download package": "Csak értesítés; nincs letölthető csomag",
-  "Update package": "Csomag frissítése"
+  "Update package": "Csomag frissítése",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "A Microsoft telepítője már ezen a meghajtón van. A telepítés internet nélkül is elvégezhető; a Windows engedélyt kér.",
+  "Skip this version": "Verzió kihagyása",
+  "Could not skip this version. Please try again.": "Nem sikerült kihagyni ezt a verziót. Próbálja újra."
 }

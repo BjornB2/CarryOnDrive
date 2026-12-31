@@ -1343,5 +1343,8 @@
   "already queued": "sa scuaine cheana",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "Íoslódálann nuashonruithe ZIM an t-eagrán iomlán. Seiceáiltear Kiwix ar líne. Taispeántar na híoslódálacha atá ar fáil thíos; níl sna heisiúintí eile ón bhfoinse ach fógraí.",
   "Notice only; no download package": "Fógra amháin; níl pacáiste íoslódála ann",
-  "Update package": "Nuashonraigh an pacáiste"
+  "Update package": "Nuashonraigh an pacáiste",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Tá suiteálaí Microsoft ar an tiomántán seo cheana féin. Is féidir é a shuiteáil gan idirlíon; iarrann Windows cead ort.",
+  "Skip this version": "Fág an leagan seo ar lár",
+  "Could not skip this version. Please try again.": "Níorbh fhéidir an leagan seo a fhágáil ar lár. Bain triail eile as."
 }

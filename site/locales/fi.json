@@ -197,7 +197,7 @@
   "m196": "Pidä käynnistysohjelma ja CarryOnData yhdessä. Sulje CarryOnDrive ennen aseman turvallista poistamista.",
   "m197": "Suositus: kaikki tietokoneet",
   "m198": "Pidä kaikki neljä käynnistysohjelmaa yhdessä, vaikka valmistelisit aseman vain yhdellä tietokoneella. Kun vaihdat tietokonetta, avaa sille sopiva käynnistysohjelma; kirjastosi pysyy samassa CarryOnData-kansiossa.",
-  "m199": "Paikallinen tekoäly tarvitsee myös yhteensopivan ajoympäristön ja mallin jokaiselle tietokoneelle, jota aiot käyttää.",
+  "m199": "Jokainen käynnistin sisältää E5-indeksointiohjelmiston. Sovellus lataa yhteisen mallin suoraan sen tekijältä; valmistele keskustelumallit erikseen ennen offline-käyttöä.",
   "m200": "Verkkosivuston analytiikka",
   "m201": "Tämä esittelysivusto käyttää Umamia kävijätilastoihin. Ilman verkkoyhteyttä käytettävä CarryOnDrive-sovellus ei lähetä kirjaston asiakirjoja tai tekoälykeskusteluja verkkosivuston analytiikkaan.",
   "m202": "Kaikki tietokoneet",

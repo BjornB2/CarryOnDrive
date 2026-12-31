@@ -1343,5 +1343,8 @@
   "already queued": "deja în coadă",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "Actualizările ZIM descarcă întreaga ediție. Kiwix se verifică online. Descărcările disponibile sunt afișate mai jos; celelalte versiuni de la sursă sunt doar notificări.",
   "Notice only; no download package": "Doar o notificare; nu există pachet de descărcat",
-  "Update package": "Actualizează pachetul"
+  "Update package": "Actualizează pachetul",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Programul de instalare Microsoft se află deja pe această unitate. Instalarea funcționează fără internet; Windows solicită permisiunea.",
+  "Skip this version": "Omite această versiune",
+  "Could not skip this version. Please try again.": "Nu s-a putut omite această versiune. Încearcă din nou."
 }

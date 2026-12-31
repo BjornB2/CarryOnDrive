@@ -498,7 +498,7 @@ function App({
         </nav>
 
       </header>
-      <AppUpdate notice={network.AppUpdate} locale={locale} dismissible />
+      <AppUpdate notice={network.AppUpdate} locale={locale} dismissible session={session} writable={s.Mode === "write" && !s.Detached} />
       {s.Mode === "read" && (
         <div class="read-notice" role="alert">
           <b>

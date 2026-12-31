@@ -1,0 +1,49 @@
+{
+  "Model": "intfloat/multilingual-e5-small",
+  "Revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "License": "MIT",
+  "Files": [
+    {
+      "Key": "model/config.json",
+      "Path": "config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/config.json",
+      "Size": 655,
+      "SHA256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"
+    },
+    {
+      "Key": "model/tokenizer_config.json",
+      "Path": "tokenizer_config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer_config.json",
+      "Size": 443,
+      "SHA256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+    },
+    {
+      "Key": "model/tokenizer.json",
+      "Path": "tokenizer.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/tokenizer.json",
+      "Size": 17082730,
+      "SHA256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    {
+      "Key": "model/1_Pooling/config.json",
+      "Path": "1_Pooling/config.json",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/1_Pooling/config.json",
+      "Size": 200,
+      "SHA256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+    },
+    {
+      "Key": "model/README.md",
+      "Path": "README.md",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+      "Size": 497538,
+      "SHA256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c"
+    },
+    {
+      "Key": "model/onnx/model_qint8_avx512_vnni.onnx",
+      "Path": "onnx/model_qint8_avx512_vnni.onnx",
+      "URL": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/model_qint8_avx512_vnni.onnx",
+      "Size": 118346824,
+      "SHA256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+    }
+  ]
+}

@@ -197,7 +197,7 @@
   "m196": "Păstrează programul de pornire și CarryOnData împreună. Oprește CarryOnDrive înainte de a scoate unitatea în siguranță.",
   "m197": "Recomandat: toate computerele",
   "m198": "Păstrează toate cele patru programe de pornire împreună, chiar dacă pregătești unitatea pe un singur computer. După ce schimbi computerul, deschide programul de pornire potrivit; același dosar CarryOnData păstrează biblioteca ta.",
-  "m199": "AI locală are nevoie și de un mediu de execuție și un model compatibile cu fiecare computer pe care intenționezi să îl folosești.",
+  "m199": "Fiecare lansator include software-ul de indexare E5. Aplicația descarcă modelul comun direct de la creator; pregătește separat modelele de conversație înainte de utilizarea offline.",
   "m200": "Analiza traficului pe site",
   "m201": "Acest site de prezentare folosește Umami pentru statistici despre vizitatori. Aplicația offline CarryOnDrive nu trimite documente din bibliotecă și nici conversații cu AI către sistemul de analiză al site-ului.",
   "m202": "Toate computerele",

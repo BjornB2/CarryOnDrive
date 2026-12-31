@@ -1343,5 +1343,8 @@
   "already queued": "вече в опашката",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM актуализациите изтеглят цялото издание. Kiwix се проверява онлайн. Наличните изтегляния са показани по-долу; останалите издания от източника са само известия.",
   "Notice only; no download package": "Само известие; няма пакет за изтегляне",
-  "Update package": "Актуализиране на пакета"
+  "Update package": "Актуализиране на пакета",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Инсталационната програма на Microsoft вече е на този диск. Инсталирането работи без интернет; Windows иска разрешение.",
+  "Skip this version": "Пропускане на тази версия",
+  "Could not skip this version. Please try again.": "Тази версия не можа да бъде пропусната. Опитайте отново."
 }

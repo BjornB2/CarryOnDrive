@@ -1,13 +1,13 @@
 # Installation and first start
 
-Use the `v1.0.6` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.7` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 
 The combined user ZIP contains exactly four launchers and README.txt. Each individual ZIP contains its launcher and README.txt. Setup instructions appear first in README.txt; complete offline licence notices follow in the same file. Full technical/source documentation remains in the source archive. Verify compact downloads with SHA256SUMS.
 
 ## Keep all launchers together
 
-Download `CarryOnDrive-all-platforms.zip` to carry all four launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer; compatible AI runtimes/models must also be selected before you go offline.
+Download `CarryOnDrive-all-platforms.zip` to carry all four launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer. Each launcher includes its matching E5 indexing runtime; prepare the shared model before going offline. Chat engines and models are separate choices.
 
 For a USB drive shared across Mac, Windows and Linux, use **exFAT**. Formatting erases existing files, so back up what you want to keep before formatting. Internal storage can keep its existing file system. FAT32 is unsuitable for files larger than 4 GB.
 
@@ -57,18 +57,15 @@ There is no preinstalled Wikipedia, emergency-document collection, map data, mod
 
 Use **Settings → Local AI**, the first-start model choices, or **Content management → Local AI**. Choose a compatible language model; required software is added through the normal download queue. Settings uses the current computer's engine. Portable preparation can retain choices for other computers without running their binaries.
 
-For semantic library indexing, open **AI index** and explicitly download the required components before starting. The choices are:
+For semantic library indexing, open **AI index** and download the shared **Multilingual E5-small INT8** model. Each launcher already contains the E5 runtime and its minimal Node, reader and SQLite prerequisites. It prepares the current computer’s included runtime locally on first use; no runtime download is needed when you later start another launcher offline. The universal Mac launcher includes both Mac architectures.
 
-- Indexing/Ollama runtimes for macOS ARM64, macOS x64, Linux x64, Linux ARM64 and Windows x64. On Apple Silicon this runtime also serves the Ollama MLX chat path.
-- The separate Intel Mac GGUF/llama.cpp engine. Other GGUF engines keep their existing platform choices.
-- **Multilingual E5-small INT8**, the shared embedding model for new sources, plus the E5 CPU runtime add-on for each computer you use. This model builds the search index; it is separate from the chat model that answers questions.
-- **Nomic Embed Text v1.5** remains available for existing Nomic indexes and partial jobs. Updating the app does not force those indexes to switch models.
+The model is downloaded directly from the official `intfloat/multilingual-e5-small` author repository at an immutable revision, with individual file checksums. **One model download works on every supported OS.** You do not need E5 ZIPs or manually copied model files from GitHub. Correct existing model files are reused without a new download or reindex.
 
-Review compressed download sizes and the additional working space needed for extraction. Shared requirements count once. Downloads can be paused/resumed; hashes and the exact runtime file manifest are checked before activation. Incomplete files are not treated as installed. Permanently cancelling Nomic removes its unfinished private partials while retaining verified shared files; a normal pause keeps resumable data.
+Portable setup can also download the unchanged, pinned Microsoft Visual C++ installer **directly from Microsoft**, including while preparing on macOS or Linux. Windows offers explicit installation from the prepared copy when required. Microsoft’s normal signature/trust checks, EULA and UAC approval still apply; preparing the file does not install it or execute it on another OS. The Microsoft installer is not redistributed inside the launchers.
 
-Nothing in this setup downloads a model during a question, model warmup or index start. Missing components leave their setup choices reachable. Existing Nomic partial jobs can still resume when their original dependencies are available; missing E5 components do not reset those jobs. Wait for verification to finish, then choose the sources to index. On a read-only drive, downloading or changing the index is disabled.
+Existing Nomic indexes and partial jobs keep their own compatible model and legacy runtime choices. Apple Silicon Ollama MLX chat, other chat engines/models and the separate Intel Mac GGUF engine also retain their explicit setup choices; E5 runtime inclusion does not bundle all chat software.
 
-The runtime and embedding choices are not bundled into the empty base installer. Legacy base runtimes and their corresponding-source archive keep their existing pinned component release. The five E5 runtime add-ons and shared E5 model are separate v1.0.6 assets; their matching source and notices are described in [E5 provenance](../tools/ai-index/E5-SOURCES.md).
+Downloads can be paused/resumed, and files are checked before activation. Incomplete files are not treated as installed. Review model/download and working-space requirements before starting. On a read-only drive, downloading or changing the index is disabled. See [E5 provenance](../tools/ai-index/E5-SOURCES.md) for pinned source and licence details.
 
 ## Keep existing indexes or rebuild selected sources
 
@@ -106,4 +103,8 @@ From v1.0.4, the app checks official release metadata once per launch in the bac
 
 ## Windows Kiwix and E5 prerequisite
 
-The Windows x64 Kiwix reader and E5 CPU runtime need Microsoft Visual C++ v14 x64. If it is missing, CarryOnDrive offers **Install Microsoft Visual C++** beside the reader or in the AI-index setup. Connect to the internet, click the button and complete Microsoft's normal licence/Windows permission prompts. The app downloads directly from Microsoft and checks the exact file and signature. It does not silently install the runtime or include it in our release packages. After installation it checks again; restart Windows if requested. No library download or reindex is needed. See [Microsoft's documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/).
+The Windows x64 Kiwix reader and E5 CPU runtime need Microsoft Visual C++ v14 x64. If it is missing, CarryOnDrive offers **Install Microsoft Visual C++** beside the reader or in the AI-index setup. Use the prepared installer on the drive, or connect to download it directly from Microsoft, then complete Microsoft's normal licence/Windows permission prompts. CarryOnDrive checks the exact file and native signature; a prepared installer can be used without internet. It does not silently install the runtime or include it in our release packages. After installation it checks again; restart Windows if requested. No library download or reindex is needed. See [Microsoft's documentation](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/).
+
+## App-update notifications
+
+Choose **Skip this version** to stop automatic reminders for the offered launcher version. The choice is saved on the portable drive and remains after restart; it does not turn off automatic checks. A newer version can be shown again. The skipped version’s download remains available on the Updates page. Automatic checking can also be disabled separately in Settings.

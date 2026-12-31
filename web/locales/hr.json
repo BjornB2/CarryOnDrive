@@ -1343,5 +1343,8 @@
   "already queued": "već u redu",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM ažuriranja preuzimaju cijelo izdanje. Kiwix se provjerava na mreži. Dostupna preuzimanja prikazana su ispod; ostala izdanja izvora samo su obavijesti.",
   "Notice only; no download package": "Samo obavijest; nema paketa za preuzimanje",
-  "Update package": "Ažuriraj paket"
+  "Update package": "Ažuriraj paket",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Microsoftov instalacijski program već je na ovom pogonu. Instalacija radi bez interneta; Windows traži dopuštenje.",
+  "Skip this version": "Preskoči ovu verziju",
+  "Could not skip this version. Please try again.": "Ovu verziju nije moguće preskočiti. Pokušajte ponovno."
 }

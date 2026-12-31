@@ -11,18 +11,33 @@ case "$#:${1-}" in
   } ;;
   *) echo 'Usage: ./build [--all]' >&2; exit 2 ;;
 esac
+if [ "$#" -eq 1 ]; then
+  for target in darwin-arm64 darwin-amd64 windows-amd64 linux-amd64 linux-arm64; do
+    for archive in indexer e5; do
+      test -s "internal/library/bundled-ai/$target/$archive.zip" || {
+        echo 'Prepare verified embedded runtime inputs first; see tools/ai-index/stage-bundled-runtimes.py and docs/BUILDING.md.' >&2
+        exit 1
+      }
+    done
+  done
+fi
 npm run build
 mkdir -p out
 dir=$(mktemp -d "$PWD/out/CarryOnDrive-XXXXXX")
 mkdir "$dir/Launchers"
 launcher="$dir/Launchers/CarryOnDrive"
 build_launcher() {
-  ./dev build -trimpath -buildvcs=false -o "$1" ./cmd/launcher
+  if [ "${COD_RELEASE_BUNDLED_AI:-0}" = 1 ]; then
+    ./dev build -tags cod_bundled_ai -trimpath -buildvcs=false -o "$1" ./cmd/launcher
+  else
+    ./dev build -trimpath -buildvcs=false -o "$1" ./cmd/launcher
+  fi
 }
 
 if [ "$#" -eq 0 ]; then
   build_launcher "$launcher"
 else
+  export COD_RELEASE_BUNDLED_AI=1
   GOOS=darwin GOARCH=arm64 build_launcher "$dir/mac-arm64"
   GOOS=darwin GOARCH=amd64 build_launcher "$dir/mac-amd64"
   lipo -create "$dir/mac-arm64" "$dir/mac-amd64" -output "$launcher"

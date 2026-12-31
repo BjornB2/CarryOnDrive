@@ -52,6 +52,9 @@ func e5HostRuntimeID() string    { return "ai-e5-runtime-" + runtime.GOOS + "-" 
 func e5RuntimeDirectory() string { return "Apps/AI/e5-runtime-" + runtime.GOOS + "-" + runtime.GOARCH }
 
 func e5DownloadPackage(d aiRuntimeDownload) Package {
+	if d.ID == aiE5ModelPackageID {
+		return e5DirectModelPackage(d)
+	}
 	available := aiE5Downloads.Published
 	model := d.ID == aiE5ModelPackageID
 	title := "E5-small · " + runtimePackageTitle(d.Target)

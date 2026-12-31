@@ -1,12 +1,12 @@
 # Known limitations
 
-This record covers application release `v1.0.6` and the existing native baseline. Final artifact identities are recorded with the release. Build checks, software fixtures and actual Mac tests are distinguished from earlier physical Windows/Linux acceptance.
+This record covers application release `v1.0.7` and the existing native baseline. Final artifact identities are recorded with the release. Build checks, software fixtures and actual Mac tests are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
-An empty library offers platform runtimes and embedding models as explicit download choices. New sources use multilingual E5-small INT8 with a platform CPU add-on. Existing Nomic indexes keep their own model/provider and can remain in use. Chat models are separate. No runtime, model, document or map is preinstalled.
+Each platform launcher includes its E5 indexing runtime and minimal execution prerequisites. First use prepares that runtime locally, without an HTTP request. The shared multilingual E5-small INT8 model is an explicit download directly from its maker and works across supported operating systems. Existing Nomic indexes retain their own compatible model/provider and legacy runtime choices. Chat models/engines are separate. No model, document or map is preinstalled.
 
-Legacy base runtimes and Nomic bytes keep their existing frozen identities. New E5 assets have separate manifests, retained licences and a matching source archive for this version; see [E5 provenance](../tools/ai-index/E5-SOURCES.md). Downloading an app update does not automatically download these components or trigger a full rebuild.
+Legacy runtime and Nomic bytes keep their frozen identities. The embedded E5-only prerequisite subset has a separate directory and manifest; it excludes legacy Ollama/MLX chat binaries. Retained licences and corresponding-source records are described in [E5 provenance](../tools/ai-index/E5-SOURCES.md). App updates preserve existing indexes and do not trigger a full rebuild.
 
 Earlier empty-install Nomic paths were exercised using real runtime/model bytes over local HTTP on Apple Silicon and with x86_64 processes through Rosetta. The E5 worker, new empty index/query/restart path and byte-preserving legacy compatibility were exercised on Apple Silicon. Intel Mac process checks used Rosetta. These routes do not establish physical Intel/Windows/Linux installer acceptance for this build.
 
@@ -14,7 +14,7 @@ Earlier empty-install Nomic paths were exercised using real runtime/model bytes 
 
 - Apple Silicon, Windows x64 and Linux x64 passed functional native acceptance with real local models, synthetic-source indexing, cancellation and restart. See the [platform test record](PLATFORM-STATUS.md) for scope and artifact identities. Historical embedding HTTP 500 errors did not recur in those native acceptance runs; that does not establish that every source or machine is error-free.
 - Physical Intel Mac and Linux ARM64 acceptance remains unperformed. The fresh x86_64 GGUF/Nomic run through Rosetta is not a physical Intel-Mac inference test. Windows ARM64 is not an offered target.
-- The new persistent runtime installer has not received a new physical Windows/Linux execution round. Existing bounded native Windows x64/Linux x64 acceptance remains separate; stored-package verification, fixtures and cross-compilation do not extend it.
+- This release’s embedded E5 path passed real Mac startup and offline index/query checks; Intel-process checks used Rosetta. Ubuntu 24.04 x64 and ARM64 containers, with networking disabled, read a Mac-created index and created new indexes that the Mac could read without reindexing. These are container/process checks, not new physical Windows/Linux acceptance rounds.
 - Linux distribution/runtime compatibility varies. The pinned index components currently document glibc 2.34 on x64 or 2.39 on ARM64, plus GLIBCXX 3.4.30. These component requirements are not a tested minimum operating-system matrix.
 - CPU-only AI on low-power hardware can be slow. The fanless Linux x64 test computer was thermally limited; a short native answer took about 48 seconds and a small source-backed answer about 60 seconds. No general indexing-time estimate or thermal endurance result follows from these bounded tests.
 - One synthetic Linux conversation file contained null bytes during an initial restricted-cache probe; its cause was not established. Repeated save/open and process-restart checks subsequently passed with a writable private home/cache. No user-data repair was attempted. This remains a recorded observation, not a proven general corruption defect or a proven resolved cause.
@@ -49,7 +49,7 @@ Search depends on source indexes and available text. There is no general OCR for
 
 Model quality, speed, memory use and vision support vary. RAM recommendations are estimates. The catalog recommendation uses total system RAM; actual execution may also consider currently available memory.
 
-E5-small is designed for an 8 GB total-system-RAM baseline, using one CPU worker, two threads and a bounded JavaScript heap. Isolated worker measurements on a 24 GB Mac are not a physical 8 GB full-application certification. Native inference buffers, the app, browser, other programs and the selected chat model also consume memory. The app releases its retained chat model before indexing; that does not make every chat model practical on an 8 GB machine.
+E5-small is designed for an 8 GB total-system-RAM baseline with one CPU worker and a bounded JavaScript heap. Available CPU and reclaimable memory determine bounded thread and commit-batch choices; a brief local measurement selects among suitable thread counts. Existing partial Nomic jobs retain their legacy execution settings. Measurements on a 24 GB Mac and memory-limited Linux containers are not a physical 8 GB full-application certification. Native inference buffers, the app, browser, other programs and the selected chat model also consume memory. The app releases its retained chat model before indexing; that does not make every chat model practical on an 8 GB machine.
 
 The expanded retrieval comparison used 66 Dutch questions against 190 candidate passages. It supports the choice for those tests, not equal retrieval quality in every interface/content language or proof of complete answer accuracy. E5 replacements do not reuse Nomic vectors. Source-by-source rebuilding is optional and needs additional storage while old indexes are retained.
 
@@ -93,3 +93,9 @@ Map choices use retained Protomaps patch 4.15.1 (11 August 2026), replacing the 
 ## Windows Kiwix and E5 system dependency
 
 The pinned reader and E5 ONNX runtime depend on Microsoft Visual C++ v14 x64. The app checks the required loader DLLs and offers the same explicit verified installer action from reader and AI-index setup. From v1.0.4, a System32 loader check and explicit official-installer action handle an absent runtime. A native Windows Server Core container with the three DLLs absent reproduced the failure; official runtime installation made the real reader/version/article test pass. Interactive EULA/UAC and restart screens were not exercised on a clean Windows desktop. Existing system policy can still deny installation; the app reports failure without silently changing that policy. No Microsoft installer/DLL is distributed in our ZIPs. The earlier clean-container Kiwix proof is not a new clean-Windows E5 inference or physical desktop acceptance result.
+
+## Offline portability test boundaries
+
+The direct Docker Desktop bind mount of the Mac’s exFAT drive showed transient file-lookup incoherence. Linux process tests used a consistent timestamp-preserving copy on Linux container storage; this is not a new physical USB/Linux test. The retained Linux ARM native reader requires glibc 2.39, so its Debian 12 native-load failure is not an E5 model/index compatibility result.
+
+Windows can use a prepared Microsoft installer offline, retaining pinned-byte and native signature/trusted-chain verification plus explicit EULA/UAC approval. A system missing the required trusted roots can still fail verification. Actual Windows signature/UAC installation was not repeated for this release. The Microsoft installer is downloaded directly by the user, not redistributed in launchers.

@@ -1343,5 +1343,8 @@
   "already queued": "ήδη στην ουρά",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "Οι ενημερώσεις ZIM κατεβάζουν ολόκληρη την έκδοση. Το Kiwix ελέγχεται διαδικτυακά. Οι διαθέσιμες λήψεις εμφανίζονται παρακάτω· άλλες εκδόσεις της πηγής είναι μόνο ειδοποιήσεις.",
   "Notice only; no download package": "Μόνο ειδοποίηση· δεν υπάρχει πακέτο λήψης",
-  "Update package": "Ενημέρωση πακέτου"
+  "Update package": "Ενημέρωση πακέτου",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Το πρόγραμμα εγκατάστασης της Microsoft βρίσκεται ήδη σε αυτή τη μονάδα δίσκου. Η εγκατάσταση γίνεται χωρίς διαδίκτυο· τα Windows ζητούν άδεια.",
+  "Skip this version": "Παράλειψη αυτής της έκδοσης",
+  "Could not skip this version. Please try again.": "Δεν ήταν δυνατή η παράλειψη αυτής της έκδοσης. Δοκιμάστε ξανά."
 }

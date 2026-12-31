@@ -1343,5 +1343,8 @@
   "already queued": "bereits in der Warteschlange",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM-Updates laden die gesamte Ausgabe herunter. Kiwix wird online geprüft. Verfügbare Downloads werden unten angezeigt; andere Veröffentlichungen der Quelle sind nur Hinweise.",
   "Notice only; no download package": "Nur ein Hinweis; kein Downloadpaket",
-  "Update package": "Paket aktualisieren"
+  "Update package": "Paket aktualisieren",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Das Microsoft-Installationsprogramm befindet sich bereits auf diesem Laufwerk. Die Installation funktioniert ohne Internet; Windows fragt nach Ihrer Zustimmung.",
+  "Skip this version": "Diese Version überspringen",
+  "Could not skip this version. Please try again.": "Diese Version konnte nicht übersprungen werden. Versuchen Sie es erneut."
 }

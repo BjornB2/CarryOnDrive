@@ -80,3 +80,38 @@ func TestPrerequisiteCancelledBeforeExecution(t *testing.T) {
 		t.Fatal(e)
 	}
 }
+
+func TestPreparedPrerequisiteRejectsUnpinnedPayloadBeforeRunner(t *testing.T) {
+	ran := false
+	_, err := installPreparedPrerequisite(context.Background(), bytes.NewBufferString("not the official Microsoft installer"), func(context.Context, string, func()) (bool, error) { ran = true; return false, nil })
+	if !errors.Is(err, ErrPrerequisiteDownload) || ran {
+		t.Fatal("unpinned offline payload reached native runner", err)
+	}
+}
+func TestPreparedPrerequisiteActualOfficialBytesCopiedBeforeRunner(t *testing.T) {
+	path := os.Getenv("COD_VCREDIST_FIXTURE")
+	if path == "" {
+		t.Skip("official installer fixture not supplied")
+	}
+	source, err := os.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer source.Close()
+	ran := false
+	var temporary string
+	_, err = installPreparedPrerequisite(context.Background(), source, func(ctx context.Context, p string, _ func()) (bool, error) {
+		ran = true
+		temporary = p
+		if p == path {
+			t.Fatal("installer source executed in place")
+		}
+		return false, verifyPrerequisiteFile(p)
+	})
+	if err != nil || !ran {
+		t.Fatal("verified offline bytes not passed to native runner", err)
+	}
+	if _, err = os.Stat(temporary); !errors.Is(err, os.ErrNotExist) {
+		t.Fatal("copied installer not cleaned after runner")
+	}
+}

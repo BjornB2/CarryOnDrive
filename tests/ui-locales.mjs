@@ -5,7 +5,7 @@ const names=json('internal/uilocale/languages.json');
 const keys=json('tests/fixtures/ui-translation-keys.json');
 const expected=Object.keys(names).filter(code=>!['nl','en'].includes(code)).sort();
 assert.equal(Object.keys(names).length,27);
-assert.equal(keys.length,1345);
+assert.equal(keys.length,1348);
 assert.equal(new Set(keys).size,keys.length);
 assert.deepEqual(readdirSync('web/locales').filter(n=>n.endsWith('.json')).map(n=>n.slice(0,-5)).sort(),expected);
 const counts=s=>JSON.stringify([...s.matchAll(/\d+/g)].map(m=>m[0]).sort());

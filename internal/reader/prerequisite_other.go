@@ -8,3 +8,7 @@ func platformPrerequisite() PrerequisiteStatus { return PrerequisiteStatus{Ready
 func runPrerequisiteInstaller(context.Context, string, func()) (bool, error) {
 	return false, ErrPrerequisiteUnsupported
 }
+
+func runCachedPrerequisiteInstaller(context.Context, string, func()) (bool, error) {
+	return false, ErrPrerequisiteUnsupported
+}

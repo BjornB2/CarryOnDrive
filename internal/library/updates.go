@@ -74,6 +74,7 @@ func (w *Kiwix) Snapshot() WikiState {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	state := w.state
+	state.AppUpdate = w.appUpdateNotice()
 	state.Updates = w.updates()
 	if w.external != nil {
 		x := *w.external

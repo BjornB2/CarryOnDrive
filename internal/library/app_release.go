@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"io/fs"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -13,16 +14,17 @@ import (
 )
 
 // AppVersion identifies the launcher itself, independently of downloadable material.
-const AppVersion = "1.0.6"
+const AppVersion = "1.0.7"
 const appReleaseAPI = "https://api.github.com/repos/BjornB2/CarryOnDrive/releases/latest"
 const appReleasePage = "https://github.com/BjornB2/CarryOnDrive/releases/tag/v"
 const appReleaseCache = "Config/app-release.json"
 const appReleaseLimit = 256 << 10
+const appSkippedVersionSetting = "skippedAppVersion"
 
 // AppUpdateNotice is advisory metadata, never an executable download command.
 type AppUpdateNotice struct {
-	Current, Latest, URL string
-	Checking, Failed     bool
+	Current, Latest, URL      string
+	Checking, Failed, Skipped bool
 }
 
 var appStableTag = regexp.MustCompile(`^v(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$`)
@@ -91,15 +93,71 @@ func appNotice(version string) *AppUpdateNotice {
 	return n
 }
 
+// Skipping is a portable local preference, independent of the cached release.
+// A different latest version is therefore eligible for a new notification.
+func (l *Library) skippedAppVersion() string {
+	l.settingsMu.Lock()
+	defer l.settingsMu.Unlock()
+	m, err := l.preferences()
+	if err != nil {
+		return ""
+	}
+	var version string
+	if json.Unmarshal(m[appSkippedVersionSetting], &version) != nil || appReleaseVersion("v"+version) == "" {
+		return ""
+	}
+	return version
+}
+
+func (w *Kiwix) appNotice(version string) *AppUpdateNotice {
+	n := appNotice(version)
+	n.Skipped = n.Latest != "" && n.Latest == w.l.skippedAppVersion()
+	return n
+}
+
+// SkipAppUpdate hides only the offered stable version, not future updates.
+// It performs no network request and does not change automatic-check settings.
+func (w *Kiwix) SkipAppUpdate(version string) error {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.closing || !w.state.Writable {
+		return fs.ErrPermission
+	}
+	if err := w.l.writer(); err != nil {
+		return err
+	}
+	if appNotice(version).Latest != version || version == "" || w.state.AppUpdate == nil || w.state.AppUpdate.Latest != version {
+		return fs.ErrInvalid
+	}
+	w.l.settingsMu.Lock()
+	defer w.l.settingsMu.Unlock()
+	m, err := w.l.preferences()
+	if err != nil {
+		return err
+	}
+	m[appSkippedVersionSetting], _ = json.Marshal(version)
+	data, err := json.Marshal(m)
+	if err != nil || len(data) > 65536 {
+		return fs.ErrInvalid
+	}
+	if err = w.l.save(settingsPath, data); err != nil {
+		return err
+	}
+	n := *w.state.AppUpdate
+	n.Skipped = true
+	w.state.AppUpdate = &n
+	return nil
+}
+
 func (w *Kiwix) loadAppRelease() {
-	w.state.AppUpdate = appNotice("")
+	w.state.AppUpdate = w.appNotice("")
 	if w.l.safe(appReleaseCache, false) != nil {
 		return
 	}
 	data, err := w.l.read(appReleaseCache)
 	var cached struct{ Version string }
 	if err == nil && len(data) <= 1024 && json.Unmarshal(data, &cached) == nil {
-		w.state.AppUpdate = appNotice(cached.Version)
+		w.state.AppUpdate = w.appNotice(cached.Version)
 	}
 }
 
@@ -108,6 +166,7 @@ func (w *Kiwix) appUpdateNotice() *AppUpdateNotice {
 		return nil
 	}
 	n := *w.state.AppUpdate
+	n.Skipped = n.Latest != "" && n.Latest == w.l.skippedAppVersion()
 	return &n
 }
 
@@ -156,7 +215,7 @@ func (w *Kiwix) startAppUpdateCheck() {
 			w.state.AppUpdate = prior
 			return
 		}
-		w.state.AppUpdate = appNotice(version)
+		w.state.AppUpdate = w.appNotice(version)
 		data, _ := json.Marshal(struct{ Version string }{version})
 		_ = w.l.save(appReleaseCache, data)
 	}()

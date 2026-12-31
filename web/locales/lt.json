@@ -1343,5 +1343,8 @@
   "already queued": "jau eilėje",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM atnaujinimai atsisiunčia visą leidimą. Kiwix tikrinamas internete. Galimi atsisiuntimai pateikti žemiau; kiti šaltinio leidimai yra tik pranešimai.",
   "Notice only; no download package": "Tik pranešimas; atsisiuntimo paketo nėra",
-  "Update package": "Atnaujinti paketą"
+  "Update package": "Atnaujinti paketą",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Microsoft diegimo programa jau yra šiame diske. Diegti galima be interneto; Windows prašo leidimo.",
+  "Skip this version": "Praleisti šią versiją",
+  "Could not skip this version. Please try again.": "Nepavyko praleisti šios versijos. Bandykite dar kartą."
 }

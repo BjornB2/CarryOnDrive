@@ -197,7 +197,7 @@
   "m196": "Ponechajte spúšťací súbor a CarryOnData spolu. Pred bezpečným vysunutím disku ukončite CarryOnDrive.",
   "m197": "Odporúčané: všetky počítače",
   "m198": "Ponechajte všetky štyri spúšťacie súbory spolu, aj keď disk pripravujete na jednom počítači. Po zmene počítača otvorte príslušný spúšťací súbor; vaša knižnica zostáva v rovnakom priečinku CarryOnData.",
-  "m199": "Lokálna AI potrebuje aj kompatibilné prostredie na spúšťanie a model pre každý počítač, ktorý plánujete používať.",
+  "m199": "Každý spúšťač obsahuje softvér E5 na indexovanie. Aplikácia stiahne spoločný model priamo od jeho autora; modely na chat si pripravte samostatne pred používaním offline.",
   "m200": "Analytika webovej stránky",
   "m201": "Táto prezentačná webová stránka používa Umami na štatistiky návštevníkov. Offline aplikácia CarryOnDrive neposiela dokumenty z knižnice ani rozhovory s AI do analytického systému webovej stránky.",
   "m202": "Všetky počítače",

@@ -6,8 +6,9 @@ import (
 )
 
 type indexEmbeddingPerformance struct {
-	Engine                                   string
-	EmbeddingMS, CommitMS, Batches, Passages int64
+	Engine                                                               string
+	EmbeddingMS, CommitMS, Batches, Passages                             int64
+	StatusMS, Threads, BatchRows, AvailableMB, HeadroomMB, CalibrationMS int64
 }
 type indexEmbeddingCapabilities struct {
 	Backend          string
@@ -16,6 +17,9 @@ type indexEmbeddingCapabilities struct {
 }
 
 func (w *Kiwix) logIndexEmbeddingDiagnostic(msg aiIndexWorkerMessage, operation string) {
+	if operation != "index" && operation != "query" {
+		return
+	}
 	switch msg.Diagnostic {
 	case "embedding-fallback-llama-cpu":
 		w.l.LogDiagnostic("index.embedding_fallback", "engine=llama-cpu")
@@ -30,6 +34,20 @@ func (w *Kiwix) logIndexEmbeddingDiagnostic(msg aiIndexWorkerMessage, operation 
 			}
 		}
 		w.l.LogDiagnostic("index.embedding_performance", fmt.Sprintf("operation=%s engine=llama-cpu embedding_ms=%d commit_ms=%d batches=%d passages=%d", operation, p.EmbeddingMS, p.CommitMS, p.Batches, p.Passages))
+	case "e5-performance":
+		p := msg.Performance
+		if p == nil || p.Engine != "e5-cpu" {
+			return
+		}
+		for _, n := range []int64{p.EmbeddingMS, p.StatusMS, p.CommitMS, p.Batches, p.Passages} {
+			if n < 0 || n > 1e12 {
+				return
+			}
+		}
+		if p.Threads < 0 || p.Threads > 8 || p.BatchRows < 0 || p.BatchRows > 32 || p.AvailableMB < 0 || p.AvailableMB > 16*1024*1024 || p.HeadroomMB < 0 || p.HeadroomMB > 16*1024*1024 || p.CalibrationMS < 0 || p.CalibrationMS > 120000 {
+			return
+		}
+		w.l.LogDiagnostic("index.e5_performance", fmt.Sprintf("operation=%s engine=e5-cpu threads=%d batch_rows=%d available_mb=%d headroom_mb=%d calibration_ms=%d embedding_ms=%d status_ms=%d commit_ms=%d batches=%d passages=%d", operation, p.Threads, p.BatchRows, p.AvailableMB, p.HeadroomMB, p.CalibrationMS, p.EmbeddingMS, p.StatusMS, p.CommitMS, p.Batches, p.Passages))
 	case "embedding-capabilities":
 		p := msg.Capabilities
 		if p == nil {

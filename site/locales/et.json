@@ -197,7 +197,7 @@
   "m196": "Hoia käivitusprogramm ja CarryOnData koos. Sule CarryOnDrive enne andmekandja turvalist eemaldamist.",
   "m197": "Soovitus: kõik arvutid",
   "m198": "Hoia kõik neli käivitusprogrammi koos ka siis, kui valmistad andmekandja ette ainult ühes arvutis. Arvutit vahetades ava sellele sobiv käivitusprogramm; sinu raamatukogu asub samas CarryOnData kaustas.",
-  "m199": "Kohalik AI vajab ka sobivat käituskeskkonda ja mudelit iga arvuti jaoks, mida plaanid kasutada.",
+  "m199": "Iga käivitusfail sisaldab E5 indekseerimistarkvara. Rakendus laadib ühise mudeli alla otse selle loojalt; valmistage vestlusmudelid eraldi ette enne võrguühenduseta kasutamist.",
   "m200": "Veebisaidi analüütika",
   "m201": "See tutvustav veebisait kasutab külastusstatistikaks Umami teenust. CarryOnDrive’i võrguühenduseta rakendus ei saada raamatukogu dokumente ega AI-vestlusi veebisaidi analüütikasüsteemi.",
   "m202": "Kõik arvutid",

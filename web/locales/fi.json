@@ -1343,5 +1343,8 @@
   "already queued": "jo jonossa",
   "ZIM updates download the entire edition. Kiwix is checked online. Available downloads are shown below; other upstream releases are notices only.": "ZIM-päivitykset lataavat koko laitoksen. Kiwix tarkistetaan verkossa. Saatavilla olevat lataukset näkyvät alla; muut lähteen julkaisut ovat vain ilmoituksia.",
   "Notice only; no download package": "Vain ilmoitus; ladattavaa pakettia ei ole",
-  "Update package": "Päivitä paketti"
+  "Update package": "Päivitä paketti",
+  "The Microsoft installer is already on this drive. Installation works without internet; Windows asks for permission.": "Microsoftin asennusohjelma on jo tällä asemalla. Asennus onnistuu ilman internetiä; Windows pyytää luvan.",
+  "Skip this version": "Ohita tämä versio",
+  "Could not skip this version. Please try again.": "Tämän version ohittaminen ei onnistunut. Yritä uudelleen."
 }

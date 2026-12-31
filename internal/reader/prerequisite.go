@@ -12,8 +12,8 @@ import (
 	"time"
 )
 
-// The installer is fetched only after an explicit local action. No Microsoft
-// payload is redistributed with CarryOnDrive or stored on its portable drive.
+// The installer is fetched directly from Microsoft after an explicit choice.
+// A user-owned portable cache can prepare other computers without redistribution.
 const PrerequisiteVersion = "14.52.37025.0"
 const PrerequisiteURL = "https://download.visualstudio.microsoft.com/download/pr/c5d455ba-0384-409f-a5c4-c8faba4b0205/7ACA0477C32519E54D888102ECF02495C8C05F83D61858A73BF75958DDC29835/VC_redist.x64.exe"
 const PrerequisiteSize int64 = 18863152
@@ -29,8 +29,8 @@ var ErrPrerequisiteInstall = errors.New("Microsoft Visual C++ kon niet worden ge
 var ErrPrerequisiteUnsupported = errors.New("Deze installatie is alleen beschikbaar voor Windows x64.")
 
 type PrerequisiteStatus struct {
-	Required, Ready, Running, RestartRequired bool
-	Error                                     string
+	Required, Ready, Running, RestartRequired, OfflineReady bool
+	Error                                                   string
 }
 
 // CheckPrerequisite has no network or installation side effects.
@@ -91,6 +91,29 @@ func InstallPrerequisite(ctx context.Context) (bool, error) {
 		return false, ErrPrerequisiteUnsupported
 	}
 	return installPrerequisite(ctx, downloadPrerequisite, runPrerequisiteInstaller)
+}
+
+// InstallPrerequisiteFrom installs a previously prepared Microsoft payload.
+// It copies/hash-checks the supplied bytes before invoking the same native
+// signature, EULA and elevation flow; no network downloader is used.
+func InstallPrerequisiteFrom(ctx context.Context, source io.Reader) (bool, error) {
+	if !CheckPrerequisite().Required {
+		return false, ErrPrerequisiteUnsupported
+	}
+	return installPreparedPrerequisite(ctx, source, runCachedPrerequisiteInstaller)
+}
+func installPreparedPrerequisite(ctx context.Context, source io.Reader, run func(context.Context, string, func()) (bool, error)) (bool, error) {
+	return installPrerequisite(ctx, func(ctx context.Context, path string) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			return ErrPrerequisiteDownload
+		}
+		err = prerequisitePayload(source, f, PrerequisiteSize, PrerequisiteSHA256)
+		return errors.Join(err, f.Sync(), f.Close())
+	}, run)
 }
 func installPrerequisite(ctx context.Context, download func(context.Context, string) error, run func(context.Context, string, func()) (bool, error)) (bool, error) {
 	dir, e := os.MkdirTemp("", "carryon-vcredist-")

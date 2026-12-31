@@ -458,7 +458,7 @@ func TestAISetupQueuedStateAndEnglishTitles(t *testing.T) {
 	defer w.Close()
 	nomic := nomicDownloadPackage()
 	queue := []wiki.Book{(PackageState{Package: p}).entry("en")}
-	for _, id := range []string{e5HostRuntimeID(), aiE5ModelPackageID} {
+	for _, id := range []string{e5HostRuntimeID(), aiE5ModelPackageID, aiWindowsPrerequisiteID} {
 		ep, _ := aiSetupPackage(id)
 		queue = append(queue, (PackageState{Package: ep}).entry("en"))
 	}
@@ -469,7 +469,7 @@ func TestAISetupQueuedStateAndEnglishTitles(t *testing.T) {
 	if !status.HardwareSupported || status.Supported || status.RuntimeReady || status.ModelReady || !status.SetupRequired {
 		t.Fatal("empty installation claimed readiness", status)
 	}
-	if len(status.SetupPackages) != 3 {
+	if len(status.SetupPackages) != 4 {
 		t.Fatal(status.SetupPackages)
 	}
 	for _, p := range status.SetupPackages {

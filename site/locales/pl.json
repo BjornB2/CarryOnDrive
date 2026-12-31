@@ -197,7 +197,7 @@
   "m196": "Przechowuj plik uruchamiający i CarryOnData razem. Wyłącz CarryOnDrive przed bezpiecznym wysunięciem dysku.",
   "m197": "Zalecane: wszystkie komputery",
   "m198": "Przechowuj razem wszystkie cztery pliki uruchamiające, nawet jeśli przygotowujesz dysk na jednym komputerze. Po zmianie komputera otwórz odpowiedni plik uruchamiający; biblioteka pozostaje w tym samym folderze CarryOnData.",
-  "m199": "Lokalna AI wymaga też zgodnego środowiska uruchomieniowego i modelu dla każdego komputera, którego zamierzasz używać.",
+  "m199": "Każdy program uruchamiający zawiera oprogramowanie indeksujące E5. Aplikacja pobiera wspólny model bezpośrednio od jego twórcy; modele do rozmów przygotuj osobno przed przejściem w tryb offline.",
   "m200": "Analiza ruchu na stronie",
   "m201": "Ta strona promocyjna korzysta z Umami do zbierania statystyk odwiedzin. Aplikacja offline CarryOnDrive nie wysyła dokumentów z biblioteki ani rozmów z AI do systemu analitycznego strony.",
   "m202": "Wszystkie komputery",

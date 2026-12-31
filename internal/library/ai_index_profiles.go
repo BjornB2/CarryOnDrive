@@ -32,7 +32,13 @@ func validIndexProfile(model string, dims int, language string) bool {
 	p := indexProfile(model)
 	return dims == p.Dimensions && language == p.QueryLanguage
 }
-func e5SetupIDs() []string { return []string{aiHostRuntimeID(), e5HostRuntimeID(), aiE5ModelPackageID} }
+func e5SetupIDs() []string {
+	base := aiHostRuntimeID()
+	if len(bundledIndexRuntimeArchive(e5BaseHostID())) > 0 {
+		base = e5BaseHostID()
+	}
+	return []string{base, e5HostRuntimeID(), aiE5ModelPackageID, aiWindowsPrerequisiteID}
+}
 func (p aiIndexProfile) SetupIDs() []string {
 	if p.Model == aiIndexModel {
 		return []string{aiHostRuntimeID(), aiNomicPackageID}
@@ -103,7 +109,7 @@ func (w *Kiwix) UpgradeAIIndex(q AIIndexUpgradeRequest) error {
 	if e := w.l.writer(); e != nil {
 		return e
 	}
-	if _, _, _, _, ok := w.indexRuntime(); !ok {
+	if _, _, _, _, ok := w.indexRuntimeForModel(aiE5IndexModel); !ok {
 		return errors.New("Download eerst de indexer-runtime")
 	}
 	if !w.indexPrerequisiteReady() {
