@@ -21,6 +21,8 @@ The library, preferences and compatible indexes stay together in `CarryOnData`. 
 
 ## Getting started
 
+**You do not need to download the E5 runtime or model files from the release assets yourself.** Download the recommended launcher ZIP (or the ZIP for your platform). If you choose local AI indexing in CarryOnDrive, the app downloads the required E5 components for you.
+
 **[Download all four launchers (recommended)](https://github.com/BjornB2/CarryOnDrive/releases/download/v1.0.6/CarryOnDrive-all-platforms.zip)** · [Project website](https://bjornb2.github.io/CarryOnDrive/) · [Release notes and checksums](https://github.com/BjornB2/CarryOnDrive/releases/tag/v1.0.6)
 
 1. For a USB drive shared between Mac, Windows and Linux, use **exFAT**. Formatting erases existing files: back up anything you want to keep first. A folder on your internal storage needs no reformatting.

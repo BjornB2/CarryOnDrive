@@ -137,6 +137,8 @@ To rebuild selected existing sources, open AI index > Reindex existing sources.
 Choose sources or languages, confirm, then start/resume indexing when you want.
 The old index remains usable while its E5 replacement is incomplete. Keep extra
 space for both indexes. Required AI components are separate download choices.
+Do not download the E5 runtime or model files from GitHub yourself.
+Choose local AI indexing in the app; CarryOnDrive downloads what it needs.
 E5-small is designed for an 8 GB total-RAM baseline; browser/chat needs also count.
 
 The Mac launcher is not Apple-notarized. Windows may offer Microsoft's official

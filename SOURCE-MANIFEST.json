@@ -67,8 +67,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9751,
-      "sha256": "f5a0fa94717ecfb0e710aed8d74e7b1a3e5b3e6b6e82bbe368036a776c2c14c5"
+      "bytes": 10021,
+      "sha256": "99ac994c892dbb41ea838e6b6d1e085a73dccf43c2a00bc81adfa521cd94203d"
     },
     {
       "path": "RELEASE-CHECKLIST.md",
@@ -5422,8 +5422,8 @@
     },
     {
       "path": "tools/package-release.py",
-      "bytes": 16222,
-      "sha256": "1f914d9e466c2ceee2bd91dc76956904ea3baf628c61f4c427b6435696efcd07"
+      "bytes": 16365,
+      "sha256": "a063eb1addf7e8c4bda5fc3bd7974131c0d2a07e9c0e173850560279b4392c24"
     },
     {
       "path": "tools/prepare-pages.py",
