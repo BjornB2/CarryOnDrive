@@ -3538,7 +3538,7 @@
     {
       "path": "site/index.html",
       "bytes": 40530,
-      "sha256": "176781cf12805c0a4649fe27e826dd52212b85930a859a0107da7d91d8be581d"
+      "sha256": "359dfa93b40e95da8cca9d750a85fda698ade64011e7867a570500d0387df9b8"
     },
     {
       "path": "site/locales/bg.json",
@@ -3577,13 +3577,13 @@
     },
     {
       "path": "site/locales/et.json",
-      "bytes": 19482,
-      "sha256": "697b37d2acd6885f5488e99031115ca5e0ffbc22774b7843a24c8cdbec1eee40"
+      "bytes": 19483,
+      "sha256": "bb2e67568e2594ff8406cad3afa0f297cd1ea9881813d75798ea7faa34d326e5"
     },
     {
       "path": "site/locales/fi.json",
       "bytes": 20466,
-      "sha256": "9505764fee4d703703f69c6022875d3e59997dfaa7c18830f2d2e9ec23c08e56"
+      "sha256": "6b2de4df6d03cc19b1935805715deca9538d8eeb5b2bfbfd74462491ebaeb314"
     },
     {
       "path": "site/locales/fr.json",
@@ -3592,13 +3592,13 @@
     },
     {
       "path": "site/locales/ga.json",
-      "bytes": 22586,
-      "sha256": "3c41606143c65c956c44623836433d60387663cf2094215f04bc98b53e16317d"
+      "bytes": 22588,
+      "sha256": "4ad882b543449fd4f3f17faae113f67eddfa93ecbb4fc6fe5e5dbdc8b0108ad1"
     },
     {
       "path": "site/locales/hr.json",
       "bytes": 20077,
-      "sha256": "f9190254aeade69faa9ea4783de1c226f9c23a8be85827384ac080146c9ed95f"
+      "sha256": "1be514ccd1046fc8eaa25e3a45383fc5fd406e45dd548fbc642469087c641a84"
     },
     {
       "path": "site/locales/hu.json",
@@ -3632,8 +3632,8 @@
     },
     {
       "path": "site/locales/mt.json",
-      "bytes": 21950,
-      "sha256": "d43b545818a33c096fcbffcd35bbc0fabd950ff7bcf0d84d83648b8a50f03f6f"
+      "bytes": 21949,
+      "sha256": "49d6d3c541ee454b48a7c6f8f2dc3191c232794ad89239e01a8c65c77d90267d"
     },
     {
       "path": "site/locales/nb.json",
@@ -3697,8 +3697,8 @@
     },
     {
       "path": "site/translations.js",
-      "bytes": 575745,
-      "sha256": "b7e34c8fd8c1a8b7c69f485ae3e12ce33e1dbab625b05c436977fc69aa0c989c"
+      "bytes": 575747,
+      "sha256": "b4b562a1611956de7668cab71adb5a0336153c4f881728ff48dbcee55acffed6"
     },
     {
       "path": "tests/ai-cancel.mjs",
