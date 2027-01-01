@@ -1,9 +1,9 @@
-// Website retains v1.0.7 until v1.0.8 release assets pass HTTPS verification.
+// Published v1.0.8; all eight release assets verified over public HTTPS.
 window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
   repositoryPublished: true,
   published: true,
-  tag: "v1.0.7",
+  tag: "v1.0.8",
   assets: {
     all: "CarryOnDrive-all-platforms.zip",
     macos: "CarryOnDrive-macos-universal.zip",

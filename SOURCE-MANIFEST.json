@@ -382,8 +382,8 @@
     },
     {
       "path": "docs/RELEASE-NOTES-DRAFT.md",
-      "bytes": 862,
-      "sha256": "0191547e96fc6aa948923860f7acec7a2a04e02087d7d6bf9200093007a45143"
+      "bytes": 835,
+      "sha256": "43fd1f96740fd779fc5a6c5762a72fd5b70ab334f076fd4b0205cd40ac1c36f2"
     },
     {
       "path": "docs/REPRODUCIBILITY.json",
@@ -3538,7 +3538,7 @@
     {
       "path": "site/index.html",
       "bytes": 40530,
-      "sha256": "7a4c6504682f4d1993e1e038cca1c747c1b15a2e432162794050b005ff3443df"
+      "sha256": "176781cf12805c0a4649fe27e826dd52212b85930a859a0107da7d91d8be581d"
     },
     {
       "path": "site/locales/bg.json",
@@ -3682,8 +3682,8 @@
     },
     {
       "path": "site/release-config.js",
-      "bytes": 458,
-      "sha256": "f48cc4bd48724d715c9a08815887aabe52103b0fa8e4342795b2b6f31e3d3db7"
+      "bytes": 453,
+      "sha256": "e2958f739f6b437a404366cbd396f02c5efbf5957e6e1eeea96853b1caf610b2"
     },
     {
       "path": "site/site.js",
