@@ -196,7 +196,7 @@
   "m195": "Lēni USB 2.0 datu nesēji, vienkāršas reklāmas zibatmiņas un lēnas atmiņas kartes var padarīt apjomīgu lejupielāžu veikšanu, modeļu izmantošanu un indeksēšanu nepraktisku. FAT32 nav piemērota failiem, kas lielāki par 4 GB.",
   "m196": "Glabā palaidēju un CarryOnData kopā. Aizver CarryOnDrive, pirms droši izņem datu nesēju.",
   "m197": "Ieteicams: visiem datoriem",
-  "m198": "Glabā visus četrus palaidējus kopā arī tad, ja sagatavo datu nesēju tikai vienā datorā. Pārejot uz citu datoru, atver tam atbilstošo palaidēju; tava bibliotēka atrodas tajā pašā CarryOnData mapē.",
+  "m198": "Glabā visus palaidējus kopā arī tad, ja sagatavo datu nesēju tikai vienā datorā. Pārejot uz citu datoru, atver tam atbilstošo palaidēju; tava bibliotēka atrodas tajā pašā CarryOnData mapē.",
   "m199": "Katrā palaidējā ir iekļauta E5 indeksēšanas programmatūra. Lietotne lejupielādē kopīgo modeli tieši no tā autora; pirms darba bezsaistē atsevišķi sagatavojiet sarunu modeļus.",
   "m200": "Vietnes analītika",
   "m201": "Šī projekta popularizēšanas vietne izmanto Umami apmeklētāju statistikai. Bezsaistes CarryOnDrive lietotne nesūta bibliotēkas dokumentus vai AI sarunas vietnes analītikas sistēmai.",

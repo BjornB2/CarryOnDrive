@@ -43,7 +43,7 @@ class PackageTests(unittest.TestCase):
             elif target.startswith('win'):
                 data[:2] = b'MZ'
                 data[60:64] = (64).to_bytes(4, 'little')
-                data[64:70] = b'PE\0\0\x64\x86'
+                data[64:70] = b'PE\0\0' + (0xAA64 if target == 'windows-arm64' else 0x8664).to_bytes(2, 'little')
             else:
                 data[:6] = b'\x7fELF\x02\x01'
                 data[18:20] = (62 if target.endswith('x64') else 183).to_bytes(2, 'little')
@@ -100,7 +100,7 @@ class PackageTests(unittest.TestCase):
         plan = json.loads(self.plan.read_text())
         plan['artifacts'].append(plan['artifacts'][0])
         self.plan.write_text(json.dumps(plan))
-        with self.assertRaisesRegex(ValueError, 'four unique'):
+        with self.assertRaisesRegex(ValueError, 'five unique'):
             self.validate()
 
     def test_refuses_inconsistent_declared_source(self):
@@ -113,7 +113,7 @@ class PackageTests(unittest.TestCase):
     def test_candidate_archive_payload_modes_and_checksums(self):
         out = self.root / 'output'
         self.invoke(out)
-        self.assertEqual(len(list(out.glob('*.zip'))), 5)
+        self.assertEqual(len(list(out.glob('*.zip'))), 6)
         report = json.loads((out / 'PACKAGE-REPORT.json').read_text())
         self.assertFalse(report['published'])
         self.assertTrue(report['candidate'])
@@ -125,7 +125,7 @@ class PackageTests(unittest.TestCase):
                 is_bundle = artifact['target'] == m.BUNDLE_TARGET
                 expected = set(m.TARGETS.values()) if is_bundle else {m.TARGETS[artifact['target']]}
                 self.assertEqual(set(archive.namelist()), expected | {'README.txt'})
-                self.assertEqual(len(archive.namelist()), 5 if is_bundle else 2)
+                self.assertEqual(len(archive.namelist()), 6 if is_bundle else 2)
                 self.assertTrue(all('/' not in name for name in archive.namelist()))
                 self.assertEqual(artifact['sourceCommit'], SOURCE_COMMIT)
                 readme = archive.read('README.txt')
@@ -137,12 +137,12 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(stat.S_IMODE(archive.getinfo(name).external_attr >> 16), 0o755)
                     self.assertEqual(archive.read(name), (self.build / name).read_bytes())
         checksum_lines = (out / 'SHA256SUMS').read_text().splitlines()
-        self.assertEqual(len(checksum_lines), 5)
+        self.assertEqual(len(checksum_lines), 6)
         for line in checksum_lines:
             digest, name = line.split('  ')
             self.assertEqual(digest, m.sha(out / name))
         bundle = next(item for item in report['artifacts'] if item['target'] == m.BUNDLE_TARGET)
-        self.assertEqual(len(bundle['launchers']), 4)
+        self.assertEqual(len(bundle['launchers']), 5)
         self.assertEqual({item['filename'] for item in bundle['launchers']}, set(m.TARGETS.values()))
         with self.assertRaisesRegex(SystemExit, 'Existing output'):
             self.invoke(out)
@@ -191,7 +191,7 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(report['modelsIncluded'])
         with zipfile.ZipFile(out / 'CarryOnDrive-all-platforms.zip') as archive:
             readme = archive.read('README.txt')
-            self.assertIn(b'Each launcher includes its matching E5 indexing runtime', readme)
+            self.assertIn(b'The Mac, Windows x64 and Linux launchers include their matching E5 indexing runtime', readme)
             self.assertIn(b'one shared E5 model directly from its maker', readme)
             self.assertIn(b'Skip this version', readme)
             self.assertIn(b'Reviewed runtime notice darwin-arm64indexer', readme)

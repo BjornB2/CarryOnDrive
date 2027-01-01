@@ -1,6 +1,7 @@
 package library
 
 import (
+	"carryondrive/internal/aicatalog"
 	"carryondrive/internal/wiki"
 	"encoding/json"
 	"errors"
@@ -144,6 +145,9 @@ func (w *Kiwix) startBatch(ids []string) error {
 			} else if f, e := w.l.verified(p); e == nil {
 				f.Close()
 				continue
+			}
+			if p.Purpose == "ai" && aicatalog.EphemeralDownload(p.URL) {
+				return errAIEphemeral
 			}
 		}
 		b, ok := w.l.queuedBook(b)

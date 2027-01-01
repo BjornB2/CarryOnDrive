@@ -3,8 +3,8 @@
   "scope": "Local locked frontend/tooling, main Go and indexer Go dependencies, fonts, tracker and retained extractor notices. Optional downloaded runtimes need a separate corresponding-source and notice dossier.",
   "inputHashes": {
     "package-lock.json": "af9d0926e4ad5e235e3d863a839534c387363fe42f9ba914b7f85621e934da06",
-    "go.mod": "40da604850df778ce0e7e39550d788c23217712adc591fffbd2e793369494323",
-    "go.sum": "fb1da64add71a58e54773fdc62133244c2ae64eb4ff4c5e236cc49d04cc54944",
+    "go.mod": "6408f85fd23ad5869fd91f3522e01555def20a6d1a228e59b9d79d1a6c1407b3",
+    "go.sum": "a69998c87f6c91659f989bde38b31b6b53ed7b59a62b52475f682deb0aca97d6",
     "tools/ai-index/package-lock.json": "437fce7fea7631fbd500617ba66997da2ac82d86589ba5902f9c008600c2dcd8",
     "tools/ai-index/sqlite-rag/go.mod": "2909bafc3f4e0fdeefb8de75c90d67a796c033e8c78f67bc86ecc7f546d50325"
   },
@@ -3651,6 +3651,33 @@
           "sourceArchiveMember": "package/LICENSE.md",
           "archiveIntegrity": "sha512-YgvUTfwqyc7UXVMrB+SImsVYSmTS8X/tSrtdNZMImM+n7+QTriRXyXim0mBrTXNeqzVF0KWGgHPeiyViFFrNDw==",
           "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09"
+        }
+      ]
+    },
+    {
+      "kind": "go",
+      "name": "github.com/ulikunitz/xz",
+      "version": "v0.5.12",
+      "moduleFile": "go.mod",
+      "texts": [
+        {
+          "path": "go/github.com_ulikunitz_xz_v0.5.12/LICENSE",
+          "sourceRelativePath": "LICENSE",
+          "sha256": "701cbcc144a7c865b072f27547e66ddbf17ac44a3bd21f71149ace02518f107c"
+        }
+      ],
+      "status": "collected"
+    },
+    {
+      "kind": "go",
+      "name": "github.com/ulikunitz/xz",
+      "version": "v0.5.12",
+      "declaredLicense": "BSD-3-Clause",
+      "status": "collected",
+      "texts": [
+        {
+          "path": "go/github.com_ulikunitz_xz_v0.5.12/LICENSE",
+          "sha256": "701cbcc144a7c865b072f27547e66ddbf17ac44a3bd21f71149ace02518f107c"
         }
       ]
     }

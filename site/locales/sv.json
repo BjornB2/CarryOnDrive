@@ -196,7 +196,7 @@
   "m195": "Långsamma USB 2.0-enheter, enkla reklamminnen och långsamma minneskort kan göra stora nedladdningar, modellanvändning och indexering opraktiska. FAT32 passar inte för filer som är större än 4 GB.",
   "m196": "Håll startfilen och CarryOnData tillsammans. Stäng av CarryOnDrive innan du matar ut enheten säkert.",
   "m197": "Rekommenderat: alla datorer",
-  "m198": "Håll alla fyra startfiler tillsammans, även om du förbereder enheten på en enda dator. Öppna rätt startfil när du byter dator; samma CarryOnData-mapp innehåller ditt bibliotek.",
+  "m198": "Håll alla startfiler tillsammans, även om du förbereder enheten på en enda dator. Öppna rätt startfil när du byter dator; samma CarryOnData-mapp innehåller ditt bibliotek.",
   "m199": "Varje startprogram innehåller E5-programvaran för indexering. Appen hämtar den gemensamma modellen direkt från skaparen; förbered chattmodeller separat innan du går offline.",
   "m200": "Webbanalys",
   "m201": "Den här presentationswebbplatsen använder Umami för besöksstatistik. Offlineappen CarryOnDrive skickar inte dokument från biblioteket eller AI-konversationer till webbplatsens analysverktyg.",

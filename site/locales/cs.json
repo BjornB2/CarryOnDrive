@@ -196,7 +196,7 @@
   "m195": "Pomalé USB 2.0 disky, základní reklamní flash disky a pomalé paměťové karty mohou být pro velká stahování, používání modelů a indexování nepraktické. FAT32 není vhodný pro soubory větší než 4 GB.",
   "m196": "Ponechte spouštěč a CarryOnData pohromadě. Před bezpečným vysunutím disku ukončete CarryOnDrive.",
   "m197": "Doporučeno: všechny počítače",
-  "m198": "Ponechte všechny čtyři spouštěče pohromadě, i když disk připravujete jen na jednom počítači. Po přechodu na jiný počítač otevřete odpovídající spouštěč; vaše knihovna zůstává ve stejné složce CarryOnData.",
+  "m198": "Ponechte všechny spouštěče pohromadě, i když disk připravujete jen na jednom počítači. Po přechodu na jiný počítač otevřete odpovídající spouštěč; vaše knihovna zůstává ve stejné složce CarryOnData.",
   "m199": "Každý spouštěč obsahuje software E5 pro indexování. Aplikace stáhne společný model přímo od jeho autora; modely pro chat připravte zvlášť, než přejdete do režimu offline.",
   "m200": "Analytika webu",
   "m201": "Tento propagační web používá Umami pro statistiky návštěvnosti. Offline aplikace CarryOnDrive neposílá dokumenty z knihovny ani konverzace s AI do analytiky webu.",

@@ -196,7 +196,7 @@
   "m195": "Wolne dyski USB 2.0, podstawowe pendrive’y reklamowe i wolne karty pamięci mogą sprawić, że duże pobierania, korzystanie z modeli i indeksowanie będą niepraktyczne. FAT32 nie nadaje się do plików większych niż 4 GB.",
   "m196": "Przechowuj plik uruchamiający i CarryOnData razem. Wyłącz CarryOnDrive przed bezpiecznym wysunięciem dysku.",
   "m197": "Zalecane: wszystkie komputery",
-  "m198": "Przechowuj razem wszystkie cztery pliki uruchamiające, nawet jeśli przygotowujesz dysk na jednym komputerze. Po zmianie komputera otwórz odpowiedni plik uruchamiający; biblioteka pozostaje w tym samym folderze CarryOnData.",
+  "m198": "Przechowuj razem wszystkie pliki uruchamiające, nawet jeśli przygotowujesz dysk na jednym komputerze. Po zmianie komputera otwórz odpowiedni plik uruchamiający; biblioteka pozostaje w tym samym folderze CarryOnData.",
   "m199": "Każdy program uruchamiający zawiera oprogramowanie indeksujące E5. Aplikacja pobiera wspólny model bezpośrednio od jego twórcy; modele do rozmów przygotuj osobno przed przejściem w tryb offline.",
   "m200": "Analiza ruchu na stronie",
   "m201": "Ta strona promocyjna korzysta z Umami do zbierania statystyk odwiedzin. Aplikacja offline CarryOnDrive nie wysyła dokumentów z biblioteki ani rozmów z AI do systemu analitycznego strony.",

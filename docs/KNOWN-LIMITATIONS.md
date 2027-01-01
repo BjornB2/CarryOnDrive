@@ -1,10 +1,10 @@
 # Known limitations
 
-This record covers application release `v1.0.7` and the existing native baseline. Final artifact identities are recorded with the release. Build checks, software fixtures and actual Mac tests are distinguished from earlier physical Windows/Linux acceptance.
+This record covers application release `v1.0.8` and the existing native baseline. Final artifact identities are recorded with the release. Build checks, software fixtures and actual Mac tests are distinguished from earlier physical Windows/Linux acceptance.
 
 ## Empty-install setup and publication state
 
-Each platform launcher includes its E5 indexing runtime and minimal execution prerequisites. First use prepares that runtime locally, without an HTTP request. The shared multilingual E5-small INT8 model is an explicit download directly from its maker and works across supported operating systems. Existing Nomic indexes retain their own compatible model/provider and legacy runtime choices. Chat models/engines are separate. No model, document or map is preinstalled.
+The standard Mac, Windows x64 and Linux launchers include their E5 indexing runtime and minimal execution prerequisites. On those targets, first use prepares the included runtime locally, without an HTTP request. The experimental Windows ARM64 launcher does not include a compatible built-in chat or E5-indexing runtime. The shared multilingual E5-small INT8 model is an explicit download directly from its maker and works across supported operating systems. Existing Nomic indexes retain their own compatible model/provider and legacy runtime choices. Chat models/engines are separate. No model, document or map is preinstalled.
 
 Legacy runtime and Nomic bytes keep their frozen identities. The embedded E5-only prerequisite subset has a separate directory and manifest; it excludes legacy Ollama/MLX chat binaries. Retained licences and corresponding-source records are described in [E5 provenance](../tools/ai-index/E5-SOURCES.md). App updates preserve existing indexes and do not trigger a full rebuild.
 
@@ -13,8 +13,8 @@ Earlier empty-install Nomic paths were exercised using real runtime/model bytes 
 ## Platforms
 
 - Apple Silicon, Windows x64 and Linux x64 passed functional native acceptance with real local models, synthetic-source indexing, cancellation and restart. See the [platform test record](PLATFORM-STATUS.md) for scope and artifact identities. Historical embedding HTTP 500 errors did not recur in those native acceptance runs; that does not establish that every source or machine is error-free.
-- Physical Intel Mac and Linux ARM64 acceptance remains unperformed. The fresh x86_64 GGUF/Nomic run through Rosetta is not a physical Intel-Mac inference test. Windows ARM64 is not an offered target.
-- This release’s embedded E5 path passed real Mac startup and offline index/query checks; Intel-process checks used Rosetta. Ubuntu 24.04 x64 and ARM64 containers, with networking disabled, read a Mac-created index and created new indexes that the Mac could read without reindexing. These are container/process checks, not new physical Windows/Linux acceptance rounds.
+- Physical Intel Mac and Linux ARM64 acceptance remains unperformed. The fresh x86_64 GGUF/Nomic run through Rosetta is not a physical Intel-Mac inference test. Windows ARM64 is offered as an experimental native launcher/catalogue target, without built-in chat/E5 runtime support or native execution acceptance.
+- Earlier embedded-E5 acceptance passed real Mac startup and offline index/query checks; Intel-process checks used Rosetta. Ubuntu 24.04 x64 and ARM64 containers, with networking disabled, read a Mac-created index and created new indexes that the Mac could read without reindexing. These are container/process checks, not new physical Windows/Linux acceptance rounds.
 - Linux distribution/runtime compatibility varies. The pinned index components currently document glibc 2.34 on x64 or 2.39 on ARM64, plus GLIBCXX 3.4.30. These component requirements are not a tested minimum operating-system matrix.
 - CPU-only AI on low-power hardware can be slow. The fanless Linux x64 test computer was thermally limited; a short native answer took about 48 seconds and a small source-backed answer about 60 seconds. No general indexing-time estimate or thermal endurance result follows from these bounded tests.
 - One synthetic Linux conversation file contained null bytes during an initial restricted-cache probe; its cause was not established. Repeated save/open and process-restart checks subsequently passed with a writable private home/cache. No user-data repair was attempted. This remains a recorded observation, not a proven general corruption defect or a proven resolved cause.
@@ -58,6 +58,16 @@ AI can invent details, miss sources or choose the wrong calculation. Citations a
 Saved conversations, supply plans and personal route data are not an encrypted vault. Temporary chat avoids saving that conversation, but the browser, operating system and connected tools can have their own storage/network behavior. See [SECURITY.md](../SECURITY.md).
 
 MCP is Experimental. It requires trusted local servers and user consent for execution. Real complex CAD trials did not reliably complete the requested designs. Check the actual result before using it.
+
+## AI software catalogue and offline installation
+
+AI programs and separate models are independently selected preparation downloads. Available variants depend on current upstream releases; not every engine offers every OS/architecture. Engine support is based on documentation, not a native-installation certification. Linux libraries and minimum distribution versions vary by upstream build. Optional uncertain/incomplete variants remain explicitly warned.
+
+Search submits the keyword to the source catalogue. Download/like/trending order follows that source; size, name and derived filters apply to results already loaded. Progressive loading and metadata caching improve discovery, but provider rate limits, large repositories and network conditions can still delay results. The list is dynamic, not an exhaustive manually maintained compatibility matrix.
+
+Fixed release URLs and immutable model revisions avoid moving nightly/daily aliases and expiring build artifacts, but no external host is guaranteed to retain an asset forever. Verification checks downloaded bytes and supported archive structure, not model quality or native execution. Case-distinct Linux filenames are valid even when their intact archive is stored on exFAT.
+
+The 1.0.8 checks include a synthetic failure/retry/shared-dependency queue flow, source-search and 200-item queue browser fixtures, and read-only size/SHA-256 verification of 56 existing engine/dependency files, including 47 archived packages. Both affected CPython Linux archives pass the corrected Go validator. These checks do not establish offline installation and execution of every engine/model on every platform. No new physical Windows/Linux or Windows ARM64 acceptance is claimed.
 
 ## Maps and water information
 

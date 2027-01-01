@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"slices"
+	"strings"
 	"time"
 )
 
@@ -68,6 +69,14 @@ func (w *Kiwix) allowed(source string) bool {
 	return source == "" || n.ctx != nil && n.ctx.Err() == nil && n.view.State != "offline" && !slices.Contains(n.view.Unavailable, source)
 }
 func provider(b wiki.Book) string {
+	if b.Purpose == "ai-file" {
+		if strings.HasPrefix(b.SourceURL, "https://github.com/") {
+			return "GitHub"
+		}
+		if strings.HasPrefix(b.SourceURL, "https://huggingface.co/") {
+			return "Hugging Face"
+		}
+	}
 	if b.Format == "TXT" || b.Category == "maps" && b.Format == "GZ" {
 		return ""
 	}

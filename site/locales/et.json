@@ -196,7 +196,7 @@
   "m195": "Aeglased USB 2.0 andmekandjad, lihtsad reklaammälupulgad ja aeglased mälukaardid võivad muuta mahukad allalaadimised, mudelite kasutamise ja indekseerimise ebapraktiliseks. FAT32 ei sobi üle 4 GB suurustele failidele.",
   "m196": "Hoia käivitusprogramm ja CarryOnData koos. Sule CarryOnDrive enne andmekandja turvalist eemaldamist.",
   "m197": "Soovitus: kõik arvutid",
-  "m198": "Hoia kõik neli käivitusprogrammi koos ka siis, kui valmistad andmekandja ette ainult ühes arvutis. Arvutit vahetades ava sellele sobiv käivitusprogramm; sinu raamatukogu asub samas CarryOnData kaustas.",
+  "m198": "Hoia kõik käivitusprogrammi koos ka siis, kui valmistad andmekandja ette ainult ühes arvutis. Arvutit vahetades ava sellele sobiv käivitusprogramm; sinu raamatukogu asub samas CarryOnData kaustas.",
   "m199": "Iga käivitusfail sisaldab E5 indekseerimistarkvara. Rakendus laadib ühise mudeli alla otse selle loojalt; valmistage vestlusmudelid eraldi ette enne võrguühenduseta kasutamist.",
   "m200": "Veebisaidi analüütika",
   "m201": "See tutvustav veebisait kasutab külastusstatistikaks Umami teenust. CarryOnDrive’i võrguühenduseta rakendus ei saada raamatukogu dokumente ega AI-vestlusi veebisaidi analüütikasüsteemi.",

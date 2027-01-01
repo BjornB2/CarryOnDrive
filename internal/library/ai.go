@@ -167,13 +167,13 @@ func (l *Library) portableAIOptions() AIOptions {
 	return AIOptions{}
 }
 func projector(id string) string {
-	if !modelID(id) || isMLX(id) {
+	if !modelID(id) || isMLX(id) || libraryModelID(id) {
 		return ""
 	}
 	id, _, _ = strings.Cut(strings.TrimPrefix(id, "ai-qwen-"), "-q")
 	return "ai-vision-" + id
 }
-func modelID(id string) bool { return slices.Contains(aiModels, id) }
+func modelID(id string) bool { return slices.Contains(aiModels, id) || libraryModelID(id) }
 func (l *Library) SetAI(o AIOptions) error {
 	return l.setAIForHost(o, l.aiWarningHost(), runtime.GOOS, true)
 }
@@ -198,6 +198,12 @@ func (l *Library) setAIForHost(o AIOptions, host, system string, modelEdited boo
 	}
 	if o.Model != "" && (o.Automatic || !modelID(o.Model)) {
 		return fs.ErrInvalid
+	}
+	current, _ := l.aiOptionsForHost(host, system)
+	if libraryModelID(o.Model) && (modelEdited || current.Model != o.Model || current.Automatic != o.Automatic) {
+		if _, ok := l.libraryModels()[o.Model]; !ok {
+			return fs.ErrInvalid
+		}
 	}
 	l.ai.mu.Lock()
 	defer l.ai.mu.Unlock()
@@ -330,8 +336,13 @@ func (w *Kiwix) AIInfo() AIInfo {
 			}
 		}
 	}
-	pkgs := aiPackages()
+	pkgs := l.runtimePackages()
 	ids := append([]string{engineID(s.Vulkan)}, aiModels...)
+	for id := range pkgs {
+		if libraryModelID(id) {
+			ids = append(ids, id)
+		}
+	}
 	if runtime.GOOS == "windows" {
 		ids = append(ids, engineID(!s.Vulkan))
 	}
@@ -372,11 +383,19 @@ func (w *Kiwix) AIInfo() AIInfo {
 		storedFile := f
 		storedFile.Ready = storedReady
 		s.Packages = append(s.Packages, storedFile)
-		if s.Ollama && ollamaModelTag(key) == "" {
+		if s.Ollama && ollamaModelTag(key) == "" && !libraryModelID(key) && key != engineID(false) && key != engineID(true) {
 			continue
 		}
 		if ((key == mlxEngine || isMLX(key)) && engineID(false) == "ai-llama-mac-arm64") || (modelID(key) && !isMLX(key)) || key == engineID(true) || key == engineID(false) {
 			s.Files = append(s.Files, f)
+		}
+	}
+	for _, f := range s.Files {
+		if libraryModelID(f.Name) && f.Ready {
+			if engine, ok := pkgs[engineID(s.Vulkan)]; ok && l.statusCheck(engine) == nil {
+				s.Supported = true
+				break
+			}
 		}
 	}
 	s.Active = s.selectModel()
@@ -462,6 +481,31 @@ func (s AIInfo) selectModel() string {
 	tight := ""
 	// Prefer GGUF for equal model sizes, then try the Apple-only alternative.
 	order := []string{"ai-qwen-35-35b-a3b", "ai-qwen-35-27b", "ai-qwen-35-27b-q3", "ai-qwen-35-9b-q8", "ai-qwen-35-9b-q6", "ai-qwen-35-9b", "ai-qwen-35-9b-mlx", "ai-qwen-35-4b", "ai-qwen-35-4b-mlx", "ai-qwen-35-2b", mlxModel, "ai-qwen-35-08b"}
+	for _, f := range s.Files {
+		if libraryModelID(f.Name) && !s.Automatic && f.Name == s.Model {
+			order = append([]string{f.Name}, order...)
+		}
+	}
+	if s.Automatic {
+		var extra []AIFile
+		for _, f := range s.Files {
+			if libraryModelID(f.Name) {
+				extra = append(extra, f)
+			}
+		}
+		slices.SortFunc(extra, func(a, b AIFile) int {
+			if a.Size > b.Size {
+				return -1
+			}
+			if a.Size < b.Size {
+				return 1
+			}
+			return strings.Compare(a.Name, b.Name)
+		})
+		for _, f := range extra {
+			order = append(order, f.Name)
+		}
+	}
 	if equivalent != "" {
 		order = append([]string{equivalent}, order...)
 	}
@@ -929,7 +973,7 @@ func (w *Kiwix) askStream(ctx context.Context, q Question, emit func(string) err
 	if m != nil {
 		return respond(m)
 	}
-	pkgs := aiPackages()
+	pkgs := l.runtimePackages()
 	model := pkgs[opts.Model]
 	_, avail := memory()
 	if !fits(model.Size, avail) {

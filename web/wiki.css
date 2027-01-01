@@ -751,3 +751,26 @@ label.wk-row {
 .country-source-entry li > button { flex-shrink: 0; }
 
 .country-source-entry > small, .country-source-entry li small { display: block; }
+
+.wk-download-queue > summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.wk-download-queue > summary small {
+  display: block;
+  margin: 6px 0 0 18px;
+  font-weight: 400;
+}
+.wk-queue-items {
+  max-height: min(60vh, 28rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.wk-queue-row b, .wk-queue-row small { overflow-wrap: anywhere; }
+.wk-download-queue > summary:focus-visible, .wk-queue-items:focus-visible {
+  outline: 2px solid #355a70;
+  outline-offset: 3px;
+}

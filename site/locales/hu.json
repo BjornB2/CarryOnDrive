@@ -196,7 +196,7 @@
   "m195": "A lassú USB 2.0-meghajtók, egyszerű reklám-pendrive-ok és lassú memóriakártyák miatt a nagy letöltések, a modellek használata és az indexelés nem feltétlenül lesz praktikus. A FAT32 nem alkalmas 4 GB-nál nagyobb fájlokhoz.",
   "m196": "Tartsa együtt az indítóprogramot és a CarryOnData mappát. Zárja be a CarryOnDrive-ot, mielőtt biztonságosan leválasztja a meghajtót.",
   "m197": "Ajánlott: minden számítógéphez",
-  "m198": "Tartsa együtt mind a négy indítóprogramot akkor is, ha a meghajtót csak egy számítógépen készíti elő. Másik számítógépre váltáskor nyissa meg a megfelelő indítóprogramot; a könyvtárat ugyanaz a CarryOnData mappa tartalmazza.",
+  "m198": "Tartsa együtt az összes indítóprogramot akkor is, ha a meghajtót csak egy számítógépen készíti elő. Másik számítógépre váltáskor nyissa meg a megfelelő indítóprogramot; a könyvtárat ugyanaz a CarryOnData mappa tartalmazza.",
   "m199": "Minden indító tartalmazza az E5 indexelő szoftvert. Az alkalmazás a közös modellt közvetlenül a készítőjétől tölti le; a csevegőmodelleket külön készítsd elő az offline használat előtt.",
   "m200": "Webhely-analitika",
   "m201": "Ez a projektet bemutató webhely az Umamit használja látogatói statisztikákhoz. Az offline CarryOnDrive alkalmazás nem küld könyvtári dokumentumokat vagy AI-beszélgetéseket a webhely analitikai rendszerének.",

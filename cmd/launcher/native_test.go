@@ -40,7 +40,7 @@ func TestPortableLayout(t *testing.T) {
 	if err := os.MkdirAll(root, 0700); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{"Start Windows.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS.app/Contents/MacOS/CarryOnServer"} {
+	for _, name := range []string{"Start Windows.exe", "Start Windows ARM64.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS.app/Contents/MacOS/CarryOnServer"} {
 		exe := filepath.Join(parent, name)
 		if got, err := launcherRoot(exe, false); err != nil || got != root {
 			t.Fatal(name, got, err)
@@ -85,7 +85,7 @@ func TestPortableNoReinitialization(t *testing.T) {
 }
 
 func TestFreshStarters(t *testing.T) {
-	for _, name := range []string{"Start Windows.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS", "Start macOS.app/Contents/MacOS/CarryOnServer", "startlinux64", "Start Windows (1).exe", "linux-arm64-custom", "Mac starter (1)", "CarryOnServer", "anything"} {
+	for _, name := range []string{"Start Windows ARM64.exe", "Start Windows.exe", "Start Linux x64", "Start Linux ARM64", "Start macOS", "Start macOS.app/Contents/MacOS/CarryOnServer", "startlinux64", "Start Windows (1).exe", "linux-arm64-custom", "Mac starter (1)", "CarryOnServer", "anything"} {
 		parent := t.TempDir()
 		exe := filepath.Join(parent, name)
 		root, e := launcherRoot(exe, false)

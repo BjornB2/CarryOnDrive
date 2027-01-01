@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.0.8
+
+Prepare AI programs and models while connected, then carry them for offline installation on another computer. This release adds an AI software library and simplifies finding, selecting and downloading its packages.
+
+### AI in one place
+
+**Content management → AI** now has three tabs:
+
+- **CarryOnDrive models:** models used for chatting and asking about your saved library inside CarryOnDrive.
+- **AI programs:** standalone engines to install and run separately, including llama.cpp, KoboldCpp, whisper.cpp, Piper and Sherpa-ONNX.
+- **Separate models:** language, speech-recognition and text-to-speech models for compatible standalone engines.
+
+Engines and models download independently. Expand a row to select individual variants, select several at once, or select all available complete platforms for an engine in one action. Platform filters remain available. Included dependencies, offline installation instructions and available model cards travel with the selected packages. The catalogue excludes downloads requiring an account or API key. Image generation and Android are outside this AI library.
+
+Compatible model files share storage with CarryOnDrive's built-in AI, avoiding duplicate downloads and copies. Choose the active CarryOnDrive model in the existing AI settings; preparing a standalone package does not change it.
+
+### Faster discovery and a smaller queue
+
+- A submitted keyword searches the source catalogue, rather than only filtering the small list already displayed.
+- **Most downloaded** is the default order; **Trending** remains a separate choice. Popularity follows the provider. Size, name and derived filters apply to the loaded results.
+- Results appear progressively and additional source pages load toward a useful list of matching models. Verified unchanged metadata is reused. Starting another search cancels the outdated request while preserving selected packages.
+- The waiting download list starts collapsed, with its count and remaining size visible. Expand it when needed; the active download remains directly controllable. Long lists have a bounded scrolling area.
+- Filter action buttons use the normal field height, and an empty selection bar no longer occupies space.
+
+### Download reliability
+
+- Complete variants are shown by default. Optional uncertain or incomplete variants have warnings; target support is based on upstream documentation, not certification on every computer.
+- AI downloads use fixed release assets or immutable model revisions. Moving nightly/daily aliases and expiring build artifacts are excluded. Numbered llama.cpp releases remain eligible even when upstream marks them as prereleases. Upstream hosting can still change or remove an asset.
+- Size, checksums and supported archive integrity are checked before activation. Valid Linux CPython archives containing case-distinct filenames, such as `2621A` and `2621a`, are now accepted; incomplete dependent Piper packages remain blocked until their required files pass verification.
+- Regression coverage includes a failed checksum followed by retry, dependent-package activation and shared dependencies without duplicate downloads.
+
+### Windows ARM64 and downloads
+
+The combined ZIP now contains **five launcher files**, including `Start Windows ARM64.exe`. A separate `CarryOnDrive-windows-arm64.zip` is also provided. The Windows ARM64 launcher is **experimental**: it supports the launcher/catalogue workflow but has no compatible built-in chat or E5-indexing runtime in this release. Native Windows ARM64 execution has not been validated. Downloading packages for another target does not run them on the current computer.
+
+The Mac Universal launcher is ad-hoc signed, **not Apple-notarized**. Existing physical Apple Silicon, Windows x64 and Linux x64 acceptance remains historical evidence; current browser fixtures, cross-builds and archive checks do not establish fresh native installation of every engine or platform. Physical Intel Mac and Linux ARM64 acceptance remains unperformed.
+
+### Updating
+
+Close CarryOnDrive, extract the new ZIP and replace the launcher files. **Keep `CarryOnData`**: your saved material, models, preferences and existing indexes remain in place. No full reindex is required. Finish selected engine, model and dependency downloads before going offline; the release ZIPs contain no model weights or populated library.
+
+See the [installation guide](https://github.com/BjornB2/CarryOnDrive/blob/v1.0.8/docs/INSTALL.md), [known limitations](https://github.com/BjornB2/CarryOnDrive/blob/v1.0.8/docs/KNOWN-LIMITATIONS.md) and release `SHA256SUMS` for package details and verification.
+
 ## 1.0.7
 
 - E5 indexing runtimes are included in the platform launchers.

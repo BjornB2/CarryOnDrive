@@ -29,6 +29,8 @@ type Status struct {
 	Total, Free    int64
 }
 type Library struct {
+	aiLibrary       atomic.Pointer[aiRegistry]
+	aiLibraryMu     sync.Mutex
 	diagnosticMu    sync.Mutex
 	indexControl    aiIndexControl
 	indexAssets     indexAssetCache

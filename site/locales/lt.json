@@ -196,7 +196,7 @@
   "m195": "Lėtos USB 2.0 laikmenos, paprastos reklaminės atmintinės ir lėtos atminties kortelės gali labai apsunkinti didelius atsisiuntimus, modelių naudojimą ir indeksavimą. FAT32 netinka didesniems nei 4 GB failams.",
   "m196": "Laikyk paleidimo failą ir CarryOnData kartu. Išjunk CarryOnDrive prieš saugiai atjungdamas laikmeną.",
   "m197": "Rekomenduojama: visiems kompiuteriams",
-  "m198": "Laikyk visus keturis paleidimo failus kartu, net jei laikmeną paruoši viename kompiuteryje. Pakeitęs kompiuterį, atidaryk jam skirtą paleidimo failą; tavo biblioteka saugoma tame pačiame CarryOnData aplanke.",
+  "m198": "Laikyk visus paleidimo failus kartu, net jei laikmeną paruoši viename kompiuteryje. Pakeitęs kompiuterį, atidaryk jam skirtą paleidimo failą; tavo biblioteka saugoma tame pačiame CarryOnData aplanke.",
   "m199": "Kiekvienoje paleidyklėje yra E5 indeksavimo programinė įranga. Programa atsisiunčia bendrą modelį tiesiai iš jo kūrėjo; pokalbių modelius paruoškite atskirai prieš dirbdami neprisijungę.",
   "m200": "Svetainės lankomumo analizė",
   "m201": "Šioje pristatymo svetainėje lankytojų statistikai naudojama Umami. Be interneto veikianti CarryOnDrive programa nesiunčia bibliotekos dokumentų ar pokalbių su DI į svetainės lankomumo analizės sistemą.",

@@ -1,4 +1,5 @@
 import {ReaderPrerequisite, type ReaderPrerequisiteState} from "./reader-prerequisite";
+import {AILibrary} from "./ai-library";
 import {displayNames, intlLocales} from "./intl.ts";
 import {translatePair as uiPair, formatLocale, uiText} from "./i18n.ts";
 import {estimate, recommendedMemory, recommendedModel} from "./model-advice";
@@ -286,7 +287,15 @@ export function Wikipedia({
   },[state,item,mapPage]);
   const manage = initialManage;
   const [localSearch, searchLocal] = useState("");
+  const [downloadQueueOpen,setDownloadQueueOpen]=useState(false);
+  const downloadQueueRef=useRef<HTMLDetailsElement>(null);
+  const downloadAreaRef=useRef<HTMLDivElement>(null);
+  const [revealDownloadQueue,setRevealDownloadQueue]=useState(false);
   const [installedOnly, showInstalled] = useState(false);
+  const [ai,setAI]=useState(false);
+  const [aiView,setAIView]=useState<"carryondrive"|"engines"|"models">("carryondrive");
+  const libraryAI=aiView!=="carryondrive";
+
   const [browse, showCatalog] = useState(setup || catalog || !!target);
   const kiwixDown = offline || unavailable.includes("Kiwix");
 
@@ -307,7 +316,7 @@ export function Wikipedia({
   const adding = manage && browse && !composer;
   const mode = state?.Writable ? method : 0;
   const own = adding && mode !== 0;
-  const forcedLocal = offline || !(state?.Writable ?? driveWritable);
+  const forcedLocal = (!ai && offline) || !(state?.Writable ?? driveWritable);
   const local = adding && !own && (installedOnly || forcedLocal);
   const canAdd = adding && !own && !local;
   const dashboard = manage && !composer && !adding;
@@ -338,9 +347,11 @@ export function Wikipedia({
   const [purpose, setPurpose] = useState("");
   const [radio, setRadio] = useState(destination==="radio" || item?.Purpose==="radio");
   const [maps, setMaps] = useState(destination==="map-downloads");
-  const [ai,setAI]=useState(false);
   const aiHardware = useModels(session, ai);
-  const recommendedAI = recommendedModel(books.filter(b => b.Purpose === "ai" && b.Name.startsWith("ai-qwen-")), aiHardware, locale === "nl");
+  const builtinAI:Book[]=[...books.filter(b=>b.Purpose==="ai"),...(aiHardware?.Packages||[]).filter(f=>f.Name.startsWith("ai-library-model-")).flatMap(f=>{const b=books.find(b=>b.ID===f.ID);return b?[{...b,Purpose:"ai",Name:f.Name,Title:f.Title}]:[]})];
+  const recommendedAI = recommendedModel(builtinAI.filter(b=>!isRuntimeName(b.Name)),aiHardware,locale==="nl");
+  function isRuntimeName(name:string){return name.startsWith("ai-llama-")||name==="ai-embed-qwen3"||name==="ai-mlx-arm64"||name.startsWith("ai-vision-")}
+
   const softwareCatalog = source === "software";
   const kinds: Record<string, string> = {
     browser: txt("Webbrowsers", "Web browsers"),
@@ -382,6 +393,15 @@ export function Wikipedia({
   const saved = pending.find((b) => b.ID === choice);
   const queue = state?.Queue || [];
   const queued = new Set(queue.map((b) => b.ID));
+  useEffect(()=>{
+    if(!revealDownloadQueue)return;
+    if(!queue.length && !pending.length && !active){if(!busy)setRevealDownloadQueue(false);return}
+    const node=downloadQueueRef.current||downloadAreaRef.current;
+    if(!node){if(!busy)setRevealDownloadQueue(false);return}
+    const frame=requestAnimationFrame(()=>{node.scrollIntoView({block:"start"});(downloadQueueRef.current?.querySelector("summary")||downloadAreaRef.current)?.focus({preventScroll:true});setRevealDownloadQueue(false)});
+    return ()=>cancelAnimationFrame(frame);
+  },[revealDownloadQueue,state,busy]);
+  useEffect(()=>{if(queue.length<2)setDownloadQueueOpen(false)},[queue.length<2]);
   const failures = (state?.Failures || []).filter(
     ({ Book: b }) => !queued.has(b.ID),
   );
@@ -608,7 +628,7 @@ export function Wikipedia({
           ? b.Format === "TXT"
           : b.Purpose !== "radio" && b.Purpose!=="ai" &&
             b.Category !== "maps" && b.Format !== "PMTILES" &&
-            (b.Category === "software") === softwareCatalog,
+            (b.Category === "software") === softwareCatalog && !["ai-file","ai-set"].includes(b.Purpose||""),
       ),
     [offline, books, softwareCatalog],
   );
@@ -699,6 +719,7 @@ export function Wikipedia({
     books.find((x) => x.SoftwareSeries === b.SoftwareSeries);
   const shown = manage
     ? local ? installed.filter(b => {
+        if(["ai-file","ai-set"].includes(b.Purpose||""))return false;
         if(b.Purpose==="ai")return ai; if(ai)return false;
         if (b.Purpose === "radio") return radio;
         if (radio) return false;
@@ -707,7 +728,7 @@ export function Wikipedia({
       }) : installed
     : [...installed,...(state?.Loose||[]),...(state?.LocalApps||[])].filter(
         (b) =>
-          b.Purpose !== "radio" &&
+          b.Purpose !== "radio" && !["ai-file","ai-set"].includes(b.Purpose||"") &&
           b.Category !== "maps" && b.Format !== "PMTILES" &&
           (b.Category === "software") === software &&
           (b.ID===item?.ID || (!b.Alternate && (!software || b.Preferred))) &&
@@ -1005,6 +1026,7 @@ export function Wikipedia({
   const auditLabel = uiPair(locale, "Bestandscontrole", "File integrity");
   const closeLabel = uiPair(locale, "Sluiten", "Close");
   const changes = () => choose("");
+  const volatileAI=(b?:Book)=>!!b&&b.Purpose==="ai"&&!installedIDs.has(b.ID)&&/\/(latest|nightly|daily|autobuild)\//.test((b.SourceURL||"").toLowerCase());
   const offlineBook = (b?: Book) =>
     !!b &&
     (b.DownloadAvailable === false || (b.Format === "TXT" ? false : offline || unavailable.includes(originOf(b))));
@@ -1038,7 +1060,7 @@ export function Wikipedia({
   const batchDisabled = queueBusy || !batchItems.length || batchMissing.length > 0 || batchUnavailable || free < batchRequired;
 
   const tasks = manage ? (
-    <>
+    <div class="wk-download-tasks" ref={downloadAreaRef} tabIndex={-1} aria-label={txt("Downloadwachtrij","Download queue")}>
       {(busy==="cancel"||busy==="remove"||job?.Cancelling)&&<p role="status">{txt("Wachtrij bijwerken…","Updating queue…")}</p>}
       {job &&
         !(job.Status === "error" && failedIDs.has(job.ID)) &&
@@ -1052,7 +1074,7 @@ export function Wikipedia({
                 {current && " · " + variant(current)}
               </b>
               {job.Status === "downloading" ? (
-                <button disabled={!!busy} onClick={() => run("pause")}>
+                <button disabled={!!busy || !state?.Writable} onClick={() => run("pause")}>
                   {t("Pauzeren")}
                 </button>
               ) : !active && current ? (
@@ -1116,10 +1138,12 @@ export function Wikipedia({
         <div class="wk-title"><b>{queue[0].Title}</b>{cancelControl(queue[0])}</div>
       )}
       {queue.length > 1 && (
-        <section class="wk-progress" aria-label={t("Wachtrij")}>
-          <h2>
-            {t("Wachtrij")} ({queue.length - 1})
-          </h2>
+        <details ref={downloadQueueRef} class="wk-progress wk-download-queue" open={downloadQueueOpen}
+          onToggle={e=>setDownloadQueueOpen(e.currentTarget.open)}>
+          <summary>{txt("Wachtende downloads","Waiting downloads")} ({queue.length - 1})
+            <small>{size(queue.slice(1).reduce((sum,b)=>sum+Math.max(0,b.Size-Math.max(pending.find(p=>p.ID===b.ID)?.Received||0,job?.NextID===b.ID?job.NextReceived||0:0)),0))} {txt("resterend","remaining")}</small>
+          </summary>
+          {downloadQueueOpen && <div class="wk-queue-items" tabIndex={0} role="region" aria-label={txt("Wachtende downloads","Waiting downloads")}>
           {queue.slice(1).map((b, i) => (
             <div key={b.ID} class="wk-title wk-queue-row">
               <div>
@@ -1157,8 +1181,8 @@ export function Wikipedia({
                 {cancelControl(b)}
               </div>
             </div>
-          ))}
-        </section>
+          ))}</div>}
+        </details>
       )}
       {failures.map(({ Book: b, Error: error }) => (
         <section class="wk-progress" key={b.ID}>
@@ -1205,7 +1229,7 @@ export function Wikipedia({
             <div class="wk-task-actions">{cancelControl(b)}</div>
           </section>
         ))}
-    </>
+    </div>
   ) : null;
   const installedByID = new Map(installed.map(b => [b.ID,b]));
   function removeButton(item: Book) {
@@ -1248,6 +1272,33 @@ export function Wikipedia({
       </div>
     );
   }
+  function aiPanel(){return <div class="ai-panel"><nav class="ai-purpose-tabs" aria-label={txt("AI-catalogus","AI catalogue")}>{([
+                ["carryondrive",txt("CarryOnDrive-modellen","CarryOnDrive models")],
+                ["engines",txt("AI-programma’s","AI programs")],
+                ["models",txt("Losse modellen","Separate models")]
+              ] as const).map(([view,label])=><button aria-pressed={aiView===view} onClick={()=>{setAIView(view);if(view==="carryondrive")window.dispatchEvent(new Event("ai-change"))}}>{label}</button>)}</nav><div hidden={libraryAI}><div class="wk-local"><p>{txt("Download modellen voor chatten en vragen over je bibliotheek in CarryOnDrive. Kies je standaardmodel via de bestaande AI-instellingen.","Download models for chat and questions about your library in CarryOnDrive. Choose your default model in the existing AI settings.")}</p>
+              <p>{ollamaMac ? txt("Kies op deze Mac een Ollama MLX-model voor tekst en foto’s. GGUF kun je downloaden voor Windows en Linux.","Choose an Ollama MLX model for text and photos on this Mac. You can download GGUF for Windows and Linux.") : txt("Kies een model voor je computer. De benodigde software wordt automatisch meegenomen.","Choose a model for your computer. Required software is included automatically.")}</p>
+              <details><summary>{txt("Over het geheugenadvies", "About memory guidance")}</summary><p>{txt("RAM voor AI is het geschatte modelverbruik zonder het besturingssysteem. Aanbevolen totaal RAM is een voorzichtige indicatie voor de hele computer, inclusief ruimte voor het besturingssysteem en andere apps. De modelaanbeveling gebruikt het totale RAM, niet het momenteel vrije geheugen. Contextlengte beïnvloedt het werkelijke verbruik; voldoende RAM garandeert geen snelheid.", "RAM for AI estimates model usage excluding the operating system. Recommended total RAM is conservative guidance for the whole computer, including headroom for the operating system and other apps. The model recommendation uses total RAM, not currently available memory. Context length affects actual usage; sufficient RAM does not guarantee speed.")}</p></details>
+              {[false,true].map(engine=><section><h3>{engine?"Runtimes":txt("Taalmodellen","Language models")}</h3>
+              {builtinAI.filter(b=>availableRuntime(b)&&isRuntime(b)===engine&&(!local||installedIDs.has(b.ID))).map(b=>{
+                const ollama = b.SourceURL?.startsWith("https://registry.ollama.ai/") && ["ai-qwen-35-2b-mlx","ai-qwen-35-4b-mlx","ai-qwen-35-9b-mlx"].includes(b.Name);
+                const required=dependencies(books)(b).required.filter(x=>!installedIDs.has(x.ID)&&!queued.has(x.ID));
+                const missing=[...new Map([...(!engine&&!ollama?missingRuntimes.filter(x=>!x.Name.startsWith("ai-vision-")||x.Name===projector(b.Name)):[]),...required].map(x=>[x.ID,x])).values()];
+                const group=[...missing,b];
+                const add=missing.find(x=>x.Name===projector(b.Name));
+                const amount=group.reduce((v,x)=>v+x.Size-(pending.find(y=>y.ID===x.ID)?.Received||0),0);
+                const working=group.reduce((v,x)=>v+(x.UnpackedSize||0),0);
+                const requiredAmount=required.reduce((v,x)=>v+x.Size+(x.UnpackedSize||0)-(pending.find(y=>y.ID===x.ID)?.Received||0),0);
+                return <div class="wk-row" key={b.ID}><div><b>{b.Title}</b><small>{b.Publisher} · {size(b.Size)} · {b.Platform} · {b.License}</small>
+                {!!b.UnpackedSize && <small>{txt("Tijdelijke werkruimte", "Temporary working space")} · {size(b.UnpackedSize!)}</small>}
+                {b.DownloadAvailable===false && !installedIDs.has(b.ID) && <small>{txt("Beschikbaar na publicatie van de release", "Available after release publication")}</small>}
+                {!engine && (b.Name.startsWith("ai-qwen-")||b.Name.startsWith("ai-library-model-")) && <>
+                  {recommendedAI?.Name === b.Name && <small class="catalog-model-recommendation">{txt("Aanbevolen voor deze computer", "Recommended for this computer")}</small>}
+                  <small class="catalog-model-memory">{txt("RAM voor AI", "RAM for AI")} ≈ {fmt.format(estimate(b))}{" "}{uiText("GB ·")}{" "}{txt("Aanbevolen totaal RAM", "Recommended total RAM")}: {recommendedMemory(b)} GB {txt("of meer", "or more")}</small>
+                  {b.Name.endsWith("-mlx") && <small class="catalog-model-platform">{txt("Voor Apple Silicon (M-processor) · werkt niet op Intel Mac, Windows of Linux", "For Apple Silicon (M processor) · does not run on Intel Mac, Windows or Linux")}</small>}
+                </>}{sourceDetails(b)}</div>
+                {installedIDs.has(b.ID)?<div>{b.Name.startsWith("ai-library-model-")?<span>{txt("Aanwezig · gedeeld model","Present · shared model")}</span>:<LibraryLink book={b} locale={locale}/>}{required.length>0?<button disabled={queueBusy||required.some(offlineBook)||free-planned-2097152<requiredAmount||required.some(volatileAI)} onClick={()=>run("batch",undefined,{ids:required.map(x=>x.ID)})}>{txt("Benodigde AI-onderdelen", "Required AI components")} · {size(required.reduce((sum,x)=>sum+x.Size,0))}</button>:!engine&&add&&<button disabled={queueBusy||offlineBook(add)||free-planned-2097152<add.Size} onClick={()=>run("batch",undefined,{ids:[add.ID]})}>{txt("Fotoanalyse toevoegen","Add photo analysis")} · {size(add.Size)}</button>}{removeButton(b)}</div>:<button disabled={queueBusy||group.some(x=>offlineBook(x)||volatileAI(x))||queued.has(b.ID)||free-planned-2097152<amount+working} onClick={()=>run("batch",undefined,{ids:group.map(x=>x.ID)})}>{queued.has(b.ID)?t("In wachtrij"):t("Downloaden")+" · "+size(amount)}</button>}</div>
+              })}</section>)}</div></div><div hidden={!libraryAI}><AILibrary onQueued={()=>void run("state")} showQueue={()=>{setDownloadQueueOpen(true);setRevealDownloadQueue(true);void run("state")}} tab={aiView==="models"?"models":"engines"} active={libraryAI} installedOnly={local} session={session} locale={locale} offline={offline} free={free-planned} writable={!!state?.Writable}/></div></div>}
   function sections(catalog: boolean) {
     const activeApps = catalog ? softwareCatalog : software;
     return (
@@ -1325,7 +1376,7 @@ export function Wikipedia({
           )}{" "}{uiText("LoRa")}{" "}</button>
       {catalog&&<button class="lib-side" aria-pressed={ai} onClick={()=>{setAI(true);setRadio(false);setMaps(false);pickReading("");changes()}}>
  {actionIcon("M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22")}
- {txt("Lokale AI","Local AI")}</button>}
+ AI</button>}
       </nav>
     );
   }
@@ -1709,7 +1760,7 @@ export function Wikipedia({
           </div>
         </dialog>
       )}
-      {!home && (!manage || local) && (
+      {!home && (!manage || local) && !(manage && ai) && (
         <div class="lib-grid">
           {sections(manage)}
           {!manage && radio ? (
@@ -2035,32 +2086,10 @@ export function Wikipedia({
                 )}
               </p>
             )}
-          {canAdd && state && (
+          {(canAdd || local && ai) && state && (
             <div class="lib-grid">
               {sections(true)}
-              {ai && <div class="wk-local"><h2>{txt("Lokale AI","Local AI")}</h2>
-              <p>{ollamaMac ? txt("Kies op deze Mac een Ollama MLX-model voor tekst en foto’s. GGUF kun je downloaden voor Windows en Linux.","Choose an Ollama MLX model for text and photos on this Mac. You can download GGUF for Windows and Linux.") : txt("Kies een model voor je computer. De benodigde software wordt automatisch meegenomen.","Choose a model for your computer. Required software is included automatically.")}</p>
-              <details><summary>{txt("Over het geheugenadvies", "About memory guidance")}</summary><p>{txt("RAM voor AI is het geschatte modelverbruik zonder het besturingssysteem. Aanbevolen totaal RAM is een voorzichtige indicatie voor de hele computer, inclusief ruimte voor het besturingssysteem en andere apps. De modelaanbeveling gebruikt het totale RAM, niet het momenteel vrije geheugen. Contextlengte beïnvloedt het werkelijke verbruik; voldoende RAM garandeert geen snelheid.", "RAM for AI estimates model usage excluding the operating system. Recommended total RAM is conservative guidance for the whole computer, including headroom for the operating system and other apps. The model recommendation uses total RAM, not currently available memory. Context length affects actual usage; sufficient RAM does not guarantee speed.")}</p></details>
-              {[false,true].map(engine=><section><h3>{engine?"Runtimes":txt("Taalmodellen","Language models")}</h3>
-              {books.filter(b=>b.Purpose==="ai"&&availableRuntime(b)&&isRuntime(b)===engine).map(b=>{
-                const ollama = b.SourceURL?.startsWith("https://registry.ollama.ai/") && ["ai-qwen-35-2b-mlx","ai-qwen-35-4b-mlx","ai-qwen-35-9b-mlx"].includes(b.Name);
-                const required=dependencies(books)(b).required.filter(x=>!installedIDs.has(x.ID)&&!queued.has(x.ID));
-                const missing=[...new Map([...(!engine&&!ollama?missingRuntimes.filter(x=>!x.Name.startsWith("ai-vision-")||x.Name===projector(b.Name)):[]),...required].map(x=>[x.ID,x])).values()];
-                const group=[...missing,b];
-                const add=missing.find(x=>x.Name===projector(b.Name));
-                const amount=group.reduce((v,x)=>v+x.Size-(pending.find(y=>y.ID===x.ID)?.Received||0),0);
-                const working=group.reduce((v,x)=>v+(x.UnpackedSize||0),0);
-                const requiredAmount=required.reduce((v,x)=>v+x.Size+(x.UnpackedSize||0)-(pending.find(y=>y.ID===x.ID)?.Received||0),0);
-                return <div class="wk-row" key={b.ID}><div><b>{b.Title}</b><small>{b.Publisher} · {size(b.Size)} · {b.Platform} · {b.License}</small>
-                {!!b.UnpackedSize && <small>{txt("Tijdelijke werkruimte", "Temporary working space")} · {size(b.UnpackedSize!)}</small>}
-                {b.DownloadAvailable===false && !installedIDs.has(b.ID) && <small>{txt("Beschikbaar na publicatie van de release", "Available after release publication")}</small>}
-                {!engine && b.Name.startsWith("ai-qwen-") && <>
-                  {recommendedAI?.Name === b.Name && <small class="catalog-model-recommendation">{txt("Aanbevolen voor deze computer", "Recommended for this computer")}</small>}
-                  <small class="catalog-model-memory">{txt("RAM voor AI", "RAM for AI")} ≈ {fmt.format(estimate(b))}{" "}{uiText("GB ·")}{" "}{txt("Aanbevolen totaal RAM", "Recommended total RAM")}: {recommendedMemory(b)} GB {txt("of meer", "or more")}</small>
-                  {b.Name.endsWith("-mlx") && <small class="catalog-model-platform">{txt("Voor Apple Silicon (M-processor) · werkt niet op Intel Mac, Windows of Linux", "For Apple Silicon (M processor) · does not run on Intel Mac, Windows or Linux")}</small>}
-                </>}{sourceDetails(b)}</div>
-                {installedIDs.has(b.ID)?<div><LibraryLink book={b} locale={locale}/>{required.length>0?<button disabled={queueBusy||required.some(offlineBook)||free-planned-2097152<requiredAmount} onClick={()=>run("batch",undefined,{ids:required.map(x=>x.ID)})}>{txt("Benodigde AI-onderdelen", "Required AI components")} · {size(required.reduce((sum,x)=>sum+x.Size,0))}</button>:!engine&&add&&<button disabled={queueBusy||offlineBook(add)||free-planned-2097152<add.Size} onClick={()=>run("batch",undefined,{ids:[add.ID]})}>{txt("Fotoanalyse toevoegen","Add photo analysis")} · {size(add.Size)}</button>}{removeButton(b)}</div>:<button disabled={queueBusy||group.some(x=>offlineBook(x))||queued.has(b.ID)||free-planned-2097152<amount+working} onClick={()=>run("batch",undefined,{ids:group.map(x=>x.ID)})}>{queued.has(b.ID)?t("In wachtrij"):t("Downloaden")+" · "+size(amount)}</button>}</div>
-              })}</section>)}</div>}
+              {ai && aiPanel()}
               {radio && !offline && radioPanel(true)}
               {maps && !offline && (
                 <MapPicker removeButton={removeButton}

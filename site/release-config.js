@@ -1,4 +1,4 @@
-// Published v1.0.7; release assets verified over public HTTPS.
+// Website retains v1.0.7 until v1.0.8 release assets pass HTTPS verification.
 window.COD_RELEASE = {
   repository: "Bjornb2/CarryOnDrive",
   repositoryPublished: true,

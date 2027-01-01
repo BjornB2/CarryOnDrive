@@ -96,7 +96,20 @@ func (l *Library) packageUpdates(rows []PackageState, free int64) []Update {
 		if old.identity() == next.identity() || old.Path() == next.Path() {
 			continue
 		}
-		result = append(result, Update{(PackageState{Package: old}).entry(locale), (PackageState{Package: next}).entry(locale), transfer.Plan(next.Size, l.received(next), free, workspace)})
+		oldBook, newBook := (PackageState{Package: old}).entry(locale), (PackageState{Package: next}).entry(locale)
+		space := transfer.Plan(next.Size, l.received(next), free, workspace)
+		if next.Purpose == "ai-set" {
+			if l.aiPayloadSignature(old) == l.aiPayloadSignature(next) {
+				newBook.Description = "Modelkaart/licentie/instructies bijgewerkt; modelgewichten en uitvoerbare bestanden ongewijzigd. / Model card/license/instructions updated; weights and executables unchanged."
+			}
+			plan, e := l.aiPlan([]string{next.documentID()})
+			if e != nil {
+				continue
+			}
+			newBook.Size = plan.Bytes
+			space = transfer.Plan(plan.Download, 0, free, plan.Workspace+workspace)
+		}
+		result = append(result, Update{oldBook, newBook, space})
 	}
 	sort.Slice(result, func(i, j int) bool { return result[i].New.Title < result[j].New.Title })
 	return result

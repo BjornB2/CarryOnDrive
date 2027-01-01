@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package four reviewed launchers and one all-platform bundle locally; never publish."""
+"""Package five reviewed launchers and one all-platform bundle locally; never publish."""
 import argparse
 import hashlib
 import json
@@ -15,6 +15,7 @@ import zipfile
 TARGETS = {
     'macos-universal': 'Start macOS',
     'windows-x64': 'Start Windows.exe',
+    'windows-arm64': 'Start Windows ARM64.exe',
     'linux-x64': 'Start Linux x64',
     'linux-arm64': 'Start Linux ARM64',
 }
@@ -81,7 +82,7 @@ def inputs(project, build, licenses, plan, candidate):
     records = metadata['artifacts']
     artifacts = {record['target']: record for record in records}
     if len(artifacts) != len(records) or set(artifacts) != set(TARGETS):
-        raise ValueError('Exactly four unique reviewed platform artifacts are required')
+        raise ValueError('Exactly five unique reviewed platform artifacts are required')
     blockers = metadata.get('releaseBlockers', metadata.get('remainingGates', []))
     if blockers and not candidate:
         raise ValueError('Unresolved release blockers; only explicit --candidate packaging is permitted')
@@ -108,8 +109,8 @@ def inputs(project, build, licenses, plan, candidate):
                     raise ValueError('Expected PE executable')
                 stream.seek(int.from_bytes(header[60:64], 'little'))
                 pe = stream.read(6)
-                if pe[:4] != b'PE\0\0' or int.from_bytes(pe[4:6], 'little') != 0x8664:
-                    raise ValueError('Expected PE AMD64')
+                if pe[:4] != b'PE\0\0' or int.from_bytes(pe[4:6], 'little') != (0xAA64 if target == 'windows-arm64' else 0x8664):
+                    raise ValueError('Unexpected PE architecture')
             if target.startswith('linux') and (header[:6] != b'\x7fELF\x02\x01' or
                     int.from_bytes(header[18:20], 'little') != (62 if target.endswith('x64') else 183)):
                 raise ValueError('Unexpected ELF architecture')
@@ -133,7 +134,7 @@ def readme_text(project, licenses, texts, plan):
     intro = f"""CarryOnDrive{(' ' + tag) if tag else ''}
 
 GET STARTED
-1. Extract the ZIP. Keep all four launchers together when switching computers.
+1. Extract the ZIP. Keep all five launchers together when switching computers.
 2. Copy the files to the root of a fast USB drive, or a folder on internal storage.
    For a drive shared by macOS, Windows and Linux, use exFAT.
    Use an SSD or a fast USB drive; slow promotional sticks and old USB 2 drives
@@ -141,6 +142,7 @@ GET STARTED
 3. Run the launcher for this computer:
    Start macOS           - Apple Silicon or Intel Mac
    Start Windows.exe     - Windows x64
+   Start Windows ARM64.exe - Windows ARM64 (experimental; no built-in AI runtime)
    Start Linux x64       - Linux x64
    Start Linux ARM64     - Linux ARM64
    On Linux, allow execution of the matching file if required.
@@ -150,17 +152,17 @@ GET STARTED
 
 UPDATING: close the app and replace the launcher files. KEEP CarryOnData.
 Do not overwrite or delete CarryOnData: it holds your content, models, indexes
-and settings. Keep all four launchers together when switching computers.
+and settings. Keep all five launchers together when switching computers.
 
 AI INDEXES: new sources use multilingual E5-small. Existing Nomic indexes and
 partial jobs remain usable; updating does not reset them or start a full rebuild.
 To rebuild selected existing sources, open AI index > Reindex existing sources.
 Choose sources or languages, confirm, then start/resume indexing when you want.
 The old index remains usable while its E5 replacement is incomplete. Keep extra
-space for both indexes. Each launcher includes its matching E5 indexing runtime;
+space for both indexes. The Mac, Windows x64 and Linux launchers include their matching E5 indexing runtime;
 the universal Mac launcher includes both Mac architectures. Choose indexing in
 the app to download one shared E5 model directly from its maker. That same model
-works on every supported OS. Do not download model files manually from GitHub.
+works on those supported AI platforms. Windows ARM64 has no built-in chat or E5 runtime. Do not download model files manually from GitHub.
 Indexing adapts bounded CPU threads and commit batches to available resources;
 8 GB total RAM is a baseline, not a fixed limit. Browser/chat needs also count.
 Existing Nomic jobs retain their original compatible model and runtime choices.
@@ -290,7 +292,7 @@ def main():
     except (ValueError, KeyError, json.JSONDecodeError) as exc:
         raise SystemExit(str(exc))
     if args.check_only:
-        print('Reviewed inputs PASS for four individual ZIPs and the all-platform ZIP; no files packaged or published.')
+        print('Reviewed inputs PASS for five individual ZIPs and the all-platform ZIP; no files packaged or published.')
         return
     by_target = {item['target']: item for item in plan['artifacts']}
     inventory = [{'path': path.relative_to(license_dir).as_posix(), 'sha256': sha(path)} for path in texts]
@@ -330,8 +332,8 @@ def main():
               'runtimeIncluded': bool(plan.get('bundledAIRuntimes')), 'externalRuntimeFilesIncluded': False, 'modelsIncluded': False,
               'thirdPartyInventory': inventory, 'artifacts': records}
     (args.out / 'PACKAGE-REPORT.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('Five local candidate packages verified; no upload. Release blockers remain.' if blockers else
-          'Five local packages verified, including all-platform bundle; no upload.')
+    print('Six local candidate packages verified; no upload. Release blockers remain.' if blockers else
+          'Six local packages verified, including all-platform bundle; no upload.')
 
 
 if __name__ == '__main__':

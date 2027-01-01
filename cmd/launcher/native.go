@@ -46,7 +46,7 @@ func launcherRoot(binary string, native bool) (string, error) {
 	}
 	folder := filepath.Dir(binary)
 	switch filepath.Base(binary) {
-	case "Start macOS", "Start Windows.exe", "Start Linux x64", "Start Linux ARM64":
+	case "Start macOS", "Start Windows.exe", "Start Windows ARM64.exe", "Start Linux x64", "Start Linux ARM64":
 		return portableRoot(folder)
 	}
 	if filepath.Base(folder) == "Launchers" {

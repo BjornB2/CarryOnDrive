@@ -1,0 +1,220 @@
+/* Operate surface: inherit global buttons, select arrows, 48px controls and colors. */
+.ai-library {
+  min-width: 0;
+}
+.ai-library h2 {
+  margin-top: 0;
+}
+.ai-library-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.ai-library-tabs button[aria-pressed="true"] {
+  background: #355a70;
+  color: #fff;
+}
+.ai-library .wk-controls {
+  margin-bottom: 14px;
+}
+.ai-library .wk-controls > button {
+  align-self: end;
+  height: 48px;
+}
+.ai-library .wk-controls label {
+  min-width: 140px;
+  flex: 1;
+}
+.ai-library .wk-controls input {
+  width: 100%;
+  min-height: 48px;
+}
+.ai-library-row {
+  border-bottom: 1px solid #d8dbda;
+}
+.ai-library-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background: transparent;
+  padding: 16px 8px;
+  min-height: 64px;
+}
+.ai-library-summary > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-library-summary > span:last-child {
+  text-align: right;
+  font-size: 13px;
+}
+.ai-library-summary svg {
+  flex: none;
+}
+.ai-library small,
+.ai-library-dialog small {
+  display: block;
+  color: #596975;
+  font-size: 13px;
+}
+.ai-library-variants {
+  padding: 0 12px 16px 40px;
+}
+.ai-library-variant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e1e6e8;
+}
+.ai-library-variant > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-library-variant > span:last-child {
+  flex: none;
+}
+.ai-library input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  accent-color: #355a70;
+  flex: none;
+}
+.ai-library-variants > button {
+  margin: 12px 8px 0 0;
+}
+.ai-library-warning {
+  color: #8a490b !important;
+}
+.ai-library-selection {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #bac5c9;
+  border-radius: 7px;
+  margin-top: 24px;
+  z-index: 2;
+}
+.ai-library-selection > span {
+  flex: 1;
+}
+.ai-library-dialog {
+  width: min(760px, 94vw);
+}
+.ai-library-dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  max-height: 50vh;
+  overflow: auto;
+}
+.ai-library-plan-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #d8dbda;
+  padding: 12px 0;
+}
+.ai-library-plan-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-library-dialog dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.ai-library-dialog dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ai-library-dialog > button {
+  margin: 16px 8px 0 0;
+}
+.ai-library-dialog label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ai-library-dialog details p {
+  overflow-wrap: anywhere;
+}
+.ai-purpose-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.ai-purpose-tabs button[aria-pressed="true"] {
+  background: #355a70;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .ai-library-variants {
+    padding-left: 8px;
+  }
+  .ai-library-summary {
+    padding: 14px 0;
+  }
+  .ai-library-selection {
+    flex-wrap: wrap;
+    bottom: 0;
+    padding: 12px;
+  }
+  .ai-library-selection > span {
+    flex-basis: 100%;
+  }
+  .ai-library-selection button {
+    flex: 1;
+  }
+  .ai-library-summary > span:last-child {
+    max-width: 110px;
+  }
+  .ai-library-variant {
+    gap: 8px;
+  }
+  .ai-library-dialog dl {
+    font-size: 14px;
+  }
+  .ai-library .wk-controls label {
+    min-width: 120px;
+  }
+}
+
+.ai-panel {
+  min-width: 0;
+}
+.ai-purpose-tabs {
+  margin-top: 0;
+}
+.ai-panel .ai-library {
+  margin-top: 0;
+}
+.ai-panel > [hidden] {
+  display: none !important;
+}
+
+.ai-library-all-platforms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 16px 40px;
+  cursor: pointer;
+}
+.ai-library-all-platforms > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

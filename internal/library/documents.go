@@ -44,7 +44,11 @@ func (r PackageState) entry(locale string) wiki.Book {
 	if isOllamaCatalogModel(p.ID) {
 		format = "OLLAMA"
 	}
-	return wiki.Book{SourceCodeURL: p.SourceURL, UnpackedSize: p.UnpackedSize, DownloadAvailable: p.DownloadAvailable, LegacyMap: p.LegacyMap, ManualOnly: p.ManualOnly, AppleDeveloperID: p.requiresAppleID(), Platform: p.Platform, Purpose: p.Purpose, SoftwareSeries: p.Series, ID: p.documentID(), Name: name, Category: category, Title: title, Description: description, Language: strings.Join(langs, ","), Publisher: p.Publisher, License: p.License, Date: p.Version, File: p.Path(), Size: p.Size, Format: format, Country: p.Country, SourceURL: p.URL, Broken: r.Broken, Requires: p.Requires, Profiles: p.Profiles}
+	displayVersion := p.Version
+	if p.Purpose == "ai-set" {
+		displayVersion = p.AIRevision
+	}
+	return wiki.Book{SourceCodeURL: p.SourceURL, UnpackedSize: p.UnpackedSize, DownloadAvailable: p.DownloadAvailable, LegacyMap: p.LegacyMap, ManualOnly: p.ManualOnly, AppleDeveloperID: p.requiresAppleID(), Platform: p.Platform, Purpose: p.Purpose, SoftwareSeries: p.Series, ID: p.documentID(), Name: name, Category: category, Title: title, Description: description, Language: strings.Join(langs, ","), Publisher: p.Publisher, License: p.License, Date: displayVersion, File: p.Path(), Size: p.Size, Format: format, Country: p.Country, SourceURL: p.URL, Broken: r.Broken, Requires: p.Requires, Profiles: p.Profiles}
 }
 
 // Keep ZIM-specific checks, updates and receipts isolated from the combined view.
@@ -235,6 +239,10 @@ func BuiltinDocuments() ([]wiki.Book, error) {
 // Resolve all built-in prerequisites before queue persistence. One selected file
 // can require many files, but shared prerequisites are counted and queued once.
 func (l *Library) expandDependencies(ids []string) ([]string, error) {
+	ids, err := l.aiExpand(ids)
+	if err != nil {
+		return nil, err
+	}
 	expanded, err := l.expandLocalDependencies(ids)
 	if err != nil {
 		return nil, err

@@ -25,7 +25,9 @@ export function useModels(session: string, enabled = true) {
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(set)
       .catch(() => {});
-    return () => controller.abort();
+    const refresh=()=>{fetch("/api/ai",{method:"POST",headers:{"X-Session":session},signal:controller.signal}).then(r=>r.ok?r.json():Promise.reject()).then(set).catch(()=>{})};
+    window.addEventListener("ai-change",refresh);
+    return () => {controller.abort();window.removeEventListener("ai-change",refresh)};
   }, [session, enabled]);
   return data;
 }

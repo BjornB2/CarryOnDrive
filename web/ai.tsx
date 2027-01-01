@@ -146,7 +146,7 @@ export function AISettings({
     ) : null;
   const [base] = s.Files;
   const models = s.Files
-    .filter((f) => f.Name.startsWith("ai-qwen-"))
+    .filter((f) => (f.Name.startsWith("ai-qwen-")||f.Name.startsWith("ai-library-model-")))
     .sort((a, b) => a.Size - b.Size);
   const engine = model.endsWith("-mlx")
     ? s.Files.find((f) => f.Name === "ai-mlx-arm64")!
@@ -288,7 +288,7 @@ export function AISettings({
               )}
               {models.map((m) => (
                 <option value={m.Name}>
-                  {modelLabel(m.Name, locale === "nl")} · {fmt(m.Size)} ·{" "}
+                  {m.Name.startsWith("ai-library-model-") ? m.Title : modelLabel(m.Name, locale === "nl")} · {fmt(m.Size)} ·{" "}
                   {advice(m, s, locale === "nl")[1]}
                 </option>
               ))}
@@ -1172,7 +1172,7 @@ function ModelControl({cfg,session,t,busy}:{cfg:Info;session:string;t:T;busy:boo
  const [choice,select]=useState(localModelChoice(cfg));
  const [saving,save]=useState(false);
  const [error,setError]=useState("");
- const options=(cfg.Files||[]).filter(f=>f.Ready&&f.Name.startsWith("ai-qwen-"));
+ const options=(cfg.Files||[]).filter(f=>f.Ready&&(f.Name.startsWith("ai-qwen-")||f.Name.startsWith("ai-library-model-")));
  const active=options.find(f=>f.Name===cfg.Active);
  const chosen=options.find(f=>f.Name===choice);
  const fit=chosen&&advice(chosen,cfg,nl)[0];

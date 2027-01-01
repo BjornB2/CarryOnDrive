@@ -196,7 +196,7 @@
   "m195": "Slow USB 2.0 drives, basic promotional sticks and slow memory cards can make large downloads, models and indexing impractical. FAT32 is unsuitable for files larger than 4 GB.",
   "m196": "Keep the launcher and CarryOnData together. Shut down CarryOnDrive before safely ejecting the drive.",
   "m197": "Recommended: all computers",
-  "m198": "Keep all four launchers together, even if you prepare the drive on one computer. Open the matching launcher after switching computers; the same CarryOnData folder holds your library.",
+  "m198": "Keep all launchers together, even if you prepare the drive on one computer. Open the matching launcher after switching computers; the same CarryOnData folder holds your library.",
   "m199": "Each launcher includes the E5 indexing software. The app downloads its shared model directly from the maker; prepare chat models separately before going offline.",
   "m200": "Website analytics",
   "m201": "This promotional website uses Umami for visitor statistics. The offline CarryOnDrive app does not send library documents or AI conversations to website analytics.",

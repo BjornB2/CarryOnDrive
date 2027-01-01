@@ -1,13 +1,13 @@
 # Installation and first start
 
-Use the `v1.0.7` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
+Use the `v1.0.8` release packages and checksums from the project release. The combined package is recommended when preparing a portable collection for several computers.
 
 
-The combined user ZIP contains exactly four launchers and README.txt. Each individual ZIP contains its launcher and README.txt. Setup instructions appear first in README.txt; complete offline licence notices follow in the same file. Full technical/source documentation remains in the source archive. Verify compact downloads with SHA256SUMS.
+The combined user ZIP contains exactly five launchers and README.txt. Each individual ZIP contains its launcher and README.txt. Setup instructions appear first in README.txt; complete offline licence notices follow in the same file. Full technical/source documentation remains in the source archive. Verify compact downloads with SHA256SUMS.
 
 ## Keep all launchers together
 
-Download `CarryOnDrive-all-platforms.zip` to carry all four launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer. Each launcher includes its matching E5 indexing runtime; prepare the shared model before going offline. Chat engines and models are separate choices.
+Download `CarryOnDrive-all-platforms.zip` to carry all five launchers. Extract it and copy its contents to the USB root or one internal folder, keeping every launcher beside the same `CarryOnData` folder. This lets you switch computers without preparing another library. Open only the launcher matching the current computer. The standard Mac, Windows x64 and Linux launchers include their matching E5 indexing runtime; prepare the shared model before going offline. Chat engines and models are separate choices.
 
 For a USB drive shared across Mac, Windows and Linux, use **exFAT**. Formatting erases existing files, so back up what you want to keep before formatting. Internal storage can keep its existing file system. FAT32 is unsuitable for files larger than 4 GB.
 
@@ -19,6 +19,7 @@ Prefer an internal SSD or an external USB 3.x SSD for AI/indexing. Good USB 3.x 
 |---|---|---|
 | Mac with Apple Silicon or Intel | `CarryOnDrive-macos-universal.zip` | `Start macOS` |
 | Windows x64 | `CarryOnDrive-windows-x64.zip` | `Start Windows.exe` |
+| Windows ARM64, experimental | `CarryOnDrive-windows-arm64.zip` | `Start Windows ARM64.exe` |
 | Linux x64 | `CarryOnDrive-linux-x64.zip` | `Start Linux x64` |
 | Linux ARM64 | `CarryOnDrive-linux-arm64.zip` | `Start Linux ARM64` |
 
@@ -31,7 +32,7 @@ These are the platform-specific asset names; the combined package includes every
 3. Keep the launcher and `CarryOnData` together. If preparing for several computers, put their launchers beside the same data folder.
 4. Open the appropriate launcher. It starts a local service and opens your default browser. Keep its process or terminal window running while using CarryOnDrive.
 
-Operating-system security and execution permissions still apply. The current Mac launcher is not Apple-notarized. Verify the source and follow the operating system's normal approval process for a trusted download; do not disable system security to force a blocked file to run. On Linux, the drive must allow executable files. If the launcher cannot run, use a suitable writable/executable location and consult the release notes.
+Operating-system security and execution permissions still apply. The current Mac launcher is ad-hoc signed, not Apple-notarized. Verify the source and follow the operating system's normal approval process for a trusted download; do not disable system security to force a blocked file to run. On Linux, the drive must allow executable files. If the launcher cannot run, use a suitable writable/executable location and consult the release notes.
 
 ## Reopen the browser
 
@@ -55,9 +56,9 @@ There is no preinstalled Wikipedia, emergency-document collection, map data, mod
 
 ## Set up optional AI
 
-Use **Settings → Local AI**, the first-start model choices, or **Content management → Local AI**. Choose a compatible language model; required software is added through the normal download queue. Settings uses the current computer's engine. Portable preparation can retain choices for other computers without running their binaries.
+Use **Settings → Local AI**, the first-start model choices, or **Content management → AI → CarryOnDrive models**. Choose a compatible language model; required software is added through the normal download queue. Settings uses the current computer's engine. Portable preparation can retain choices for other computers without running their binaries.
 
-For semantic library indexing, open **AI index** and download the shared **Multilingual E5-small INT8** model. Each launcher already contains the E5 runtime and its minimal Node, reader and SQLite prerequisites. It prepares the current computer’s included runtime locally on first use; no runtime download is needed when you later start another launcher offline. The universal Mac launcher includes both Mac architectures.
+For semantic library indexing, open **AI index** and download the shared **Multilingual E5-small INT8** model. The standard Mac, Windows x64 and Linux launchers already contain the E5 runtime and its minimal Node, reader and SQLite prerequisites. On those targets, first use prepares the included runtime locally; no runtime download is needed when you later start the matching launcher offline. The universal Mac launcher includes both Mac architectures. The experimental Windows ARM64 launcher has no compatible built-in chat or E5-indexing runtime and has not received native execution acceptance.
 
 The model is downloaded directly from the official `intfloat/multilingual-e5-small` author repository at an immutable revision, with individual file checksums. **One model download works on every supported OS.** You do not need E5 ZIPs or manually copied model files from GitHub. Correct existing model files are reused without a new download or reindex.
 
@@ -66,6 +67,20 @@ Portable setup can also download the unchanged, pinned Microsoft Visual C++ inst
 Existing Nomic indexes and partial jobs keep their own compatible model and legacy runtime choices. Apple Silicon Ollama MLX chat, other chat engines/models and the separate Intel Mac GGUF engine also retain their explicit setup choices; E5 runtime inclusion does not bundle all chat software.
 
 Downloads can be paused/resumed, and files are checked before activation. Incomplete files are not treated as installed. Review model/download and working-space requirements before starting. On a read-only drive, downloading or changing the index is disabled. See [E5 provenance](../tools/ai-index/E5-SOURCES.md) for pinned source and licence details.
+
+## Prepare standalone AI programs and models
+
+Open **Content management → AI**. The three tabs distinguish models used inside CarryOnDrive from software and models to install separately:
+
+- **CarryOnDrive models** prepares compatible models for the built-in chat/library function. The active/default model is selected in existing AI settings.
+- **AI programs** lists standalone engines, including llama.cpp, KoboldCpp, whisper.cpp, Piper and Sherpa-ONNX. Expand a row, choose individual variants or select all available complete platforms for that engine. Engines and models are independent selections.
+- **Separate models** searches source catalogues for language, speech-recognition and text-to-speech models. Submit a keyword to query the source. **Most downloaded** is the default order; **Trending** is separate. Model compatibility and additional filters help narrow the results.
+
+Several variants can be selected together. Review the download plan, then add it to the normal queue. Required dependencies, available model cards and offline installation instructions are included. Shared files count once, and compatible model files also share storage with CarryOnDrive's built-in AI. The waiting list starts collapsed; expand it to inspect a long queue while keeping the active download controls accessible.
+
+Only variants whose completeness can be established are shown by default. Optional uncertain/incomplete variants have warnings. Compatibility is based on upstream documentation; downloading another platform's package does not execute or validate it on that operating system. Follow the saved installation guide on the intended computer. Android and image-generation packages are outside this AI catalogue.
+
+Downloads are pinned to fixed release assets or immutable model revisions, with size/checksum and supported archive checks before activation. Upstream can still remove a file. Moving nightly/daily aliases and expiring build artifacts are excluded. All selected files and dependencies must finish before going offline.
 
 ## Keep existing indexes or rebuild selected sources
 

@@ -3,6 +3,7 @@ module carryondrive
 go 1.27.5
 
 require (
+	github.com/ulikunitz/xz v0.5.12
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/paulmach/orb v0.12.0
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2

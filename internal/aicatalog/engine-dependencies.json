@@ -1,0 +1,592 @@
+{
+  "Platforms": {
+    "Windows x64": [
+      {
+        "Name": "vc_redist.x64.exe",
+        "URL": "https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+        "Size": 25635768,
+        "SHA256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+        "Role": "dependency"
+      }
+    ],
+    "Windows ARM64": [
+      {
+        "Name": "vc_redist.arm64.exe",
+        "URL": "https://download.visualstudio.microsoft.com/download/pr/d7450eb5-03e1-436d-9e7e-deb5fe4759b3/5139E1440C3A20B92153A4DB561C069A0175AAF76C276C3E5B6F56099EDCF4B0/VC_redist.arm64.exe",
+        "Size": 11722336,
+        "SHA256": "5139e1440c3a20b92153a4db561c069a0175aaf76c276c3e5b6f56099edcf4b0",
+        "Role": "dependency"
+      }
+    ],
+    "FFmpeg Windows x64": [
+      {
+        "Name": "ffmpeg-win32-x64.exe",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-win32-x64",
+        "Size": 82797568,
+        "SHA256": "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00",
+        "Role": "dependency"
+      },
+      {
+        "Name": "win32-x64.LICENSE",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/win32-x64.LICENSE",
+        "Size": 35147,
+        "SHA256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "Role": "dependency"
+      },
+      {
+        "Name": "win32-x64.README",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/win32-x64.README",
+        "Size": 39494,
+        "SHA256": "a636a7183c58006351acbaf35303c0ed85c6e1320fd4e80de453ba6157de6311",
+        "Role": "dependency"
+      }
+    ],
+    "FFmpeg macOS Apple Silicon": [
+      {
+        "Name": "ffmpeg-darwin-arm64",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64",
+        "Size": 45568216,
+        "SHA256": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584",
+        "Role": "dependency"
+      },
+      {
+        "Name": "darwin-arm64.LICENSE",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/darwin-arm64.LICENSE",
+        "Size": 4376,
+        "SHA256": "cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2",
+        "Role": "dependency"
+      },
+      {
+        "Name": "darwin-arm64.README",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/darwin-arm64.README",
+        "Size": 1810,
+        "SHA256": "05ba4b92c96605434b1aaae3eedf5a2c280c9607bf78ffca9a5b536d9af2dc6a",
+        "Role": "dependency"
+      }
+    ],
+    "FFmpeg macOS Intel": [
+      {
+        "Name": "ffmpeg-darwin-x64",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-x64",
+        "Size": 78862176,
+        "SHA256": "ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894",
+        "Role": "dependency"
+      },
+      {
+        "Name": "darwin-x64.LICENSE",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/darwin-x64.LICENSE",
+        "Size": 4346,
+        "SHA256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+        "Role": "dependency"
+      },
+      {
+        "Name": "darwin-x64.README",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/darwin-x64.README",
+        "Size": 6227,
+        "SHA256": "e88a0325f8e5b75210355e37341824f074d3cd82def2125be54c914b62848a36",
+        "Role": "dependency"
+      }
+    ],
+    "FFmpeg Linux x64": [
+      {
+        "Name": "ffmpeg-linux-x64",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-linux-x64",
+        "Size": 79826272,
+        "SHA256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99",
+        "Role": "dependency"
+      },
+      {
+        "Name": "linux-x64.LICENSE",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/linux-x64.LICENSE",
+        "Size": 35147,
+        "SHA256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "Role": "dependency"
+      },
+      {
+        "Name": "linux-x64.README",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/linux-x64.README",
+        "Size": 2235,
+        "SHA256": "72f4b1b06d419d22ace6e7cc75f06826f90737345aa0b1736158929f4aacc537",
+        "Role": "dependency"
+      }
+    ],
+    "FFmpeg Linux ARM64": [
+      {
+        "Name": "ffmpeg-linux-arm64",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-linux-arm64",
+        "Size": 51134160,
+        "SHA256": "6bb182d0d75d23028db82e9e4f723ca69b853d055698486e6984ddb2c06fb8ce",
+        "Role": "dependency"
+      },
+      {
+        "Name": "linux-arm64.LICENSE",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/linux-arm64.LICENSE",
+        "Size": 35147,
+        "SHA256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "Role": "dependency"
+      },
+      {
+        "Name": "linux-arm64.README",
+        "URL": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/linux-arm64.README",
+        "Size": 2217,
+        "SHA256": "d6777d2fd276b23f0ac6666fa619e88ffe4826521881c7ff83836e30cb4acec2",
+        "Role": "dependency"
+      }
+    ]
+  },
+  "Piper": [
+    {
+      "ID": "eac87ad2271c62bb3ea0212bc697c5a1802cef712836f020fce62cfca7d9ebce",
+      "Title": "Python 3.12 \u00b7 Piper 1.9.3",
+      "Platform": "macOS Intel",
+      "Compute": "CPU",
+      "Status": "complete",
+      "Integrity": "source-sha256",
+      "Revision": "1.9.3",
+      "Files": [
+        {
+          "Name": "cpython-3.12.16+20261215-x86_64-apple-darwin-install_only_stripped.tar.gz",
+          "URL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only_stripped.tar.gz",
+          "Size": 22298272,
+          "SHA256": "c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995",
+          "Role": "dependency"
+        },
+        {
+          "Name": "coloredlogs-15.0.2-py2.py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/6b/34/acf6d4eecfe5bcf69a19683eef5e1afc4cd1072f65583e1189ab8d903bbe/coloredlogs-15.0.2-py2.py3-none-any.whl",
+          "Size": 46014,
+          "SHA256": "1b36ffc4103ce4ff3ad35c4d442b5d536f9352663eaf3e84756bb2f3470a9afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "flatbuffers-26.12.11-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+          "Size": 30962,
+          "SHA256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "humanfriendly-10.1-py2.py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/23/2a/7db7d97bcb0e3ba7846805b745aa1eb3acbce80f0028c9828056e09b6273/humanfriendly-10.1-py2.py3-none-any.whl",
+          "Size": 86889,
+          "SHA256": "4b81ab6caae69668d04ba85f5446bf193a96e98ecc585ed211043892e912ac87",
+          "Role": "dependency"
+        },
+        {
+          "Name": "mpmath-1.3.0-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+          "Size": 536198,
+          "SHA256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+          "Role": "dependency"
+        },
+        {
+          "Name": "numpy-2.6.0-cp312-cp312-macosx_10_13_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/78/27/564db76a19b0f7f3f425c082753c76ddfae7f65ffc120ebd5b4f29f79bb7/numpy-2.6.0-cp312-cp312-macosx_10_13_x86_64.whl",
+          "Size": 15647843,
+          "SHA256": "27f082a2f2524adff026016314f85dce6385f72a26de42eae2d1f8b2424ed440",
+          "Role": "dependency"
+        },
+        {
+          "Name": "onnxruntime-1.23.2-cp312-cp312-macosx_13_0_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/91/9d/a81aafd899b900101988ead7fb14974c8a58695338ab6a0f3d6b0100f30b/onnxruntime-1.23.2-cp312-cp312-macosx_13_0_x86_64.whl",
+          "Size": 19157705,
+          "SHA256": "218295a8acae83905f6f1aed8cacb8e3eb3bd7513a13fe4ba3b2664a19fc4a6b",
+          "Role": "dependency"
+        },
+        {
+          "Name": "packaging-26.4-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "Size": 140049,
+          "SHA256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pathvalidate-3.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+          "Size": 24305,
+          "SHA256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pip-26.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+          "Size": 1951159,
+          "SHA256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "piper_tts-1.9.3-cp39-abi3-macosx_10_9_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/e8/1a/66d95bd0cf8b7ae5bbc89ba538c03583021b6ed06c3a458fdf291fb87b12/piper_tts-1.9.3-cp39-abi3-macosx_10_9_x86_64.whl",
+          "Size": 34793074,
+          "SHA256": "6d513cd25408d510900cecc6341c7ee9ce0d8fac6df25714ba265267b5d546c8",
+          "Role": "dependency"
+        },
+        {
+          "Name": "protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+          "URL": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+          "Size": 486514,
+          "SHA256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713",
+          "Role": "dependency"
+        },
+        {
+          "Name": "sympy-1.14.0-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+          "Size": 6299353,
+          "SHA256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+          "Role": "dependency"
+        }
+      ],
+      "Size": 101498337,
+      "Engines": [
+        "Piper"
+      ]
+    },
+    {
+      "ID": "badf795417878ae20262fd6c6cb6823e31065620272d2336e37e126d2c499bb7",
+      "Title": "Python 3.12 \u00b7 Piper 1.9.3",
+      "Platform": "Linux ARM64",
+      "Compute": "CPU",
+      "Status": "complete",
+      "Integrity": "source-sha256",
+      "Revision": "1.9.3",
+      "Files": [
+        {
+          "Name": "cpython-3.12.16+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "URL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "Size": 27197460,
+          "SHA256": "377068f63325422b75679c9c1b3f9a73d5630ea545b289cfe4bc6b969dfd1c20",
+          "Role": "dependency"
+        },
+        {
+          "Name": "flatbuffers-26.12.11-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+          "Size": 30962,
+          "SHA256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "numpy-2.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "URL": "https://files.pythonhosted.org/packages/0f/e9/208f0dc480b260bab2fd73c3f925a7a500f5b872b4852157eab50df5555e/numpy-2.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "Size": 15933251,
+          "SHA256": "15da4b65ce6dec765761d0c82586a3af717ea968b87b7bc7c1e86652245508e4",
+          "Role": "dependency"
+        },
+        {
+          "Name": "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+          "URL": "https://files.pythonhosted.org/packages/4a/8f/1e43fb994513c7c7a9c6965272ef89d963c1bd4080993a6267bf913701d1/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+          "Size": 23196724,
+          "SHA256": "e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054",
+          "Role": "dependency"
+        },
+        {
+          "Name": "packaging-26.4-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "Size": 140049,
+          "SHA256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pathvalidate-3.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+          "Size": 24305,
+          "SHA256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pip-26.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+          "Size": 1951159,
+          "SHA256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "piper_tts-1.9.3-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl",
+          "URL": "https://files.pythonhosted.org/packages/72/54/b60982f9899e73e26a7525276ab134a445386efc9ab0d6e8809c48d70337/piper_tts-1.9.3-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl",
+          "Size": 34812832,
+          "SHA256": "4081591d23ca56b4d70be43216dc1541d32cad3dd13ef6b38f1bba7b23ef65df",
+          "Role": "dependency"
+        },
+        {
+          "Name": "protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl",
+          "URL": "https://files.pythonhosted.org/packages/0b/b6/abbc80fa6221c7fd927a65eb7b2e1b2796532f0f275f9af2a43f9dcef36c/protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl",
+          "Size": 359446,
+          "SHA256": "c494ba8431716cae99d878cf5c7bacb778e4037b0da3c9b060e93e799705801b",
+          "Role": "dependency"
+        }
+      ],
+      "Size": 103646188,
+      "Engines": [
+        "Piper"
+      ]
+    },
+    {
+      "ID": "34c6f9e4c0473d689d47a7c2a06ad035120b4c207aad88476cfc2b34315ac3c4",
+      "Title": "Python 3.12 \u00b7 Piper 1.9.3",
+      "Platform": "macOS Apple Silicon",
+      "Compute": "CPU",
+      "Status": "complete",
+      "Integrity": "source-sha256",
+      "Revision": "1.9.3",
+      "Files": [
+        {
+          "Name": "cpython-3.12.16+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "URL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "Size": 22754654,
+          "SHA256": "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255",
+          "Role": "dependency"
+        },
+        {
+          "Name": "coloredlogs-15.0.2-py2.py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/6b/34/acf6d4eecfe5bcf69a19683eef5e1afc4cd1072f65583e1189ab8d903bbe/coloredlogs-15.0.2-py2.py3-none-any.whl",
+          "Size": 46014,
+          "SHA256": "1b36ffc4103ce4ff3ad35c4d442b5d536f9352663eaf3e84756bb2f3470a9afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "flatbuffers-26.12.11-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+          "Size": 30962,
+          "SHA256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "humanfriendly-10.1-py2.py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/23/2a/7db7d97bcb0e3ba7846805b745aa1eb3acbce80f0028c9828056e09b6273/humanfriendly-10.1-py2.py3-none-any.whl",
+          "Size": 86889,
+          "SHA256": "4b81ab6caae69668d04ba85f5446bf193a96e98ecc585ed211043892e912ac87",
+          "Role": "dependency"
+        },
+        {
+          "Name": "mpmath-1.3.0-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+          "Size": 536198,
+          "SHA256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+          "Role": "dependency"
+        },
+        {
+          "Name": "numpy-2.6.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "URL": "https://files.pythonhosted.org/packages/1d/68/a1bb6986c9b2504ea7652712764dc89dd126bc157539079cded9a8924d25/numpy-2.6.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "Size": 11371121,
+          "SHA256": "bc887a595883e76606346ba6e2b8430dd42fe60489ab65d0b27ad7d0de845678",
+          "Role": "dependency"
+        },
+        {
+          "Name": "onnxruntime-1.23.2-cp312-cp312-macosx_13_0_arm64.whl",
+          "URL": "https://files.pythonhosted.org/packages/1b/9e/f748cd64161213adeef83d0cb16cb8ace1e62fa501033acdd9f9341fff57/onnxruntime-1.23.2-cp312-cp312-macosx_13_0_arm64.whl",
+          "Size": 17195929,
+          "SHA256": "b8f029a6b98d3cf5be564d52802bb50a8489ab73409fa9db0bf583eabb7c2321",
+          "Role": "dependency"
+        },
+        {
+          "Name": "packaging-26.4-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "Size": 140049,
+          "SHA256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pathvalidate-3.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+          "Size": 24305,
+          "SHA256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pip-26.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+          "Size": 1951159,
+          "SHA256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "piper_tts-1.9.3-cp39-abi3-macosx_11_0_arm64.whl",
+          "URL": "https://files.pythonhosted.org/packages/c7/53/d6566fd0ee6785ee499dc1987dace709b37673ac29a604a28be1dacd2ac7/piper_tts-1.9.3-cp39-abi3-macosx_11_0_arm64.whl",
+          "Size": 34800870,
+          "SHA256": "8b45d4c01c5e1489333de5a980e3083015aac380b6b1025083fb032baa195df3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+          "URL": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+          "Size": 486514,
+          "SHA256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713",
+          "Role": "dependency"
+        },
+        {
+          "Name": "sympy-1.14.0-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+          "Size": 6299353,
+          "SHA256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+          "Role": "dependency"
+        }
+      ],
+      "Size": 95724017,
+      "Engines": [
+        "Piper"
+      ]
+    },
+    {
+      "ID": "be9e06bff1e62fd904b811f6f6bec80f8108f433aa6540d49d2a166a9bbdc402",
+      "Title": "Python 3.12 \u00b7 Piper 1.9.3",
+      "Platform": "Linux x64",
+      "Compute": "CPU",
+      "Status": "complete",
+      "Integrity": "source-sha256",
+      "Revision": "1.9.3",
+      "Files": [
+        {
+          "Name": "cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "URL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "Size": 31010528,
+          "SHA256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+          "Role": "dependency"
+        },
+        {
+          "Name": "flatbuffers-26.12.11-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+          "Size": 30962,
+          "SHA256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/5d/fe/d2987a3ed1ea262dd5aeaea3d2cfd3a9901d1abbb77b27ee024ce7135dd6/numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "Size": 16399483,
+          "SHA256": "9c1737987e8ec612b39a357447e3a6a4d5dbb385b05aa234ea913b2dacd3ecf4",
+          "Role": "dependency"
+        },
+        {
+          "Name": "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/a3/81/55845186c20cba59f614991f4065dea148e48eeb9749893768c85ce64327/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+          "Size": 27780211,
+          "SHA256": "99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8",
+          "Role": "dependency"
+        },
+        {
+          "Name": "packaging-26.4-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "Size": 140049,
+          "SHA256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pathvalidate-3.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+          "Size": 24305,
+          "SHA256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pip-26.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+          "Size": 1951159,
+          "SHA256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/52/a0/4c6cbb48f649325f6085671316030e9cf359f21a8d57956735169aa00bc8/piper_tts-1.9.3-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl",
+          "Size": 34812500,
+          "SHA256": "f84d62c0135feead44764c4c01c4c16c6808dff6494318f77002213ed72d6002",
+          "Role": "dependency"
+        },
+        {
+          "Name": "protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+          "URL": "https://files.pythonhosted.org/packages/75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+          "Size": 360691,
+          "SHA256": "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417",
+          "Role": "dependency"
+        }
+      ],
+      "Size": 112509888,
+      "Engines": [
+        "Piper"
+      ]
+    },
+    {
+      "ID": "5aff78c62064ef7b4c72a5121366ad009d265e68f1af3c9c3c06c8201f6de570",
+      "Title": "Python 3.12 \u00b7 Piper 1.9.3",
+      "Platform": "Windows x64",
+      "Compute": "CPU",
+      "Status": "complete",
+      "Integrity": "source-sha256",
+      "Revision": "1.9.3",
+      "Files": [
+        {
+          "Name": "cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "URL": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "Size": 22404750,
+          "SHA256": "51ce1061f62891598a63d3adefd55d4e6381ac82f2d2dbc7fe352511789831da",
+          "Role": "dependency"
+        },
+        {
+          "Name": "flatbuffers-26.12.11-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+          "Size": 30962,
+          "SHA256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+          "Role": "dependency"
+        },
+        {
+          "Name": "numpy-2.6.0-cp312-cp312-win_amd64.whl",
+          "URL": "https://files.pythonhosted.org/packages/ae/11/23aa5d640f133b5927b5a013c2b1f05952e12b9ecd35ddc10026864119c9/numpy-2.6.0-cp312-cp312-win_amd64.whl",
+          "Size": 14049458,
+          "SHA256": "ab5d5c7f89194f1d0dc7c3595ec2394e47e3ff2633d954393bf2a2de84e209e4",
+          "Role": "dependency"
+        },
+        {
+          "Name": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+          "URL": "https://files.pythonhosted.org/packages/a9/3e/27039badc39a1b01628b6b40b1ff1bf4a886e6dfb2f311c483606b7c86f7/onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+          "Size": 16698767,
+          "SHA256": "efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40",
+          "Role": "dependency"
+        },
+        {
+          "Name": "packaging-26.4-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+          "Size": 140049,
+          "SHA256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pathvalidate-3.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+          "Size": 24305,
+          "SHA256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f",
+          "Role": "dependency"
+        },
+        {
+          "Name": "pip-26.3.1-py3-none-any.whl",
+          "URL": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+          "Size": 1951159,
+          "SHA256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+          "Role": "dependency"
+        },
+        {
+          "Name": "piper_tts-1.9.3-cp39-abi3-win_amd64.whl",
+          "URL": "https://files.pythonhosted.org/packages/3e/01/8554117faaccb410c6010df0ab1f5e4ed0d754b1127a6d531b80cdfbb855/piper_tts-1.9.3-cp39-abi3-win_amd64.whl",
+          "Size": 34805038,
+          "SHA256": "afa19c21053251dfbcacf803b8ec56c34c905a25b75b65e7a5216ac6d711bf7c",
+          "Role": "dependency"
+        },
+        {
+          "Name": "protobuf-7.37.1-cp310-abi3-win_amd64.whl",
+          "URL": "https://files.pythonhosted.org/packages/42/58/ad17a11e101083565f338e9d21aa31bff4a10a81cbfec25f3dc6153bee11/protobuf-7.37.1-cp310-abi3-win_amd64.whl",
+          "Size": 473735,
+          "SHA256": "95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8",
+          "Role": "dependency"
+        },
+        {
+          "Name": "vc_redist.x64.exe",
+          "URL": "https://download.visualstudio.microsoft.com/download/pr/ced55bd0-7b56-4221-832d-ba87f2f40e8c/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+          "Size": 25635768,
+          "SHA256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+          "Role": "dependency"
+        }
+      ],
+      "Size": 116213991,
+      "Engines": [
+        "Piper"
+      ]
+    }
+  ]
+}

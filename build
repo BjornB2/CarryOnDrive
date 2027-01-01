@@ -46,6 +46,7 @@ else
   case "$(lipo -archs "$launcher")" in "arm64 x86_64"|"x86_64 arm64") ;; *) exit 1 ;; esac
   rm "$dir/mac-arm64" "$dir/mac-amd64"
   GOOS=windows GOARCH=amd64 build_launcher "$launcher.exe"
+  GOOS=windows GOARCH=arm64 build_launcher "$launcher-windows-arm64.exe"
   GOOS=linux GOARCH=amd64 build_launcher "$launcher-linux-x64"
   GOOS=linux GOARCH=arm64 build_launcher "$launcher-linux-arm64"
   if [ "${COD_NATIVE_EXPERIMENT:-0}" = 1 ]; then sh tools/build-mac-app.sh "$launcher"; fi
@@ -53,6 +54,7 @@ else
   mkdir -p "$portable/CarryOnData"
   cp -X "$launcher" "$portable/Start macOS"
   cp -X "$launcher.exe" "$portable/Start Windows.exe"
+  cp -X "$launcher-windows-arm64.exe" "$portable/Start Windows ARM64.exe"
   cp -X "$launcher-linux-x64" "$portable/Start Linux x64"
   cp -X "$launcher-linux-arm64" "$portable/Start Linux ARM64"
   (cd "$dir" && find Launchers Portable -type f -exec shasum -a 256 {} + > SHA256SUMS)

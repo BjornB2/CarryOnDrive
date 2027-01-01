@@ -189,10 +189,14 @@ func (w *Kiwix) checkUpdates(ctx context.Context, background bool) error {
 	err := e
 	if e == nil {
 		defer release()
+		aiErr := w.refreshAILibrary(scope)
 		defErr := w.l.refreshDefinitions(scope)
 		err = w.fetchCatalog(scope)
 		if defErr != nil {
 			err = badDefinitions
+		}
+		if aiErr != nil {
+			err = errors.Join(err, aiErr)
 		}
 		notices = w.releases(scope)
 	}

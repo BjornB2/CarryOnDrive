@@ -238,6 +238,20 @@ func routesWithReady(l *library.Library, wiki *library.Kiwix, host, secret strin
 			}
 		}
 		switch r.URL.Path {
+		case "/api/ai-library":
+			var req library.AIRequest
+			dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20))
+			dec.DisallowUnknownFields()
+			if dec.Decode(&req) != nil || dec.Decode(new(any)) != io.EOF {
+				w.WriteHeader(400)
+				return
+			}
+			result, err := wiki.AILibrary(r.Context(), req)
+			if err != nil {
+				http.Error(w, err.Error(), 422)
+				return
+			}
+			json.NewEncoder(w).Encode(result)
 		case "/api/reader-tools":
 			var req library.ReaderRequest
 			dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))

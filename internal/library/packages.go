@@ -1,6 +1,7 @@
 package library
 
 import (
+	"carryondrive/internal/aicatalog"
 	"carryondrive/internal/catalog"
 	"carryondrive/internal/transfer"
 	"context"
@@ -43,6 +44,8 @@ var USBGuide []byte
 var software []byte
 
 type Package struct {
+	AIFileName, AIText, AIRevision                                                       string `json:",omitempty"`
+	AILocalHash                                                                          bool   `json:",omitempty"`
 	LegacyMap                                                                            bool   `json:",omitempty"`
 	ExtractID                                                                            string `json:",omitempty"`
 	ManualOnly                                                                           bool   `json:",omitempty"`
@@ -73,6 +76,12 @@ func (p Package) Path() string {
 	}
 	if p.runtimeDirectory() != "" {
 		return p.runtimeDirectory() + "/runtime-manifest.json"
+	}
+	if p.Purpose == "ai-file" {
+		return "Software/AI/Blobs/" + p.Digest
+	}
+	if p.Purpose == "ai-set" {
+		return "Software/AI/Packages/" + p.ID + "/README.txt"
 	}
 	if p.ID == intelEngine {
 		return "Software/" + intelEngine + "/" + intelArchive
@@ -206,7 +215,7 @@ func (l *Library) packages() ([]Package, error) {
 			out[i] = ollamaPackage(p)
 		}
 	}
-	return l.waterOnDrive(out), e
+	return append(l.waterOnDrive(out), l.aiCandidates()...), e
 }
 
 func (l *Library) verified(p Package) (*os.File, error) {
@@ -225,7 +234,7 @@ func (l *Library) verified(p Package) (*os.File, error) {
 		if p.ExtractID != "" {
 			e = l.verifyExtract(p, f)
 		} else {
-			e = transfer.Check(f, p.Size, p.Digest, nil)
+			e = l.aiCheck(context.Background(), f, p, nil)
 		}
 		if e == nil {
 			e = l.verifyPublisher(p, p.Path())
@@ -313,6 +322,9 @@ func (l *Library) listedPackage(p Package, info os.FileInfo) bool {
 func (l *Library) statusCheck(p Package) error {
 	if p.aiSetupPackage() {
 		return l.aiSetupStatus(p)
+	}
+	if p.Purpose == "ai-set" {
+		return l.aiSetReady(p)
 	}
 	if p.ExtractID != "" {
 		return l.extractStatus(p)
@@ -409,7 +421,7 @@ func (p Package) checkRedirect(req *http.Request, via []*http.Request) error {
 	if p.resumable() && u.Port() == "" {
 		switch from {
 		case "huggingface.co":
-			if p.Purpose == "ai" && (strings.HasSuffix(u.Hostname(), ".cdn.hf.co") || u.Hostname() == "cas-bridge.xethub.hf.co") {
+			if (p.Purpose == "ai" || p.Purpose == "ai-file") && (strings.HasSuffix(u.Hostname(), ".cdn.hf.co") || u.Hostname() == "cas-bridge.xethub.hf.co") {
 				return nil
 			}
 		case "github.com":
@@ -445,6 +457,26 @@ func (l *Library) installTracked(ctx context.Context, p Package, progress, check
 	}
 	if p.runtimeDirectory() != "" {
 		return l.installRuntimePackage(ctx, p, progress, checked)
+	}
+	if p.Purpose == "ai-set" {
+		for _, id := range strings.Split(p.Requires, ",") {
+			var found bool
+			base, _ := l.packages()
+			for _, d := range base {
+				if d.ID == id {
+					found = true
+					f, e := l.verified(d)
+					if e != nil {
+						return fmt.Errorf("Benodigd bestand %s ontbreekt of is niet gecontroleerd. Probeer het volledige AI-pakket opnieuw: %w", d.AIFileName, e)
+					}
+					f.Close()
+					break
+				}
+			}
+			if !found {
+				return fs.ErrInvalid
+			}
+		}
 	}
 	if isOllamaCatalogModel(p.ID) {
 		if err := l.writer(); err != nil {
@@ -496,6 +528,9 @@ func (l *Library) transferPackage(ctx context.Context, p Package, progress, chec
 			return nil
 		}
 	} else {
+		if p.Purpose == "ai" && aicatalog.EphemeralDownload(p.URL) {
+			return errAIEphemeral
+		}
 		if transfer.Plan(p.Size, l.received(p), l.Status().Free, 1<<20).Shortage > 0 {
 			return fs.ErrInvalid
 		}
@@ -578,7 +613,20 @@ func (l *Library) transferPackage(ctx context.Context, p Package, progress, chec
 			return errors.Join(e, f.Close())
 		}
 		if e == nil {
-			e = transfer.CheckContext(ctx, f, p.Size, p.Digest, checked)
+			e = l.aiCheck(ctx, f, p, checked)
+			if e == nil && p.AIFileName != "" {
+				e = checkAIArchive(ctx, f, p.AIFileName)
+				if e == nil && strings.HasSuffix(strings.ToLower(p.AIFileName), ".gguf") {
+					_, e = f.Seek(0, 0)
+					var magic [4]byte
+					if e == nil {
+						_, e = io.ReadFull(f, magic[:])
+						if string(magic[:]) != "GGUF" {
+							e = fs.ErrInvalid
+						}
+					}
+				}
+			}
 		}
 		if e == nil {
 			e = l.verifyPublisher(p, stage)
@@ -711,6 +759,12 @@ func (w *Kiwix) Packages(ctx context.Context, action, id string) ([]PackageState
 			// Removal needs a dedicated dependency-aware flow, never generic single-file removal.
 			if r.aiSetupPackage() {
 				return nil, nil, errors.New("Deze gedeelde AI-component kan niet afzonderlijk worden verwijderd terwijl andere modellen hem gebruiken")
+			}
+			if l.aiFileReferenced(r.Package) {
+				return nil, nil, errors.New("Dit bestand wordt door een AI-pakket gedeeld. Verwijder eerst dat pakket.")
+			}
+			if r.Purpose == "ai-set" {
+				return nil, nil, errors.New("Verwijder dit pakket via AI → Zelfstandig gebruiken.")
 			}
 			if e = l.writer(); e != nil {
 				return nil, nil, e

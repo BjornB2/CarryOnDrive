@@ -122,3 +122,7 @@ helper build recipes and corresponding-source details are recorded in
 `tools/ai-index/sqlite-rag`; its documentation identifies the exact pinned
 SQLite Go dependency source. These records do not promise a bit-identical
 rebuild or add physical-platform acceptance claims.
+
+## AI software archive validation
+
+The AI software library additionally uses github.com/ulikunitz/xz v0.5.12 for XZ archive integrity checks. Its BSD-3-Clause license is retained under third-party/go/github.com_ulikunitz_xz_v0.5.12/LICENSE and is included in the offline release notices.
